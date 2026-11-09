@@ -1,0 +1,6 @@
+﻿docs: 新增迪文完整设计 v5.0（三层全表+编解码+门控+验证结果+WArmy集成）与可运行编解码原型
+
+- 迪文完整设计-v5.0.md：60基础象形/25修饰/28CV音节全表、to/from_diwen、Compaction Gate、GCD/L2-L4、WArmy五接入点、已知差距R1-R7
+- diwen-prototype.js：零依赖原型，node 直跑
+- diwen-output.txt：实测 往返保真5/5 · GCD 4/4 · Compaction Gate 逐条决策 · 9格渲染
+- README 增补 v5.0 与原型链接
