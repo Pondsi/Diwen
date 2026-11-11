@@ -30,6 +30,7 @@ export {
   OUTER_GROUND_COLS, OUTER_GROUND_ROWS,
 } from './render/outer.js';
 export { SLOT_PATTERNS, SLOT_VALUES, patternFor, valueForPattern, nearestPattern, slotMinDistance } from './render/pattern.js';
+export { parseSvgGeometry, inferFrameSize, segmentRects, segmentSvg, SEGMENT_TOL } from './render/segment.js';
 
 export { KnowledgeBase, createKB, GUARD_STATES, KB_PATH } from './kb/index.js';
 
