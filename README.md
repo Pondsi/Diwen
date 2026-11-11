@@ -42,6 +42,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 | 词典 | `src/lexicon/` + `data/roots.json` | 50 词根 / 5 语义场 / byPair·byId·byField 索引 |
 | 图案库 | `src/glyph/primitives.js` | 65 原语 + 25 构式，S3a 最小距离 15 / S3b 最小 6 |
 | 渲染 | `src/render/` | **多词版面**（默认 ≤4 列、上限 6 列）+ 9 格逆解 + S8 篡改检测 |
+| 外环 | `src/render/outer.js` | 语用类别（边数）/力度（五档）/置信区间（20 级刻度）/接地指纹（32 位点阵）**双向可读回** |
 | 编解码 | `src/codec/gcf.js` | GCF1：无损、跨会话自足、会话去重、`dedupRate∈[0,1]` |
 | 组合 | `src/compose/engine.js` | 类型化合一 + 递归组合 + 深度上限 |
 | 框架 | `src/frames/` + `data/frames.json` | 继承解析（MedicalEvent 11 槽）+ 触发词匹配 + 类型约束实例化 |
@@ -51,6 +52,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 
 > 不变式：`render(decode(render(json))) === render(json)`（单词与多词两种粒度均验证）。
 > 多词版面确定性：同一文档 + 同一选项必得同一版面（词序=阅读顺序，左→右、上→下）。
+> 外环幂等：`encodeOuter(decodeOuter(d)) === d`（规范化域），因此图上的语用/置信/接地指纹可被另一实现独立读回。
 
 ## 派生文件（由 v6.0 自动提取 / 校验）
 

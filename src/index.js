@@ -22,7 +22,13 @@ export { unifySignature, composeRoot, composeRecursive, checkDepth, MAX_DEPTH } 
 
 export { encode, decode, roundTrip, compareToJson, estimateTokens, GcfSession, MAGIC, VERSION } from './codec/gcf.js';
 
-export { renderCells, renderDocument, wordCellsOf, decodeCells, decodeDocument, flattenCells, flattenDocument, roundTripWord, roundTripDocument, toSVG, toAscii, slotsOf, CELL_SIZE, CELL_GAP, OUTER_PAD, WORD_GAP, MAX_COLUMNS, DOC_FORMAT } from './render/index.js';
+export { renderCells, renderDocument, wordCellsOf, decodeCells, decodeDocument, flattenCells, flattenDocument, roundTripWord, roundTripDocument, toSVG, toAscii, slotsOf, CELL_SIZE, CELL_GAP, OUTER_PAD, CORNER_SIZE, WORD_GAP, MAX_COLUMNS, DOC_FORMAT } from './render/index.js';
+export {
+  encodeOuter, decodeOuter, renderOuterSpec, parseOuterSvg, outerRoundTrip,
+  normalizeForce, fnv1a32, bitsOf32, bitsTo32, confidenceTicks, verifyGrounding,
+  FORCE_LEVELS, OUTER_CONF_STEP, OUTER_CONF_TICKS, OUTER_GROUND_BITS,
+  OUTER_GROUND_COLS, OUTER_GROUND_ROWS,
+} from './render/outer.js';
 export { SLOT_PATTERNS, SLOT_VALUES, patternFor, valueForPattern, nearestPattern, slotMinDistance } from './render/pattern.js';
 
 export { KnowledgeBase, createKB, GUARD_STATES, KB_PATH } from './kb/index.js';

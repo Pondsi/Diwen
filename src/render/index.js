@@ -12,6 +12,7 @@ import {
 } from '../core/constants.js';
 import { computeS8, hamming } from '../core/s8.js';
 import { patternFor, valueForPattern } from './pattern.js';
+import { encodeOuter, decodeOuter, renderOuterSpec } from './outer.js';
 import { glyphToAscii } from '../glyph/primitives.js';
 
 export const CELL_SIZE = 72;      // 单格显示尺寸（CSS px）
@@ -95,7 +96,12 @@ export function renderDocument(doc, opts = {}) {
     const row = Math.floor(index / columns);
     const x = pad + col * (blockW + wordGap);
     const y = pad + row * (blockH + wordGap);
-    return { index, word, cells: wordCellsOf(word, index), x, y, width: blockW, height: blockH };
+    const outer = encodeOuter({
+      pragmatics: doc.pragmatics,
+      confidence: word.confidence,
+      grounding_id: word.grounding_id,
+    });
+    return { index, word, cells: wordCellsOf(word, index), outer, x, y, width: blockW, height: blockH };
   });
 
   const layout = { cell, gap, pad, wordGap, blockW, blockH, columns, rows, width, height };
@@ -114,7 +120,13 @@ export function flattenDocument(rendered) {
     format: DOC_FORMAT,
     version: DIWEN_VERSION,
     layout,
-    words: words.map((w) => ({ index: w.index, x: w.x, y: w.y, cells: w.cells })),
+    words: words.map((w) => ({
+      index: w.index,
+      x: w.x,
+      y: w.y,
+      cells: w.cells,
+      outer: w.outer,
+    })),
   };
 }
 
@@ -178,11 +190,12 @@ export function decodeDocument(input) {
   if (assert3x3(input)) {
     groups = [{ cells: input, index: 0 }];
   } else if (input && assert3x3(input.cells)) {
-    groups = [{ cells: input.cells, index: 0 }];
+    groups = [{ cells: input.cells, index: 0, outer: input.outer }];
   } else if (input && Array.isArray(input.words)) {
     groups = input.words.map((w, i) => ({
       index: Number.isInteger(w?.index) ? w.index : i,
       cells: w?.cells,
+      outer: w?.outer,
     }));
   } else {
     return { ok: false, words: [], errors: ['DOC_SHAPE: 需要 3×3 点阵、{cells} 或 {words:[...]}'] };
@@ -193,12 +206,31 @@ export function decodeDocument(input) {
 
   const errors = [];
   const words = [];
+  let pragmatics = null;
   for (const g of groups) {
     const res = decodeCells(g.cells);
-    if (res.ok) words.push(res.word);
-    else errors.push(...res.errors.map((e) => `words[${g.index}] ${e}`));
+    if (res.ok) {
+      words.push(applyOuterToWord(res.word, g.outer));
+      if (pragmatics === null && g.outer) {
+        const d = decodeOuter(g.outer);
+        if (d.pragmatics && Object.keys(d.pragmatics).length) pragmatics = d.pragmatics;
+      }
+    } else errors.push(...res.errors.map((e) => `words[${g.index}] ${e}`));
   }
-  return { ok: errors.length === 0, words, errors };
+  return { ok: errors.length === 0, words, pragmatics, errors };
+}
+
+/** 把外环描述符里可恢复的字段贴回机器层词对象（只贴存在项，不填缺省） */
+function applyOuterToWord(word, outer) {
+  if (!outer) return word;
+  const out = { ...word };
+  if (outer.confidence && typeof outer.confidence === 'object') {
+    out.confidence = { lower: outer.confidence.lower, upper: outer.confidence.upper };
+  }
+  if (outer.grounding?.present && typeof outer.grounding.id === 'string') {
+    out.grounding_id = outer.grounding.id;
+  }
+  return out;
 }
 
 /** 完整往返：文档 JSON → 版面 → JSON */
@@ -233,51 +265,14 @@ function matrixToRects(matrix, x0, y0, cell) {
   return parts.join('');
 }
 
-/** 外环标记（§4.4）：右上语用类别、右下语用力、左下置信中值、左上接地 */
+/** 外环标记（§4.4）：由描述符确定性绘制，可被 parseOuterSvg 读回 */
 function renderOuter(word, doc, w, h) {
-  const parts = [];
-  const prag = doc.pragmatics ?? {};
-
-  // 左上：固定方向缺口（始终存在）
-  parts.push(`<rect class="notch" x="0" y="0" width="${CORNER_SIZE}" height="${CORNER_SIZE}" fill="#fff"/>`);
-
-  // 右上：小三角形，形状编码语用类别
-  if (prag.class) {
-    const idx = PRAGMATIC_CLASSES.indexOf(prag.class);
-    if (idx >= 0) {
-      const cx = w - CORNER_SIZE - 6;
-      const sides = 3 + idx; // 3..7 边形 → 用旋转多边形表示类别
-      const pts = [];
-      for (let i = 0; i < sides; i += 1) {
-        const a = (Math.PI * 2 * i) / sides - Math.PI / 2;
-        pts.push(`${(cx + 8 * Math.cos(a)).toFixed(2)},${(6 + 8 + 8 * Math.sin(a)).toFixed(2)}`);
-      }
-      parts.push(`<polygon class="prag-class" points="${pts.join(' ')}"/>`);
-    }
-  }
-
-  // 右下：小圆，填充编码语用力度（force 字符串哈希成 5 档填充）
-  if (prag.force) {
-    const level = [...String(prag.force)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 5;
-    const cx = w - CORNER_SIZE - 8;
-    const cy = h - CORNER_SIZE - 8;
-    parts.push(`<circle class="prag-force" cx="${cx}" cy="${cy}" r="7" data-force-level="${level}" fill="${level === 0 ? 'none' : '#111'}" fill-opacity="${(level / 5).toFixed(2)}"/>`);
-  }
-
-  // 左下：短竖条，高度编码置信区间中值
-  if (word?.confidence) {
-    const { lower = 0, upper = 1 } = word.confidence;
-    const mid = (Number(lower) + Number(upper)) / 2;
-    const barH = Math.max(2, Math.round(mid * 18));
-    parts.push(`<rect class="confidence" x="10" y="${h - 10 - barH}" width="4" height="${barH}"/>`);
-  }
-
-  // 左上角外侧：小方块（grounding_id 存在时）
-  if (word?.grounding_id) {
-    parts.push(`<rect class="grounding" x="${CORNER_SIZE + 2}" y="2" width="8" height="8"/>`);
-  }
-
-  return parts.join('\n    ');
+  const desc = encodeOuter({
+    pragmatics: doc?.pragmatics,
+    confidence: word?.confidence,
+    grounding_id: word?.grounding_id,
+  });
+  return renderOuterSpec(desc, w, h);
 }
 
 /**
@@ -297,7 +292,7 @@ export function toSVG(doc, opts = {}) {
     groups.push(`  <g class="word" data-index="${item.index}" transform="translate(${item.x} ${item.y})">`);
     // 词块外框
     groups.push(`    <rect class="frame" x="0" y="0" width="${item.width}" height="${item.height}" fill="none" stroke="#111" stroke-width="1.5"/>`);
-    groups.push(`    ${renderOuter(item.word, doc, item.width, item.height)}`);
+    groups.push(`    ${renderOuterSpec(item.outer, item.width, item.height)}`);
     for (let r = 0; r < 3; r += 1) {
       for (let c = 0; c < 3; c += 1) {
         const x = c * (cell + gap);

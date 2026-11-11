@@ -7,6 +7,7 @@ import { loadLexicon } from './lexicon/index.js';
 import { checkTypes, resolveFrame } from './validate/l2.js';
 import { S3A_GLYPHS, S3B_MARKERS, glyphToAscii, verifyConstraints } from './glyph/primitives.js';
 import { renderCells, renderDocument, decodeCells, decodeDocument, flattenDocument, toSVG, toAscii } from './render/index.js';
+import { parseOuterSvg, decodeOuter, encodeOuter, renderOuterSpec, verifyGrounding, FORCE_LEVELS } from './render/outer.js';
 import { encode, decode, compareToJson, GcfSession } from './codec/gcf.js';
 import { loadFrames, frameStats, matchFrame } from './frames/index.js';
 import { DIWEN_VERSION } from './core/constants.js';
@@ -119,9 +120,15 @@ export function run(argv = process.argv.slice(2)) {
       const res = isSingle ? decodeCells(payload) : decodeDocument(payload);
       console.log(JSON.stringify(res, null, 2));
       if (!isSingle && res.ok) {
-        const { words } = res;
+        const { words, pragmatics } = res;
         console.log(`\n文档: ${words.length} 词`);
-        console.log(JSON.stringify({ reasoning: payload?.reasoning ?? '', words }, null, 2));
+        const doc = { reasoning: payload?.reasoning ?? '', words };
+        if (pragmatics) doc.pragmatics = pragmatics;
+        console.log(JSON.stringify(doc, null, 2));
+        if (pragmatics) console.log(`\n外环语用已恢复: ${JSON.stringify(pragmatics)}`);
+        const confs = words.filter((w) => w.confidence).length;
+        const grounds = words.filter((w) => w.grounding_id).length;
+        if (confs || grounds) console.log(`外环字段回填: confidence ${confs} 词, grounding_id ${grounds} 词`);
       }
       return res.ok ? 0 : 1;
     }
@@ -201,8 +208,8 @@ export function run(argv = process.argv.slice(2)) {
         reasoning: '演示：三词文档版面',
         pragmatics: { class: 'ASSERTIVE', force: 'high' },
         words: [
-          { s1: 'S_A', s2: 'A', s3a: 0, s3b: 3, s4: 'OBS', s5: 'LG', s6: 'PRED', s7: 'N' },
-          { s1: 'S_O', s2: 'E', s3a: 10, s3b: 4, s4: 'REP', s5: 'PS', s6: 'PRED', s7: 'S' },
+          { s1: 'S_A', s2: 'A', s3a: 0, s3b: 3, s4: 'OBS', s5: 'LG', s6: 'PRED', s7: 'N', confidence: { lower: 0.5, upper: 0.9 }, grounding_id: 'demo-ground-1' },
+          { s1: 'S_O', s2: 'E', s3a: 10, s3b: 4, s4: 'REP', s5: 'PS', s6: 'PRED', s7: 'S', confidence: { lower: 0.3, upper: 0.7 } },
           { s1: 'S_I', s2: 'I', s3a: 20, s3b: 8, s4: 'ITU', s5: 'ZK', s6: 'ARG', s7: 'G' },
         ],
       };
@@ -213,6 +220,8 @@ export function run(argv = process.argv.slice(2)) {
       const back = decodeDocument(payload);
       console.log(`已写入 demo-diwen-multi.svg（${multiSvg.length} 字节，${payload.words.length} 词 ${payload.layout.columns} 列）与 demo-diwen-multi-cells.json`);
       console.log(`多词往返: ${back.ok ? 'OK' : 'FAIL'}`);
+      const ring = parseOuterSvg(toSVG({ ...multi, words: [multi.words[0]] }));
+      console.log(`外环回读: 语用 ${JSON.stringify(decodeOuter(ring).pragmatics)} · 置信 ${JSON.stringify(ring.confTicks)} · 接地指纹 ${ring.grounding?.hash ?? '无'}`);
       return back.ok ? 0 : 1;
     }
 
