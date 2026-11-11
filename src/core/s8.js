@@ -82,21 +82,164 @@ export function s8Matrix(code) {
   return matrix;
 }
 
-/** 由前 8 格直接得到 S8 点阵 */
+/** S8 第 r 行对应哪个数据槽（行序=权重顺序，便于人工核对） */
+export const S8_ROW_SLOTS = ['S1', 'S2', 'S4', 'S6', 'S3a', 'S5', 'S7', 'S3b'];
+
+/** 整数二进制中 1 的个数 */
+export function popcount(n) {
+  let x = n >>> 0;
+  let c = 0;
+  while (x > 0) {
+    c += x & 1;
+    x >>>= 1;
+  }
+  return c;
+}
+
+/** 槽位名 → 行内扰乱种子（固定常数，只影响视觉分布，不影响可逆性） */
+export function s8SlotSeed(slot) {
+  const i = S8_ROW_SLOTS.indexOf(slot);
+  return (i < 0 ? 0 : i) * 7 + 3;
+}
+
+/** 序号 → 6 位扰乱码（乘奇数 + 模 64 是双射，再加固定偏移；保证同槽内不碰撞） */
+export function s8ScrambleId(slot, id) {
+  return ((id * 37 + s8SlotSeed(slot)) & 0x3f);
+}
+
+/**
+ * 槽位取值 → 8 位签名（S8 的一行）。
+ * 低 6 位 = 该值在本槽取值表序号的 6 位双射扰乱码（各槽最多 60 个值）；
+ * 第 6 位 = 低 6 位的偶校验；第 7 位恒 0（保留）。
+ * 同一槽内不同取值的签名必然不同 → 单格改动一定能被检出并定位到行。
+ */
+export function s8SlotSignature(slot, value) {
+  const values = S8_SLOT_VALUES[slot];
+  if (!values) return null;
+  const id = values.indexOf(value);
+  if (id < 0 || id > 0x3f) return null;
+  const code = s8ScrambleId(slot, id);
+  return code | ((popcount(code) & 1) << 6);
+}
+
+/** 8 位签名 → 槽位取值；保留位或偶校验不对、序号越界则返回 null */
+export function s8SignatureValue(slot, sig) {
+  const values = S8_SLOT_VALUES[slot];
+  if (!values || !Number.isInteger(sig) || sig < 0 || sig > 0xff) return null;
+  if (sig & 0x80) return null;
+  const code = sig & 0x3f;
+  if (((sig >> 6) & 1) !== (popcount(code) & 1)) return null;
+  for (let i = 0; i < values.length; i += 1) {
+    if (s8ScrambleId(slot, i) === code) return values[i];
+  }
+  return null;
+}
+
+/** 8 个数据槽 → 8 行签名（每槽一行，行序 S8_ROW_SLOTS） */
+export function s8RowsOf(rawSlots) {
+  const slots = normalizeSlots(rawSlots);
+  return S8_ROW_SLOTS.map((slot) => {
+    const sig = s8SlotSignature(slot, slots[slot]);
+    if (sig === null) throw new Error(`S8: 槽位 ${slot} 取值非法 (${slots[slot]})`);
+    return sig;
+  });
+}
+
+/** 行签名 → 8×8 点阵（每行高位在左） */
+export function s8MatrixFromRows(rows) {
+  return rows.map((row) => {
+    const bits = new Array(S8_SIZE);
+    for (let c = 0; c < S8_SIZE; c += 1) bits[c] = (row >> (S8_SIZE - 1 - c)) & 1;
+    return bits;
+  });
+}
+
+/** 8×8 点阵 → 8 行签名 */
+export function s8RowsFromMatrix(matrix) {
+  const rows = [];
+  for (let r = 0; r < S8_SIZE; r += 1) {
+    let byte = 0;
+    for (let c = 0; c < S8_SIZE; c += 1) byte = (byte << 1) | (matrix?.[r]?.[c] ? 1 : 0);
+    rows.push(byte);
+  }
+  return rows;
+}
+
+/**
+ * 由前 8 格得到 S8 点阵。
+ * 每格占一行：本格取值一变，对应行必然变 → 8/8 数据格都参与校验，且可定位到具体格。
+ */
 export function computeS8(slots) {
-  return s8Matrix(s8Code(slots));
+  return s8MatrixFromRows(s8RowsOf(slots));
 }
 
 /** 校验给定点阵是否与前 8 格一致 */
 export function verifyS8(matrix, slots) {
-  const expected = computeS8(slots);
   if (!matrix || matrix.length !== S8_SIZE) return false;
+  return hamming(computeS8(slots), matrix) === 0;
+}
+
+/** 数据槽 → 合法取值全集（供单格篡改定位枚举，S8 自身不在内） */
+export const S8_SLOT_VALUES = {
+  S1,
+  S2: S2_VALUES,
+  S3a: Array.from({ length: S3A_MAX + 1 }, (_, i) => i),
+  S3b: Array.from({ length: S3B_MAX + 1 }, (_, i) => i),
+  S4: S4_VALUES,
+  S5: S5_VALUES,
+  S6: S6_VALUES,
+  S7: S7_VALUES,
+};
+
+/**
+ * 校验格比对 + 逐格篡改定位。
+ * S8 每行是某一个数据槽取值的签名，所以：
+ *   行与数据格一致 → 这格干净；
+ *   行能解出另一个合法取值 → 数据格被改（行上的值即推断原值）；
+ *   行自己校验不过/保留位不对/解不出合法值 → 是 S8 行本身被涂抹，该数据格没被改。
+ * 多格同时被改也能逐行报出来（不再像旧版加权和那样会互相混淆）。
+ * @param {Record<string, string|number>} rawSlots 解出来的 8 个数据槽（观测值）
+ * @param {Array<Array<number>>} actualMatrix 图上观测到的 S8 点阵
+ * @returns {{ok:boolean, reason:string, culprits:Array<object>, rows:number[], expected:Array<Array<number>>|null}}
+ *   reason: CLEAN | DATA_CELL 单格被改 | MULTI_DATA_CELL 多格被改 |
+ *   S8_ROW 校验格本身被涂抹 | MIXED 两者都有 | SHAPE 结构/取值非法
+ */
+export function localizeS8(rawSlots, actualMatrix) {
+  if (!actualMatrix || actualMatrix.length !== S8_SIZE) {
+    return { ok: false, reason: 'SHAPE', culprits: [], rows: [], expected: null };
+  }
+  const slots = normalizeSlots(rawSlots);
+  let expected;
+  let expectRows;
+  try {
+    expected = computeS8(slots);
+    expectRows = s8RowsOf(slots);
+  } catch (err) {
+    return {
+      ok: false, reason: 'SHAPE', culprits: [{ row: -1, slot: null, kind: 'SHAPE', message: String(err?.message || err) }], rows: [], expected: null,
+    };
+  }
+  const rows = s8RowsFromMatrix(actualMatrix);
+  const culprits = [];
   for (let r = 0; r < S8_SIZE; r += 1) {
-    for (let c = 0; c < S8_SIZE; c += 1) {
-      if ((matrix[r]?.[c] ? 1 : 0) !== expected[r][c]) return false;
+    if (rows[r] === expectRows[r]) continue;
+    const slot = S8_ROW_SLOTS[r];
+    const claimed = s8SignatureValue(slot, rows[r]);
+    if (claimed !== null && claimed !== slots[slot]) {
+      culprits.push({ row: r, slot, kind: 'DATA_CELL', observed: slots[slot], value: claimed });
+    } else {
+      culprits.push({ row: r, slot, kind: 'S8_ROW', observed: slots[slot], value: null });
     }
   }
-  return true;
+  if (culprits.length === 0) {
+    return { ok: true, reason: 'CLEAN', culprits, rows, expected };
+  }
+  const kinds = new Set(culprits.map((c) => c.kind));
+  let reason = 'DATA_CELL';
+  if (kinds.size > 1) reason = 'MIXED';
+  else if (kinds.has('S8_ROW')) reason = 'S8_ROW';
+  else if (culprits.length > 1) reason = 'MULTI_DATA_CELL';
+  return { ok: false, reason, culprits, rows, expected };
 }
 
 /** 两矩阵汉明距离 */

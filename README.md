@@ -21,10 +21,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **219 项全部通过**。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **228 项全部通过**。
 
 ```bash
-npm test                     # 全量自检（219 项）
+npm test                     # 全量自检（228 项）
 npm run selftest             # 核心不变式快速门禁（5 项）
 node src/cli.js demo         # 生成 demo-diwen.svg（9 格渲染演示）
 node src/cli.js validate doc.json          # Schema + L2 类型校验
@@ -37,7 +37,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 | 模块 | 路径 | 能力 |
 |---|---|---|
 | 核心常量 | `src/core/constants.js` | S1 45 枚举 / NSM 65 / S3b 25 构式 / 28 音节 / 9 格布局 |
-| 视觉校验 | `src/core/s8.js` | S8 加权和 → 8×8 点阵，只用 8 个数据槽 |
+| 视觉校验 | `src/core/s8.js` | S8 逐格校验：每格一行 8 位签名（双射扰乱码 + 偶校验）→ 8×8 点阵；8/8 数据格都参与，可定位到具体格并推断原值 |
 | Schema | `src/schema/` | 仅 GCD 可靠关键字，6 类非法输入可拒 |
 | 词典 | `src/lexicon/` + `data/roots.json` | 50 词根 / 5 语义场 / byPair·byId·byField 索引 |
 | 图案库 | `src/glyph/primitives.js` | 65 原语 + 25 构式，S3a 最小距离 15 / S3b 最小 6 |

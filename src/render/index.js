@@ -10,7 +10,7 @@ import {
   GRID_LAYOUT, READING_ORDER, SLOT_TO_FIELD, DATA_SLOTS,
   PRAGMATIC_CLASSES, DIWEN_VERSION,
 } from '../core/constants.js';
-import { computeS8, hamming } from '../core/s8.js';
+import { computeS8, hamming, localizeS8 } from '../core/s8.js';
 import { patternFor, valueForPattern } from './pattern.js';
 import { encodeOuter, decodeOuter, renderOuterSpec } from './outer.js';
 import { glyphToAscii } from '../glyph/primitives.js';
@@ -18,6 +18,13 @@ import { glyphToAscii } from '../glyph/primitives.js';
 export const CELL_SIZE = 72;      // 单格显示尺寸（CSS px）
 export const CELL_GAP = 6;        // 格间距
 export const OUTER_PAD = 28;      // 外环留白
+
+/** 槽位 → 3×3 网格行列（0 基），供篡改定位说明用 */
+export const SLOT_POSITION = (() => {
+  const out = {};
+  GRID_LAYOUT.forEach((row, r) => row.forEach((slot, c) => { out[slot] = { row: r, col: c }; }));
+  return out;
+})();
 export const CORNER_SIZE = 12;    // 角标尺寸
 export const WORD_GAP = 28;       // 词块间距
 export const MAX_COLUMNS = 6;     // 单行最多词块数
@@ -175,7 +182,7 @@ export function decodeCells(cells) {
       else word[SLOT_TO_FIELD[slot]] = value;
     }
   }
-  if (errors.length > 0) return { ok: false, word: null, errors };
+  if (errors.length > 0) return { ok: false, word: null, errors, s8: null };
 
   // 统一按机器层字段顺序输出（s1,s2,s3a,s3b,s4,s5,s6,s7），保证与输入结构可比
   const ordered = {};
@@ -184,9 +191,39 @@ export function decodeCells(cells) {
   const expected = computeS8(ordered);
   const actual = cells[2][2];
   const dist = hamming(expected, actual);
-  if (dist !== 0) errors.push(`S8: 校验格不匹配（汉明距离 ${dist}，期望 0）`);
+  let s8 = { ok: true, dist: 0, reason: 'CLEAN', culprits: [] };
+  if (dist !== 0) {
+    s8 = localizeS8(ordered, actual);
+    errors.push(`S8: 校验格不匹配（${describeS8(s8)}）`);
+  }
 
-  return { ok: errors.length === 0, word: errors.length === 0 ? ordered : null, errors };
+  return { ok: errors.length === 0, word: errors.length === 0 ? ordered : null, errors, s8 };
+}
+
+/**
+ * S8 检验结果 → 人类可读的篡改定位说明（带格子行列号）。
+ * @param {object|null} s8 localizeS8 的返回值
+ * @returns {string}
+ */
+export function describeS8(s8) {
+  if (!s8) return 'S8: 未做校验';
+  if (s8.reason === 'CLEAN') return 'S8: 校验通过';
+  if (s8.reason === 'SHAPE') return 'S8: 取值或结构非法，无法定位';
+  const dataHits = s8.culprits.filter((c) => c.kind === 'DATA_CELL');
+  const rowHits = s8.culprits.filter((c) => c.kind === 'S8_ROW');
+  const parts = [];
+  if (dataHits.length > 0) {
+    const desc = dataHits.map((c) => {
+      const pos = SLOT_POSITION[c.slot];
+      return `${c.slot}（行 ${pos.row + 1} 列 ${pos.col + 1}）观测值 ${c.observed}，应为 ${c.value}`;
+    });
+    parts.push(`数据格被改：${desc.join('；')}`);
+  }
+  if (rowHits.length > 0) {
+    const desc = rowHits.map((c) => `第 ${c.row + 1} 行（对应 ${c.slot}）`);
+    parts.push(`校验格本身被涂抹：${desc.join('；')}`);
+  }
+  return parts.length > 0 ? `定位：${parts.join(' / ')}` : `定位：${s8.reason}`;
 }
 
 /** 完整往返：单词 JSON → cells → JSON */

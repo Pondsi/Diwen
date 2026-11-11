@@ -6,7 +6,7 @@ export {
   S3A_MAX, S3B_MAX, GRID_LAYOUT, READING_ORDER, DATA_SLOTS, SLOT_TO_FIELD, MIN_HAMMING,
 } from './core/constants.js';
 
-export { S8_WEIGHTS, S8_MODULUS, S8_SIZE, slotPatternId, s8Code, s8Matrix, computeS8, verifyS8, hamming, normalizeSlots } from './core/s8.js';
+export { S8_WEIGHTS, S8_MODULUS, S8_SIZE, S8_SLOT_VALUES, S8_ROW_SLOTS, slotPatternId, s8Code, s8Matrix, s8SlotSignature, s8SignatureValue, s8RowsOf, s8RowsFromMatrix, s8MatrixFromRows, computeS8, verifyS8, localizeS8, hamming, normalizeSlots } from './core/s8.js';
 
 export { validateDocument } from './schema/index.js';
 
@@ -22,7 +22,7 @@ export { unifySignature, composeRoot, composeRecursive, checkDepth, MAX_DEPTH } 
 
 export { encode, decode, roundTrip, compareToJson, estimateTokens, GcfSession, MAGIC, VERSION } from './codec/gcf.js';
 
-export { renderCells, renderDocument, wordCellsOf, decodeCells, decodeDocument, flattenCells, flattenDocument, roundTripWord, roundTripDocument, toSVG, toAscii, slotsOf, CELL_SIZE, CELL_GAP, OUTER_PAD, CORNER_SIZE, WORD_GAP, MAX_COLUMNS, DOC_FORMAT } from './render/index.js';
+export { renderCells, renderDocument, wordCellsOf, decodeCells, describeS8, SLOT_POSITION, decodeDocument, flattenCells, flattenDocument, roundTripWord, roundTripDocument, toSVG, toAscii, slotsOf, CELL_SIZE, CELL_GAP, OUTER_PAD, CORNER_SIZE, WORD_GAP, MAX_COLUMNS, DOC_FORMAT } from './render/index.js';
 export {
   encodeOuter, decodeOuter, renderOuterSpec, parseOuterSvg, outerRoundTrip,
   normalizeForce, fnv1a32, bitsOf32, bitsTo32, confidenceTicks, verifyGrounding,
