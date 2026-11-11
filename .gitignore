@@ -1,3 +1,5 @@
 ﻿*.txt
+!.gitmsg.txt
+!diwen-output.txt
+!s1-enum-v6.txt
 .gitmsg.txt
-
