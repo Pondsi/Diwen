@@ -6,7 +6,7 @@ import { validateDocument } from './schema/index.js';
 import { loadLexicon } from './lexicon/index.js';
 import { checkTypes, resolveFrame } from './validate/l2.js';
 import { S3A_GLYPHS, S3B_MARKERS, glyphToAscii, verifyConstraints } from './glyph/primitives.js';
-import { renderCells, decodeCells, toSVG, toAscii } from './render/index.js';
+import { renderCells, renderDocument, decodeCells, decodeDocument, flattenDocument, toSVG, toAscii } from './render/index.js';
 import { encode, decode, compareToJson, GcfSession } from './codec/gcf.js';
 import { loadFrames, frameStats, matchFrame } from './frames/index.js';
 import { DIWEN_VERSION } from './core/constants.js';
@@ -16,8 +16,9 @@ function usage() {
 
 用法:
   node src/cli.js validate <doc.json>          机器层 Schema + L2 类型校验
-  node src/cli.js render   <doc.json> [-o f]   JSON → 9 格（默认输出 SVG；--ascii 输出文本）
-  node src/cli.js decode   <cells.json>        9 格点阵 → JSON
+  node src/cli.js render   <doc.json> [-o f] [--cells c.json] [--columns N] [--ascii]
+                                                JSON → 9 格（默认输出 SVG；支持多词版面）
+  node src/cli.js decode   <cells.json>        9 格点阵 → JSON（支持单词 3×3 与多词文档）
   node src/cli.js gcf-encode <doc.json>        JSON → GCF1
   node src/cli.js gcf-decode <file.gcf>        GCF1 → JSON
   node src/cli.js lexicon                      词根词典统计
@@ -83,15 +84,28 @@ export function run(argv = process.argv.slice(2)) {
       const doc = readJson(rest[0]);
       const ascii = rest.includes('--ascii');
       const out = argOf(rest, '-o');
+      const cellsOut = argOf(rest, '--cells');
+      const columns = argOf(rest, '--columns');
+      const opts = { title: basename(rest[0]) };
+      if (columns) {
+        const n = Number(columns);
+        if (!Number.isInteger(n) || n < 1) throw new Error('--columns 需要正整数');
+        opts.columns = n;
+      }
+      const rendered = renderDocument(doc, opts);
+      if (cellsOut) {
+        writeFileSync(cellsOut, `${JSON.stringify(flattenDocument(rendered))}\n`, 'utf8');
+        console.log(`已写入 ${cellsOut}（${rendered.words.length} 词，${rendered.layout.columns} 列 × ${rendered.layout.rows} 行）`);
+      }
       if (ascii) {
         console.log(toAscii(doc));
         return 0;
       }
-      const svg = toSVG(doc, { title: basename(rest[0]) });
+      const svg = toSVG(doc, opts);
       if (out) {
         writeFileSync(out, svg, 'utf8');
-        console.log(`已写入 ${out}（${svg.length} 字节）`);
-      } else {
+        console.log(`已写入 ${out}（${svg.length} 字节，${rendered.words.length} 词）`);
+      } else if (!cellsOut) {
         process.stdout.write(svg);
       }
       return 0;
@@ -99,9 +113,16 @@ export function run(argv = process.argv.slice(2)) {
 
     case 'decode': {
       if (!rest[0]) throw new Error('缺少文件参数');
-      const cells = readJson(rest[0]);
-      const res = decodeCells(cells);
+      const payload = readJson(rest[0]);
+      // 单词 3×3 走 decodeCells；文档级 {words:[...]} / flattenDocument 产物走 decodeDocument
+      const isSingle = Array.isArray(payload) || (payload && Array.isArray(payload.cells));
+      const res = isSingle ? decodeCells(payload) : decodeDocument(payload);
       console.log(JSON.stringify(res, null, 2));
+      if (!isSingle && res.ok) {
+        const { words } = res;
+        console.log(`\n文档: ${words.length} 词`);
+        console.log(JSON.stringify({ reasoning: payload?.reasoning ?? '', words }, null, 2));
+      }
       return res.ok ? 0 : 1;
     }
 
@@ -174,7 +195,25 @@ export function run(argv = process.argv.slice(2)) {
       const { cells } = renderCells(doc);
       writeFileSync('demo-diwen-cells.json', JSON.stringify(cells), 'utf8');
       console.log(`已写入 demo-diwen.svg（${svg.length} 字节）与 demo-diwen-cells.json`);
-      return 0;
+
+      // 多词版面演示
+      const multi = {
+        reasoning: '演示：三词文档版面',
+        pragmatics: { class: 'ASSERTIVE', force: 'high' },
+        words: [
+          { s1: 'S_A', s2: 'A', s3a: 0, s3b: 3, s4: 'OBS', s5: 'LG', s6: 'PRED', s7: 'N' },
+          { s1: 'S_O', s2: 'E', s3a: 10, s3b: 4, s4: 'REP', s5: 'PS', s6: 'PRED', s7: 'S' },
+          { s1: 'S_I', s2: 'I', s3a: 20, s3b: 8, s4: 'ITU', s5: 'ZK', s6: 'ARG', s7: 'G' },
+        ],
+      };
+      const multiSvg = toSVG(multi, { title: 'demo-multi' });
+      writeFileSync('demo-diwen-multi.svg', multiSvg, 'utf8');
+      const payload = flattenDocument(renderDocument(multi));
+      writeFileSync('demo-diwen-multi-cells.json', JSON.stringify(payload), 'utf8');
+      const back = decodeDocument(payload);
+      console.log(`已写入 demo-diwen-multi.svg（${multiSvg.length} 字节，${payload.words.length} 词 ${payload.layout.columns} 列）与 demo-diwen-multi-cells.json`);
+      console.log(`多词往返: ${back.ok ? 'OK' : 'FAIL'}`);
+      return back.ok ? 0 : 1;
     }
 
     case 'selftest': {

@@ -1,22 +1,26 @@
 // 9 格渲染与逆向解析（规格 §4.4 / §4.5）
 //
-// 前向：JSON → 9 格图案 → SVG / ASCII
-// 逆向：图案矩阵 → 逐格查封闭图案集 → JSON
+// 前向：JSON → 每词 9 格图案 → 文档级版面（多词按网格排布）→ SVG / ASCII
+// 逆向：文档格阵 → 逐词逐格查封闭图案集 → JSON
 // 不变式：render(decode(render(json))) === render(json)（逐像素相同）
 //
 // S8 只存在于视觉层（第 9 格右下），由前 8 格确定性计算，不进 JSON。
+// 多词版面：每个词一个 3×3 块，块间距 WORD_GAP；词序=阅读顺序（左→右、上→下）。
 import {
   GRID_LAYOUT, READING_ORDER, SLOT_TO_FIELD, DATA_SLOTS,
   PRAGMATIC_CLASSES, DIWEN_VERSION,
 } from '../core/constants.js';
-import { computeS8, hamming, verifyS8 } from '../core/s8.js';
-import { patternFor, valueForPattern, SLOT_VALUES } from './pattern.js';
+import { computeS8, hamming } from '../core/s8.js';
+import { patternFor, valueForPattern } from './pattern.js';
 import { glyphToAscii } from '../glyph/primitives.js';
 
-export const CELL_SIZE = 72;   // 单格显示尺寸（CSS px）
-export const CELL_GAP = 6;     // 格间距
-export const OUTER_PAD = 28;   // 外环留白
-export const CORNER_SIZE = 12; // 角标尺寸
+export const CELL_SIZE = 72;      // 单格显示尺寸（CSS px）
+export const CELL_GAP = 6;        // 格间距
+export const OUTER_PAD = 28;      // 外环留白
+export const CORNER_SIZE = 12;    // 角标尺寸
+export const WORD_GAP = 28;       // 词块间距
+export const MAX_COLUMNS = 6;     // 单行最多词块数
+export const DOC_FORMAT = 'diwen-doc/1';
 
 /** 8 个数据槽的取值提取（S8 不参与） */
 export function slotsOf(word) {
@@ -26,33 +30,98 @@ export function slotsOf(word) {
 }
 
 /**
- * JSON → 9 格点阵（含 S8）。
- * @returns {{cells: Array<Array<Array<number>>>, grid: string[][], warnings: string[]}}
+ * 单个词 → 3×3 点阵（含 S8 校验格）。
+ * @param {object} word 机器层词对象（s1..s7）
+ * @param {number} [index] 词序（仅用于报错定位）
+ * @returns {Array<Array<Array<number>>>}
+ */
+export function wordCellsOf(word, index = 0) {
+  if (!word || typeof word !== 'object') throw new TypeError(`words[${index}] 不是对象`);
+  const bySlot = new Map();
+  for (const slot of DATA_SLOTS) {
+    const field = SLOT_TO_FIELD[slot];
+    const value = word[field];
+    if (value === undefined) throw new Error(`words[${index}].${field} 缺失`);
+    bySlot.set(slot, patternFor(slot, value));
+  }
+  bySlot.set('S8', computeS8(word));
+  return GRID_LAYOUT.map((row) => row.map((slot) => bySlot.get(slot)));
+}
+
+/**
+ * 单词文档 → 9 格点阵（向后兼容入口）。
+ * 多词请用 renderDocument。
  */
 export function renderCells(doc) {
   if (!doc || typeof doc !== 'object') throw new TypeError('renderCells 需要 JSON 对象');
   const words = doc.words;
   if (!Array.isArray(words) || words.length !== 1) {
-    throw new Error(`渲染目前支持单词文档（words 长度必须为 1），实际 ${Array.isArray(words) ? words.length : '非数组'}`);
+    throw new Error(
+      `renderCells 只处理单词文档；多词请用 renderDocument（实际 ${Array.isArray(words) ? words.length : '非数组'} 词）`,
+    );
   }
   const word = words[0];
-  const warnings = [];
+  return { cells: wordCellsOf(word, 0), grid: GRID_LAYOUT, warnings: [], word, doc };
+}
 
-  const bySlot = new Map();
-  for (const slot of DATA_SLOTS) {
-    const value = word[SLOT_TO_FIELD[slot]];
-    if (value === undefined) throw new Error(`words[0].${SLOT_TO_FIELD[slot]} 缺失`);
-    bySlot.set(slot, patternFor(slot, value));
+/**
+ * 文档 → 多词版面（确定性：同输入必得同版面）。
+ * @param {object} doc 机器层文档
+ * @param {{columns?:number, cell?:number, gap?:number, pad?:number, wordGap?:number}} [opts]
+ * @returns {{words:Array<object>, layout:object, grid:string[][], doc:object}}
+ */
+export function renderDocument(doc, opts = {}) {
+  if (!doc || typeof doc !== 'object') throw new TypeError('renderDocument 需要 JSON 对象');
+  if (!Array.isArray(doc.words) || doc.words.length === 0) {
+    throw new Error('renderDocument 需要 words 数组且至少 1 个词');
   }
-  bySlot.set('S8', computeS8(word));
 
-  const cells = GRID_LAYOUT.map((row) => row.map((slot) => bySlot.get(slot)));
-  return { cells, grid: GRID_LAYOUT, warnings, word, doc };
+  const cell = opts.cell ?? CELL_SIZE;
+  const gap = opts.gap ?? CELL_GAP;
+  const pad = opts.pad ?? OUTER_PAD;
+  const wordGap = opts.wordGap ?? WORD_GAP;
+  const blockW = cell * 3 + gap * 2;
+  const blockH = blockW;
+
+  const wanted = opts.columns ?? Math.min(doc.words.length, 4);
+  const columns = Math.max(1, Math.min(wanted, MAX_COLUMNS, doc.words.length));
+  const rows = Math.ceil(doc.words.length / columns);
+
+  const width = pad * 2 + columns * blockW + (columns - 1) * wordGap;
+  const height = pad * 2 + rows * blockH + (rows - 1) * wordGap;
+
+  const words = doc.words.map((word, index) => {
+    const col = index % columns;
+    const row = Math.floor(index / columns);
+    const x = pad + col * (blockW + wordGap);
+    const y = pad + row * (blockH + wordGap);
+    return { index, word, cells: wordCellsOf(word, index), x, y, width: blockW, height: blockH };
+  });
+
+  const layout = { cell, gap, pad, wordGap, blockW, blockH, columns, rows, width, height };
+  return { words, layout, grid: GRID_LAYOUT, doc };
 }
 
 /** 9 格点阵 → 点阵数组（行主序，便于序列化与测试） */
 export function flattenCells(cells) {
   return cells.flat();
+}
+
+/** 文档版面 → 可序列化的纯数据（用于存档/传输/回解） */
+export function flattenDocument(rendered) {
+  const { words, layout } = rendered;
+  return {
+    format: DOC_FORMAT,
+    version: DIWEN_VERSION,
+    layout,
+    words: words.map((w) => ({ index: w.index, x: w.x, y: w.y, cells: w.cells })),
+  };
+}
+
+function assert3x3(cells) {
+  return Array.isArray(cells)
+    && cells.length === 3
+    && cells.every((r) => Array.isArray(r) && r.length === 3);
 }
 
 /**
@@ -62,7 +131,7 @@ export function flattenCells(cells) {
  */
 export function decodeCells(cells) {
   const errors = [];
-  if (!Array.isArray(cells) || cells.length !== 3 || cells.some((r) => !Array.isArray(r) || r.length !== 3)) {
+  if (!assert3x3(cells)) {
     return { ok: false, word: null, errors: ['GRID_SHAPE: 必须是 3×3 点阵'] };
   }
 
@@ -91,12 +160,59 @@ export function decodeCells(cells) {
   return { ok: errors.length === 0, word: errors.length === 0 ? ordered : null, errors };
 }
 
-/** 完整往返：JSON → cells → JSON */
+/** 完整往返：单词 JSON → cells → JSON */
 export function roundTripWord(word) {
   const doc = { reasoning: '', words: [word] };
   const { cells } = renderCells(doc);
   const back = decodeCells(cells);
   return { ok: back.ok, word: back.word, errors: back.errors, cells };
+}
+
+/**
+ * 文档级逆向解析。
+ * 接受三种输入：① 3×3 点阵（单词）② {cells:3×3} ③ {words:[{cells}|3×3...]} / flattenDocument 产物
+ * @returns {{ok:boolean, words:Array<object>, errors:string[]}}
+ */
+export function decodeDocument(input) {
+  let groups = [];
+  if (assert3x3(input)) {
+    groups = [{ cells: input, index: 0 }];
+  } else if (input && assert3x3(input.cells)) {
+    groups = [{ cells: input.cells, index: 0 }];
+  } else if (input && Array.isArray(input.words)) {
+    groups = input.words.map((w, i) => ({
+      index: Number.isInteger(w?.index) ? w.index : i,
+      cells: w?.cells,
+    }));
+  } else {
+    return { ok: false, words: [], errors: ['DOC_SHAPE: 需要 3×3 点阵、{cells} 或 {words:[...]}'] };
+  }
+
+  if (groups.length === 0) return { ok: false, words: [], errors: ['DOC_SHAPE: words 为空'] };
+  groups.sort((a, b) => a.index - b.index);
+
+  const errors = [];
+  const words = [];
+  for (const g of groups) {
+    const res = decodeCells(g.cells);
+    if (res.ok) words.push(res.word);
+    else errors.push(...res.errors.map((e) => `words[${g.index}] ${e}`));
+  }
+  return { ok: errors.length === 0, words, errors };
+}
+
+/** 完整往返：文档 JSON → 版面 → JSON */
+export function roundTripDocument(doc, opts = {}) {
+  const rendered = renderDocument(doc, opts);
+  const payload = flattenDocument(rendered);
+  const back = decodeDocument(payload);
+  return {
+    ok: back.ok,
+    words: back.words,
+    errors: back.errors,
+    layout: rendered.layout,
+    payload,
+  };
 }
 
 // --- SVG 输出 -----------------------------------------------------------
@@ -161,63 +277,82 @@ function renderOuter(word, doc, w, h) {
     parts.push(`<rect class="grounding" x="${CORNER_SIZE + 2}" y="2" width="8" height="8"/>`);
   }
 
-  return parts.join('\n  ');
+  return parts.join('\n    ');
 }
 
 /**
- * 渲染为 SVG。
+ * 渲染为 SVG（支持多词文档）。
  * @param {object} doc JSON 文档
- * @param {{background?:string, dark?:boolean, title?:string}} opts
+ * @param {{background?:string, dark?:boolean, title?:string, columns?:number, cell?:number}} opts
  */
 export function toSVG(doc, opts = {}) {
-  const { cells } = renderCells(doc);
-  const gap = opts.gap ?? CELL_GAP;
-  const cell = opts.cell ?? CELL_SIZE;
-  const pad = opts.pad ?? OUTER_PAD;
-  const w = pad * 2 + cell * 3 + gap * 2;
-  const h = w;
+  const rendered = renderDocument(doc, opts);
+  const { layout, words } = rendered;
+  const { cell, gap, width, height, pad } = layout;
+  const dark = opts.dark === true;
+  const ink = dark ? '#f5f5f5' : '#111';
 
-  const rows = [];
-  for (let r = 0; r < 3; r += 1) {
-    for (let c = 0; c < 3; c += 1) {
-      const x = pad + c * (cell + gap);
-      const y = pad + r * (cell + gap);
-      const slot = GRID_LAYOUT[r][c];
-      rows.push(`  <g class="cell" data-slot="${slot}" data-row="${r}" data-col="${c}">`);
-      rows.push(`    <rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="none" stroke="#999" stroke-width="1"/>`);
-      rows.push(`    <g fill="${opts.dark ? '#f5f5f5' : '#111'}">${matrixToRects(cells[r][c], x, y, cell)}</g>`);
-      rows.push('  </g>');
+  const groups = [];
+  for (const item of words) {
+    groups.push(`  <g class="word" data-index="${item.index}" transform="translate(${item.x} ${item.y})">`);
+    // 词块外框
+    groups.push(`    <rect class="frame" x="0" y="0" width="${item.width}" height="${item.height}" fill="none" stroke="#111" stroke-width="1.5"/>`);
+    groups.push(`    ${renderOuter(item.word, doc, item.width, item.height)}`);
+    for (let r = 0; r < 3; r += 1) {
+      for (let c = 0; c < 3; c += 1) {
+        const x = c * (cell + gap);
+        const y = r * (cell + gap);
+        const slot = GRID_LAYOUT[r][c];
+        groups.push(`    <g class="cell" data-slot="${slot}" data-row="${r}" data-col="${c}" data-word="${item.index}">`);
+        groups.push(`      <rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="none" stroke="#999" stroke-width="1"/>`);
+        groups.push(`      <g fill="${ink}">${matrixToRects(item.cells[r][c], x, y, cell)}</g>`);
+        groups.push('    </g>');
+      }
     }
+    groups.push('  </g>');
   }
 
-  const bg = opts.background ?? '#fff';
+  const bg = opts.background ?? (dark ? '#111' : '#fff');
   const header = `<?xml version="1.0" encoding="UTF-8"?>`;
+  const label = esc(opts.title ?? `迪文 ${words.length} 词`);
 
   return `${header}
-<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="迪文 ${esc(opts.title ?? 'word')}">
-  <title>${esc(opts.title ?? '迪文')}</title>
-  <metadata>{"generator":"diwen-render","version":"${DIWEN_VERSION}","slots":${JSON.stringify(READING_ORDER)}}</metadata>
-  <rect x="0" y="0" width="${w}" height="${h}" fill="${bg}"/>
-  <rect x="2" y="2" width="${w - 4}" height="${h - 4}" fill="none" stroke="#111" stroke-width="2"/>
-  ${renderOuter(doc.words?.[0], doc, w, h)}
-${rows.join('\n')}
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}" data-words="${words.length}">
+  <title>${label}</title>
+  <metadata>{"generator":"diwen-render","version":"${DIWEN_VERSION}","slots":${JSON.stringify(READING_ORDER)},"columns":${layout.columns},"words":${words.length}}</metadata>
+  <rect x="0" y="0" width="${width}" height="${height}" fill="${bg}"/>
+  <rect class="outer" x="2" y="2" width="${width - 4}" height="${height - 4}" fill="none" stroke="#111" stroke-width="2"/>
+${groups.join('\n')}
 </svg>
 `;
 }
 
-/** ASCII 预览（终端/测试用），按行主序拼出 3×3 格 */
+/** ASCII 预览（终端/测试用），按版面行主序拼出每个词块 */
 export function toAscii(doc, on = '█', off = '·') {
-  const { cells } = renderCells(doc);
-  const rows = [];
-  for (let r = 0; r < 3; r += 1) {
-    const blocks = cells[r].map((m) => m.map((line) => line.map((v) => (v ? on : off)).join('')));
-    const height = Math.max(...blocks.map((b) => b.length));
-    for (let i = 0; i < height; i += 1) {
-      rows.push(blocks.map((b) => b[i] ?? ' '.repeat((b[0] ?? '').length)).join(' '));
+  const rendered = renderDocument(doc);
+  const { words, layout } = rendered;
+  const lines = [];
+
+  for (let row = 0; row < layout.rows; row += 1) {
+    const rowWords = words.filter((w) => Math.floor(w.index / layout.columns) === row);
+    const blocks = rowWords.map((item) => {
+      const out = [];
+      for (let r = 0; r < 3; r += 1) {
+        const cellLines = item.cells[r].map((m) => m.map((line) => line.map((v) => (v ? on : off)).join('')));
+        const height = Math.max(...cellLines.map((b) => b.length));
+        for (let i = 0; i < height; i += 1) {
+          out.push(cellLines.map((b) => b[i] ?? ' '.repeat((b[0] ?? '').length)).join(' '));
+        }
+      }
+      return out;
+    });
+    const h = Math.max(...blocks.map((b) => b.length));
+    for (let i = 0; i < h; i += 1) {
+      lines.push(blocks.map((b) => b[i] ?? ' '.repeat(b[0].length)).join('   '));
     }
-    rows.push('');
+    lines.push('');
   }
-  return rows.join('\n');
+  return lines.join('\n');
 }
 
 export { glyphToAscii };

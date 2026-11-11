@@ -19,6 +19,39 @@
 >
 > v6.0 相对 v5.0 的硬性提升：汉明距离要求 ≥ 4 → **≥ 6**；Schema 只保留 GCD 可靠关键字；S8 明确只存在于视觉层。
 
+## v6.0 代码实现（可运行原型，`src/`）
+
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **132 项全部通过**。
+
+```bash
+npm test                     # 全量自检（132 项）
+npm run selftest             # 核心不变式快速门禁（5 项）
+node src/cli.js demo         # 生成 demo-diwen.svg（9 格渲染演示）
+node src/cli.js validate doc.json          # Schema + L2 类型校验
+node src/cli.js render  doc.json -o out.svg --cells out-cells.json
+node src/cli.js render  doc.json --ascii   # 终端预览（多词按版面行拼出）
+node src/cli.js decode  out-cells.json     # 文档级逆解（支持多词）
+node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc.gcf
+```
+
+| 模块 | 路径 | 能力 |
+|---|---|---|
+| 核心常量 | `src/core/constants.js` | S1 45 枚举 / NSM 65 / S3b 25 构式 / 28 音节 / 9 格布局 |
+| 视觉校验 | `src/core/s8.js` | S8 加权和 → 8×8 点阵，只用 8 个数据槽 |
+| Schema | `src/schema/` | 仅 GCD 可靠关键字，6 类非法输入可拒 |
+| 词典 | `src/lexicon/` + `data/roots.json` | 50 词根 / 5 语义场 / byPair·byId·byField 索引 |
+| 图案库 | `src/glyph/primitives.js` | 65 原语 + 25 构式，S3a 最小距离 15 / S3b 最小 6 |
+| 渲染 | `src/render/` | **多词版面**（默认 ≤4 列、上限 6 列）+ 9 格逆解 + S8 篡改检测 |
+| 编解码 | `src/codec/gcf.js` | GCF1：无损、跨会话自足、会话去重、`dedupRate∈[0,1]` |
+| 组合 | `src/compose/engine.js` | 类型化合一 + 递归组合 + 深度上限 |
+| 框架 | `src/frames/` + `data/frames.json` | 继承解析（MedicalEvent 11 槽）+ 触发词匹配 + 类型约束实例化 |
+| 校验 | `src/validate/l2·l3·l4.js` | 类型解析 / 可满足性与情境 / 协议状态机与承诺义务 |
+| 知识库 | `src/kb/index.js` | StructGuard 三态：STRUCTURED / FALLBACK_TEXT / REJECT |
+| 发音 | `src/phon/syllables.js` | 28 音节 × 8 槽位加权查表 |
+
+> 不变式：`render(decode(render(json))) === render(json)`（单词与多词两种粒度均验证）。
+> 多词版面确定性：同一文档 + 同一选项必得同一版面（词序=阅读顺序，左→右、上→下）。
+
 ## 派生文件（由 v6.0 自动提取 / 校验）
 
 | 文件 | 内容 | 校验 |
