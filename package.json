@@ -11,6 +11,7 @@
   "scripts": {
     "test": "node tests/run-all.js",
     "selftest": "node tests/selftest.js",
+    "bench": "node scripts/bench.js",
     "demo": "node src/cli.js demo"
   },
   "engines": {

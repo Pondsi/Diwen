@@ -20,6 +20,7 @@ export { drs, atom, rel, not, imp, or, exists, validateDrs, drsTrue, isSatisfiab
 export { MOVES, createProtocol, commitments, openObligations, isConsistent, applyMove, runDialogue, detectBreaches, breaches, transitionTable, exportTransitionTable } from './validate/l4.js';
 
 export { unifySignature, composeRoot, composeRecursive, checkDepth, MAX_DEPTH } from './compose/engine.js';
+export { makeChainSpec, makeTreeSpec, countSpecNodes, measure, runBenchmark, formatBenchMarkdown } from './compose/bench.js';
 
 export { encode, decode, roundTrip, compareToJson, estimateTokens, GcfSession, MAGIC, VERSION } from './codec/gcf.js';
 export { diffDocument, applyPatch, encodePatch, decodePatch, comparePatchSize, patchRoundTrip, validatePatch, deepEqual, PATCH_VERSION } from './codec/patch.js';
