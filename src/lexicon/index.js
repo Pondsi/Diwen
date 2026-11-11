@@ -1,5 +1,5 @@
 // 词根词典加载、索引与查询
-// 词典文件：data/roots.json（50 条，5 个语义场 × 10）
+// 词典文件：data/roots.json（100 条，5 个语义场 × 20，新增 50 条为 25 组互补成对）
 // 每条词根由 (s3a, s3b) 唯一确定；组合空间 60 × 25 = 1500。
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

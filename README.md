@@ -39,7 +39,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 | 核心常量 | `src/core/constants.js` | S1 45 枚举 / NSM 65 / S3b 25 构式 / 28 音节 / 9 格布局 |
 | 视觉校验 | `src/core/s8.js` | S8 逐格校验：每格一行 8 位签名（双射扰乱码 + 偶校验）→ 8×8 点阵；8/8 数据格都参与，可定位到具体格并推断原值 |
 | Schema | `src/schema/` | 仅 GCD 可靠关键字，6 类非法输入可拒 |
-| 词典 | `src/lexicon/` + `data/roots.json` | 50 词根 / 5 语义场 / byPair·byId·byField 索引 |
+| 词典 | `src/lexicon/` + `data/roots.json` | 100 词根 / 5 语义场 × 20（25 组互补成对）/ byPair·byId·byField 索引 |
 | 图案库 | `src/glyph/primitives.js` | 65 原语 + 25 构式，S3a 最小距离 15 / S3b 最小 6 |
 | 渲染 | `src/render/` | **多词版面**（默认 ≤4 列、上限 6 列，支持 `maxWidth` 自动换行）+ 9 格逆解 + S8 篡改检测 |
 | 外环 | `src/render/outer.js` | 语用类别（边数）/力度（五档）/置信区间（20 级刻度）/接地指纹（32 位点阵）**双向可读回** |
