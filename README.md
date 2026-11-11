@@ -50,6 +50,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 | 组合 | `src/compose/engine.js` | 类型化合一 + 递归组合 + 深度上限 |
 | 框架 | `src/frames/` + `data/frames.json` | 继承解析（MedicalEvent 11 槽）+ 触发词匹配 + 类型约束实例化 |
 | 校验 | `src/validate/l2·l3·l4.js` | 类型解析 / 可满足性与情境 / 协议状态机与承诺义务 |
+| DRS 引擎 | `src/validate/drs.js` | 完整 DRS：嵌套量词（imp/exists）/ 否定辖域 / 时态作用域（before/after/equal）；有界模型穷举判定可满足性，17 组可判定用例见 `data/drs-cases.json` |
 | 知识库 | `src/kb/index.js` | StructGuard 三态：STRUCTURED / FALLBACK_TEXT / REJECT |
 | 发音 | `src/phon/syllables.js` | 28 音节 × 8 槽位加权查表 |
 

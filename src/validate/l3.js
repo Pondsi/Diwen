@@ -1,15 +1,18 @@
 // ============================================================================
 // L3 情境一致性校验（迪文 v6.0）
-// 三件事：
+// 四件事：
 //   1) 示证位 S4 × 论元 BFO 类型的相容性（示证方式能否用于该类实体）
 //   2) confidence 区间量化（[lower, upper] → 中点值 + 方法标记）
 //   3) 极简 DRS 可满足性（同一句法角色下 全称 A 与 否定 E 并存 → 不可满足）
+//   4) 完整 DRS 判定（./drs.js）：嵌套量词 / 否定辖域 / 时态作用域，
+//      词项数组 → DRS → 有界模型穷举；可判定用例见 data/drs-cases.json
 //
 // 约定：纯函数、无副作用、不打印日志、不读文件。
 // S1/S4 枚举一律从 ../core/constants.js 导入，禁止在本模块硬编码。
 // ============================================================================
 
 import { S1, S4_VALUES } from '../core/constants.js';
+import { wordsToDrs, isSatisfiable } from './drs.js';
 
 // ---------------------------------------------------------------------------
 // 1. 示证 × BFO 相容表
@@ -197,7 +200,37 @@ export function checkSatisfiability(words) {
 }
 
 /**
- * 情境一致性总检：示证×BFO 相容 + confidence 区间 + 量词可满足性。
+ * 完整 DRS 判定：词项数组 → DRS（嵌套量词 / 否定 / 时态作用域）→ 有界模型穷举。
+ *
+ * 语义：每词一个谓词（pred ?? lemma_en ?? R{s3a}_{s3b} ?? W{i}，同名共用谓词）；
+ *   量词 A → ∀x、E → ¬∃x、O/I/U → ∃x；tense 进入该词辖域（否定可罩住时态）；
+ *   scope 字段使某词嵌套进另一词辖域（嵌套量词）。
+ * 只有「已证明不可满足」（sat=false 且 complete=true）才算违例；
+ * 搜索被钳制（complete=false）时不下定论。
+ *
+ * @param {Array<object>} words 词项数组
+ * @param {{maxIndividuals?:number, maxTimePoints?:number, maxWork?:number}} [opts]
+ * @returns {{ok:boolean, sat:boolean|null, complete:boolean, provenUnsat:boolean, bounds?:object, drs?:object, error?:string}}
+ */
+export function checkDrs(words, opts = {}) {
+  if (!Array.isArray(words)) return { ok: false, sat: null, complete: false, provenUnsat: false, error: 'words 必须为数组' };
+  if (words.length === 0) return { ok: true, sat: true, complete: true, provenUnsat: false, bounds: { n: 1, m: 1 } };
+  try {
+    const d = wordsToDrs(words);
+    const r = isSatisfiable(d, {
+      maxIndividuals: opts.maxIndividuals ?? 3,
+      maxTimePoints: opts.maxTimePoints ?? 3,
+      maxWork: opts.maxWork ?? 300000,
+    });
+    const proven = !r.sat && r.complete;
+    return { ok: !proven, sat: r.sat, complete: r.complete, provenUnsat: proven, bounds: r.bounds, drs: d };
+  } catch (e) {
+    return { ok: false, sat: null, complete: false, provenUnsat: false, error: e.message };
+  }
+}
+
+/**
+ * 情境一致性总检：示证×BFO 相容 + confidence 区间 + 量词可满足性 + 完整 DRS 判定。
  *
  * words 每项形如：
  *   { s1:'S_A', s4:'OBS', bfo_type:'Object', confidence:{lower:0.6, upper:0.9} }
@@ -257,6 +290,13 @@ export function checkSituational(words, opts = {}) {
     for (const v of sat.violations) {
       if (v.type !== 'INVALID_INPUT') violations.push(v);
     }
+  }
+
+  // --- (d) 完整 DRS 判定（嵌套量词 / 否定 / 时态作用域）---
+  if (opts.drs !== false) {
+    const d = checkDrs(words, opts);
+    if (d.error) violations.push({ type: 'DRS_ERROR', message: d.error });
+    else if (d.provenUnsat) violations.push({ type: 'DRS_UNSATISFIABLE', bounds: d.bounds });
   }
 
   const value = midpoints.length > 0

@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "note": "L3 DRS 可判定用例：嵌套量词 / 否定辖域 / 时态作用域。expect=SAT|UNSAT；判定器为有界模型穷举（src/validate/drs.js），本组用例均在界限内完备。",
+  "cases": [
+    {
+      "name": "空 DRS 可满足",
+      "expect": "SAT",
+      "drs": { "refs": [], "conds": [] }
+    },
+    {
+      "name": "单原子 P(a)",
+      "expect": "SAT",
+      "drs": { "refs": [], "conds": [{ "k": "atom", "pred": "P", "args": ["a"] }] }
+    },
+    {
+      "name": "P(a) ∧ ¬P(a) 矛盾",
+      "expect": "UNSAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "atom", "pred": "P", "args": ["a"] },
+          { "k": "not", "drs": { "refs": [], "conds": [{ "k": "atom", "pred": "P", "args": ["a"] }] } }
+        ]
+      }
+    },
+    {
+      "name": "双重否定 ¬¬P(a)",
+      "expect": "SAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "not", "drs": { "refs": [], "conds": [
+            { "k": "not", "drs": { "refs": [], "conds": [{ "k": "atom", "pred": "P", "args": ["a"] }] } }
+          ] } }
+        ]
+      }
+    },
+    {
+      "name": "全称与否定存在并存（量词矛盾）",
+      "expect": "UNSAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "imp", "if": { "refs": ["x"], "conds": [] }, "then": { "refs": [], "conds": [{ "k": "atom", "pred": "P", "args": ["x"] }] } },
+          { "k": "exists", "drs": { "refs": ["y"], "conds": [
+            { "k": "not", "drs": { "refs": [], "conds": [{ "k": "atom", "pred": "P", "args": ["y"] }] } }
+          ] } }
+        ]
+      }
+    },
+    {
+      "name": "全称与异谓词存在并存",
+      "expect": "SAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "imp", "if": { "refs": ["x"], "conds": [] }, "then": { "refs": [], "conds": [{ "k": "atom", "pred": "P", "args": ["x"] }] } },
+          { "k": "exists", "drs": { "refs": ["y"], "conds": [{ "k": "atom", "pred": "Q", "args": ["y"] }] } }
+        ]
+      }
+    },
+    {
+      "name": "全称蕴含 + 正例 + 反例（¬Q(a)）",
+      "expect": "UNSAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "imp", "if": { "refs": ["x"], "conds": [{ "k": "atom", "pred": "P", "args": ["x"] }] }, "then": { "refs": [], "conds": [{ "k": "atom", "pred": "Q", "args": ["x"] }] } },
+          { "k": "atom", "pred": "P", "args": ["a"] },
+          { "k": "not", "drs": { "refs": [], "conds": [{ "k": "atom", "pred": "Q", "args": ["a"] }] } }
+        ]
+      }
+    },
+    {
+      "name": "否定存在 ∧ P(a)",
+      "expect": "UNSAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "not", "drs": { "refs": ["x"], "conds": [{ "k": "atom", "pred": "P", "args": ["x"] }] } },
+          { "k": "atom", "pred": "P", "args": ["a"] }
+        ]
+      }
+    },
+    {
+      "name": "嵌套量词 ∀x∃y R(x,y)",
+      "expect": "SAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "imp", "if": { "refs": ["x"], "conds": [] }, "then": { "refs": [], "conds": [
+            { "k": "exists", "drs": { "refs": ["y"], "conds": [{ "k": "atom", "pred": "R", "args": ["x", "y"] }] } }
+          ] } }
+        ]
+      }
+    },
+    {
+      "name": "嵌套量词顺序矛盾：∃x∀y R(x,y) ∧ ¬∀y∃x R(x,y)",
+      "expect": "UNSAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "exists", "drs": { "refs": ["x"], "conds": [
+            { "k": "imp", "if": { "refs": ["y"], "conds": [] }, "then": { "refs": [], "conds": [{ "k": "atom", "pred": "R", "args": ["x", "y"] }] } }
+          ] } },
+          { "k": "not", "drs": { "refs": [], "conds": [
+            { "k": "imp", "if": { "refs": ["y"], "conds": [] }, "then": { "refs": [], "conds": [
+              { "k": "exists", "drs": { "refs": ["x"], "conds": [{ "k": "atom", "pred": "R", "args": ["x", "y"] }] } }
+            ] } }
+          ] } }
+        ]
+      }
+    },
+    {
+      "name": "嵌套否定 + 量词：∃x(P(x) ∧ ¬∃y R(x,y)) ∧ ∀x(P(x) ⇒ ∃y R(x,y))",
+      "expect": "UNSAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "exists", "drs": { "refs": ["x"], "conds": [
+            { "k": "atom", "pred": "P", "args": ["x"] },
+            { "k": "not", "drs": { "refs": ["y"], "conds": [{ "k": "atom", "pred": "R", "args": ["x", "y"] }] } }
+          ] } },
+          { "k": "imp", "if": { "refs": ["x"], "conds": [{ "k": "atom", "pred": "P", "args": ["x"] }] }, "then": { "refs": [], "conds": [
+            { "k": "exists", "drs": { "refs": ["y"], "conds": [{ "k": "atom", "pred": "R", "args": ["x", "y"] }] } }
+          ] } }
+        ]
+      }
+    },
+    {
+      "name": "时态传递矛盾：t1<t2 ∧ t2<t3 ∧ ¬(t1<t3)",
+      "expect": "UNSAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "rel", "rel": "before", "args": ["t1", "t2"] },
+          { "k": "rel", "rel": "before", "args": ["t2", "t3"] },
+          { "k": "not", "drs": { "refs": [], "conds": [{ "k": "rel", "rel": "before", "args": ["t1", "t3"] }] } }
+        ]
+      }
+    },
+    {
+      "name": "时态一致：t1<t2 ∧ ¬(t2<t1)",
+      "expect": "SAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "rel", "rel": "before", "args": ["t1", "t2"] },
+          { "k": "not", "drs": { "refs": [], "conds": [{ "k": "rel", "rel": "before", "args": ["t2", "t1"] }] } }
+        ]
+      }
+    },
+    {
+      "name": "否定罩住时态（时态作用域）：¬(t1<t2) ∧ t2<t1",
+      "expect": "SAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "not", "drs": { "refs": [], "conds": [{ "k": "rel", "rel": "before", "args": ["t1", "t2"] }] } },
+          { "k": "rel", "rel": "before", "args": ["t2", "t1"] }
+        ]
+      }
+    },
+    {
+      "name": "时态直接矛盾：t1<t2 ∧ ¬(t1<t2)",
+      "expect": "UNSAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "rel", "rel": "before", "args": ["t1", "t2"] },
+          { "k": "not", "drs": { "refs": [], "conds": [{ "k": "rel", "rel": "before", "args": ["t1", "t2"] }] } }
+        ]
+      }
+    },
+    {
+      "name": "equal 与 before 矛盾：t1=t2 ∧ t1<t2",
+      "expect": "UNSAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "rel", "rel": "equal", "args": ["t1", "t2"] },
+          { "k": "rel", "rel": "before", "args": ["t1", "t2"] }
+        ]
+      }
+    },
+    {
+      "name": "析取双否定矛盾：(P(a)∨Q(a)) ∧ ¬P(a) ∧ ¬Q(a)",
+      "expect": "UNSAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "or", "left": { "k": "atom", "pred": "P", "args": ["a"] }, "right": { "k": "atom", "pred": "Q", "args": ["a"] } },
+          { "k": "not", "drs": { "refs": [], "conds": [{ "k": "atom", "pred": "P", "args": ["a"] }] } },
+          { "k": "not", "drs": { "refs": [], "conds": [{ "k": "atom", "pred": "Q", "args": ["a"] }] } }
+        ]
+      }
+    },
+    {
+      "name": "析取消解：(P(a)∨Q(a)) ∧ ¬P(a)",
+      "expect": "SAT",
+      "drs": {
+        "refs": [],
+        "conds": [
+          { "k": "or", "left": { "k": "atom", "pred": "P", "args": ["a"] }, "right": { "k": "atom", "pred": "Q", "args": ["a"] } },
+          { "k": "not", "drs": { "refs": [], "conds": [{ "k": "atom", "pred": "P", "args": ["a"] }] } }
+        ]
+      }
+    }
+  ]
+}

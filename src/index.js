@@ -15,7 +15,8 @@ export { loadLexicon, validateLexicon, buildIndex } from './lexicon/index.js';
 export { loadFrames, validateFrames, resolvedSlots, matchFrame, instantiate, frameStats } from './frames/index.js';
 
 export { checkTypes, resolveFrame, L2_ERRORS, MAX_TYPE_DEPTH_DEFAULT } from './validate/l2.js';
-export { default as checkSituational, checkSatisfiability, isCompatible, S4_BFO_COMPAT } from './validate/l3.js';
+export { default as checkSituational, checkSatisfiability, checkDrs, isCompatible, S4_BFO_COMPAT } from './validate/l3.js';
+export { drs, atom, rel, not, imp, or, exists, validateDrs, drsTrue, isSatisfiable, wordsToDrs, TEMPORAL_RELATIONS } from './validate/drs.js';
 export { MOVES, createProtocol, commitments, openObligations, isConsistent, applyMove, runDialogue } from './validate/l4.js';
 
 export { unifySignature, composeRoot, composeRecursive, checkDepth, MAX_DEPTH } from './compose/engine.js';
