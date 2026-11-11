@@ -38,5 +38,6 @@ export { decodeSVG, inferCellSize, matrixAt } from './render/decode-svg.js';
 export { KnowledgeBase, createKB, GUARD_STATES, KB_PATH } from './kb/index.js';
 
 export { SYLLABLE_SLOTS, SLOT_WEIGHTS, syllableFor, isValidSyllable, parseSyllable, slotsToKey, syllableIndex, toneFor, TONE_CONTOURS } from './phon/syllables.js';
+export { slotDomain, buildProbeGrid, buildLookupTables, slotsForSyllable, checkPhonS8Consistency } from './phon/consistency.js';
 
 export { verifyConstraints, S3A_GLYPHS, S3B_MARKERS } from './glyph/primitives.js';
