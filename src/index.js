@@ -1,0 +1,32 @@
+// 迪文（Diwen）v6.0 对外统一入口
+// 设计原则：机器层（JSON + GCD）为生成侧唯一真相；GCF 只用于传输/存储；
+// 视觉层（9 格图案 + 外环）为派生视图，不入机器层；S8 只做视觉校验。
+export {
+  DIWEN_VERSION, S1, NSM_COUNT, S3B_CONSTRUCTIONS, SYLLABLES,
+  S3A_MAX, S3B_MAX, GRID_LAYOUT, READING_ORDER, DATA_SLOTS, SLOT_TO_FIELD, MIN_HAMMING,
+} from './core/constants.js';
+
+export { S8_WEIGHTS, S8_MODULUS, S8_SIZE, slotPatternId, s8Code, s8Matrix, computeS8, verifyS8, hamming, normalizeSlots } from './core/s8.js';
+
+export { validateDocument } from './schema/index.js';
+
+export { loadLexicon, validateLexicon, buildIndex } from './lexicon/index.js';
+
+export { loadFrames, validateFrames, resolvedSlots, matchFrame, instantiate, frameStats } from './frames/index.js';
+
+export { checkTypes, resolveFrame, L2_ERRORS, MAX_TYPE_DEPTH_DEFAULT } from './validate/l2.js';
+export { default as checkSituational, checkSatisfiability, isCompatible, S4_BFO_COMPAT } from './validate/l3.js';
+export { MOVES, createProtocol, commitments, openObligations, isConsistent, applyMove, runDialogue } from './validate/l4.js';
+
+export { unifySignature, composeRoot, composeRecursive, checkDepth, MAX_DEPTH } from './compose/engine.js';
+
+export { encode, decode, roundTrip, compareToJson, estimateTokens, GcfSession, MAGIC, VERSION } from './codec/gcf.js';
+
+export { renderCells, decodeCells, flattenCells, toSVG, toAscii, roundTripWord, slotsOf } from './render/index.js';
+export { SLOT_PATTERNS, SLOT_VALUES, patternFor, valueForPattern, nearestPattern, slotMinDistance } from './render/pattern.js';
+
+export { KnowledgeBase, createKB, GUARD_STATES, KB_PATH } from './kb/index.js';
+
+export { SYLLABLE_SLOTS, SLOT_WEIGHTS, syllableFor, isValidSyllable, parseSyllable, slotsToKey, syllableIndex, toneFor, TONE_CONTOURS } from './phon/syllables.js';
+
+export { verifyConstraints, S3A_GLYPHS, S3B_MARKERS } from './glyph/primitives.js';

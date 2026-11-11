@@ -1,0 +1,226 @@
+[
+  {
+    "id": 1,
+    "s3a": 0,
+    "s3b": 0,
+    "field": "existence",
+    "lemma_en": "exist",
+    "lemma_zh": "存在",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "EXIST",
+      "SOMETHING",
+      "NOW"
+    ]
+  },
+  {
+    "id": 2,
+    "s3a": 1,
+    "s3b": 3,
+    "field": "existence",
+    "lemma_en": "entity",
+    "lemma_zh": "实体",
+    "bfo_type": "Object",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      },
+      {
+        "role": "L",
+        "type": "Site"
+      }
+    ],
+    "nsm": [
+      "SOMETHING",
+      "EXIST",
+      "THIS"
+    ]
+  },
+  {
+    "id": 3,
+    "s3a": 2,
+    "s3b": 7,
+    "field": "existence",
+    "lemma_en": "live",
+    "lemma_zh": "生命",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      },
+      {
+        "role": "T",
+        "type": "TemporalRegion"
+      }
+    ],
+    "nsm": [
+      "LIVE",
+      "BODY",
+      "FOR_SOME_TIME"
+    ]
+  },
+  {
+    "id": 4,
+    "s3a": 3,
+    "s3b": 11,
+    "field": "existence",
+    "lemma_en": "die",
+    "lemma_zh": "死亡",
+    "bfo_type": "ProcessBoundary",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "DIE",
+      "BEFORE",
+      "AFTER"
+    ]
+  },
+  {
+    "id": 5,
+    "s3a": 4,
+    "s3b": 14,
+    "field": "existence",
+    "lemma_en": "part",
+    "lemma_zh": "部分",
+    "bfo_type": "Object",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      },
+      {
+        "role": "V",
+        "type": "ObjectAggregate"
+      }
+    ],
+    "nsm": [
+      "SOME",
+      "SOMETHING",
+      "INSIDE"
+    ]
+  },
+  {
+    "id": 6,
+    "s3a": 5,
+    "s3b": 18,
+    "field": "existence",
+    "lemma_en": "whole",
+    "lemma_zh": "整体",
+    "bfo_type": "ObjectAggregate",
+    "place": [
+      {
+        "role": "C",
+        "type": "ObjectAggregate"
+      }
+    ],
+    "nsm": [
+      "ALL",
+      "SOMETHING",
+      "MANY"
+    ]
+  },
+  {
+    "id": 7,
+    "s3a": 6,
+    "s3b": 5,
+    "field": "existence",
+    "lemma_en": "attribute",
+    "lemma_zh": "属性",
+    "bfo_type": "Quality",
+    "place": [
+      {
+        "role": "C",
+        "type": "Quality"
+      },
+      {
+        "role": "M",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "SOMETHING",
+      "THIS",
+      "VERY"
+    ]
+  },
+  {
+    "id": 8,
+    "s3a": 7,
+    "s3b": 9,
+    "field": "existence",
+    "lemma_en": "quantity",
+    "lemma_zh": "数量",
+    "bfo_type": "Quality",
+    "place": [
+      {
+        "role": "C",
+        "type": "Quality"
+      },
+      {
+        "role": "N",
+        "type": "ObjectAggregate"
+      }
+    ],
+    "nsm": [
+      "MUCH",
+      "MANY",
+      "ONE"
+    ]
+  },
+  {
+    "id": 9,
+    "s3a": 8,
+    "s3b": 20,
+    "field": "existence",
+    "lemma_en": "the_same",
+    "lemma_zh": "同一",
+    "bfo_type": "Role",
+    "place": [
+      {
+        "role": "C",
+        "type": "Role"
+      },
+      {
+        "role": "X",
+        "type": "Entity"
+      }
+    ],
+    "nsm": [
+      "THE_SAME",
+      "THIS",
+      "OTHER"
+    ]
+  },
+  {
+    "id": 10,
+    "s3a": 9,
+    "s3b": 24,
+    "field": "existence",
+    "lemma_en": "nothing",
+    "lemma_zh": "虚无",
+    "bfo_type": "Site",
+    "place": [
+      {
+        "role": "C",
+        "type": "Site"
+      }
+    ],
+    "nsm": [
+      "NOT",
+      "EXIST",
+      "SOMETHING"
+    ]
+  }
+]

@@ -1,0 +1,204 @@
+[
+  {
+    "id": 41,
+    "s3a": 40,
+    "s3b": 3,
+    "field": "causation",
+    "lemma_en": "cause",
+    "lemma_zh": "导致",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "BECAUSE",
+      "DO",
+      "HAPPEN"
+    ]
+  },
+  {
+    "id": 42,
+    "s3a": 41,
+    "s3b": 11,
+    "field": "causation",
+    "lemma_en": "make",
+    "lemma_zh": "使",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "DO",
+      "SOMETHING",
+      "HAPPEN"
+    ]
+  },
+  {
+    "id": 43,
+    "s3a": 42,
+    "s3b": 7,
+    "field": "causation",
+    "lemma_en": "happen",
+    "lemma_zh": "发生",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "HAPPEN",
+      "SOMETHING",
+      "NOW"
+    ]
+  },
+  {
+    "id": 44,
+    "s3a": 43,
+    "s3b": 19,
+    "field": "causation",
+    "lemma_en": "change",
+    "lemma_zh": "变化",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "HAPPEN",
+      "BEFORE",
+      "AFTER",
+      "THE_SAME",
+      "OTHER"
+    ]
+  },
+  {
+    "id": 45,
+    "s3a": 44,
+    "s3b": 2,
+    "field": "causation",
+    "lemma_en": "begin",
+    "lemma_zh": "开始",
+    "bfo_type": "ProcessBoundary",
+    "place": [
+      {
+        "role": "T",
+        "type": "TemporalRegion"
+      }
+    ],
+    "nsm": [
+      "TIME",
+      "BEFORE",
+      "NOW"
+    ]
+  },
+  {
+    "id": 46,
+    "s3a": 45,
+    "s3b": 16,
+    "field": "causation",
+    "lemma_en": "end",
+    "lemma_zh": "结束",
+    "bfo_type": "ProcessBoundary",
+    "place": [
+      {
+        "role": "T",
+        "type": "TemporalRegion"
+      }
+    ],
+    "nsm": [
+      "TIME",
+      "AFTER",
+      "NOW"
+    ]
+  },
+  {
+    "id": 47,
+    "s3a": 46,
+    "s3b": 9,
+    "field": "causation",
+    "lemma_en": "prevent",
+    "lemma_zh": "阻止",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "DONT_WANT",
+      "HAPPEN",
+      "NOT"
+    ]
+  },
+  {
+    "id": 48,
+    "s3a": 47,
+    "s3b": 22,
+    "field": "causation",
+    "lemma_en": "allow",
+    "lemma_zh": "允许",
+    "bfo_type": "Disposition",
+    "place": [
+      {
+        "role": "S",
+        "type": "Disposition"
+      }
+    ],
+    "nsm": [
+      "CAN",
+      "HAPPEN",
+      "WANT"
+    ]
+  },
+  {
+    "id": 49,
+    "s3a": 48,
+    "s3b": 14,
+    "field": "causation",
+    "lemma_en": "affect",
+    "lemma_zh": "影响",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "DO",
+      "SOMETHING",
+      "BECAUSE"
+    ]
+  },
+  {
+    "id": 50,
+    "s3a": 49,
+    "s3b": 5,
+    "field": "causation",
+    "lemma_en": "result",
+    "lemma_zh": "结果",
+    "bfo_type": "Object",
+    "place": [
+      {
+        "role": "M",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "HAPPEN",
+      "AFTER",
+      "THIS"
+    ]
+  }
+]

@@ -1,0 +1,212 @@
+// 迪文命令行入口
+// 用法：node src/cli.js <command> [args]
+import { readFileSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
+import { validateDocument } from './schema/index.js';
+import { loadLexicon } from './lexicon/index.js';
+import { checkTypes, resolveFrame } from './validate/l2.js';
+import { S3A_GLYPHS, S3B_MARKERS, glyphToAscii, verifyConstraints } from './glyph/primitives.js';
+import { renderCells, decodeCells, toSVG, toAscii } from './render/index.js';
+import { encode, decode, compareToJson, GcfSession } from './codec/gcf.js';
+import { loadFrames, frameStats, matchFrame } from './frames/index.js';
+import { DIWEN_VERSION } from './core/constants.js';
+
+function usage() {
+  return `迪文 CLI v${DIWEN_VERSION}
+
+用法:
+  node src/cli.js validate <doc.json>          机器层 Schema + L2 类型校验
+  node src/cli.js render   <doc.json> [-o f]   JSON → 9 格（默认输出 SVG；--ascii 输出文本）
+  node src/cli.js decode   <cells.json>        9 格点阵 → JSON
+  node src/cli.js gcf-encode <doc.json>        JSON → GCF1
+  node src/cli.js gcf-decode <file.gcf>        GCF1 → JSON
+  node src/cli.js lexicon                      词根词典统计
+  node src/cli.js frames                       框架统计 / 触发词匹配
+  node src/cli.js glyphs [s3a|s3b]             图案库自检与预览
+  node src/cli.js demo                         生成演示文件 demo-diwen.svg
+  node src/cli.js selftest                     运行核心自检
+`;
+}
+
+/**
+ * 读文本：兼容 UTF-8 / UTF-8 BOM / UTF-16LE / UTF-16BE（Windows 重定向常见）。
+ * @param {string} path 文件路径
+ * @returns {string} 已去 BOM 的文本
+ */
+function readText(path) {
+  const buf = readFileSync(path);
+  if (buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe) return buf.subarray(2).toString('utf16le');
+  if (buf.length >= 2 && buf[0] === 0xfe && buf[1] === 0xff) {
+    const swapped = Buffer.from(buf.subarray(2));
+    swapped.swap16();
+    return swapped.toString('utf16le');
+  }
+  return buf.toString('utf8').replace(/^\uFEFF/, '');
+}
+
+function readJson(path) {
+  const text = readText(path);
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    throw new Error(`${path} 不是合法 JSON：${e.message}`);
+  }
+}
+
+function argOf(argv, flag) {
+  const i = argv.indexOf(flag);
+  return i >= 0 ? argv[i + 1] : null;
+}
+
+export function run(argv = process.argv.slice(2)) {
+  const [cmd, ...rest] = argv;
+  switch (cmd) {
+    case 'validate': {
+      if (!rest[0]) throw new Error('缺少文件参数');
+      const doc = readJson(rest[0]);
+      const schema = validateDocument(doc);
+      const lex = loadLexicon();
+      const frames = loadFrames().frames;
+      const l2 = Array.isArray(doc?.words)
+        ? checkTypes(doc.words, { lexicon: lex, frames })
+        : { ok: false, violations: [{ layer: 'L2', type: 'BAD_DOCUMENT', message: 'words 必须是数组' }], resolved: [] };
+      const ok = schema.valid && l2.ok;
+      console.log(`Schema: ${schema.valid ? '通过' : '失败'}`);
+      schema.errors.forEach((e) => console.log(`  - ${typeof e === 'string' ? e : JSON.stringify(e)}`));
+      console.log(`L2 类型: ${l2.ok ? '通过' : '失败'}`);
+      l2.violations.forEach((e) => console.log(`  - ${e.type}${e.message ? ` ${e.message}` : ''} ${JSON.stringify(Object.fromEntries(Object.entries(e).filter(([k]) => !['layer', 'type', 'message'].includes(k))))}`));
+      return ok ? 0 : 1;
+    }
+
+    case 'render': {
+      if (!rest[0]) throw new Error('缺少文件参数');
+      const doc = readJson(rest[0]);
+      const ascii = rest.includes('--ascii');
+      const out = argOf(rest, '-o');
+      if (ascii) {
+        console.log(toAscii(doc));
+        return 0;
+      }
+      const svg = toSVG(doc, { title: basename(rest[0]) });
+      if (out) {
+        writeFileSync(out, svg, 'utf8');
+        console.log(`已写入 ${out}（${svg.length} 字节）`);
+      } else {
+        process.stdout.write(svg);
+      }
+      return 0;
+    }
+
+    case 'decode': {
+      if (!rest[0]) throw new Error('缺少文件参数');
+      const cells = readJson(rest[0]);
+      const res = decodeCells(cells);
+      console.log(JSON.stringify(res, null, 2));
+      return res.ok ? 0 : 1;
+    }
+
+    case 'gcf-encode': {
+      if (!rest[0]) throw new Error('缺少文件参数');
+      const doc = readJson(rest[0]);
+      const enc = encode(doc, new GcfSession());
+      const outFile = argOf(rest, '-o');
+      if (outFile) {
+        writeFileSync(outFile, `${enc.text}\n`, 'utf8');
+        const cmp0 = compareToJson(doc, new GcfSession());
+        console.log(`已写入 ${outFile}（GCF ${cmp0.gcfChars} 字符）`);
+        return 0;
+      }
+      process.stdout.write(`${enc.text}\n`);
+      const cmp = compareToJson(doc, new GcfSession());
+      console.error(`# JSON ${cmp.jsonChars} 字符 / ${cmp.jsonTokens} tokens → GCF ${cmp.gcfChars} 字符 / ${cmp.gcfTokens} tokens（省 ${(cmp.savedRatio * 100).toFixed(1)}%）`);
+      return 0;
+    }
+
+    case 'gcf-decode': {
+      if (!rest[0]) throw new Error('缺少文件参数');
+      const text = readText(rest[0]);
+      const value = decode(text, new GcfSession());
+      console.log(JSON.stringify(value, null, 2));
+      return 0;
+    }
+
+    case 'lexicon': {
+      const lex = loadLexicon();
+      console.log(`词根: ${lex.size} 条，语义场: ${lex.fields().join(', ')}`);
+      for (const field of lex.fields()) {
+        const list = lex.byField.get(field);
+        console.log(`  ${field}: ${list.length} 条 (${list.map((r) => r.lemma_zh).join('、')})`);
+      }
+      return 0;
+    }
+
+    case 'frames': {
+      const { byName } = loadFrames();
+      const stats = frameStats(byName);
+      for (const s of stats) {
+        console.log(`${s.name}（${s.zh}）extends=${s.extends ?? '—'} 自身槽位 ${s.own} → 最终 ${s.final}；触发词 ${s.triggers.join('/')}`);
+      }
+      if (rest[0]) {
+        console.log(`\n触发词「${rest[0]}」匹配:`, JSON.stringify(matchFrame(rest[0], byName)));
+      }
+      return 0;
+    }
+
+    case 'glyphs': {
+      const v = verifyConstraints();
+      console.log(`图案库: ${v.ok ? '通过' : '失败'}  S3a 最小距离 ${v.minS3A}  S3b 最小距离 ${v.minS3B}`);
+      v.violations.forEach((x) => console.log(`  - ${x}`));
+      const which = rest[0] ?? 's3a';
+      const idx = Number(rest[1] ?? 0);
+      const list = which === 's3b' ? S3B_MARKERS : S3A_GLYPHS;
+      console.log(glyphToAscii(list[idx] ?? list[0]));
+      return v.ok ? 0 : 1;
+    }
+
+    case 'demo': {
+      const doc = {
+        reasoning: '演示：施事 S_A 执行 存在(0,0) 的谓词核',
+        pragmatics: { class: 'ASSERTIVE', force: 'high' },
+        words: [{ s1: 'S_A', s2: 'A', s3a: 0, s3b: 3, s4: 'OBS', s5: 'LG', s6: 'PRED', s7: 'N' }],
+      };
+      const svg = toSVG(doc, { title: 'demo' });
+      writeFileSync('demo-diwen.svg', svg, 'utf8');
+      const { cells } = renderCells(doc);
+      writeFileSync('demo-diwen-cells.json', JSON.stringify(cells), 'utf8');
+      console.log(`已写入 demo-diwen.svg（${svg.length} 字节）与 demo-diwen-cells.json`);
+      return 0;
+    }
+
+    case 'selftest': {
+      const v = verifyConstraints();
+      const lex = loadLexicon();
+      console.log(`图案库: ${v.ok ? 'OK' : 'FAIL'} (S3a=${v.minS3A}, S3b=${v.minS3B})`);
+      console.log(`词典: ${lex.size} 条`);
+      const doc = { reasoning: 't', words: [{ s1: 'S_A', s2: 'A', s3a: 0, s3b: 3, s4: 'OBS', s5: 'LG', s6: 'PRED', s7: 'N' }] };
+      const { cells } = renderCells(doc);
+      const back = decodeCells(cells);
+      console.log(`往返: ${back.ok ? 'OK' : 'FAIL'}`);
+      return v.ok && back.ok ? 0 : 1;
+    }
+
+    case '--help':
+    case '-h':
+    case undefined:
+      process.stdout.write(usage());
+      return 0;
+
+    default:
+      process.stderr.write(`未知命令: ${cmd}\n\n${usage()}`);
+      return 2;
+  }
+}
+
+const isDirect = process.argv[1] && process.argv[1].endsWith('cli.js');
+if (isDirect) {
+  try {
+    process.exitCode = run();
+  } catch (err) {
+    process.stderr.write(`错误: ${err.message}\n`);
+    process.exitCode = 1;
+  }
+}

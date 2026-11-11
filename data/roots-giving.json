@@ -1,0 +1,199 @@
+[
+  {
+    "id": 11,
+    "s3a": 10,
+    "s3b": 3,
+    "field": "giving",
+    "lemma_en": "give",
+    "lemma_zh": "给予",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "DO",
+      "SOMETHING"
+    ]
+  },
+  {
+    "id": 12,
+    "s3a": 11,
+    "s3b": 5,
+    "field": "giving",
+    "lemma_en": "receive",
+    "lemma_zh": "接受",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "DO",
+      "SOMETHING"
+    ]
+  },
+  {
+    "id": 13,
+    "s3a": 12,
+    "s3b": 1,
+    "field": "giving",
+    "lemma_en": "gift",
+    "lemma_zh": "礼物",
+    "bfo_type": "Object",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "SOMETHING"
+    ]
+  },
+  {
+    "id": 14,
+    "s3a": 13,
+    "s3b": 7,
+    "field": "giving",
+    "lemma_en": "giver",
+    "lemma_zh": "给予者",
+    "bfo_type": "Role",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "SOMEONE"
+    ]
+  },
+  {
+    "id": 15,
+    "s3a": 14,
+    "s3b": 9,
+    "field": "giving",
+    "lemma_en": "receiver",
+    "lemma_zh": "接受者",
+    "bfo_type": "Role",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "SOMEONE"
+    ]
+  },
+  {
+    "id": 16,
+    "s3a": 15,
+    "s3b": 2,
+    "field": "giving",
+    "lemma_en": "exchange",
+    "lemma_zh": "交换",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      },
+      {
+        "role": "L",
+        "type": "Site"
+      }
+    ],
+    "nsm": [
+      "DO",
+      "THE_SAME"
+    ]
+  },
+  {
+    "id": 17,
+    "s3a": 16,
+    "s3b": 11,
+    "field": "giving",
+    "lemma_en": "own",
+    "lemma_zh": "拥有",
+    "bfo_type": "Disposition",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "HAVE"
+    ]
+  },
+  {
+    "id": 18,
+    "s3a": 17,
+    "s3b": 4,
+    "field": "giving",
+    "lemma_en": "transfer",
+    "lemma_zh": "转移",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      },
+      {
+        "role": "T",
+        "type": "TemporalRegion"
+      }
+    ],
+    "nsm": [
+      "MOVE"
+    ]
+  },
+  {
+    "id": 19,
+    "s3a": 18,
+    "s3b": 6,
+    "field": "giving",
+    "lemma_en": "share",
+    "lemma_zh": "分享",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "DO",
+      "MANY"
+    ]
+  },
+  {
+    "id": 20,
+    "s3a": 19,
+    "s3b": 13,
+    "field": "giving",
+    "lemma_en": "lend",
+    "lemma_zh": "借出",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Object"
+      },
+      {
+        "role": "T",
+        "type": "TemporalRegion"
+      }
+    ],
+    "nsm": [
+      "DO",
+      "AFTER"
+    ]
+  }
+]

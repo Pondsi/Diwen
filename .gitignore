@@ -3,3 +3,9 @@
 !diwen-output.txt
 !s1-enum-v6.txt
 .gitmsg.txt
+
+# 临时测试产物
+test-*.svg
+test-*.json
+test*.gcf
+node_modules/

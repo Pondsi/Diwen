@@ -1,0 +1,55 @@
+[
+  {
+    "name": "GenericEvent",
+    "zh": "通用事件",
+    "extends": null,
+    "triggers": ["happen", "do"],
+    "slots": [
+      { "name": "time", "bfoType": "TemporalRegion", "required": false, "zh": "时间" },
+      { "name": "place", "bfoType": "SpatialRegion", "required": false, "zh": "地点" },
+      { "name": "reason", "bfoType": "GenericallyDependentContinuant", "required": false, "zh": "原因" },
+      { "name": "purpose", "bfoType": "GenericallyDependentContinuant", "required": false, "zh": "目的" },
+      { "name": "beneficiary", "bfoType": "Object", "required": false, "zh": "受益者" },
+      { "name": "instrument", "bfoType": "Object", "required": false, "zh": "工具" }
+    ]
+  },
+  {
+    "name": "MedicalEvent",
+    "zh": "医疗事件",
+    "extends": "GenericEvent",
+    "triggers": ["treat", "diagnose", "prescribe"],
+    "slots": [
+      { "name": "dose", "bfoType": "Quality", "required": false, "zh": "剂量" },
+      { "name": "route", "bfoType": "Quality", "required": false, "zh": "给药途径" },
+      { "name": "frequency", "bfoType": "TemporalRegion", "required": false, "zh": "频次" },
+      { "name": "contraindication", "bfoType": "Disposition", "required": false, "zh": "禁忌症" },
+      { "name": "patient", "bfoType": "Object", "required": false, "zh": "患者" }
+    ]
+  },
+  {
+    "name": "LegalEvent",
+    "zh": "法律事件",
+    "extends": "GenericEvent",
+    "triggers": ["sue", "obligate", "adjudicate"],
+    "slots": [
+      { "name": "obligor", "bfoType": "Role", "required": false, "zh": "义务人" },
+      { "name": "obligee", "bfoType": "Role", "required": false, "zh": "权利人" },
+      { "name": "obligation", "bfoType": "GenericallyDependentContinuant", "required": false, "zh": "义务内容" },
+      { "name": "deadline", "bfoType": "TemporalRegion", "required": false, "zh": "期限" },
+      { "name": "jurisdiction", "bfoType": "Site", "required": false, "zh": "管辖地" }
+    ]
+  },
+  {
+    "name": "EngineeringEvent",
+    "zh": "工程事件",
+    "extends": "GenericEvent",
+    "triggers": ["build", "fabricate", "calibrate"],
+    "slots": [
+      { "name": "material", "bfoType": "Object", "required": false, "zh": "材料" },
+      { "name": "tolerance", "bfoType": "Quality", "required": false, "zh": "公差" },
+      { "name": "load", "bfoType": "Quality", "required": false, "zh": "载荷" },
+      { "name": "standard", "bfoType": "Function", "required": false, "zh": "标准" },
+      { "name": "procedure", "bfoType": "Process", "required": false, "zh": "工序" }
+    ]
+  }
+]

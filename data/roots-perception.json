@@ -1,0 +1,216 @@
+[
+  {
+    "id": 21,
+    "s3a": 20,
+    "s3b": 5,
+    "field": "perception",
+    "lemma_en": "see",
+    "lemma_zh": "看",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SEE"
+    ]
+  },
+  {
+    "id": 22,
+    "s3a": 21,
+    "s3b": 7,
+    "field": "perception",
+    "lemma_en": "hear",
+    "lemma_zh": "听",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "HEAR"
+    ]
+  },
+  {
+    "id": 23,
+    "s3a": 22,
+    "s3b": 3,
+    "field": "perception",
+    "lemma_en": "perceive",
+    "lemma_zh": "感知",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      },
+      {
+        "role": "M",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "SEE",
+      "HEAR",
+      "KNOW"
+    ]
+  },
+  {
+    "id": 24,
+    "s3a": 23,
+    "s3b": 11,
+    "field": "perception",
+    "lemma_en": "recognize",
+    "lemma_zh": "认识",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      },
+      {
+        "role": "S",
+        "type": "Object"
+      }
+    ],
+    "nsm": [
+      "SEE",
+      "KNOW",
+      "THE_SAME"
+    ]
+  },
+  {
+    "id": 25,
+    "s3a": 24,
+    "s3b": 0,
+    "field": "perception",
+    "lemma_en": "know",
+    "lemma_zh": "知道",
+    "bfo_type": "Disposition",
+    "place": [
+      {
+        "role": "C",
+        "type": "Continuant"
+      }
+    ],
+    "nsm": [
+      "KNOW",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 26,
+    "s3a": 25,
+    "s3b": 9,
+    "field": "perception",
+    "lemma_en": "wonder",
+    "lemma_zh": "想知道",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "WANT",
+      "KNOW",
+      "MAYBE"
+    ]
+  },
+  {
+    "id": 27,
+    "s3a": 26,
+    "s3b": 4,
+    "field": "perception",
+    "lemma_en": "feel",
+    "lemma_zh": "感觉",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      },
+      {
+        "role": "L",
+        "type": "Site"
+      }
+    ],
+    "nsm": [
+      "FEEL",
+      "BODY"
+    ]
+  },
+  {
+    "id": 28,
+    "s3a": 27,
+    "s3b": 14,
+    "field": "perception",
+    "lemma_en": "observe",
+    "lemma_zh": "观察",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      },
+      {
+        "role": "T",
+        "type": "Quality"
+      }
+    ],
+    "nsm": [
+      "SEE",
+      "SOMETHING",
+      "FOR_SOME_TIME"
+    ]
+  },
+  {
+    "id": 29,
+    "s3a": 28,
+    "s3b": 2,
+    "field": "perception",
+    "lemma_en": "notice",
+    "lemma_zh": "注意",
+    "bfo_type": "Quality",
+    "place": [
+      {
+        "role": "C",
+        "type": "Quality"
+      }
+    ],
+    "nsm": [
+      "FEEL",
+      "SEE",
+      "THIS"
+    ]
+  },
+  {
+    "id": 30,
+    "s3a": 29,
+    "s3b": 18,
+    "field": "perception",
+    "lemma_en": "seek",
+    "lemma_zh": "寻找",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      },
+      {
+        "role": "X",
+        "type": "Entity"
+      }
+    ],
+    "nsm": [
+      "WANT",
+      "SOMETHING",
+      "MOVE"
+    ]
+  }
+]

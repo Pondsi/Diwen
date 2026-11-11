@@ -1,0 +1,215 @@
+[
+  {
+    "id": 31,
+    "s3a": 30,
+    "s3b": 0,
+    "field": "speech",
+    "lemma_en": "say",
+    "lemma_zh": "说",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SAY",
+      "SOMETHING",
+      "SOMEONE",
+      "NOW"
+    ]
+  },
+  {
+    "id": 32,
+    "s3a": 31,
+    "s3b": 3,
+    "field": "speech",
+    "lemma_en": "ask",
+    "lemma_zh": "问",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SAY",
+      "WANT",
+      "KNOW",
+      "SOMEONE",
+      "SOMETHING"
+    ]
+  },
+  {
+    "id": 33,
+    "s3a": 32,
+    "s3b": 6,
+    "field": "speech",
+    "lemma_en": "answer",
+    "lemma_zh": "回答",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SAY",
+      "SOMETHING",
+      "SOMEONE",
+      "BECAUSE"
+    ]
+  },
+  {
+    "id": 34,
+    "s3a": 33,
+    "s3b": 9,
+    "field": "speech",
+    "lemma_en": "order",
+    "lemma_zh": "命令",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SAY",
+      "WANT",
+      "DO",
+      "SOMEONE",
+      "SOMETHING"
+    ]
+  },
+  {
+    "id": 35,
+    "s3a": 34,
+    "s3b": 12,
+    "field": "speech",
+    "lemma_en": "promise",
+    "lemma_zh": "承诺",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SAY",
+      "WANT",
+      "DO",
+      "AFTER",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 36,
+    "s3a": 35,
+    "s3b": 15,
+    "field": "speech",
+    "lemma_en": "declare",
+    "lemma_zh": "宣告",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SAY",
+      "TRUE",
+      "PEOPLE",
+      "NOW"
+    ]
+  },
+  {
+    "id": 37,
+    "s3a": 36,
+    "s3b": 18,
+    "field": "speech",
+    "lemma_en": "name",
+    "lemma_zh": "命名",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SAY",
+      "WORDS",
+      "THIS",
+      "THE_SAME"
+    ]
+  },
+  {
+    "id": 38,
+    "s3a": 37,
+    "s3b": 21,
+    "field": "speech",
+    "lemma_en": "report",
+    "lemma_zh": "报告",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SAY",
+      "KNOW",
+      "SOMETHING",
+      "PEOPLE"
+    ]
+  },
+  {
+    "id": 39,
+    "s3a": 38,
+    "s3b": 24,
+    "field": "speech",
+    "lemma_en": "warn",
+    "lemma_zh": "警告",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SAY",
+      "BAD",
+      "HAPPEN",
+      "BEFORE"
+    ]
+  },
+  {
+    "id": 40,
+    "s3a": 39,
+    "s3b": 2,
+    "field": "speech",
+    "lemma_en": "agree",
+    "lemma_zh": "同意",
+    "bfo_type": "Process",
+    "place": [
+      {
+        "role": "C",
+        "type": "Occurrent"
+      }
+    ],
+    "nsm": [
+      "SAY",
+      "THINK",
+      "THE_SAME",
+      "GOOD"
+    ]
+  }
+]
