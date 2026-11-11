@@ -21,10 +21,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **228 项全部通过**。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **358 项全部通过**。
 
 ```bash
-npm test                     # 全量自检（260 项）
+npm test                     # 全量自检（358 项）
 npm run selftest             # 核心不变式快速门禁（5 项）
 node src/cli.js demo         # 生成 demo-diwen.svg（9 格渲染演示）
 node src/cli.js validate doc.json          # Schema + L2 类型校验
@@ -49,7 +49,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 | 增量传输 | `src/codec/patch.js` | GCF `patch` 差分补丁：只传变更槽位（逐槽 mod / 词级 ins·del / 文档级字段 set·del），GCF 文本编码；不变式 `applyPatch(prev, diff(prev,next)) ≡ next`；实测 50 词改 1 槽节省 98.3% |
 | 组合 | `src/compose/engine.js` | 类型化合一 + 递归组合 + 深度上限 |
 | 框架 | `src/frames/` + `data/frames.json` | 继承解析（MedicalEvent 11 槽）+ 触发词匹配 + 类型约束实例化 |
-| 校验 | `src/validate/l2·l3·l4.js` | 类型解析 / 可满足性与情境 / 协议状态机与承诺义务 |
+| 校验 | `src/validate/l2·l3·l4.js` | 类型解析 / 可满足性与情境 / 协议状态机（承诺·义务·违约，转移表可导出） |
 | DRS 引擎 | `src/validate/drs.js` | 完整 DRS：嵌套量词（imp/exists）/ 否定辖域 / 时态作用域（before/after/equal）；有界模型穷举判定可满足性，17 组可判定用例见 `data/drs-cases.json` |
 | 知识库 | `src/kb/index.js` | StructGuard 三态：STRUCTURED / FALLBACK_TEXT / REJECT |
 | 发音 | `src/phon/syllables.js` | 28 音节 × 8 槽位加权查表 |

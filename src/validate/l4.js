@@ -16,10 +16,10 @@
 export const MOVES = ['ASSERT', 'COMMIT', 'CHALLENGE', 'RESPOND', 'WITHDRAW', 'DECLARE'];
 
 /** 承诺（commitment）的生命周期状态。 @type {ReadonlyArray<string>} */
-const COMMITMENT_STATUS = ['open', 'defended', 'withdrawn'];
+const COMMITMENT_STATUS = ['open', 'defended', 'withdrawn', 'breached'];
 
 /** 义务（obligation）的生命周期状态。 @type {ReadonlyArray<string>} */
-const OBLIGATION_STATUS = ['open', 'closed'];
+const OBLIGATION_STATUS = ['open', 'closed', 'breached'];
 
 /** 否定词前缀（中英文 + 逻辑符号），用于判定命题极性与矛盾。 @type {string[]} */
 const NEGATION_TOKENS = ['\u00ac', '!', '~', '\u975e', '\u4e0d', 'not'];
@@ -86,6 +86,10 @@ export function createProtocol(opts = {}) {
     closed: [],
     /** @type {Array<{agent:string, proposition:string, key:string, polarity:number, move:string, turn:number}>} 断言集（用于矛盾检测） */
     assertions: [],
+    /** @type {Array<{type:string, obligationId:string, commitmentId:string, agent:string, turn:number, deadline?:number}>} 违约记录（OVERDUE 逾期 / RENEGE 撤销被质询承诺） */
+    breaches: [],
+    /** 回应义务的默认期限（轮数）；deadline = 质询轮次 + deadlineTurns。 @type {number} */
+    deadlineTurns: (o.deadlineTurns !== undefined && Number(o.deadlineTurns) > 0 ? Number(o.deadlineTurns) : 2),
   };
 }
 
@@ -138,6 +142,7 @@ export function openObligations(state) {
  */
 export function isConsistent(state) {
   if (!isStateLike(state)) return false;
+  if (Array.isArray(state.breaches) && state.breaches.length > 0) return false;
   if (openObligations(state).length > 0) return false;
   const seen = new Map();
   const list = Array.isArray(state.assertions) ? state.assertions : [];
@@ -179,7 +184,8 @@ export function applyMove(state, move) {
     };
   }
 
-  const rawType = typeof move.move === 'string' ? move.move.trim().toUpperCase() : '';
+  const rawTypeRaw = typeof move.move === 'string' ? move.move : (typeof move.type === 'string' ? move.type : '');
+  const rawType = rawTypeRaw.trim().toUpperCase();
   if (!MOVES.includes(rawType)) {
     return {
       state: base,
@@ -196,12 +202,17 @@ export function applyMove(state, move) {
   if (!Array.isArray(next.history)) next.history = [];
   if (!Array.isArray(next.closed)) next.closed = [];
   if (!Array.isArray(next.assertions)) next.assertions = [];
+  if (!Array.isArray(next.breaches)) next.breaches = [];
+  if (!(Number(next.deadlineTurns) > 0)) next.deadlineTurns = 2;
   next.turn = (Number(next.turn) || 0) + 1;
   const turn = next.turn;
+  // 轮次推进后先做违约检测：逾期未回应的义务转为 breached
+  markBreaches(next);
 
   const agent =
     typeof move.agent === 'string' && move.agent.trim() ? move.agent.trim() : null;
-  const proposition = typeof move.proposition === 'string' ? move.proposition.trim() : '';
+  const propRaw = typeof move.proposition === 'string' ? move.proposition : (typeof move.content === 'string' ? move.content : '');
+  const proposition = propRaw.trim();
   const evidence = typeof move.evidence === 'string' && move.evidence ? move.evidence : null;
   const target = typeof move.target === 'string' && move.target ? move.target.trim() : null;
 
@@ -265,6 +276,7 @@ export function applyMove(state, move) {
         kind: 'CHALLENGE_RESPONSE',
         status: 'open',
         turn,
+        deadline: turn + (Number(next.deadlineTurns) > 0 ? Number(next.deadlineTurns) : 2),
         closedTurn: null,
       });
       targetCommitment.status = 'open';
@@ -329,6 +341,7 @@ export function applyMove(state, move) {
       cm.withdrawnTurn = turn;
       for (const ob of next.obligations) {
         if (ob.status === 'open' && ob.commitmentId === target) {
+          const reneged = !!cm.challengedBy;
           ob.status = 'closed';
           ob.closedTurn = turn;
           next.closed.push({
@@ -336,8 +349,12 @@ export function applyMove(state, move) {
             commitmentId: target,
             agent: ob.agent,
             turn,
-            reason: 'withdraw',
+            reason: reneged ? 'renege' : 'withdraw',
           });
+          if (reneged) {
+            // 撤销被质询承诺 = RENEGE 违约
+            next.breaches.push({ type: 'RENEGE', obligationId: ob.id, commitmentId: target, agent: ob.agent, turn });
+          }
         }
       }
       next.history.push({ turn, move: 'WITHDRAW', agent, proposition, evidence, target, ok: true });
@@ -367,6 +384,107 @@ export function applyMove(state, move) {
   }
 
   return { state: next, ok: true, violations: [] };
+}
+
+/**
+ * 违约检测（内部，原地修改 state 副本）：
+ *  - OVERDUE：义务 deadline 被轮次越过仍未回应 → 义务与承诺均转 breached。
+ * @param {object} state 已是可变副本的状态
+ */
+function markBreaches(state) {
+  if (!Array.isArray(state.obligations)) state.obligations = [];
+  if (!Array.isArray(state.breaches)) state.breaches = [];
+  const now = Number(state.turn) || 0;
+  for (const ob of state.obligations) {
+    if (ob && ob.status === 'open' && Number.isFinite(ob.deadline) && now > ob.deadline) {
+      ob.status = 'breached';
+      state.breaches.push({
+        type: 'OVERDUE',
+        obligationId: ob.id,
+        commitmentId: ob.commitmentId,
+        agent: ob.agent,
+        turn: now,
+        deadline: ob.deadline,
+      });
+      const cm = isStateLike(state.commitments) ? state.commitments[ob.commitmentId] : null;
+      if (cm && cm.status !== 'withdrawn') cm.status = 'breached';
+    }
+  }
+}
+
+/**
+ * 违约检测（纯函数）：返回检测后的新状态，不修改传入值。
+ * 幂等：已 breached 的义务不再重复记录。
+ * @param {object} state 协议状态
+ * @returns {object} 新状态
+ */
+export function detectBreaches(state) {
+  const base = isStateLike(state) ? state : createProtocol();
+  const next = clone(base);
+  if (!Array.isArray(next.obligations)) next.obligations = [];
+  if (!Array.isArray(next.breaches)) next.breaches = [];
+  markBreaches(next);
+  return next;
+}
+
+/**
+ * 取违约记录列表（副本）。
+ * @param {object} state 协议状态
+ * @returns {Array<{type:string, obligationId:string, commitmentId:string, agent:string, turn:number}>} 违约记录
+ */
+export function breaches(state) {
+  if (!isStateLike(state) || !Array.isArray(state.breaches)) return [];
+  return clone(state.breaches);
+}
+
+/**
+ * 状态转移表（可导出）：覆盖承诺 / 义务 / 全局三个实体的全部合法转移与违约路径。
+ * event 为触发事件（move 类型或「轮次超过 deadline」）。
+ * @returns {Array<{entity:string, from:string, event:string, to:string, guard:string, effect:string}>} 转移表行
+ */
+export function transitionTable() {
+  return [
+    { entity: 'commitment', from: '(新建)', event: 'COMMIT', to: 'open', guard: 'agent 与 proposition 齐备', effect: '创建承诺并写入断言集' },
+    { entity: 'commitment', from: 'open', event: 'CHALLENGE', to: 'open', guard: '目标承诺存在且未撤销', effect: '记录 challengedBy；生成 CHALLENGE_RESPONSE 义务（deadline=当前轮+deadlineTurns）' },
+    { entity: 'commitment', from: 'open', event: 'RESPOND', to: 'defended', guard: '存在匹配的开放义务', effect: '关闭义务；承诺转 defended' },
+    { entity: 'commitment', from: 'open/defended', event: 'WITHDRAW', to: 'withdrawn', guard: '本人撤销且无开放义务', effect: '撤销承诺；保持一致' },
+    { entity: 'commitment', from: 'open/defended', event: 'WITHDRAW', to: 'withdrawn', guard: '本人撤销但存在开放义务', effect: '撤销承诺；记 RENEGE 违约并关闭义务（reason=renege）' },
+    { entity: 'commitment', from: 'open', event: '轮次超过 deadline', to: 'breached', guard: '挑战义务未按期回应', effect: '记 OVERDUE 违约；义务与承诺同转 breached' },
+    { entity: 'commitment', from: 'withdrawn', event: 'CHALLENGE', to: '(拒绝)', guard: '目标已撤销', effect: '抛 CHALLENGE_TARGET_MISSING' },
+    { entity: 'obligation', from: '(新建 by CHALLENGE)', event: 'CHALLENGE', to: 'open', guard: '目标承诺存在且未撤销', effect: '被质询者负回应义务；deadline=当前轮+deadlineTurns' },
+    { entity: 'obligation', from: 'open', event: 'RESPOND', to: 'closed', guard: '义务所属 agent 回应', effect: 'closedTurn=当前轮；承诺转 defended' },
+    { entity: 'obligation', from: 'open', event: 'WITHDRAW', to: 'closed', guard: '承诺被撤销且未受质询', effect: 'reason=withdraw；无违约' },
+    { entity: 'obligation', from: 'open', event: 'WITHDRAW', to: 'closed', guard: '承诺被撤销且曾受质询', effect: 'reason=renege；记 RENEGE 违约' },
+    { entity: 'obligation', from: 'open', event: '轮次超过 deadline', to: 'breached', guard: '未按期回应', effect: '记 OVERDUE 违约' },
+    { entity: 'state', from: '(任意)', event: 'DECLARE', to: '不变', guard: '无约束', effect: '仅记录入 history' },
+    { entity: 'state', from: '(任意)', event: 'ASSERT', to: '不变', guard: 'proposition 齐备', effect: '仅写入断言集（供矛盾检测）' },
+  ];
+}
+
+/**
+ * 导出状态转移表。
+ * @param {'json'|'csv'|'markdown'} [format='json'] 导出格式
+ * @returns {string} 转移表文本
+ * @throws {Error} 未知格式抛 `EXPORT_FORMAT_ERROR`
+ */
+export function exportTransitionTable(format = 'json') {
+  const rows = transitionTable();
+  const f = String(format === undefined || format === null ? 'json' : format).trim().toLowerCase();
+  if (f === 'json') return JSON.stringify(rows, null, 2);
+  if (f === 'csv') {
+    const head = 'entity,from,event,to,guard,effect';
+    return [head]
+      .concat(rows.map((r) => [r.entity, r.from, r.event, r.to, r.guard, r.effect].join(',')))
+      .join('\r\n');
+  }
+  if (f === 'markdown') {
+    const head = '| entity | from | event | to | guard | effect |';
+    const sep = '| --- | --- | --- | --- | --- | --- |';
+    return [head, sep]
+      .concat(rows.map((r) => '| ' + [r.entity, r.from, r.event, r.to, r.guard, r.effect].join(' | ') + ' |'))
+      .join('\r\n');
+  }
+  throw new Error('EXPORT_FORMAT_ERROR: 未知导出格式：' + String(format));
 }
 
 /**
