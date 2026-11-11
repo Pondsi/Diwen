@@ -31,6 +31,7 @@ export {
 } from './render/outer.js';
 export { SLOT_PATTERNS, SLOT_VALUES, patternFor, valueForPattern, nearestPattern, slotMinDistance } from './render/pattern.js';
 export { parseSvgGeometry, inferFrameSize, segmentRects, segmentSvg, SEGMENT_TOL } from './render/segment.js';
+export { decodeSVG, inferCellSize, matrixAt } from './render/decode-svg.js';
 
 export { KnowledgeBase, createKB, GUARD_STATES, KB_PATH } from './kb/index.js';
 

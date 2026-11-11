@@ -21,10 +21,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **201 项全部通过**。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **219 项全部通过**。
 
 ```bash
-npm test                     # 全量自检（201 项）
+npm test                     # 全量自检（219 项）
 npm run selftest             # 核心不变式快速门禁（5 项）
 node src/cli.js demo         # 生成 demo-diwen.svg（9 格渲染演示）
 node src/cli.js validate doc.json          # Schema + L2 类型校验
@@ -44,6 +44,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 | 渲染 | `src/render/` | **多词版面**（默认 ≤4 列、上限 6 列，支持 `maxWidth` 自动换行）+ 9 格逆解 + S8 篡改检测 |
 | 外环 | `src/render/outer.js` | 语用类别（边数）/力度（五档）/置信区间（20 级刻度）/接地指纹（32 位点阵）**双向可读回** |
 | 几何切块 | `src/render/segment.js` | 整幅图 → N 个词块位置（纯几何反推外框/间距，无 OCR），缺块/重叠/同槽重复检测 |
+| 全逆向 | `src/render/decode-svg.js` | 整幅 SVG → 文档（逐格像素点阵→图案查表→词对象），不依赖 data-* 提示属性；重渲染逐字节一致 |
 | 编解码 | `src/codec/gcf.js` | GCF1：无损、跨会话自足、会话去重、`dedupRate∈[0,1]` |
 | 组合 | `src/compose/engine.js` | 类型化合一 + 递归组合 + 深度上限 |
 | 框架 | `src/frames/` + `data/frames.json` | 继承解析（MedicalEvent 11 槽）+ 触发词匹配 + 类型约束实例化 |
