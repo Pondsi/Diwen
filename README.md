@@ -21,14 +21,14 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **132 项全部通过**。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **179 项全部通过**。
 
 ```bash
-npm test                     # 全量自检（132 项）
+npm test                     # 全量自检（179 项）
 npm run selftest             # 核心不变式快速门禁（5 项）
 node src/cli.js demo         # 生成 demo-diwen.svg（9 格渲染演示）
 node src/cli.js validate doc.json          # Schema + L2 类型校验
-node src/cli.js render  doc.json -o out.svg --cells out-cells.json
+node src/cli.js render  doc.json -o out.svg --cells out-cells.json [--columns N | --width PX]
 node src/cli.js render  doc.json --ascii   # 终端预览（多词按版面行拼出）
 node src/cli.js decode  out-cells.json     # 文档级逆解（支持多词）
 node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc.gcf
@@ -41,7 +41,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 | Schema | `src/schema/` | 仅 GCD 可靠关键字，6 类非法输入可拒 |
 | 词典 | `src/lexicon/` + `data/roots.json` | 50 词根 / 5 语义场 / byPair·byId·byField 索引 |
 | 图案库 | `src/glyph/primitives.js` | 65 原语 + 25 构式，S3a 最小距离 15 / S3b 最小 6 |
-| 渲染 | `src/render/` | **多词版面**（默认 ≤4 列、上限 6 列）+ 9 格逆解 + S8 篡改检测 |
+| 渲染 | `src/render/` | **多词版面**（默认 ≤4 列、上限 6 列，支持 `maxWidth` 自动换行）+ 9 格逆解 + S8 篡改检测 |
 | 外环 | `src/render/outer.js` | 语用类别（边数）/力度（五档）/置信区间（20 级刻度）/接地指纹（32 位点阵）**双向可读回** |
 | 编解码 | `src/codec/gcf.js` | GCF1：无损、跨会话自足、会话去重、`dedupRate∈[0,1]` |
 | 组合 | `src/compose/engine.js` | 类型化合一 + 递归组合 + 深度上限 |
@@ -52,6 +52,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 
 > 不变式：`render(decode(render(json))) === render(json)`（单词与多词两种粒度均验证）。
 > 多词版面确定性：同一文档 + 同一选项必得同一版面（词序=阅读顺序，左→右、上→下）。
+> 自动换行：`maxWidth` → 纯算术算出列数（与 `columns` 互斥）；一块都放不下时仍排 1 列并声明 `layout.fits=false`。
 > 外环幂等：`encodeOuter(decodeOuter(d)) === d`（规范化域），因此图上的语用/置信/接地指纹可被另一实现独立读回。
 
 ## 派生文件（由 v6.0 自动提取 / 校验）

@@ -17,8 +17,8 @@ function usage() {
 
 用法:
   node src/cli.js validate <doc.json>          机器层 Schema + L2 类型校验
-  node src/cli.js render   <doc.json> [-o f] [--cells c.json] [--columns N] [--ascii]
-                                                JSON → 9 格（默认输出 SVG；支持多词版面）
+  node src/cli.js render   <doc.json> [-o f] [--cells c.json] [--columns N | --width PX] [--ascii]
+                                                JSON → 9 格（默认输出 SVG；支持多词版面，--width 自动换行）
   node src/cli.js decode   <cells.json>        9 格点阵 → JSON（支持单词 3×3 与多词文档）
   node src/cli.js gcf-encode <doc.json>        JSON → GCF1
   node src/cli.js gcf-decode <file.gcf>        GCF1 → JSON
@@ -87,11 +87,18 @@ export function run(argv = process.argv.slice(2)) {
       const out = argOf(rest, '-o');
       const cellsOut = argOf(rest, '--cells');
       const columns = argOf(rest, '--columns');
+      const widthArg = argOf(rest, '--width');
       const opts = { title: basename(rest[0]) };
       if (columns) {
         const n = Number(columns);
         if (!Number.isInteger(n) || n < 1) throw new Error('--columns 需要正整数');
         opts.columns = n;
+      }
+      if (columns && widthArg) throw new Error('--columns 与 --width 互斥');
+      if (widthArg) {
+        const w = Number(widthArg);
+        if (!Number.isFinite(w) || w <= 0) throw new Error('--width 需要正数');
+        opts.maxWidth = w;
       }
       const rendered = renderDocument(doc, opts);
       if (cellsOut) {

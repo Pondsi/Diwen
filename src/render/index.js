@@ -68,13 +68,18 @@ export function renderCells(doc) {
 /**
  * 文档 → 多词版面（确定性：同输入必得同版面）。
  * @param {object} doc 机器层文档
- * @param {{columns?:number, cell?:number, gap?:number, pad?:number, wordGap?:number}} [opts]
+ * @param {{columns?:number, maxWidth?:number, cell?:number, gap?:number, pad?:number, wordGap?:number}} [opts]
+ *   columns  显式指定列数（与 maxWidth 互斥）
+ *   maxWidth 最大版面宽度（px）→ 自动换行算列数；放不下一块时仍排 1 列并在 layout.fits=false 声明
  * @returns {{words:Array<object>, layout:object, grid:string[][], doc:object}}
  */
 export function renderDocument(doc, opts = {}) {
   if (!doc || typeof doc !== 'object') throw new TypeError('renderDocument 需要 JSON 对象');
   if (!Array.isArray(doc.words) || doc.words.length === 0) {
     throw new Error('renderDocument 需要 words 数组且至少 1 个词');
+  }
+  if (opts.columns !== undefined && opts.maxWidth !== undefined) {
+    throw new Error('columns 与 maxWidth 互斥：要么显式指定列数，要么让版面按宽度自动换行');
   }
 
   const cell = opts.cell ?? CELL_SIZE;
@@ -84,12 +89,20 @@ export function renderDocument(doc, opts = {}) {
   const blockW = cell * 3 + gap * 2;
   const blockH = blockW;
 
-  const wanted = opts.columns ?? Math.min(doc.words.length, 4);
+  // 自动换行：maxWidth → 能容纳的最多列数（确定性纯算术）
+  let wanted;
+  if (Number.isFinite(opts.maxWidth)) {
+    if (opts.maxWidth <= 0) throw new Error('maxWidth 需要正数');
+    wanted = Math.floor((opts.maxWidth - pad * 2 + wordGap) / (blockW + wordGap));
+  } else {
+    wanted = opts.columns ?? Math.min(doc.words.length, 4);
+  }
   const columns = Math.max(1, Math.min(wanted, MAX_COLUMNS, doc.words.length));
   const rows = Math.ceil(doc.words.length / columns);
 
   const width = pad * 2 + columns * blockW + (columns - 1) * wordGap;
   const height = pad * 2 + rows * blockH + (rows - 1) * wordGap;
+  const fits = Number.isFinite(opts.maxWidth) ? width <= opts.maxWidth : true;
 
   const words = doc.words.map((word, index) => {
     const col = index % columns;
@@ -104,7 +117,11 @@ export function renderDocument(doc, opts = {}) {
     return { index, word, cells: wordCellsOf(word, index), outer, x, y, width: blockW, height: blockH };
   });
 
-  const layout = { cell, gap, pad, wordGap, blockW, blockH, columns, rows, width, height };
+  const layout = {
+    cell, gap, pad, wordGap, blockW, blockH, columns, rows, width, height,
+    maxWidth: Number.isFinite(opts.maxWidth) ? opts.maxWidth : null,
+    fits,
+  };
   return { words, layout, grid: GRID_LAYOUT, doc };
 }
 
@@ -323,8 +340,16 @@ ${groups.join('\n')}
 }
 
 /** ASCII 预览（终端/测试用），按版面行主序拼出每个词块 */
-export function toAscii(doc, on = '█', off = '·') {
-  const rendered = renderDocument(doc);
+export function toAscii(doc, opts = {}, on = '█', off = '·') {
+  // 兼容旧签名 toAscii(doc, on, off)
+  if (typeof opts === 'string') {
+    const legacyOn = opts;
+    const legacyOff = arguments.length >= 3 ? on : off;
+    opts = {};
+    on = legacyOn;
+    off = legacyOff;
+  }
+  const rendered = renderDocument(doc, opts);
   const { words, layout } = rendered;
   const lines = [];
 
