@@ -75,6 +75,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 | [pronunciation-table-v6.csv](./pronunciation-table-v6.csv) | 28 个 CV 音节表 | 28 行，syllable = consonant+vowel |
 | [TODO-v6.md](./TODO-v6.md) | §九 十项待构建事项勾选清单 | 10 条 |
 | [diff-audit-v6.md](./diff-audit-v6.md) | v5.0 → v6.0 变更摘要自洽性审计 | 9 条判定 + 7 项真实不一致 |
+| [迪文 v6.1 修订建议.md](./迪文%20v6.1%20修订建议.md) | 七项审计不一致的逐条收敛方案 | 待主人拍板，拍板前不动 v6.0 正文 |
 
 > ⚠️ [diff-audit-v6.md](./diff-audit-v6.md) 记录了 v6.0 与 v5.0 之间的真实不一致（如 WArmy 五接入点整节被删、v6.0 称“实现待启动”但原型已存在、GCF 对 TOON 的百分比从 44% 改为 29—32%）。**v6.0 正文保持原文未改**，差异以审计形式留档待确认。
 
