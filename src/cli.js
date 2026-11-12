@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // 迪文命令行入口
 // 用法：node src/cli.js <command> [args]
 import { readFileSync, writeFileSync } from 'node:fs';

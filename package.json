@@ -6,9 +6,28 @@
   "type": "module",
   "main": "src/index.js",
   "types": "types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
     "diwen": "src/cli.js"
   },
+  "files": [
+    "src",
+    "types",
+    "data",
+    "docs",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pondsi/Diwen.git"
+  },
+  "author": "Pondsi",
   "scripts": {
     "test": "node tests/run-all.js",
     "selftest": "node tests/selftest.js",
@@ -20,6 +39,22 @@
   "engines": {
     "node": ">=18"
   },
-  "keywords": ["diwen", "formal-language", "bfo", "nsm", "gcd", "knowledge-representation"],
-  "license": "MIT"
+  "keywords": [
+    "diwen",
+    "formal-language",
+    "bfo",
+    "nsm",
+    "gcd",
+    "knowledge-representation"
+  ],
+  "license": "MIT",
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "tests"
+  },
+  "bugs": {
+    "url": "https://github.com/Pondsi/Diwen/issues"
+  },
+  "homepage": "https://github.com/Pondsi/Diwen#readme"
 }
