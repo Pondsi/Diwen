@@ -5,6 +5,7 @@
   "description": "迪文（Diwen）—— 分层可验证的形式化知识表示系统。本体=抽象结构规范；9格图像/JSON/GCF/发音=可替换表现形式。",
   "type": "module",
   "main": "src/index.js",
+  "types": "types/index.d.ts",
   "bin": {
     "diwen": "src/cli.js"
   },
@@ -13,6 +14,7 @@
     "selftest": "node tests/selftest.js",
     "bench": "node scripts/bench.js",
     "mutation": "node scripts/mutation.js",
+    "typecheck": "node scripts/typecheck.js",
     "demo": "node src/cli.js demo"
   },
   "engines": {
