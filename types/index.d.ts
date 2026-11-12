@@ -535,10 +535,38 @@ export declare class KnowledgeBase {
   static load(path?: string): KnowledgeBase;
   save(path?: string): void;
   add(entry: unknown): void;
+  stats(): { entries: number; structured: number; raw: number; terms: number };
+  audit(opts?: Record<string, unknown>): {
+    entries: number;
+    structured: number;
+    raw: number;
+    invalidStructured: number;
+    invalidNoText: number;
+    usableStructured: number;
+    terms: number;
+  };
   search(query: string, opts?: Record<string, unknown>): unknown[];
+  searchParallel(query: string, opts?: Record<string, unknown>): {
+    query: string;
+    structured: unknown[];
+    raw: unknown[];
+    discarded: unknown[];
+    hitCount: number;
+  };
   query(query: string, opts?: Record<string, unknown>): unknown;
+  evaluate(cases: readonly unknown[], opts?: Record<string, unknown>): {
+    total: number;
+    correct: number;
+    accuracy: number;
+    macroF1: number;
+    confusion: Record<string, Record<string, number>>;
+    perState: Record<string, { support: number; tp: number; fp: number; fn: number; precision: number; recall: number; f1: number }>;
+    failures: Array<{ name: string; query: string; expect: string; got: string }>;
+  };
 }
 export declare function createKB(entries: readonly unknown[]): KnowledgeBase;
+export declare function evaluateSpec(spec: unknown, opts?: Record<string, unknown>): { kb: KnowledgeBase; report: unknown };
+export declare function formatGuardReport(report: unknown): string;
 export declare const GUARD_STATES: readonly string[];
 export declare const KB_PATH: string;
 

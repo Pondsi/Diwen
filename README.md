@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **470 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（14/14）；`types/index.d.ts` 全量类型声明（182 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **504 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（14/14）；`types/index.d.ts` 全量类型声明（184 个导出）。
 
 ```bash
-npm test                     # 全量自检（470 项）
+npm test                     # 全量自检（504 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -42,6 +42,8 @@ node src/cli.js render  doc.json -o out.svg --cells out-cells.json [--columns N 
 node src/cli.js render  doc.json --ascii   # 终端预览（多词按版面行拼出）
 node src/cli.js decode  out-cells.json     # 文档级逆解（支持多词）
 node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc.gcf
+node src/cli.js kb data/kb-eval.json 患者   # 混合知识库：三态门控 + 双路并行检索
+node src/cli.js kb-eval data/kb-eval.json  # 门控评测（混淆矩阵 / 逐态指标 / 宏 F1）
 ```
 
 | 模块 | 路径 | 能力 |
@@ -62,7 +64,7 @@ node src/cli.js gcf-encode doc.json -o doc.gcf && node src/cli.js gcf-decode doc
 | 校验 | `src/validate/l2·l3·l4.js` | 类型解析 / 可满足性与情境 / 协议状态机（承诺·义务·违约，转移表可导出） |
 | DRS 引擎 | `src/validate/drs.js` | 完整 DRS：嵌套量词（imp/exists）/ 否定辖域 / 时态作用域（before/after/equal）；有界模型穷举判定可满足性，17 组可判定用例见 `data/drs-cases.json` |
 | 发音层↔S8 一致性 | `src/phon/consistency.js` | 权重/音节/查表三组双向校验，同音字普查、S8 单槽盲区穷举、变异注入可检出 |
-| 知识库 | `src/kb/index.js` | StructGuard 三态：STRUCTURED / FALLBACK_TEXT / REJECT |
+| 知识库 | `src/kb/index.js` | 双路并行检索（`searchParallel`）+ StructGuard 三态门控（STRUCTURED / FALLBACK_TEXT / REJECT）+ 门控评测（`evaluate`：混淆矩阵、逐态 P/R/F1、宏 F1），评测集 `data/kb-eval.json`（10 用例准确率 100%） |
 | 发音 | `src/phon/syllables.js` | 28 音节 × 8 槽位加权查表 |
 
 > 不变式：`render(decode(render(json))) === render(json)`（单词与多词两种粒度均验证）。

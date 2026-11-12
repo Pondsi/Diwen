@@ -37,7 +37,7 @@ export { SLOT_PATTERNS, SLOT_VALUES, patternFor, valueForPattern, nearestPattern
 export { parseSvgGeometry, inferFrameSize, segmentRects, segmentSvg, SEGMENT_TOL } from './render/segment.js';
 export { decodeSVG, inferCellSize, matrixAt } from './render/decode-svg.js';
 
-export { KnowledgeBase, createKB, GUARD_STATES, KB_PATH } from './kb/index.js';
+export { KnowledgeBase, createKB, GUARD_STATES, KB_PATH, evaluateSpec, formatGuardReport } from './kb/index.js';
 
 export { SYLLABLE_SLOTS, SLOT_WEIGHTS, syllableFor, isValidSyllable, parseSyllable, slotsToKey, syllableIndex, toneFor, TONE_CONTOURS } from './phon/syllables.js';
 export { slotDomain, buildProbeGrid, buildLookupTables, slotsForSyllable, checkPhonS8Consistency } from './phon/consistency.js';

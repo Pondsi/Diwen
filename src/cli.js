@@ -13,6 +13,7 @@ import { encode, decode, compareToJson, GcfSession } from './codec/gcf.js';
 import { loadFrames, frameStats, matchFrame } from './frames/index.js';
 import { DIWEN_VERSION } from './core/constants.js';
 import { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSnapshots, summarizeChanges, isEmptyChanges } from './cli-tools.js';
+import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 
 function usage() {
   return `迪文 CLI v${DIWEN_VERSION}
@@ -27,6 +28,9 @@ function usage() {
   node src/cli.js lexicon                      词根词典统计
   node src/cli.js frames                       框架统计 / 触发词匹配
   node src/cli.js glyphs [s3a|s3b]             图案库自检与预览
+  node src/cli.js kb <kb.json> <query> [--limit N]
+                                                混合知识库：三态门控 + 双路并行检索
+  node src/cli.js kb-eval <spec.json>          知识库门控评测（混淆矩阵 / 逐态指标）
   node src/cli.js demo                         生成演示文件 demo-diwen.svg
   node src/cli.js batch <dir> [-o outDir] [--no-recursive]
                                                 目录批量校验+渲染（写 SVG 到 outDir）
@@ -203,6 +207,37 @@ export async function run(argv = process.argv.slice(2)) {
       const list = which === 's3b' ? S3B_MARKERS : S3A_GLYPHS;
       console.log(glyphToAscii(list[idx] ?? list[0]));
       return v.ok ? 0 : 1;
+    }
+
+    case 'kb': {
+      if (!rest[0]) throw new Error('缺少知识库规格文件参数');
+      const spec = readJson(rest[0]);
+      const query = rest[1] ?? '';
+      const limit = Number(argOf(rest, '--limit') ?? 10);
+      const kb = Array.isArray(spec)
+        ? new KnowledgeBase(spec)
+        : new KnowledgeBase(spec.entries ?? []);
+      const st = kb.audit({ validate: validateDocument });
+      console.log(
+        `知识库: ${st.entries} 条（结构化 ${st.structured} 其中可用 ${st.usableStructured} / 损坏 ${st.invalidStructured} / 原文 ${st.raw}），索引词 ${st.terms}`,
+      );
+      if (!query) return 0;
+      const gate = kb.query(query, { validate: validateDocument, limit });
+      const dual = kb.searchParallel(query, { validate: validateDocument, limit });
+      console.log(`门控态: ${gate.state}（${gate.reason}）`);
+      console.log(`并行检索: 结构轨 ${dual.structured.length} / 原文轨 ${dual.raw.length} / 丢弃 ${dual.discarded.length}`);
+      for (const h of dual.structured) console.log(`  [结构] ${h.entry.id} (score=${h.score}) ${h.entry.text}`);
+      for (const h of dual.raw) console.log(`  [原文] ${h.entry.id} (score=${h.score}) ${h.entry.text}`);
+      for (const h of dual.discarded) console.log(`  [丢弃] ${h.entry.id} 结构损坏且无原文: ${h.guardError.join('; ')}`);
+      return 0;
+    }
+
+    case 'kb-eval': {
+      if (!rest[0]) throw new Error('缺少评测规格文件参数');
+      const spec = readJson(rest[0]);
+      const { report } = evaluateSpec(spec, { validate: validateDocument });
+      console.log(formatGuardReport(report));
+      return report.failures.length === 0 ? 0 : 1;
     }
 
     case 'demo': {
