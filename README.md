@@ -21,11 +21,12 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **428 项全部通过**。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **454 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（14/14）。
 
 ```bash
-npm test                     # 全量自检（428 项）
+npm test                     # 全量自检（454 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
+npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 node src/cli.js batch <dir> -o outDir   # 目录批量校验+渲染
 node src/cli.js diff a.json b.json      # 两版文档差异（字段级 + 词级）
 node src/cli.js watch <dir> --cycles N  # 目录变更监视并重渲染
