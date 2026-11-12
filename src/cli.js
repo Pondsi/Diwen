@@ -11,6 +11,7 @@ import { parseOuterSvg, decodeOuter, encodeOuter, renderOuterSpec, verifyGroundi
 import { encode, decode, compareToJson, GcfSession } from './codec/gcf.js';
 import { loadFrames, frameStats, matchFrame } from './frames/index.js';
 import { DIWEN_VERSION } from './core/constants.js';
+import { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSnapshots, summarizeChanges, isEmptyChanges } from './cli-tools.js';
 
 function usage() {
   return `迪文 CLI v${DIWEN_VERSION}
@@ -26,6 +27,11 @@ function usage() {
   node src/cli.js frames                       框架统计 / 触发词匹配
   node src/cli.js glyphs [s3a|s3b]             图案库自检与预览
   node src/cli.js demo                         生成演示文件 demo-diwen.svg
+  node src/cli.js batch <dir> [-o outDir] [--no-recursive]
+                                                目录批量校验+渲染（写 SVG 到 outDir）
+  node src/cli.js diff  <a.json> <b.json>      两版文档差异（字段级 + 词级增删改）
+  node src/cli.js watch <dir> [--cycles N] [--interval MS]
+                                                目录监视（mtime+size 轮询，变更即重渲染）
   node src/cli.js selftest                     运行核心自检
 `;
 }
@@ -60,7 +66,7 @@ function argOf(argv, flag) {
   return i >= 0 ? argv[i + 1] : null;
 }
 
-export function run(argv = process.argv.slice(2)) {
+export async function run(argv = process.argv.slice(2)) {
   const [cmd, ...rest] = argv;
   switch (cmd) {
     case 'validate': {
@@ -232,6 +238,54 @@ export function run(argv = process.argv.slice(2)) {
       return back.ok ? 0 : 1;
     }
 
+    case 'batch': {
+      if (!rest[0]) throw new Error('缺少目录参数');
+      const outDir = argOf(rest, '-o');
+      const report = runBatch(rest[0], {
+        outDir: outDir || undefined,
+        recursive: !rest.includes('--no-recursive'),
+      });
+      console.log(formatBatchTable(report));
+      return report.ok ? 0 : 1;
+    }
+
+    case 'diff': {
+      if (!rest[0] || !rest[1]) throw new Error('需要两个文件参数：diff <a.json> <b.json>');
+      const prev = readJson(rest[0]);
+      const next = readJson(rest[1]);
+      const d = docDiff(prev, next);
+      console.log(`${rest[0]} → ${rest[1]}`);
+      d.lines.forEach((l) => console.log(`  ${l}`));
+      console.log(`\n变更统计：文档字段 ${d.ops.doc} · 词改 ${d.ops.mod} · 词增 ${d.ops.ins} · 词删 ${d.ops.del}`);
+      return d.changed ? 1 : 0;
+    }
+
+    case 'watch': {
+      if (!rest[0]) throw new Error('缺少目录参数');
+      const cyclesArg = argOf(rest, '--cycles');
+      const intervalArg = argOf(rest, '--interval');
+      const cycles = cyclesArg ? Number(cyclesArg) : 0;
+      const intervalMs = intervalArg ? Number(intervalArg) : 1000;
+      if (!Number.isFinite(intervalMs) || intervalMs < 0) throw new Error('--interval 需要非负数');
+      const total = Number.isFinite(cycles) && cycles > 0 ? Math.floor(cycles) : 0;
+      let last = snapshotDir(rest[0]);
+      console.log(`监视 ${rest[0]}（${last.size} 个文档），${total > 0 ? `${total} 轮后结束` : 'Ctrl+C 结束'}`);
+      let round = 0;
+      while (total === 0 || round < total) {
+        await new Promise((r) => setTimeout(r, intervalMs));
+        round += 1;
+        const next = snapshotDir(rest[0]);
+        const changes = diffSnapshots(last, next);
+        if (!isEmptyChanges(changes)) {
+          console.log(`[第 ${round} 轮] ${summarizeChanges(changes)}`);
+          const report = runBatch(rest[0], {});
+          console.log(formatBatchTable(report));
+        }
+        last = next;
+      }
+      return 0;
+    }
+
     case 'selftest': {
       const v = verifyConstraints();
       const lex = loadLexicon();
@@ -259,7 +313,7 @@ export function run(argv = process.argv.slice(2)) {
 const isDirect = process.argv[1] && process.argv[1].endsWith('cli.js');
 if (isDirect) {
   try {
-    process.exitCode = run();
+    process.exitCode = await run();
   } catch (err) {
     process.stderr.write(`错误: ${err.message}\n`);
     process.exitCode = 1;

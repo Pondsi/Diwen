@@ -21,11 +21,14 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **397 项全部通过**。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **412 项全部通过**。
 
 ```bash
-npm test                     # 全量自检（397 项）
+npm test                     # 全量自检（412 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
+node src/cli.js batch <dir> -o outDir   # 目录批量校验+渲染
+node src/cli.js diff a.json b.json      # 两版文档差异（字段级 + 词级）
+node src/cli.js watch <dir> --cycles N  # 目录变更监视并重渲染
 npm run selftest             # 核心不变式快速门禁（5 项）
 node src/cli.js demo         # 生成 demo-diwen.svg（9 格渲染演示）
 node src/cli.js validate doc.json          # Schema + L2 类型校验

@@ -21,6 +21,7 @@ export { MOVES, createProtocol, commitments, openObligations, isConsistent, appl
 
 export { unifySignature, composeRoot, composeRecursive, checkDepth, MAX_DEPTH } from './compose/engine.js';
 export { makeChainSpec, makeTreeSpec, countSpecNodes, measure, runBenchmark, formatBenchMarkdown } from './compose/bench.js';
+export { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSnapshots, watchCycles, isEmptyChanges, summarizeChanges } from './cli-tools.js';
 
 export { encode, decode, roundTrip, compareToJson, estimateTokens, GcfSession, MAGIC, VERSION } from './codec/gcf.js';
 export { diffDocument, applyPatch, encodePatch, decodePatch, comparePatchSize, patchRoundTrip, validatePatch, deepEqual, PATCH_VERSION } from './codec/patch.js';
