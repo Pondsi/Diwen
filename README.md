@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **618 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（240 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **623 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（243 个导出）。
 
 ```bash
-npm test                     # 全量自检（618 项）
+npm test                     # 全量自检（623 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -161,3 +161,12 @@ without the express written permission of the copyright holder.
 | 性能基准 | perf-report.md | 20/100/300/1000 词；validate 300 词 p50 0.4ms；1000 词与 500 边单独列出 |
 | kb-eval 扩充 | data/kb-eval.json | 条目 7→10、用例 10→13；三态 13/13、宏 F1 100% |
 | 断言去硬编码 | tests/run-all.js | audit 断言改为结构不变式（entries/structured/usable/invalid 关系），扩充数据集不再需要改断言 |
+
+## 工具化收尾（2026-11-14，v6.2.0）
+
+| 项 | 内容 |
+|---|---|
+| CLI 新子命令 | structure / mapping-eval / gcd / perf / robustness（原有 15 个保留）|
+| 类型收窄 | DiwenDocument / DiwenWord / DiwenRelation / DecisionResult / MappingResult / DRSLike；核心签名不再是 unknown |
+| 模型映射协议 | buildMappingPrompt / parseMappingResponse / evaluateModelResponse，接入方无需复制提示词与容错解析 |
+| 版本 | package.json 6.0.0 → 6.2.0（机器格式版本 DIWEN_VERSION 仍为 6.0.x，二者分离）|

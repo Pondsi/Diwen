@@ -14,6 +14,11 @@ import { loadFrames, frameStats, matchFrame } from './frames/index.js';
 import { DIWEN_VERSION } from './core/constants.js';
 import { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSnapshots, summarizeChanges, isEmptyChanges } from './cli-tools.js';
 import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
+import { evaluateMapping, formatMappingReport } from './mapping/index.js';
+import { auditSchemaKeywords } from './gcd/index.js';
+import { runPerfSuite, formatPerfReport } from './bench/perf.js';
+import { slotAccuracy, ROBUST_SLOTS } from './glyph/robustness.js';
+import { SCHEMA } from './schema/index.js';
 
 function usage() {
   return `迪文 CLI v${DIWEN_VERSION}
@@ -319,6 +324,69 @@ export async function run(argv = process.argv.slice(2)) {
         }
         last = next;
       }
+      return 0;
+    }
+
+    case 'structure': {
+      if (!rest[0]) throw new Error('缺少文档参数');
+      const doc = JSON.parse(readText(rest[0]));
+      const v = validateDocument(doc);
+      const words = Array.isArray(doc.words) ? doc.words : [];
+      const rels = Array.isArray(doc.relations) ? doc.relations : [];
+      const depthOf = (i, seen, memo) => {
+        if (seen.has(i)) return Infinity;
+        if (memo.has(i)) return memo.get(i);
+        const w = words[i];
+        const p = w && Number.isInteger(w.scope) ? w.scope : null;
+        const d = p === null ? 1 : 1 + depthOf(p, new Set([...seen, i]), memo);
+        memo.set(i, d);
+        return d;
+      };
+      const memo = new Map();
+      const depth = words.length ? Math.max(...words.map((_, i) => depthOf(i, new Set(), memo))) : 0;
+      console.log(JSON.stringify({
+        valid: v.valid,
+        errors: v.errors,
+        words: words.length,
+        relations: rels.length,
+        wid: words.filter((w) => w && w.wid).length,
+        ref: words.filter((w) => w && w.ref).length,
+        maxScopeDepth: Number.isFinite(depth) ? depth : 'cyclic',
+      }, null, 2));
+      return v.valid ? 0 : 1;
+    }
+
+    case 'mapping-eval': {
+      if (!rest[0]) throw new Error('缺少用例文件参数');
+      const spec = JSON.parse(readText(rest[0]));
+      const cases = Array.isArray(spec) ? spec : spec.cases;
+      const result = evaluateMapping(cases);
+      const out = argOf(rest, '--out');
+      const text = formatMappingReport(result);
+      if (out) writeFileSync(out, text, 'utf8');
+      console.log(text);
+      return result.f1 >= 0.5 ? 0 : 1;
+    }
+
+    case 'gcd': {
+      const audit = auditSchemaKeywords(SCHEMA);
+      console.log(JSON.stringify({ ok: audit.ok, keywords: audit.keywords, forbidden: audit.forbidden, unknown: audit.unknown }, null, 2));
+      return audit.ok ? 0 : 1;
+    }
+
+    case 'perf': {
+      const it = Number(argOf(rest, '--iterations') || 3);
+      const result = runPerfSuite({ iterations: Number.isFinite(it) && it > 0 ? it : 3, sizes: [20, 100], edgeCounts: [10] });
+      console.log(formatPerfReport(result));
+      return 0;
+    }
+
+    case 'robustness': {
+      const rows = [1, 2, 4].map((factor) => {
+        const accs = ROBUST_SLOTS.map((s) => slotAccuracy(s, { factor, flips: 0 }).accuracy);
+        return { size: (8 / factor) + 'x' + (8 / factor), min: Number(Math.min(...accs).toFixed(3)), avg: Number((accs.reduce((a, b) => a + b, 0) / accs.length).toFixed(3)) };
+      });
+      console.log(JSON.stringify(rows, null, 2));
       return 0;
     }
 

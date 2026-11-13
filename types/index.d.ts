@@ -14,22 +14,22 @@ export type SlotValues = Record<string, unknown>;
 
 /** 一个迪文词：s1..s7 七个数据槽 + 可选扩展字段 */
 export interface DiwenWord {
-  s1: string;
-  s2: string;
-  s3a: number | string;
-  s3b: number | string;
-  s4: string;
-  s5: string;
-  s6: string;
-  s7: string;
+  s1: string; s2: string; s3a: number; s3b: number; s4: string; s5: string; s6: string; s7: string;
+  scope?: number; tense?: string; time?: string; wid?: string;
+  confidence?: { lower: number; upper: number };
+  grounding_id?: string;
+  ref?: { scheme: string; id: string; type: string };
   [key: string]: unknown;
 }
 
 /** 迪文文档（机器层 JSON） */
 export interface DiwenDocument {
   format?: string;
+  reasoning: string;
   words: DiwenWord[];
-  pragmatics?: unknown;
+  pragmatics?: { class?: string; force?: string };
+  relations?: DiwenRelation[];
+  patch?: Array<{ word_index: number; field: string; value: string | number }>;
   [key: string]: unknown;
 }
 
@@ -358,20 +358,32 @@ export declare function normalizeSlots(input: unknown): SlotValues;
 
 // ---------- Schema / 词典 / 框架 ----------
 
-export declare function validateDocument(doc: unknown): ValidationResult;
+export interface DiwenRelation { from: string; to: string; type: string; label?: string; note?: string; }
+export interface DRSLike { refs?: string[]; conds?: unknown[]; [k: string]: unknown; }
+export interface DecisionResult {
+  sat: boolean; complete: boolean; verdict: string; decidable: boolean; reason: string;
+  bounds?: { n: number; m: number }; error?: string;
+}
+export interface MappingCase { id: string; domain?: string; text: string; gold: string[]; expectStatus?: string; }
+export interface MappingResult {
+  cases: number; precision: number; recall: number; f1: number;
+  exact: number; exactRate: number; statusOk: number; statusRate: number;
+  unknownLemmas?: number; rows: Array<Record<string, unknown>>; byDomain: Record<string, unknown>;
+}
+export declare function validateDocument(doc: DiwenDocument): ValidationResult;
 export declare function checkStructure(words: unknown[]): ValidationResult;
 export declare function parentsOf(words: unknown[]): Array<number | null>;
 export declare const TENSES: readonly string[];
 export declare const RELATION_TYPES: readonly string[];
 export declare const BFO_REF_TYPES: readonly string[];
-export declare function normalizeDoc(doc: unknown): unknown;
+export declare function normalizeDoc(doc: DiwenDocument): DiwenDocument;
 export declare function normalizeWord(w: unknown): unknown;
 export declare function normalizeRelations(relations: unknown[]): unknown[];
-export declare function canonicalJson(doc: unknown): string;
+export declare function canonicalJson(doc: DiwenDocument): string;
 export declare function stableStringify(value: unknown): string;
 export declare function contentHash(doc: unknown): number;
-export declare function equivalentDocs(a: unknown, b: unknown): boolean;
-export declare function normalizeSemantic(doc: unknown): unknown;
+export declare function equivalentDocs(a: DiwenDocument, b: DiwenDocument): boolean;
+export declare function normalizeSemantic(doc: DiwenDocument, opts?: { aliases?: unknown; ignoreWordOrder?: boolean }): DiwenDocument;
 export declare function semanticCanonicalJson(doc: unknown): string;
 export declare function equivalentSemantics(a: unknown, b: unknown): boolean;
 export declare function loadAxioms(path?: string): unknown;
@@ -380,21 +392,24 @@ export declare function axiomFor(key: string | number, data?: unknown): unknown 
 export declare function checkInstance(axiom: unknown, facts?: string[]): { ok: boolean; violations: string[]; entailed: string[] };
 export declare function parseAtom(text: string): { pred: string; args: string[] };
 export declare const AXIOMS_PATH: string;
-export declare function mapText(text: string, lex?: unknown): { status: string; roots: string[]; words: unknown[]; coverage: number };
+export declare function mapText(text: string, lex?: unknown): { status: string; roots: string[]; words: DiwenWord[]; coverage: number };
 export declare function matchRoots(text: string, lex?: unknown): { roots: unknown[]; coverage: number; contentChars: number; matchedChars: number };
 export declare function lemmaIndex(lex?: unknown): Map<string, unknown>;
-export declare function evaluateMapping(cases: unknown[], options?: unknown): Record<string, unknown>;
+export declare function evaluateMapping(cases: MappingCase[], options?: unknown): MappingResult;
 export declare function formatMappingReport(result: unknown): string;
-export declare function evaluatePredicted(cases: unknown[], predictions: Record<string, string[]>, options?: unknown): Record<string, unknown>;
+export declare function evaluatePredicted(cases: MappingCase[], predictions: Record<string, string[]>, options?: unknown): MappingResult;
 export declare function formatModelReport(result: unknown, meta?: { model?: string }): string;
-export declare function toStructureSVG(doc: unknown, opts?: { columns?: number; title?: string }): string;
+export declare function buildMappingPrompt(cases: MappingCase[], lemmas: string[]): string;
+export declare function parseMappingResponse(text: string): { ok: boolean; predictions: Record<string, string[]>; error?: string };
+export declare function evaluateModelResponse(cases: MappingCase[], text: string, options?: unknown): { ok: boolean; error?: string; result: MappingResult | null; predictions?: Record<string, string[]> };
+export declare function toStructureSVG(doc: DiwenDocument, opts?: { columns?: number; title?: string }): string;
 export declare function canonicalizeWordOrder(doc: unknown): unknown;
 export declare function loadRootAliases(path?: string): unknown;
 export declare function validateAliases(data: unknown): ValidationResult;
 export declare function aliasIndex(data: unknown): Map<string, string>;
 export declare function applyAliases(doc: unknown, data: unknown): unknown;
 export declare const ALIASES_PATH: string;
-export declare function decideDrs(drs: unknown, opts?: unknown): { sat: boolean; complete: boolean; verdict: string; decidable: boolean; reason: string; error?: string };
+export declare function decideDrs(drs: DRSLike, opts?: { maxIndividuals?: number; maxTimePoints?: number; maxWork?: number }): DecisionResult;
 export declare function isDecided(result: { verdict?: string }): boolean;
 export declare const DECISION: { SAT: string; UNSAT: string; UNKNOWN: string };
 export declare const GCD_KEYWORDS: readonly string[];
