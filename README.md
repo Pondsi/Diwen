@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **591 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（234 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **593 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（234 个导出）。
 
 ```bash
-npm test                     # 全量自检（591 项）
+npm test                     # 全量自检（593 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -120,7 +120,7 @@ without the express written permission of the copyright holder.
 | 三值判定 | decideDrs / DECISION | sat / unsat / unknown；预算超限降级 unknown，绝不冒充 unsat |
 | 词根别名 | loadRootAliases / applyAliases | 等价类显式登记（默认空，不猜同义），可审计 |
 | 词序等价 | canonicalizeWordOrder / equivalentSemantics(ignoreWordOrder) | 补 wid、按内容键排序、重映射 scope |
-| GCD 兼容 | npm run gcd / gcd-report.md | 关键字审计 + 15 条接受/拒绝语料；真实引擎脚本 gcd_xgrammar_test.py |
+| GCD 兼容 | npm run gcd / gcd-report.md | 关键字审计 15/15；真实 XGrammar 10/10（gcd-xgrammar-report.md） |
 
 ## 需求验收补强（2026-11-14）
 
@@ -129,3 +129,15 @@ without the express written permission of the copyright holder.
 | §九#3 低分辨率/色盲 | robustness-report.md | 8×8 全槽位 100%；4×4 最低 84.4%、均值 95.8%；2×2 均值 54.7%（仅轮廓）；单色位图故色觉无关 |
 | §九#8 GCF 真实流量 | gcf-dedup-report.md | 20 条相似文档 × 5 轮：首轮 → 末轮再降 92.6%，去重率 77.6% |
 | §九#2 词典产出物 | data/roots.yaml / data/diwen-ontology.owl | 120 词根全量导出，与源文件同步由自检保证 |
+
+## 外部引擎复现（Python / Java）
+
+环境变量与命令（PowerShell）：
+
+    $env:JAVA_HOME="F:\jdk-25.0.2"
+    $py="C:\Users\p\.openclaw\workspace-cloud\tmp\gv\Scripts\python.exe"
+    & $py scripts\gcd_xgrammar_test.py
+    & $py scripts\ontology_check.py
+
+- xgrammar 0.2.9（字节级词表，无外部 tokenizer）→ gcd-xgrammar-report.md 10/10
+- owlready2 0.51 + 内置 HermiT → ontology-report.md consistent（13 类 / 120 个体）

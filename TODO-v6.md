@@ -39,5 +39,5 @@
 - [x] §九#3 低分辨率 + 色盲口径（robustness-report.md）
 - [x] §九#8 GCF 会话去重真实流量（gcf-dedup-report.md）
 - [x] §九#2 YAML 词典 + OWL 本体原型（data/roots.yaml / diwen-ontology.owl）
-- [ ] §九#2 HermiT 一致性检查（需 Java + jar，本机无 Java）
-- [ ] §九#1 XGrammar/llguidance token 级验证（需 Python）
+- [x] §九#2 HermiT 一致性检查（Java 25 + owlready2 内置 jar，结果 consistent）
+- [x] §九#1 XGrammar token 级验证（xgrammar 0.2.9，10/10）

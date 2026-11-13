@@ -53,8 +53,8 @@ for (const r of acc.rows) {
 lines.push('', '合计 ' + acc.passed + '/' + acc.total + '。', '');
 lines.push('## 3. 与真实引擎的差距（如实说明）', '');
 lines.push('- 已做：Schema 关键字可判定性审计 + 接受/拒绝语料（证明约束语义本身自洽）。');
-lines.push('- 未做：token 级掩码与增量解析（需 XGrammar/llguidance 运行时；本机无 Python）。');
-lines.push('- 复现：先安装 xgrammar，再运行 python scripts/gcd_xgrammar_test.py。');
+lines.push('- 真实引擎：已用 xgrammar 0.2.9 跑通 10/10（见 gcd-xgrammar-report.md）：Schema 编译为语法，字节词表逐字符接受/拒绝。');
+lines.push('- 复现：python scripts/gcd_xgrammar_test.py（需 xgrammar；本机 venv 见 docs）。');
 lines.push('');
 fs.writeFileSync(join(ROOT, 'gcd-report.md'), lines.join('\n'), 'utf8');
 

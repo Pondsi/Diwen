@@ -37,5 +37,5 @@
 ## 3. 与真实引擎的差距（如实说明）
 
 - 已做：Schema 关键字可判定性审计 + 接受/拒绝语料（证明约束语义本身自洽）。
-- 未做：token 级掩码与增量解析（需 XGrammar/llguidance 运行时；本机无 Python）。
-- 复现：先安装 xgrammar，再运行 python scripts/gcd_xgrammar_test.py。
+- 真实引擎：已用 xgrammar 0.2.9 跑通 10/10（见 gcd-xgrammar-report.md）：Schema 编译为语法，字节词表逐字符接受/拒绝。
+- 复现：python scripts/gcd_xgrammar_test.py（需 xgrammar；本机 venv 见 docs）。
