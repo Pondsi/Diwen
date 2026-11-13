@@ -9,7 +9,7 @@ export {
 export { S8_WEIGHTS, S8_MODULUS, S8_SIZE, S8_SLOT_VALUES, S8_ROW_SLOTS, slotPatternId, s8Code, s8Matrix, s8SlotSignature, s8SignatureValue, s8RowsOf, s8RowsFromMatrix, s8MatrixFromRows, computeS8, verifyS8, localizeS8, hamming, normalizeSlots } from './core/s8.js';
 
 export { validateDocument, checkStructure } from './schema/index.js';
-export { TENSES, parentsOf } from './validate/structure.js';
+export { TENSES, RELATION_TYPES, BFO_REF_TYPES, parentsOf } from './validate/structure.js';
 
 export { loadLexicon, validateLexicon, buildIndex } from './lexicon/index.js';
 
@@ -21,6 +21,7 @@ export { drs, atom, rel, not, imp, or, exists, validateDrs, drsTrue, isSatisfiab
 export { MOVES, createProtocol, commitments, openObligations, isConsistent, applyMove, runDialogue, detectBreaches, breaches, transitionTable, exportTransitionTable } from './validate/l4.js';
 
 export { unifySignature, composeRoot, composeRecursive, checkDepth, MAX_DEPTH } from './compose/engine.js';
+export { loadAxioms, validateAxioms, axiomFor, checkInstance, parseAtom, AXIOMS_PATH } from './compose/axioms.js';
 export { makeChainSpec, makeTreeSpec, countSpecNodes, measure, runBenchmark, formatBenchMarkdown } from './compose/bench.js';
 export { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSnapshots, watchCycles, isEmptyChanges, summarizeChanges } from './cli-tools.js';
 
@@ -39,6 +40,8 @@ export { parseSvgGeometry, inferFrameSize, segmentRects, segmentSvg, SEGMENT_TOL
 export { decodeSVG, inferCellSize, matrixAt } from './render/decode-svg.js';
 
 export { KnowledgeBase, createKB, GUARD_STATES, KB_PATH, evaluateSpec, formatGuardReport } from './kb/index.js';
+export { normalizeDoc, normalizeWord, normalizeRelations, canonicalJson, stableStringify, contentHash, equivalentDocs } from './normalize/index.js';
+export { mapText, matchRoots, lemmaIndex, evaluateMapping, formatMappingReport } from './mapping/index.js';
 
 export { SYLLABLE_SLOTS, SLOT_WEIGHTS, syllableFor, isValidSyllable, parseSyllable, slotsToKey, syllableIndex, toneFor, TONE_CONTOURS } from './phon/syllables.js';
 export { slotDomain, buildProbeGrid, buildLookupTables, slotsForSyllable, checkPhonS8Consistency } from './phon/consistency.js';

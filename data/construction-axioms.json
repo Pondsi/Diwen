@@ -1,0 +1,791 @@
+{
+  "version": 1,
+  "note": "25 个 S3b 构式的语义公理（P0 后续：构式公理化）",
+  "predicates": {
+    "occurs": 1,
+    "event": 1,
+    "object": 1,
+    "quality": 1,
+    "region": 1,
+    "before": 2,
+    "after": 2,
+    "equal": 2,
+    "notEqual": 2,
+    "partOf": 2,
+    "causes": 2,
+    "hasAgent": 2,
+    "hasPatient": 2,
+    "hasInstrument": 2,
+    "hasResult": 2,
+    "atLocation": 2,
+    "hasProperty": 2,
+    "degreeOf": 2,
+    "memberOf": 2,
+    "implies": 2,
+    "purposeOf": 2,
+    "benefits": 2,
+    "topicOf": 2,
+    "startsAt": 2,
+    "endsAt": 2,
+    "during": 2,
+    "negates": 1,
+    "asks": 1,
+    "permitted": 1,
+    "obligated": 1,
+    "able": 1,
+    "repeats": 1,
+    "starts": 1,
+    "ends": 1,
+    "continuous": 1,
+    "abstracted": 1,
+    "collected": 1
+  },
+  "constructions": [
+    {
+      "index": 0,
+      "id": "INSTRUMENT",
+      "reads": "use(e, t)",
+      "vars": [
+        "e",
+        "t"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "occurs",
+          "e"
+        ],
+        [
+          "hasInstrument",
+          "e",
+          "t"
+        ]
+      ],
+      "excludes": [],
+      "arity": 2,
+      "inputs": [
+        "Occurrent",
+        "Object"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "工具构式：事件 e 以 t 为手段；工具不因使用而消失。"
+    },
+    {
+      "index": 1,
+      "id": "AGENTIVE",
+      "reads": "agent(o, e)",
+      "vars": [
+        "o",
+        "e"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "object",
+          "o"
+        ],
+        [
+          "occurs",
+          "e"
+        ],
+        [
+          "hasAgent",
+          "e",
+          "o"
+        ]
+      ],
+      "excludes": [],
+      "arity": 2,
+      "inputs": [
+        "Occurrent",
+        "Object"
+      ],
+      "output": "Object",
+      "status": "axiomatized",
+      "evidence": "施事构式：从事件抽象出承担施事角色的持续体。"
+    },
+    {
+      "index": 2,
+      "id": "RESULT",
+      "reads": "result(q, e)",
+      "vars": [
+        "q",
+        "e"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "quality",
+          "q"
+        ],
+        [
+          "occurs",
+          "e"
+        ],
+        [
+          "hasResult",
+          "e",
+          "q"
+        ]
+      ],
+      "excludes": [],
+      "arity": 2,
+      "inputs": [
+        "Occurrent",
+        "Quality"
+      ],
+      "output": "Quality",
+      "status": "axiomatized",
+      "evidence": "结果构式：事件结束后留存的性状。"
+    },
+    {
+      "index": 3,
+      "id": "CAUSATIVE",
+      "reads": "cause(o, e)",
+      "vars": [
+        "o",
+        "e"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "occurs",
+          "e"
+        ],
+        [
+          "causes",
+          "o",
+          "e"
+        ]
+      ],
+      "excludes": [],
+      "arity": 2,
+      "inputs": [
+        "Object",
+        "Occurrent"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "使役构式：o 致使 e 发生；不承诺 o 有意图。"
+    },
+    {
+      "index": 4,
+      "id": "PASSIVE",
+      "reads": "passive(e)",
+      "vars": [
+        "e"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "occurs",
+          "e"
+        ]
+      ],
+      "excludes": [],
+      "arity": 1,
+      "inputs": [
+        "Occurrent"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "被动构式：只改变论元凸显，不改变事件结构。"
+    },
+    {
+      "index": 5,
+      "id": "COLLECTIVE",
+      "reads": "collect(o)",
+      "vars": [
+        "o"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "object",
+          "o"
+        ],
+        [
+          "collected",
+          "o"
+        ]
+      ],
+      "excludes": [],
+      "arity": 1,
+      "inputs": [
+        "Object"
+      ],
+      "output": "ObjectAggregate",
+      "status": "axiomatized",
+      "evidence": "集合化：个体聚为集合体，元素身份保留。"
+    },
+    {
+      "index": 6,
+      "id": "ABSTRACTIVE",
+      "reads": "abstract(x)",
+      "vars": [
+        "x"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "abstracted",
+          "x"
+        ]
+      ],
+      "excludes": [],
+      "arity": 1,
+      "inputs": [
+        "Any"
+      ],
+      "output": "GenericallyDependentContinuant",
+      "status": "axiomatized",
+      "evidence": "抽象化：把具体载体提升为一般依存体；不承诺存在具体实例。"
+    },
+    {
+      "index": 7,
+      "id": "CAUSAL",
+      "reads": "cause(e1, e2)",
+      "vars": [
+        "e1",
+        "e2"
+      ],
+      "requires": [
+        [
+          "before",
+          "e1",
+          "e2"
+        ]
+      ],
+      "entails": [
+        [
+          "occurs",
+          "e1"
+        ],
+        [
+          "occurs",
+          "e2"
+        ],
+        [
+          "notEqual",
+          "e1",
+          "e2"
+        ]
+      ],
+      "excludes": [
+        [
+          "equal",
+          "e1",
+          "e2"
+        ]
+      ],
+      "arity": 2,
+      "inputs": [
+        "Occurrent",
+        "Occurrent"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "因果构式：因先于果，且两者非同一事件；仅表充分条件，不表唯一因。"
+    },
+    {
+      "index": 8,
+      "id": "TEMPORAL",
+      "reads": "atTime(x, t)",
+      "vars": [
+        "x",
+        "t"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "during",
+          "x",
+          "t"
+        ]
+      ],
+      "excludes": [],
+      "arity": 2,
+      "inputs": [
+        "Any",
+        "TemporalRegion"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "时间构式：把事件/状态定位到时间区域。"
+    },
+    {
+      "index": 9,
+      "id": "COMPARATIVE",
+      "reads": "compare(q1, q2)",
+      "vars": [
+        "q1",
+        "q2"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "quality",
+          "q1"
+        ],
+        [
+          "quality",
+          "q2"
+        ],
+        [
+          "degreeOf",
+          "q1",
+          "q2"
+        ]
+      ],
+      "excludes": [
+        [
+          "equal",
+          "q1",
+          "q2"
+        ]
+      ],
+      "arity": 2,
+      "inputs": [
+        "Quality",
+        "Quality"
+      ],
+      "output": "Quality",
+      "status": "axiomatized",
+      "evidence": "比较构式：同维度性状的严格序；不允许相等。"
+    },
+    {
+      "index": 10,
+      "id": "CONDITIONAL",
+      "reads": "if(p, q)",
+      "vars": [
+        "p",
+        "q"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "implies",
+          "p",
+          "q"
+        ]
+      ],
+      "excludes": [
+        [
+          "negates",
+          "q"
+        ]
+      ],
+      "arity": 2,
+      "inputs": [
+        "Any",
+        "Any"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "条件构式：前件真则后件真；不承诺前件为真。"
+    },
+    {
+      "index": 11,
+      "id": "LOCATIVE",
+      "reads": "locate(x, r)",
+      "vars": [
+        "x",
+        "r"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "atLocation",
+          "x",
+          "r"
+        ]
+      ],
+      "excludes": [],
+      "arity": 2,
+      "inputs": [
+        "Any",
+        "SpatialRegion"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "处所构式：把实体/事件定位到空间区域。"
+    },
+    {
+      "index": 12,
+      "id": "PURPOSIVE",
+      "reads": "purpose(e1, e2)",
+      "vars": [
+        "e1",
+        "e2"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "occurs",
+          "e1"
+        ],
+        [
+          "occurs",
+          "e2"
+        ],
+        [
+          "purposeOf",
+          "e1",
+          "e2"
+        ]
+      ],
+      "excludes": [],
+      "arity": 2,
+      "inputs": [
+        "Occurrent",
+        "Occurrent"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "目的构式：e1 以 e2 为目的；目的是意图，不蕴含 e2 已发生。"
+    },
+    {
+      "index": 13,
+      "id": "BENEFACTIVE",
+      "reads": "benefit(e, o)",
+      "vars": [
+        "e",
+        "o"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "occurs",
+          "e"
+        ],
+        [
+          "benefits",
+          "e",
+          "o"
+        ]
+      ],
+      "excludes": [],
+      "arity": 2,
+      "inputs": [
+        "Occurrent",
+        "Object"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "受益构式：事件使 o 受益；不等于 o 是施事。"
+    },
+    {
+      "index": 14,
+      "id": "NEGATIVE",
+      "reads": "negate(x)",
+      "vars": [
+        "x"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "negates",
+          "x"
+        ]
+      ],
+      "excludes": [],
+      "arity": 1,
+      "inputs": [
+        "Any"
+      ],
+      "output": "Any",
+      "status": "axiomatized",
+      "evidence": "否定构式：作用于命题，不作用于指称对象。"
+    },
+    {
+      "index": 15,
+      "id": "ITERATIVE",
+      "reads": "repeat(e)",
+      "vars": [
+        "e"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "occurs",
+          "e"
+        ],
+        [
+          "repeats",
+          "e"
+        ]
+      ],
+      "excludes": [],
+      "arity": 1,
+      "inputs": [
+        "Occurrent"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "反复构式：同一事件类型多次实例化。"
+    },
+    {
+      "index": 16,
+      "id": "INCEPTIVE",
+      "reads": "start(e)",
+      "vars": [
+        "e"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "occurs",
+          "e"
+        ],
+        [
+          "starts",
+          "e"
+        ]
+      ],
+      "excludes": [
+        [
+          "ends",
+          "e"
+        ]
+      ],
+      "arity": 1,
+      "inputs": [
+        "Occurrent"
+      ],
+      "output": "Process",
+      "status": "axiomatized",
+      "evidence": "起始构式：事件的起点；与完成不共存于同一界限。"
+    },
+    {
+      "index": 17,
+      "id": "COMPLETIVE",
+      "reads": "complete(e)",
+      "vars": [
+        "e"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "occurs",
+          "e"
+        ],
+        [
+          "ends",
+          "e"
+        ]
+      ],
+      "excludes": [
+        [
+          "starts",
+          "e"
+        ]
+      ],
+      "arity": 1,
+      "inputs": [
+        "Occurrent"
+      ],
+      "output": "ProcessBoundary",
+      "status": "axiomatized",
+      "evidence": "完成构式：事件到达终点。"
+    },
+    {
+      "index": 18,
+      "id": "CONTINUATIVE",
+      "reads": "continue(e)",
+      "vars": [
+        "e"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "occurs",
+          "e"
+        ],
+        [
+          "continuous",
+          "e"
+        ]
+      ],
+      "excludes": [
+        [
+          "ends",
+          "e"
+        ]
+      ],
+      "arity": 1,
+      "inputs": [
+        "Occurrent"
+      ],
+      "output": "Process",
+      "status": "axiomatized",
+      "evidence": "持续构式：事件在区间内保持，不承诺终点。"
+    },
+    {
+      "index": 19,
+      "id": "ABILITATIVE",
+      "reads": "able(e)",
+      "vars": [
+        "e"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "able",
+          "e"
+        ]
+      ],
+      "excludes": [],
+      "arity": 1,
+      "inputs": [
+        "Occurrent"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "可能构式：能力/可能性，不蕴含实际发生。"
+    },
+    {
+      "index": 20,
+      "id": "DEONTIC",
+      "reads": "obligate(e)",
+      "vars": [
+        "e"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "obligated",
+          "e"
+        ]
+      ],
+      "excludes": [],
+      "arity": 1,
+      "inputs": [
+        "Occurrent"
+      ],
+      "output": "Occurrent",
+      "status": "axiomatized",
+      "evidence": "义务构式：规范模态，不蕴含实际发生。"
+    },
+    {
+      "index": 21,
+      "id": "INTERROGATIVE",
+      "reads": "ask(x)",
+      "vars": [
+        "x"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "asks",
+          "x"
+        ]
+      ],
+      "excludes": [],
+      "arity": 1,
+      "inputs": [
+        "Any"
+      ],
+      "output": "Any",
+      "status": "axiomatized",
+      "evidence": "疑问构式：标记待决命题；不承诺真值。"
+    },
+    {
+      "index": 22,
+      "id": "DEGREE",
+      "reads": "degree(q1, q2)",
+      "vars": [
+        "q1",
+        "q2"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "quality",
+          "q1"
+        ],
+        [
+          "quality",
+          "q2"
+        ],
+        [
+          "degreeOf",
+          "q1",
+          "q2"
+        ]
+      ],
+      "excludes": [],
+      "arity": 2,
+      "inputs": [
+        "Quality",
+        "Quality"
+      ],
+      "output": "Quality",
+      "status": "axiomatized",
+      "evidence": "程度构式：同维度性状的级别比较（可含相等）。"
+    },
+    {
+      "index": 23,
+      "id": "PARTITIVE",
+      "reads": "part(p, w)",
+      "vars": [
+        "p",
+        "w"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "partOf",
+          "p",
+          "w"
+        ],
+        [
+          "notEqual",
+          "p",
+          "w"
+        ]
+      ],
+      "excludes": [],
+      "arity": 2,
+      "inputs": [
+        "Object",
+        "Object"
+      ],
+      "output": "FiatObjectPart",
+      "status": "axiomatized",
+      "evidence": "部分构式：严格真部分关系。"
+    },
+    {
+      "index": 24,
+      "id": "EQUATIVE",
+      "reads": "same(x, y)",
+      "vars": [
+        "x",
+        "y"
+      ],
+      "requires": [],
+      "entails": [
+        [
+          "equal",
+          "x",
+          "y"
+        ]
+      ],
+      "excludes": [
+        [
+          "notEqual",
+          "x",
+          "y"
+        ]
+      ],
+      "arity": 2,
+      "inputs": [
+        "Any",
+        "Any"
+      ],
+      "output": "Quality",
+      "status": "axiomatized",
+      "evidence": "等同构式：指称等同；与\"相似\"区分。"
+    }
+  ]
+}

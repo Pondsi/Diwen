@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **504 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（14/14）；`types/index.d.ts` 全量类型声明（184 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **548 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（14/14）；`types/index.d.ts` 全量类型声明（207 个导出）。
 
 ```bash
-npm test                     # 全量自检（504 项）
+npm test                     # 全量自检（548 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -51,7 +51,7 @@ node src/cli.js kb-eval data/kb-eval.json  # 门控评测（混淆矩阵 / 逐�
 | 核心常量 | `src/core/constants.js` | S1 45 枚举 / NSM 65 / S3b 25 构式 / 28 音节 / 9 格布局 |
 | 视觉校验 | `src/core/s8.js` | S8 逐格校验：每格一行 8 位签名（双射扰乱码 + 偶校验）→ 8×8 点阵；8/8 数据格都参与，可定位到具体格并推断原值 |
 | Schema | `src/schema/` | 仅 GCD 可靠关键字，6 类非法输入可拒 |
-| 词典 | `src/lexicon/` + `data/roots.json` | 100 词根 / 5 语义场 × 20（25 组互补成对）/ byPair·byId·byField 索引 |
+| 词典 | `src/lexicon/` + `data/roots.json` | 120 词根 / 6 语义场（含 agent 场 20 条）/ byPair·byId·byField 索引 |
 | 图案库 | `src/glyph/primitives.js` | 65 原语 + 25 构式，S3a 最小距离 15 / S3b 最小 6 |
 | 渲染 | `src/render/` | **多词版面**（默认 ≤4 列、上限 6 列，支持 `maxWidth` 自动换行）+ 9 格逆解 + S8 篡改检测 |
 | 外环 | `src/render/outer.js` | 语用类别（边数）/力度（五档）/置信区间（20 级刻度）/接地指纹（32 位点阵）**双向可读回** |
@@ -91,3 +91,14 @@ All rights reserved.
 
 This code and Content is not licensed for use, modification, or distribution 
 without the express written permission of the copyright holder.
+
+## 新增能力（2026-11-13，P0/P1/P2 与三项收尾）
+
+| 能力 | 入口 | 说明 |
+|---|---|---|
+| 结构层 | validateDocument / checkStructure | 词级 scope 单父树、tense/time；越界/自指/成环检测 |
+| 规范形 | normalizeDoc / canonicalJson / contentHash | 语义相同 → 字节相同；幂等；relations 排序去重 |
+| 构式公理 | validateAxioms / checkInstance | 25 个构式全部 axiomatized，requires/entails/excludes 可判定检查 |
+| 关系图 | relations[] + wid | 共指 / 非局部依赖 / 因果边；端点存在性与自环校验 |
+| 开放接地 | ref:{scheme,id,type} | 外部概念必须带显式 BFO 类型，无类型即拒 |
+| 映射评测 | mapText / evaluateMapping / mapping-report.md | 词典最长匹配基线；29 用例，micro F1 99.2%，三态 100% |

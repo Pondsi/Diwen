@@ -15,7 +15,7 @@ export function validateDocument(doc) {
   const r = validate(SCHEMA, doc);
   if (!r.valid) return r;
   // L1 通过后再做结构层检查：scope 越界/自指/成环、tense/time 取值
-  const s = checkStructure(doc && doc.words);
+  const s = checkStructure(doc && doc.words, doc && doc.relations);
   if (s.valid) return r;
   return { valid: false, errors: r.errors.concat(s.errors) };
 }

@@ -20,5 +20,5 @@
 - [x] P0 文档层结构字段：`scope`（单父树）/ `tense` / `time` + `checkStructure`（自检 517 项）
 - [ ] P1 `wid` 稳定局部 ID + `relations[]`（共指 / 非局部依赖 / 并列）+ 一致性规则
 - [ ] P1 `normalize(doc)` 规范形（幂等 + 等价类收敛）——"唯一可逆"的前提
-- [ ] P1 18 个 `inferred` 构式固化（补语义公理、类型规则、反例）
-- [ ] P2 开放概念外挂 `ref:{scheme,id,type}`（无显式类型即拒收）
+- [x] P1 18 个 `inferred` 构式固化（补语义公理、类型规则、反例）
+- [x] P2 开放概念外挂 `ref:{scheme,id,type}`（无显式类型即拒收）

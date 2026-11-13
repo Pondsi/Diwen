@@ -7,13 +7,23 @@
 //   3) 不改动 9 格与渲染：结构字段只在机器层，视觉层永远是派生视图。
 
 export const TENSES = Object.freeze(['PAST', 'PRES', 'FUT']);
+export const RELATION_TYPES = Object.freeze(['ARG', 'MOD', 'CAUSAL', 'COREF', 'SCOPE', 'EVIDENCE']);
+export const BFO_REF_TYPES = Object.freeze([
+  'Object', 'ObjectAggregate', 'FiatObjectPart', 'MaterialEntity', 'Site',
+  'Continuant', 'Quality', 'SpatialRegion', 'Disposition', 'Role', 'Function',
+  'GenericallyDependentContinuant', 'Process', 'ProcessBoundary',
+  'TemporalRegion', 'SpatiotemporalRegion', 'Occurrent', 'Any',
+]);
+
+const WID_RE = /^[A-Za-z][A-Za-z0-9_-]{0,31}$/;
+const SCHEME_RE = /^[a-z][a-z0-9._-]{0,31}$/;
 
 /**
  * 校验 words 的结构字段。
  * @param {Array<object>} words
  * @returns {{valid: boolean, errors: Array<{path: string, keyword: string, message: string}>}}
  */
-export function checkStructure(words) {
+export function checkStructure(words, relations = []) {
   const errors = [];
   const push = (path, keyword, message) => errors.push({ path, keyword, message });
 
@@ -24,6 +34,7 @@ export function checkStructure(words) {
 
   const n = words.length;
   const parent = new Map();
+  const nodeIds = new Set();
 
   words.forEach((w, i) => {
     if (w === null || typeof w !== 'object' || Array.isArray(w)) {
@@ -47,6 +58,31 @@ export function checkStructure(words) {
     if (w.time !== undefined && (typeof w.time !== 'string' || w.time.length === 0)) {
       push(`$.words[${i}].time`, 'time', 'time 必须是非空字符串');
     }
+    if (w.wid !== undefined) {
+      if (typeof w.wid !== 'string' || !WID_RE.test(w.wid)) {
+        push(`$.words[${i}].wid`, 'wid', 'wid 必须是字母开头、仅含字母数字下划线连字符（≤32）');
+      } else if (nodeIds.has(w.wid)) {
+        push(`$.words[${i}].wid`, 'wid', `wid 重复：${w.wid}`);
+      } else {
+        nodeIds.add(w.wid);
+      }
+    }
+    if (w.ref !== undefined) {
+      const r = w.ref;
+      if (r === null || typeof r !== 'object' || Array.isArray(r)) {
+        push(`$.words[${i}].ref`, 'ref', 'ref 必须是对象');
+      } else {
+        if (typeof r.scheme !== 'string' || !SCHEME_RE.test(r.scheme)) {
+          push(`$.words[${i}].ref.scheme`, 'ref', 'ref.scheme 非法（小写开头，≤32）');
+        }
+        if (typeof r.id !== 'string' || r.id.length === 0) {
+          push(`$.words[${i}].ref.id`, 'ref', 'ref.id 必须是非空字符串');
+        }
+        if (!BFO_REF_TYPES.includes(r.type)) {
+          push(`$.words[${i}].ref.type`, 'ref', `ref.type 必须是合法 BFO 类型，实为 ${String(r.type)}`);
+        }
+      }
+    }
   });
 
   // 成环检测：每个环只报一次（按环内最小下标记账）
@@ -66,6 +102,34 @@ export function checkStructure(words) {
         break;
       }
       seen.add(cur);
+    }
+  }
+
+  // 关系图：端点必须存在（wid 优先，否则 w<index>），不得自环，类型合法
+  const ids = new Set(words.map((w, i) => (w && typeof w === 'object' && typeof w.wid === 'string' ? w.wid : `w${i}`)));
+  if (relations !== undefined && relations !== null) {
+    if (!Array.isArray(relations)) {
+      push('$.relations', 'relations', 'relations 必须是数组');
+    } else {
+      relations.forEach((e, k) => {
+        const at = `$.relations[${k}]`;
+        if (e === null || typeof e !== 'object' || Array.isArray(e)) {
+          push(at, 'relations', '关系必须是对象');
+          return;
+        }
+        if (typeof e.from !== 'string' || e.from.length === 0) push(at + '.from', 'relations', 'from 必须是非空字符串');
+        if (typeof e.to !== 'string' || e.to.length === 0) push(at + '.to', 'relations', 'to 必须是非空字符串');
+        if (!RELATION_TYPES.includes(e.type)) push(at + '.type', 'relations', `关系类型非法：${String(e.type)}`);
+        if (typeof e.from === 'string' && typeof e.to === 'string' && e.from === e.to) {
+          push(at, 'relations', '关系不得自环');
+        }
+        if (typeof e.from === 'string' && e.from.length > 0 && !ids.has(e.from)) {
+          push(at + '.from', 'relations', `未知端点：${e.from}`);
+        }
+        if (typeof e.to === 'string' && e.to.length > 0 && !ids.has(e.to)) {
+          push(at + '.to', 'relations', `未知端点：${e.to}`);
+        }
+      });
     }
   }
 
