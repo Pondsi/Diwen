@@ -1,0 +1,72 @@
+{
+  "greedy": {
+    "target": 5000,
+    "built": 5000,
+    "tries": 5000,
+    "minPairDistance": 8,
+    "seconds": null
+  },
+  "sphereBound": {
+    "hamming3": {
+      "ballRadius": 65,
+      "maxCodes": 283796062672454660
+    },
+    "hamming5": {
+      "ballRadius": 2081,
+      "maxCodes": 8864365244454374
+    },
+    "hamming7": {
+      "ballRadius": 43745,
+      "maxCodes": 421688057462785.5
+    },
+    "hamming9": {
+      "ballRadius": 679121,
+      "maxCodes": 27162676568254.48
+    },
+    "hamming11": {
+      "ballRadius": 8303633,
+      "maxCodes": 2221526899576.312
+    },
+    "hamming13": {
+      "ballRadius": 83278001,
+      "maxCodes": 221508007543.42737
+    }
+  },
+  "randomSampling": [
+    {
+      "n": 5000,
+      "ballRadius2": 2081,
+      "expectedNeighbors": 5.640561802355837e-13,
+      "density": 2.710505431213761e-16
+    },
+    {
+      "n": 100000,
+      "ballRadius2": 2081,
+      "expectedNeighbors": 1.1281123604711674e-11,
+      "density": 5.421010862427522e-15
+    },
+    {
+      "n": 1000000,
+      "ballRadius2": 2081,
+      "expectedNeighbors": 1.1281123604711674e-10,
+      "density": 5.421010862427522e-14
+    },
+    {
+      "n": 10000000,
+      "ballRadius2": 2081,
+      "expectedNeighbors": 1.1281123604711674e-9,
+      "density": 5.421010862427522e-13
+    }
+  ],
+  "docLevel": {
+    "fixedSlotsPlusS8excluded": 238140,
+    "with1500": 357210000,
+    "with5000": 1190700000,
+    "with1e6": 238140000000,
+    "with1e6AndTwoRoots": 5.67106596e+22
+  },
+  "assumptions": {
+    "cell": "8x8 = 64bit",
+    "note": "S8 不计入机器层"
+  }
+}
