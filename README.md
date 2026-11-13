@@ -170,3 +170,12 @@ without the express written permission of the copyright holder.
 | 类型收窄 | DiwenDocument / DiwenWord / DiwenRelation / DecisionResult / MappingResult / DRSLike；核心签名不再是 unknown |
 | 模型映射协议 | buildMappingPrompt / parseMappingResponse / evaluateModelResponse，接入方无需复制提示词与容错解析 |
 | 版本 | package.json 6.0.0 → 6.2.0（机器格式版本 DIWEN_VERSION 仍为 6.0.x，二者分离）|
+
+### 模型侧数据点（2026-11-14）
+
+| 映射器 | F1 | 集合命中 | 说明 |
+|---|---|---|---|
+| deepseek-flash（当前会话模型） | 100% | 65/65 | 作者自评，存在偏差，仅作可复跑数据点 |
+| qwen3.8-27B / 8B / 2B | 96.5 / 81.8 / 51.1 | — | 独立模型，见 mapping-models-report.md |
+
+报告：C:/Users/p/.openclaw/workspace-cloud/tmp/Diwen/mapping-deepseek-report.md

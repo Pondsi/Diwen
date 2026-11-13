@@ -36,6 +36,7 @@ lines.push('', '## 观察', '');
 lines.push('- 模型随规模提升的是**召回**：2B 67.8% → 8B 76.3% → 27B 93.2%；precision 始终接近 100%。');
 lines.push('- 错误形态一致：漏掉第 3–4 个次要词根（result/evidence/execute/promise），几乎不误报。');
 lines.push('- baseline 的 100% recall 来自"词典匹配"定义，不代表真实模型能力。');
+lines.push('- deepseek-flash 行为当前会话模型自评（作者与金标准同一模型），存在偏差，不作独立证据。');
 lines.push('');
 fs.writeFileSync(join(ROOT, 'mapping-models-report.md'), lines.join('\n'), 'utf8');
 console.log(lines.join('\n'));
