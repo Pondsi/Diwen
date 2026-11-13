@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **623 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（243 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **624 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（244 个导出）。
 
 ```bash
-npm test                     # 全量自检（623 项）
+npm test                     # 全量自检（624 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -184,3 +184,8 @@ without the express written permission of the copyright holder.
 
 - v6.2.0 Release：https://github.com/Pondsi/Diwen/releases/tag/v6.2.0
 - 标签：v6.2.0（提交 7ede65c）
+
+## 单一来源收尾（2026-11-14）
+
+- patch 字段白名单、tense、关系类型、ref BFO 类型：运行时由 validate/structure.js 的常量覆盖 Schema，JSON 仅作快照；改常量即改 Schema。
+- 新增导出 SCALAR_PATCH_FIELDS；自检加「patch 字段来源于单一常量」断言。

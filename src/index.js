@@ -9,7 +9,7 @@ export {
 export { S8_WEIGHTS, S8_MODULUS, S8_SIZE, S8_SLOT_VALUES, S8_ROW_SLOTS, slotPatternId, s8Code, s8Matrix, s8SlotSignature, s8SignatureValue, s8RowsOf, s8RowsFromMatrix, s8MatrixFromRows, computeS8, verifyS8, localizeS8, hamming, normalizeSlots } from './core/s8.js';
 
 export { validateDocument, checkStructure } from './schema/index.js';
-export { TENSES, RELATION_TYPES, BFO_REF_TYPES, parentsOf } from './validate/structure.js';
+export { TENSES, RELATION_TYPES, BFO_REF_TYPES, SCALAR_PATCH_FIELDS, parentsOf } from './validate/structure.js';
 
 export { loadLexicon, validateLexicon, buildIndex } from './lexicon/index.js';
 

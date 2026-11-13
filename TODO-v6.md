@@ -49,4 +49,4 @@
 - [x] CLI 覆盖：structure / mapping-eval / gcd / perf / robustness
 - [x] 类型收窄：DiwenDocument/Word/Relation/DecisionResult/MappingResult/DRSLike
 - [x] kb-eval 扩到 13 例并改为结构不变式断言；门控阈值仍需真实分布校准
-- [ ] patch 的字段白名单在 schema 与结构层两处维护（已有同步测试，仍属重复源）
+- [x] patch 字段白名单单一来源（运行时由常量覆盖 Schema，JSON 仅快照）

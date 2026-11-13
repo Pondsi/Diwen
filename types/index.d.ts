@@ -376,6 +376,7 @@ export declare function parentsOf(words: unknown[]): Array<number | null>;
 export declare const TENSES: readonly string[];
 export declare const RELATION_TYPES: readonly string[];
 export declare const BFO_REF_TYPES: readonly string[];
+export declare const SCALAR_PATCH_FIELDS: readonly string[];
 export declare function normalizeDoc(doc: DiwenDocument): DiwenDocument;
 export declare function normalizeWord(w: unknown): unknown;
 export declare function normalizeRelations(relations: unknown[]): unknown[];

@@ -6,6 +6,9 @@
 //      （{ path, keyword, message }），便于上层统一合并。
 //   3) 不改动 9 格与渲染：结构字段只在机器层，视觉层永远是派生视图。
 
+
+/** patch 允许的标量字段（单一来源：schema 加载时据此覆盖） */
+export const SCALAR_PATCH_FIELDS = Object.freeze(['s1', 's2', 's3a', 's3b', 's4', 's5', 's6', 's7', 'scope', 'tense', 'time', 'wid', 'grounding_id']);
 export const TENSES = Object.freeze(['PAST', 'PRES', 'FUT']);
 export const RELATION_TYPES = Object.freeze(['ARG', 'MOD', 'CAUSAL', 'COREF', 'SCOPE', 'EVIDENCE']);
 export const BFO_REF_TYPES = Object.freeze([
@@ -156,7 +159,7 @@ export function checkStructure(words, relations = [], patch = []) {
     if (!Array.isArray(patch)) {
       push('$.patch', 'patch', 'patch 必须是数组');
     } else {
-      const SCALAR_FIELDS = new Set(['s1', 's2', 's3a', 's3b', 's4', 's5', 's6', 's7', 'scope', 'tense', 'time', 'wid', 'grounding_id']);
+      const SCALAR_FIELDS = new Set(SCALAR_PATCH_FIELDS);
       patch.forEach((p, k) => {
         const at = `$.patch[${k}]`;
         if (p === null || typeof p !== 'object' || Array.isArray(p)) {
