@@ -189,3 +189,8 @@ without the express written permission of the copyright holder.
 
 - patch 字段白名单、tense、关系类型、ref BFO 类型：运行时由 validate/structure.js 的常量覆盖 Schema，JSON 仅作快照；改常量即改 Schema。
 - 新增导出 SCALAR_PATCH_FIELDS；自检加「patch 字段来源于单一常量」断言。
+
+### 盲测协议（2026-11-14）
+
+- data/mapping-blind-65.json 只含 id + text；模型任务只允许读它和 roots.json。
+- 首轮 mimo 结果因读了含 gold 的 mapping-eval.json 已作废，归档为 data/archived-contaminated-mimo.json（不进对比表）。
