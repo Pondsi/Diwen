@@ -254,7 +254,7 @@ export const NSM_COUNT = NSM_PRIMITIVES.length; // 65
 //   outputType: 合一成功后的输出类型
 //   arity:      需要的输入个数
 // 文档明文列出的语义：工具/手段、施事性、状态/结果、使役、被动、集合化、抽象化
-// 其余 18 项为补齐到 25 的常规派生构式（inferred）
+// 其余 18 项已由 data/construction-axioms.json 公理化（source: axiomatized）
 // ---------------------------------------------------------------------------
 export const S3B_CONSTRUCTIONS = [
   { index: 0,  id: 'INSTRUMENT',  zh: '工具/手段',   en: 'instrument',   arity: 2, inputTypes: ['Occurrent', 'Object'], outputType: 'Occurrent', source: 'frozen' },
@@ -264,24 +264,24 @@ export const S3B_CONSTRUCTIONS = [
   { index: 4,  id: 'PASSIVE',     zh: '被动',        en: 'passive',      arity: 1, inputTypes: ['Occurrent'], outputType: 'Occurrent', source: 'frozen' },
   { index: 5,  id: 'COLLECTIVE',  zh: '集合化',      en: 'collective',   arity: 1, inputTypes: ['Object'], outputType: 'ObjectAggregate', source: 'frozen' },
   { index: 6,  id: 'ABSTRACTIVE', zh: '抽象化',      en: 'abstractive',  arity: 1, inputTypes: ['Any'], outputType: 'GenericallyDependentContinuant', source: 'frozen' },
-  { index: 7,  id: 'CAUSAL',      zh: '因果',        en: 'causal',       arity: 2, inputTypes: ['Occurrent', 'Occurrent'], outputType: 'Occurrent', source: 'inferred' },
-  { index: 8,  id: 'TEMPORAL',    zh: '时间',        en: 'temporal',     arity: 2, inputTypes: ['Any', 'TemporalRegion'], outputType: 'Occurrent', source: 'inferred' },
-  { index: 9,  id: 'COMPARATIVE', zh: '比较',        en: 'comparative',  arity: 2, inputTypes: ['Quality', 'Quality'], outputType: 'Quality', source: 'inferred' },
-  { index: 10, id: 'CONDITIONAL', zh: '条件',        en: 'conditional',  arity: 2, inputTypes: ['Any', 'Any'], outputType: 'Occurrent', source: 'inferred' },
-  { index: 11, id: 'LOCATIVE',    zh: '地点',        en: 'locative',     arity: 2, inputTypes: ['Any', 'SpatialRegion'], outputType: 'Occurrent', source: 'inferred' },
-  { index: 12, id: 'PURPOSIVE',   zh: '目的',        en: 'purposive',    arity: 2, inputTypes: ['Occurrent', 'Occurrent'], outputType: 'Occurrent', source: 'inferred' },
-  { index: 13, id: 'BENEFACTIVE', zh: '受益',        en: 'benefactive',  arity: 2, inputTypes: ['Occurrent', 'Object'], outputType: 'Occurrent', source: 'inferred' },
-  { index: 14, id: 'NEGATIVE',    zh: '否定',        en: 'negative',     arity: 1, inputTypes: ['Any'], outputType: 'Any', source: 'inferred' },
-  { index: 15, id: 'ITERATIVE',   zh: '反复',        en: 'iterative',    arity: 1, inputTypes: ['Occurrent'], outputType: 'Occurrent', source: 'inferred' },
-  { index: 16, id: 'INCEPTIVE',   zh: '起始',        en: 'inceptive',    arity: 1, inputTypes: ['Occurrent'], outputType: 'Process', source: 'inferred' },
-  { index: 17, id: 'COMPLETIVE',  zh: '完成',        en: 'completive',   arity: 1, inputTypes: ['Occurrent'], outputType: 'ProcessBoundary', source: 'inferred' },
-  { index: 18, id: 'CONTINUATIVE',zh: '持续',        en: 'continuative', arity: 1, inputTypes: ['Occurrent'], outputType: 'Process', source: 'inferred' },
-  { index: 19, id: 'ABILITATIVE', zh: '可能',        en: 'abilitative',  arity: 1, inputTypes: ['Occurrent'], outputType: 'Occurrent', source: 'inferred' },
-  { index: 20, id: 'DEONTIC',     zh: '义务',        en: 'deontic',      arity: 1, inputTypes: ['Occurrent'], outputType: 'Occurrent', source: 'inferred' },
-  { index: 21, id: 'INTERROGATIVE',zh: '疑问',       en: 'interrogative',arity: 1, inputTypes: ['Any'], outputType: 'Any', source: 'inferred' },
-  { index: 22, id: 'DEGREE',      zh: '程度',        en: 'degree',       arity: 2, inputTypes: ['Quality', 'Quality'], outputType: 'Quality', source: 'inferred' },
-  { index: 23, id: 'PARTITIVE',   zh: '部分',        en: 'partitive',    arity: 2, inputTypes: ['Object', 'Object'], outputType: 'FiatObjectPart', source: 'inferred' },
-  { index: 24, id: 'EQUATIVE',    zh: '等同',        en: 'equative',     arity: 2, inputTypes: ['Any', 'Any'], outputType: 'Quality', source: 'inferred' },
+  { index: 7,  id: 'CAUSAL',      zh: '因果',        en: 'causal',       arity: 2, inputTypes: ['Occurrent', 'Occurrent'], outputType: 'Occurrent', source: 'axiomatized' },
+  { index: 8,  id: 'TEMPORAL',    zh: '时间',        en: 'temporal',     arity: 2, inputTypes: ['Any', 'TemporalRegion'], outputType: 'Occurrent', source: 'axiomatized' },
+  { index: 9,  id: 'COMPARATIVE', zh: '比较',        en: 'comparative',  arity: 2, inputTypes: ['Quality', 'Quality'], outputType: 'Quality', source: 'axiomatized' },
+  { index: 10, id: 'CONDITIONAL', zh: '条件',        en: 'conditional',  arity: 2, inputTypes: ['Any', 'Any'], outputType: 'Occurrent', source: 'axiomatized' },
+  { index: 11, id: 'LOCATIVE',    zh: '地点',        en: 'locative',     arity: 2, inputTypes: ['Any', 'SpatialRegion'], outputType: 'Occurrent', source: 'axiomatized' },
+  { index: 12, id: 'PURPOSIVE',   zh: '目的',        en: 'purposive',    arity: 2, inputTypes: ['Occurrent', 'Occurrent'], outputType: 'Occurrent', source: 'axiomatized' },
+  { index: 13, id: 'BENEFACTIVE', zh: '受益',        en: 'benefactive',  arity: 2, inputTypes: ['Occurrent', 'Object'], outputType: 'Occurrent', source: 'axiomatized' },
+  { index: 14, id: 'NEGATIVE',    zh: '否定',        en: 'negative',     arity: 1, inputTypes: ['Any'], outputType: 'Any', source: 'axiomatized' },
+  { index: 15, id: 'ITERATIVE',   zh: '反复',        en: 'iterative',    arity: 1, inputTypes: ['Occurrent'], outputType: 'Occurrent', source: 'axiomatized' },
+  { index: 16, id: 'INCEPTIVE',   zh: '起始',        en: 'inceptive',    arity: 1, inputTypes: ['Occurrent'], outputType: 'Process', source: 'axiomatized' },
+  { index: 17, id: 'COMPLETIVE',  zh: '完成',        en: 'completive',   arity: 1, inputTypes: ['Occurrent'], outputType: 'ProcessBoundary', source: 'axiomatized' },
+  { index: 18, id: 'CONTINUATIVE',zh: '持续',        en: 'continuative', arity: 1, inputTypes: ['Occurrent'], outputType: 'Process', source: 'axiomatized' },
+  { index: 19, id: 'ABILITATIVE', zh: '可能',        en: 'abilitative',  arity: 1, inputTypes: ['Occurrent'], outputType: 'Occurrent', source: 'axiomatized' },
+  { index: 20, id: 'DEONTIC',     zh: '义务',        en: 'deontic',      arity: 1, inputTypes: ['Occurrent'], outputType: 'Occurrent', source: 'axiomatized' },
+  { index: 21, id: 'INTERROGATIVE',zh: '疑问',       en: 'interrogative',arity: 1, inputTypes: ['Any'], outputType: 'Any', source: 'axiomatized' },
+  { index: 22, id: 'DEGREE',      zh: '程度',        en: 'degree',       arity: 2, inputTypes: ['Quality', 'Quality'], outputType: 'Quality', source: 'axiomatized' },
+  { index: 23, id: 'PARTITIVE',   zh: '部分',        en: 'partitive',    arity: 2, inputTypes: ['Object', 'Object'], outputType: 'FiatObjectPart', source: 'axiomatized' },
+  { index: 24, id: 'EQUATIVE',    zh: '等同',        en: 'equative',     arity: 2, inputTypes: ['Any', 'Any'], outputType: 'Quality', source: 'axiomatized' },
 ];
 
 export const S3B_BY_INDEX = Object.fromEntries(S3B_CONSTRUCTIONS.map((c) => [c.index, c]));

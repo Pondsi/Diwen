@@ -41,3 +41,12 @@
 - [x] §九#2 YAML 词典 + OWL 本体原型（data/roots.yaml / diwen-ontology.owl）
 - [x] §九#2 HermiT 一致性检查（Java 25 + owlready2 内置 jar，结果 consistent）
 - [x] §九#1 XGrammar token 级验证（xgrammar 0.2.9，10/10）
+
+## 审计后仍待完善（2026-11-14，不含 dsh）
+
+- [ ] 自由文本映射召回：留出集 natural 子集显示口语/隐含表达仍会漏（需模型辅助映射，不是扩词根）
+- [ ] 性能基准：长文档（100+ 词）、大关系图（100+ 边）、满载 1500 词根的耗时与内存
+- [ ] CLI 未覆盖新能力：mapping / gcd / robustness / ontology 仍只有 scripts，缺统一子命令
+- [ ] types/index.d.ts 大量 unknown，需收窄为具体接口（Document/Word/Relation/Decision）
+- [ ] kb-eval 仅 10 例；门控阈值与真实知识库分布未校准
+- [ ] patch 的字段白名单在 schema 与结构层两处维护（已有同步测试，仍属重复源）

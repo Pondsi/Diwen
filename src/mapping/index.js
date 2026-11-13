@@ -7,15 +7,51 @@
 // 输出三态与知识库同口径：STRUCTURED / FALLBACK_TEXT / REJECT。
 
 import { loadLexicon } from '../lexicon/index.js';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+export const LEXICON_ALIASES_PATH = join(__dirname, '..', '..', 'data', 'lexicon-aliases.json');
+
+export function loadLexiconAliases(path = LEXICON_ALIASES_PATH) {
+  return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+export function validateLexiconAliases(data, lex = loadLexicon()) {
+  const errors = [];
+  const entries = (data && data.entries) || {};
+  const lemmas = new Set(lex.roots.map((r) => r.lemma_zh));
+  for (const [surface, target] of Object.entries(entries)) {
+    if (typeof surface !== 'string' || surface.length === 0) errors.push('别名键必须是非空字符串');
+    if (!lemmas.has(target)) errors.push('别名目标不在词表：' + target);
+  }
+  return { valid: errors.length === 0, errors };
+}
 
 const CJK = /[\u3400-\u9FFF\uF900-\uFAFF]/;
 const ASCII_WORD = /[A-Za-z]/;
 
-function buildMatchers(lex) {
+// 单字词根的保护名单：这些双字组合里的单字不应被当作独立词根命中。
+// 例：「使用」里的「使」不是 make，「即使」里的「使」也不是。
+// 只作用于长度为 1 的中文 lemma，且仅在"紧跟其后的两字恰好是这些组合"时跳过。
+const SINGLE_CHAR_GUARD = new Set([
+  '使用', '使得', '即使', '假设', '似乎', '关于', '对于', '由于', '成为',
+  '认为', '以为', '作为', '因为', '所以', '并且', '而且', '虽然', '但是',
+  '如果', '只要', '只有', '已经', '正在', '可以', '应该', '必须', '需要',
+  '进行', '通过', '根据', '按照', '为了', '以及', '或者', '东西', '时候', '好听',
+]);
+
+function buildMatchers(lex, aliases) {
   const list = [];
   for (const r of lex.roots) {
     if (r.lemma_zh) list.push({ lemma: r.lemma_zh, ascii: false, root: r });
     if (r.lemma_en) list.push({ lemma: r.lemma_en, ascii: true, root: r });
+  }
+  const byLemma = new Map(lex.roots.map((r) => [r.lemma_zh, r]));
+  for (const [surface, target] of Object.entries((aliases && aliases.entries) || {})) {
+    const root = byLemma.get(target);
+    if (root && surface) list.push({ lemma: surface, ascii: false, root });
   }
   list.sort((a, b) => b.lemma.length - a.lemma.length);
   return list;
@@ -28,8 +64,8 @@ function isAsciiBoundary(text, start, end) {
 }
 
 /** 词典最长匹配；返回命中的词根（按首次出现去重）与覆盖率 */
-export function matchRoots(text, lex = loadLexicon()) {
-  const matchers = buildMatchers(lex);
+export function matchRoots(text, lex = loadLexicon(), aliases) {
+  const matchers = buildMatchers(lex, aliases === undefined ? loadLexiconAliases() : aliases);
   const hits = [];
   const seen = new Set();
   let i = 0;
@@ -43,6 +79,13 @@ export function matchRoots(text, lex = loadLexicon()) {
       break;
     }
     if (hit) {
+      const next2 = text.slice(i, i + 2);
+      const prev2 = text.slice(Math.max(0, i - 1), i + 1);
+      const guarded = SINGLE_CHAR_GUARD.has(next2) || SINGLE_CHAR_GUARD.has(prev2);
+      if (hit.lemma.length === 1 && CJK.test(hit.lemma) && guarded) {
+        i += 1;
+        continue;
+      }
       const key = hit.root.s3a + ':' + hit.root.s3b;
       if (!seen.has(key)) { seen.add(key); hits.push(hit.root); }
       matchedChars += hit.lemma.length;

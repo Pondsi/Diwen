@@ -40,7 +40,8 @@
     "mapping:models": "node scripts/mapping-models-compare.mjs",
     "robustness": "node scripts/robustness-report.mjs",
     "gcf:dedup": "node scripts/gcf-dedup-report.mjs",
-    "ontology": "node scripts/export-ontology.mjs"
+    "ontology": "node scripts/export-ontology.mjs",
+    "mapping:holdout": "node scripts/mapping-holdout.mjs"
   },
   "engines": {
     "node": ">=18"

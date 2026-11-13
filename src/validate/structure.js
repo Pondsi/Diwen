@@ -23,7 +23,7 @@ const SCHEME_RE = /^[a-z][a-z0-9._-]{0,31}$/;
  * @param {Array<object>} words
  * @returns {{valid: boolean, errors: Array<{path: string, keyword: string, message: string}>}}
  */
-export function checkStructure(words, relations = []) {
+export function checkStructure(words, relations = [], patch = []) {
   const errors = [];
   const push = (path, keyword, message) => errors.push({ path, keyword, message });
 
@@ -83,6 +83,24 @@ export function checkStructure(words, relations = []) {
         }
       }
     }
+    if (w.confidence !== undefined) {
+      const c = w.confidence;
+      if (c === null || typeof c !== 'object' || Array.isArray(c)) {
+        push(`$.words[${i}].confidence`, 'confidence', 'confidence 必须是对象');
+      } else {
+        const lo = c.lower;
+        const hi = c.upper;
+        if (lo !== undefined && (typeof lo !== 'number' || lo < 0 || lo > 1)) {
+          push(`$.words[${i}].confidence.lower`, 'confidence', 'lower 必须是 0..1 的数字');
+        }
+        if (hi !== undefined && (typeof hi !== 'number' || hi < 0 || hi > 1)) {
+          push(`$.words[${i}].confidence.upper`, 'confidence', 'upper 必须是 0..1 的数字');
+        }
+        if (typeof lo === 'number' && typeof hi === 'number' && lo > hi) {
+          push(`$.words[${i}].confidence`, 'confidence', 'lower 不得大于 upper');
+        }
+      }
+    }
   });
 
   // 成环检测：每个环只报一次（按环内最小下标记账）
@@ -128,6 +146,35 @@ export function checkStructure(words, relations = []) {
         }
         if (typeof e.to === 'string' && e.to.length > 0 && !ids.has(e.to)) {
           push(at + '.to', 'relations', `未知端点：${e.to}`);
+        }
+      });
+    }
+  }
+
+  // patch：下标必须落在现有词上；字段与取值类型必须匹配
+  if (patch !== undefined && patch !== null) {
+    if (!Array.isArray(patch)) {
+      push('$.patch', 'patch', 'patch 必须是数组');
+    } else {
+      const SCALAR_FIELDS = new Set(['s1', 's2', 's3a', 's3b', 's4', 's5', 's6', 's7', 'scope', 'tense', 'time', 'wid', 'grounding_id']);
+      patch.forEach((p, k) => {
+        const at = `$.patch[${k}]`;
+        if (p === null || typeof p !== 'object' || Array.isArray(p)) {
+          push(at, 'patch', '补丁项必须是对象');
+          return;
+        }
+        if (!Number.isInteger(p.word_index) || p.word_index < 0 || p.word_index >= n) {
+          push(at + '.word_index', 'patch', `word_index 必须是 0..${n - 1} 的整数`);
+        }
+        if (!SCALAR_FIELDS.has(p.field)) {
+          push(at + '.field', 'patch', `不支持的补丁字段：${String(p.field)}`);
+        }
+        const isIntField = p.field === 's3a' || p.field === 's3b' || p.field === 'scope';
+        if (isIntField && !Number.isInteger(p.value)) {
+          push(at + '.value', 'patch', `${p.field} 的补丁值必须是整数`);
+        }
+        if (!isIntField && typeof p.value !== 'string') {
+          push(at + '.value', 'patch', `${String(p.field)} 的补丁值必须是字符串`);
         }
       });
     }

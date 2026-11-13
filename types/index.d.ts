@@ -409,6 +409,9 @@ export declare function benchmarkDedup(docs: unknown[], options?: { rounds?: num
 export declare function formatDedupReport(result: unknown): string;
 export declare function toYaml(roots: unknown[]): string;
 export declare function toOwl(roots: unknown[]): string;
+export declare function loadLexiconAliases(path?: string): unknown;
+export declare function validateLexiconAliases(data: unknown, lex?: unknown): ValidationResult;
+export declare const LEXICON_ALIASES_PATH: string;
 export declare function loadLexicon(path?: string): LexiconData;
 export declare function validateLexicon(roots: unknown): ValidationResult;
 export declare function buildIndex(roots: unknown): LexiconIndex;

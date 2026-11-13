@@ -52,11 +52,19 @@
               "s4",
               "s5",
               "s6",
-              "s7"
+              "s7",
+              "scope",
+              "tense",
+              "time",
+              "wid",
+              "grounding_id"
             ]
           },
           "value": {
-            "type": "string"
+            "type": [
+              "string",
+              "integer"
+            ]
           }
         }
       }

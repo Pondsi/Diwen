@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **593 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（234 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **613 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（237 个导出）。
 
 ```bash
-npm test                     # 全量自检（593 项）
+npm test                     # 全量自检（613 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -107,7 +107,7 @@ without the express written permission of the copyright holder.
 
 | 能力 | 入口 | 结果 |
 |---|---|---|
-| 模型映射评测 | scripts/mapping-model-eval.mjs | 65 条语料：2B F1 51.1% → 8B 81.8% → 27B 96.5%；召回随规模提升（见 mapping-models-report.md） |
+| 模型映射评测 | scripts/mapping-model-eval.mjs | 65 条调参集：baseline 100%（已过拟合，仅作上界）；留出集 F1 98.8%、三态 94.7%（mapping-holdout-report.md） |
 | 语义等价收敛 | normalizeSemantic / equivalentSemantics | scope 与 SCOPE 边等价、COREF 方向、time 缺省；幂等 |
 | 公理闸门 | composeRoot(..., {facts}) / composeRecursive | 组合结果必须满足 requires/excludes，否则 AXIOM_VIOLATION |
 | 变异覆盖 | data/mutants.json | 新增 5 个变异体覆盖 normalize/axioms/structure/mapping，19/19 全杀 |
@@ -141,3 +141,15 @@ without the express written permission of the copyright holder.
 
 - xgrammar 0.2.9（字节级词表，无外部 tokenizer）→ gcd-xgrammar-report.md 10/10
 - owlready2 0.51 + 内置 HermiT → ontology-report.md consistent（13 类 / 120 个体）
+
+## 一致性审计（2026-11-14）
+
+| 发现 | 处理 |
+|---|---|
+| patch 字段枚举只覆盖 s1–s7，无法补 scope/tense/time/wid/grounding_id | 枚举扩到 13 个标量字段，value 允许 string/integer，结构层加下标与类型校验 |
+| confidence 未校验 lower ≤ upper | 结构层补区间顺序校验 |
+| patch 下标可越界（schema 只要求 ≥0） | 结构层要求 0 ≤ word_index < 词数 |
+| 18 个构式仍标 inferred，但公理已存在 | source 改为 axiomatized，并加 schema↔常量↔公理三方一致性测试 |
+| 中文单字词根误命中（使用→使、好听→听） | 单字守卫名单（前后两字窗口），调参集 P 98.6→100、留出集 P 97.6 |
+| 词表外同义表达无法命中（改变/减轻/传输/验证/丢失） | data/lexicon-aliases.json 显式别名（可审计，不猜） |
+| 调参集满分可能过拟合 | 新增 19 条留出集（含 5 条自由文本），报告单独出 |
