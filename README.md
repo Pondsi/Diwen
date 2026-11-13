@@ -179,3 +179,8 @@ without the express written permission of the copyright holder.
 | qwen3.8-27B / 8B / 2B | 96.5 / 81.8 / 51.1 | — | 独立模型，见 mapping-models-report.md |
 
 报告：C:/Users/p/.openclaw/workspace-cloud/tmp/Diwen/mapping-deepseek-report.md
+
+## 发布
+
+- v6.2.0 Release：https://github.com/Pondsi/Diwen/releases/tag/v6.2.0
+- 标签：v6.2.0（提交 7ede65c）
