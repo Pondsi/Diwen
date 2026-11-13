@@ -1,0 +1,1089 @@
+{
+  "id": "everyday-60",
+  "base": "diwen-base-1",
+  "version": 1,
+  "note": "日常扩展第二包（缺口词根）",
+  "roots": [
+    {
+      "id": 2001,
+      "s3a": 13,
+      "s3b": 9,
+      "field": "everyday2",
+      "lemma_en": "table",
+      "lemma_zh": "桌子",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2002,
+      "s3a": 13,
+      "s3b": 10,
+      "field": "everyday2",
+      "lemma_en": "leave_v",
+      "lemma_zh": "离开",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2003,
+      "s3a": 13,
+      "s3b": 11,
+      "field": "everyday2",
+      "lemma_en": "suggest",
+      "lemma_zh": "建议",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2004,
+      "s3a": 13,
+      "s3b": 12,
+      "field": "everyday2",
+      "lemma_en": "intake",
+      "lemma_zh": "摄入",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2005,
+      "s3a": 13,
+      "s3b": 13,
+      "field": "everyday2",
+      "lemma_en": "server",
+      "lemma_zh": "服务器",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2006,
+      "s3a": 13,
+      "s3b": 14,
+      "field": "everyday2",
+      "lemma_en": "predawn",
+      "lemma_zh": "凌晨",
+      "bfo_type": "TemporalRegion",
+      "place": [
+        {
+          "role": "C",
+          "type": "TemporalRegion"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2007,
+      "s3a": 13,
+      "s3b": 15,
+      "field": "everyday2",
+      "lemma_en": "log",
+      "lemma_zh": "日志",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2008,
+      "s3a": 13,
+      "s3b": 16,
+      "field": "everyday2",
+      "lemma_en": "accusation",
+      "lemma_zh": "指控",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2009,
+      "s3a": 13,
+      "s3b": 17,
+      "field": "everyday2",
+      "lemma_en": "research",
+      "lemma_zh": "研究",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2010,
+      "s3a": 13,
+      "s3b": 18,
+      "field": "everyday2",
+      "lemma_en": "display",
+      "lemma_zh": "显示",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2011,
+      "s3a": 13,
+      "s3b": 19,
+      "field": "everyday2",
+      "lemma_en": "temperature",
+      "lemma_zh": "温度",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2012,
+      "s3a": 13,
+      "s3b": 20,
+      "field": "everyday2",
+      "lemma_en": "ice",
+      "lemma_zh": "冰",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2013,
+      "s3a": 13,
+      "s3b": 21,
+      "field": "everyday2",
+      "lemma_en": "melt",
+      "lemma_zh": "融化",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2014,
+      "s3a": 13,
+      "s3b": 22,
+      "field": "everyday2",
+      "lemma_en": "operate",
+      "lemma_zh": "操作",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2015,
+      "s3a": 13,
+      "s3b": 23,
+      "field": "everyday2",
+      "lemma_en": "trigger",
+      "lemma_zh": "引起",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2016,
+      "s3a": 13,
+      "s3b": 24,
+      "field": "everyday2",
+      "lemma_en": "walk",
+      "lemma_zh": "散步",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2017,
+      "s3a": 14,
+      "s3b": 0,
+      "field": "everyday2",
+      "lemma_en": "kid",
+      "lemma_zh": "孩子",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2018,
+      "s3a": 14,
+      "s3b": 1,
+      "field": "everyday2",
+      "lemma_en": "draw",
+      "lemma_zh": "画画",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2019,
+      "s3a": 14,
+      "s3b": 2,
+      "field": "everyday2",
+      "lemma_en": "concert",
+      "lemma_zh": "音乐会",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2020,
+      "s3a": 14,
+      "s3b": 3,
+      "field": "everyday2",
+      "lemma_en": "wonderful",
+      "lemma_zh": "精彩",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2021,
+      "s3a": 14,
+      "s3b": 4,
+      "field": "everyday2",
+      "lemma_en": "password",
+      "lemma_zh": "密码",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2022,
+      "s3a": 14,
+      "s3b": 5,
+      "field": "everyday2",
+      "lemma_en": "address",
+      "lemma_zh": "地址",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2023,
+      "s3a": 14,
+      "s3b": 6,
+      "field": "everyday2",
+      "lemma_en": "key",
+      "lemma_zh": "钥匙",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2024,
+      "s3a": 14,
+      "s3b": 7,
+      "field": "everyday2",
+      "lemma_en": "scheme",
+      "lemma_zh": "方案",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2025,
+      "s3a": 14,
+      "s3b": 8,
+      "field": "everyday2",
+      "lemma_en": "flow",
+      "lemma_zh": "流程",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2026,
+      "s3a": 14,
+      "s3b": 10,
+      "field": "everyday2",
+      "lemma_en": "deadline",
+      "lemma_zh": "截止",
+      "bfo_type": "TemporalRegion",
+      "place": [
+        {
+          "role": "C",
+          "type": "TemporalRegion"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2027,
+      "s3a": 14,
+      "s3b": 11,
+      "field": "everyday2",
+      "lemma_en": "ward",
+      "lemma_zh": "病房",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2028,
+      "s3a": 14,
+      "s3b": 12,
+      "field": "everyday2",
+      "lemma_en": "emergency",
+      "lemma_zh": "急诊",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2029,
+      "s3a": 14,
+      "s3b": 13,
+      "field": "everyday2",
+      "lemma_en": "blood_pressure",
+      "lemma_zh": "血压",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2030,
+      "s3a": 14,
+      "s3b": 14,
+      "field": "everyday2",
+      "lemma_en": "heart_rate",
+      "lemma_zh": "心率",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2031,
+      "s3a": 14,
+      "s3b": 15,
+      "field": "everyday2",
+      "lemma_en": "breakfast",
+      "lemma_zh": "早餐",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2032,
+      "s3a": 14,
+      "s3b": 16,
+      "field": "everyday2",
+      "lemma_en": "lunch",
+      "lemma_zh": "午餐",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2033,
+      "s3a": 14,
+      "s3b": 17,
+      "field": "everyday2",
+      "lemma_en": "dinner",
+      "lemma_zh": "晚餐",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2034,
+      "s3a": 14,
+      "s3b": 18,
+      "field": "everyday2",
+      "lemma_en": "fridge",
+      "lemma_zh": "冰箱",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2035,
+      "s3a": 14,
+      "s3b": 19,
+      "field": "everyday2",
+      "lemma_en": "kitchen",
+      "lemma_zh": "厨房",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2036,
+      "s3a": 14,
+      "s3b": 20,
+      "field": "everyday2",
+      "lemma_en": "taxi",
+      "lemma_zh": "出租",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2037,
+      "s3a": 14,
+      "s3b": 21,
+      "field": "everyday2",
+      "lemma_en": "intersection",
+      "lemma_zh": "路口",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2038,
+      "s3a": 14,
+      "s3b": 22,
+      "field": "everyday2",
+      "lemma_en": "plaza",
+      "lemma_zh": "广场",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2039,
+      "s3a": 14,
+      "s3b": 23,
+      "field": "everyday2",
+      "lemma_en": "post_office",
+      "lemma_zh": "邮局",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2040,
+      "s3a": 14,
+      "s3b": 24,
+      "field": "everyday2",
+      "lemma_en": "police",
+      "lemma_zh": "警察",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2041,
+      "s3a": 15,
+      "s3b": 0,
+      "field": "everyday2",
+      "lemma_en": "firefighting",
+      "lemma_zh": "消防",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2042,
+      "s3a": 15,
+      "s3b": 1,
+      "field": "everyday2",
+      "lemma_en": "garbage",
+      "lemma_zh": "垃圾",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2043,
+      "s3a": 15,
+      "s3b": 3,
+      "field": "everyday2",
+      "lemma_en": "streetlight",
+      "lemma_zh": "路灯",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2044,
+      "s3a": 15,
+      "s3b": 4,
+      "field": "everyday2",
+      "lemma_en": "meeting_room",
+      "lemma_zh": "会议室",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2045,
+      "s3a": 15,
+      "s3b": 5,
+      "field": "everyday2",
+      "lemma_en": "salary",
+      "lemma_zh": "工资",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2046,
+      "s3a": 15,
+      "s3b": 6,
+      "field": "everyday2",
+      "lemma_en": "email",
+      "lemma_zh": "邮件",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2047,
+      "s3a": 15,
+      "s3b": 7,
+      "field": "everyday2",
+      "lemma_en": "document_m",
+      "lemma_zh": "文档",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2048,
+      "s3a": 15,
+      "s3b": 8,
+      "field": "everyday2",
+      "lemma_en": "report_doc",
+      "lemma_zh": "报告书",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2049,
+      "s3a": 15,
+      "s3b": 9,
+      "field": "everyday2",
+      "lemma_en": "contract_m",
+      "lemma_zh": "合约书",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2050,
+      "s3a": 15,
+      "s3b": 10,
+      "field": "everyday2",
+      "lemma_en": "customer_m",
+      "lemma_zh": "顾客",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2051,
+      "s3a": 15,
+      "s3b": 11,
+      "field": "everyday2",
+      "lemma_en": "market_m",
+      "lemma_zh": "市场区",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2052,
+      "s3a": 15,
+      "s3b": 12,
+      "field": "everyday2",
+      "lemma_en": "product_m",
+      "lemma_zh": "产品项",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2053,
+      "s3a": 15,
+      "s3b": 13,
+      "field": "everyday2",
+      "lemma_en": "service_m",
+      "lemma_zh": "服务项",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2054,
+      "s3a": 15,
+      "s3b": 14,
+      "field": "everyday2",
+      "lemma_en": "invoice_m",
+      "lemma_zh": "发票单",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2055,
+      "s3a": 15,
+      "s3b": 15,
+      "field": "everyday2",
+      "lemma_en": "budget_m",
+      "lemma_zh": "预算表",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2056,
+      "s3a": 15,
+      "s3b": 16,
+      "field": "everyday2",
+      "lemma_en": "tax_m",
+      "lemma_zh": "税款",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2057,
+      "s3a": 15,
+      "s3b": 17,
+      "field": "everyday2",
+      "lemma_en": "law_m",
+      "lemma_zh": "法规",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2058,
+      "s3a": 15,
+      "s3b": 18,
+      "field": "everyday2",
+      "lemma_en": "policy_m",
+      "lemma_zh": "方针",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2059,
+      "s3a": 15,
+      "s3b": 19,
+      "field": "everyday2",
+      "lemma_en": "court_m",
+      "lemma_zh": "法庭",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 2060,
+      "s3a": 15,
+      "s3b": 20,
+      "field": "everyday2",
+      "lemma_en": "official_m",
+      "lemma_zh": "公务员",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING"
+      ]
+    }
+  ],
+  "frames": []
+}

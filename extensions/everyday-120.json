@@ -1,0 +1,2448 @@
+{
+  "id": "everyday-120",
+  "base": "diwen-base-1",
+  "version": 1,
+  "note": "日常基础扩展示例包（120 词根 + 6 框架）",
+  "roots": [
+    {
+      "id": 1001,
+      "s3a": 8,
+      "s3b": 8,
+      "field": "office",
+      "lemma_en": "clock_in",
+      "lemma_zh": "上班",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1002,
+      "s3a": 8,
+      "s3b": 9,
+      "field": "office",
+      "lemma_en": "clock_out",
+      "lemma_zh": "下班",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1003,
+      "s3a": 8,
+      "s3b": 10,
+      "field": "office",
+      "lemma_en": "approve",
+      "lemma_zh": "批准",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1004,
+      "s3a": 8,
+      "s3b": 11,
+      "field": "office",
+      "lemma_en": "reject",
+      "lemma_zh": "驳回",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1005,
+      "s3a": 8,
+      "s3b": 12,
+      "field": "office",
+      "lemma_en": "submit",
+      "lemma_zh": "提交",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1006,
+      "s3a": 8,
+      "s3b": 13,
+      "field": "office",
+      "lemma_en": "withdraw",
+      "lemma_zh": "撤回",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1007,
+      "s3a": 8,
+      "s3b": 14,
+      "field": "office",
+      "lemma_en": "draft",
+      "lemma_zh": "起草",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1008,
+      "s3a": 8,
+      "s3b": 15,
+      "field": "office",
+      "lemma_en": "sign",
+      "lemma_zh": "签署",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1009,
+      "s3a": 8,
+      "s3b": 16,
+      "field": "office",
+      "lemma_en": "overtime",
+      "lemma_zh": "加班",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1010,
+      "s3a": 8,
+      "s3b": 17,
+      "field": "office",
+      "lemma_en": "leave_o",
+      "lemma_zh": "休假",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1011,
+      "s3a": 8,
+      "s3b": 18,
+      "field": "office",
+      "lemma_en": "meeting",
+      "lemma_zh": "会议",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1012,
+      "s3a": 8,
+      "s3b": 19,
+      "field": "office",
+      "lemma_en": "document",
+      "lemma_zh": "文件",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1013,
+      "s3a": 8,
+      "s3b": 21,
+      "field": "office",
+      "lemma_en": "company",
+      "lemma_zh": "公司",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1014,
+      "s3a": 8,
+      "s3b": 22,
+      "field": "office",
+      "lemma_en": "project",
+      "lemma_zh": "项目",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1015,
+      "s3a": 8,
+      "s3b": 23,
+      "field": "office",
+      "lemma_en": "plan",
+      "lemma_zh": "计划",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1016,
+      "s3a": 8,
+      "s3b": 24,
+      "field": "office",
+      "lemma_en": "decision",
+      "lemma_zh": "决定",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1017,
+      "s3a": 9,
+      "s3b": 0,
+      "field": "office",
+      "lemma_en": "manager",
+      "lemma_zh": "经理",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1018,
+      "s3a": 9,
+      "s3b": 1,
+      "field": "office",
+      "lemma_en": "colleague",
+      "lemma_zh": "同事",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1019,
+      "s3a": 9,
+      "s3b": 2,
+      "field": "office",
+      "lemma_en": "schedule",
+      "lemma_zh": "日程",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1020,
+      "s3a": 9,
+      "s3b": 3,
+      "field": "office",
+      "lemma_en": "approval",
+      "lemma_zh": "审批",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "DO",
+        "SOMETHING"
+      ]
+    },
+    {
+      "id": 1021,
+      "s3a": 9,
+      "s3b": 4,
+      "field": "health2",
+      "lemma_en": "recover_h",
+      "lemma_zh": "康复",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1022,
+      "s3a": 9,
+      "s3b": 5,
+      "field": "health2",
+      "lemma_en": "worsen",
+      "lemma_zh": "恶化",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1023,
+      "s3a": 9,
+      "s3b": 6,
+      "field": "health2",
+      "lemma_en": "acute",
+      "lemma_zh": "急性",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1024,
+      "s3a": 9,
+      "s3b": 7,
+      "field": "health2",
+      "lemma_en": "chronic",
+      "lemma_zh": "慢性",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1025,
+      "s3a": 9,
+      "s3b": 8,
+      "field": "health2",
+      "lemma_en": "prescribe",
+      "lemma_zh": "处方",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1026,
+      "s3a": 9,
+      "s3b": 9,
+      "field": "health2",
+      "lemma_en": "contraindicate",
+      "lemma_zh": "禁忌",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1027,
+      "s3a": 9,
+      "s3b": 10,
+      "field": "health2",
+      "lemma_en": "admit",
+      "lemma_zh": "入院",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1028,
+      "s3a": 9,
+      "s3b": 11,
+      "field": "health2",
+      "lemma_en": "discharge",
+      "lemma_zh": "出院",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1029,
+      "s3a": 9,
+      "s3b": 12,
+      "field": "health2",
+      "lemma_en": "fever",
+      "lemma_zh": "发热",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1030,
+      "s3a": 9,
+      "s3b": 13,
+      "field": "health2",
+      "lemma_en": "chill",
+      "lemma_zh": "发冷",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1031,
+      "s3a": 9,
+      "s3b": 14,
+      "field": "health2",
+      "lemma_en": "doctor",
+      "lemma_zh": "医生",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1032,
+      "s3a": 9,
+      "s3b": 15,
+      "field": "health2",
+      "lemma_en": "patient_r",
+      "lemma_zh": "患者",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1033,
+      "s3a": 9,
+      "s3b": 16,
+      "field": "health2",
+      "lemma_en": "medicine",
+      "lemma_zh": "药物",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1034,
+      "s3a": 9,
+      "s3b": 17,
+      "field": "health2",
+      "lemma_en": "dose",
+      "lemma_zh": "剂量",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1035,
+      "s3a": 9,
+      "s3b": 18,
+      "field": "health2",
+      "lemma_en": "allergy",
+      "lemma_zh": "过敏",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1036,
+      "s3a": 9,
+      "s3b": 19,
+      "field": "health2",
+      "lemma_en": "infection",
+      "lemma_zh": "感染",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1037,
+      "s3a": 9,
+      "s3b": 20,
+      "field": "health2",
+      "lemma_en": "surgery",
+      "lemma_zh": "手术",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1038,
+      "s3a": 9,
+      "s3b": 21,
+      "field": "health2",
+      "lemma_en": "hospital",
+      "lemma_zh": "医院",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1039,
+      "s3a": 9,
+      "s3b": 22,
+      "field": "health2",
+      "lemma_en": "nurse",
+      "lemma_zh": "护士",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1040,
+      "s3a": 9,
+      "s3b": 23,
+      "field": "health2",
+      "lemma_en": "diagnosis",
+      "lemma_zh": "诊断",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "LIVE",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1041,
+      "s3a": 10,
+      "s3b": 0,
+      "field": "food2",
+      "lemma_en": "raw",
+      "lemma_zh": "生",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1042,
+      "s3a": 10,
+      "s3b": 1,
+      "field": "food2",
+      "lemma_en": "cooked",
+      "lemma_zh": "熟",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1043,
+      "s3a": 10,
+      "s3b": 2,
+      "field": "food2",
+      "lemma_en": "sweet",
+      "lemma_zh": "甜",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1044,
+      "s3a": 10,
+      "s3b": 4,
+      "field": "food2",
+      "lemma_en": "salty",
+      "lemma_zh": "咸",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1045,
+      "s3a": 10,
+      "s3b": 5,
+      "field": "food2",
+      "lemma_en": "fresh",
+      "lemma_zh": "新鲜",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1046,
+      "s3a": 10,
+      "s3b": 6,
+      "field": "food2",
+      "lemma_en": "rotten",
+      "lemma_zh": "腐烂",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1047,
+      "s3a": 10,
+      "s3b": 7,
+      "field": "food2",
+      "lemma_en": "hungry",
+      "lemma_zh": "饿",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1048,
+      "s3a": 10,
+      "s3b": 8,
+      "field": "food2",
+      "lemma_en": "satiated",
+      "lemma_zh": "饱",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1049,
+      "s3a": 10,
+      "s3b": 9,
+      "field": "food2",
+      "lemma_en": "vegetarian",
+      "lemma_zh": "素食",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1050,
+      "s3a": 10,
+      "s3b": 10,
+      "field": "food2",
+      "lemma_en": "meat_diet",
+      "lemma_zh": "荤食",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1051,
+      "s3a": 10,
+      "s3b": 11,
+      "field": "food2",
+      "lemma_en": "food",
+      "lemma_zh": "食物",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1052,
+      "s3a": 10,
+      "s3b": 12,
+      "field": "food2",
+      "lemma_en": "salt",
+      "lemma_zh": "盐",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1053,
+      "s3a": 10,
+      "s3b": 13,
+      "field": "food2",
+      "lemma_en": "sugar",
+      "lemma_zh": "糖",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1054,
+      "s3a": 10,
+      "s3b": 14,
+      "field": "food2",
+      "lemma_en": "oil",
+      "lemma_zh": "油",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1055,
+      "s3a": 10,
+      "s3b": 15,
+      "field": "food2",
+      "lemma_en": "vegetable",
+      "lemma_zh": "蔬菜",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1056,
+      "s3a": 10,
+      "s3b": 16,
+      "field": "food2",
+      "lemma_en": "fruit",
+      "lemma_zh": "水果",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1057,
+      "s3a": 10,
+      "s3b": 17,
+      "field": "food2",
+      "lemma_en": "meat",
+      "lemma_zh": "肉",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1058,
+      "s3a": 10,
+      "s3b": 18,
+      "field": "food2",
+      "lemma_en": "rice",
+      "lemma_zh": "米",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1059,
+      "s3a": 10,
+      "s3b": 19,
+      "field": "food2",
+      "lemma_en": "noodle",
+      "lemma_zh": "面",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1060,
+      "s3a": 10,
+      "s3b": 20,
+      "field": "food2",
+      "lemma_en": "soup",
+      "lemma_zh": "汤",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SOMETHING",
+        "BODY"
+      ]
+    },
+    {
+      "id": 1061,
+      "s3a": 10,
+      "s3b": 21,
+      "field": "city",
+      "lemma_en": "urban",
+      "lemma_zh": "市区",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1062,
+      "s3a": 10,
+      "s3b": 22,
+      "field": "city",
+      "lemma_en": "suburb",
+      "lemma_zh": "郊区",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1063,
+      "s3a": 10,
+      "s3b": 23,
+      "field": "city",
+      "lemma_en": "upstairs",
+      "lemma_zh": "楼上",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1064,
+      "s3a": 10,
+      "s3b": 24,
+      "field": "city",
+      "lemma_en": "downstairs",
+      "lemma_zh": "楼下",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1065,
+      "s3a": 11,
+      "s3b": 0,
+      "field": "city",
+      "lemma_en": "peak",
+      "lemma_zh": "高峰",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1066,
+      "s3a": 11,
+      "s3b": 1,
+      "field": "city",
+      "lemma_en": "offpeak",
+      "lemma_zh": "平峰",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1067,
+      "s3a": 11,
+      "s3b": 2,
+      "field": "city",
+      "lemma_en": "direct",
+      "lemma_zh": "直达",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1068,
+      "s3a": 11,
+      "s3b": 3,
+      "field": "city",
+      "lemma_en": "transfer_r",
+      "lemma_zh": "换乘",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1069,
+      "s3a": 11,
+      "s3b": 4,
+      "field": "city",
+      "lemma_en": "paid",
+      "lemma_zh": "收费",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1070,
+      "s3a": 11,
+      "s3b": 6,
+      "field": "city",
+      "lemma_en": "free_of_charge",
+      "lemma_zh": "免费",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1071,
+      "s3a": 11,
+      "s3b": 7,
+      "field": "city",
+      "lemma_en": "park",
+      "lemma_zh": "公园",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1072,
+      "s3a": 11,
+      "s3b": 8,
+      "field": "city",
+      "lemma_en": "street",
+      "lemma_zh": "街道",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1073,
+      "s3a": 11,
+      "s3b": 9,
+      "field": "city",
+      "lemma_en": "shop",
+      "lemma_zh": "商店",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1074,
+      "s3a": 11,
+      "s3b": 10,
+      "field": "city",
+      "lemma_en": "campus",
+      "lemma_zh": "校园",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1075,
+      "s3a": 11,
+      "s3b": 11,
+      "field": "city",
+      "lemma_en": "bank_c",
+      "lemma_zh": "银行",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1076,
+      "s3a": 11,
+      "s3b": 12,
+      "field": "city",
+      "lemma_en": "station",
+      "lemma_zh": "车站",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1077,
+      "s3a": 11,
+      "s3b": 13,
+      "field": "city",
+      "lemma_en": "airport",
+      "lemma_zh": "机场",
+      "bfo_type": "Site",
+      "place": [
+        {
+          "role": "C",
+          "type": "Site"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1078,
+      "s3a": 11,
+      "s3b": 14,
+      "field": "city",
+      "lemma_en": "subway",
+      "lemma_zh": "地铁",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1079,
+      "s3a": 11,
+      "s3b": 15,
+      "field": "city",
+      "lemma_en": "bus",
+      "lemma_zh": "公交",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1080,
+      "s3a": 11,
+      "s3b": 16,
+      "field": "city",
+      "lemma_en": "building",
+      "lemma_zh": "建筑",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "PLACE",
+        "SIDE"
+      ]
+    },
+    {
+      "id": 1081,
+      "s3a": 11,
+      "s3b": 17,
+      "field": "media2",
+      "lemma_en": "publish_m",
+      "lemma_zh": "发布",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1082,
+      "s3a": 11,
+      "s3b": 18,
+      "field": "media2",
+      "lemma_en": "delete_m",
+      "lemma_zh": "删除",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1083,
+      "s3a": 11,
+      "s3b": 19,
+      "field": "media2",
+      "lemma_en": "upload",
+      "lemma_zh": "上传",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1084,
+      "s3a": 11,
+      "s3b": 20,
+      "field": "media2",
+      "lemma_en": "download",
+      "lemma_zh": "下载",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1085,
+      "s3a": 11,
+      "s3b": 21,
+      "field": "media2",
+      "lemma_en": "subscribe",
+      "lemma_zh": "订阅",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1086,
+      "s3a": 11,
+      "s3b": 22,
+      "field": "media2",
+      "lemma_en": "unsubscribe",
+      "lemma_zh": "退订",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1087,
+      "s3a": 11,
+      "s3b": 23,
+      "field": "media2",
+      "lemma_en": "livecast",
+      "lemma_zh": "直播",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1088,
+      "s3a": 11,
+      "s3b": 24,
+      "field": "media2",
+      "lemma_en": "recorded",
+      "lemma_zh": "录播",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1089,
+      "s3a": 12,
+      "s3b": 0,
+      "field": "media2",
+      "lemma_en": "like_m",
+      "lemma_zh": "点赞",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1090,
+      "s3a": 12,
+      "s3b": 2,
+      "field": "media2",
+      "lemma_en": "report_m",
+      "lemma_zh": "举报",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1091,
+      "s3a": 12,
+      "s3b": 3,
+      "field": "media2",
+      "lemma_en": "news",
+      "lemma_zh": "新闻",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1092,
+      "s3a": 12,
+      "s3b": 4,
+      "field": "media2",
+      "lemma_en": "article",
+      "lemma_zh": "文章",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1093,
+      "s3a": 12,
+      "s3b": 5,
+      "field": "media2",
+      "lemma_en": "video",
+      "lemma_zh": "视频",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1094,
+      "s3a": 12,
+      "s3b": 6,
+      "field": "media2",
+      "lemma_en": "image",
+      "lemma_zh": "图片",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1095,
+      "s3a": 12,
+      "s3b": 7,
+      "field": "media2",
+      "lemma_en": "audio",
+      "lemma_zh": "音频",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1096,
+      "s3a": 12,
+      "s3b": 8,
+      "field": "media2",
+      "lemma_en": "message_m",
+      "lemma_zh": "消息",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1097,
+      "s3a": 12,
+      "s3b": 9,
+      "field": "media2",
+      "lemma_en": "comment",
+      "lemma_zh": "评论",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1098,
+      "s3a": 12,
+      "s3b": 10,
+      "field": "media2",
+      "lemma_en": "advertisement",
+      "lemma_zh": "广告",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1099,
+      "s3a": 12,
+      "s3b": 11,
+      "field": "media2",
+      "lemma_en": "interview",
+      "lemma_zh": "采访",
+      "bfo_type": "Process",
+      "place": [
+        {
+          "role": "C",
+          "type": "Process"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1100,
+      "s3a": 12,
+      "s3b": 12,
+      "field": "media2",
+      "lemma_en": "audience",
+      "lemma_zh": "观众",
+      "bfo_type": "Object",
+      "place": [
+        {
+          "role": "C",
+          "type": "Object"
+        }
+      ],
+      "nsm": [
+        "SAY",
+        "WORDS"
+      ]
+    },
+    {
+      "id": 1101,
+      "s3a": 12,
+      "s3b": 13,
+      "field": "emotion2",
+      "lemma_en": "happy",
+      "lemma_zh": "高兴",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1102,
+      "s3a": 12,
+      "s3b": 14,
+      "field": "emotion2",
+      "lemma_en": "sad",
+      "lemma_zh": "难过",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1103,
+      "s3a": 12,
+      "s3b": 15,
+      "field": "emotion2",
+      "lemma_en": "angry",
+      "lemma_zh": "生气",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1104,
+      "s3a": 12,
+      "s3b": 16,
+      "field": "emotion2",
+      "lemma_en": "calm_e",
+      "lemma_zh": "平静",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1105,
+      "s3a": 12,
+      "s3b": 17,
+      "field": "emotion2",
+      "lemma_en": "afraid",
+      "lemma_zh": "害怕",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1106,
+      "s3a": 12,
+      "s3b": 18,
+      "field": "emotion2",
+      "lemma_en": "brave",
+      "lemma_zh": "勇敢",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1107,
+      "s3a": 12,
+      "s3b": 19,
+      "field": "emotion2",
+      "lemma_en": "hope",
+      "lemma_zh": "希望",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1108,
+      "s3a": 12,
+      "s3b": 20,
+      "field": "emotion2",
+      "lemma_en": "despair",
+      "lemma_zh": "失望",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1109,
+      "s3a": 12,
+      "s3b": 21,
+      "field": "emotion2",
+      "lemma_en": "love",
+      "lemma_zh": "爱",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1110,
+      "s3a": 12,
+      "s3b": 22,
+      "field": "emotion2",
+      "lemma_en": "hate",
+      "lemma_zh": "恨",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1111,
+      "s3a": 12,
+      "s3b": 23,
+      "field": "emotion2",
+      "lemma_en": "joy",
+      "lemma_zh": "喜悦",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1112,
+      "s3a": 12,
+      "s3b": 24,
+      "field": "emotion2",
+      "lemma_en": "fear",
+      "lemma_zh": "恐惧",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1113,
+      "s3a": 13,
+      "s3b": 0,
+      "field": "emotion2",
+      "lemma_en": "anger",
+      "lemma_zh": "愤怒",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1114,
+      "s3a": 13,
+      "s3b": 1,
+      "field": "emotion2",
+      "lemma_en": "surprise",
+      "lemma_zh": "惊讶",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1115,
+      "s3a": 13,
+      "s3b": 2,
+      "field": "emotion2",
+      "lemma_en": "worry",
+      "lemma_zh": "担心",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1116,
+      "s3a": 13,
+      "s3b": 3,
+      "field": "emotion2",
+      "lemma_en": "pride",
+      "lemma_zh": "自豪",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1117,
+      "s3a": 13,
+      "s3b": 4,
+      "field": "emotion2",
+      "lemma_en": "shame",
+      "lemma_zh": "羞耻",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1118,
+      "s3a": 13,
+      "s3b": 5,
+      "field": "emotion2",
+      "lemma_en": "anxiety",
+      "lemma_zh": "焦虑",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1119,
+      "s3a": 13,
+      "s3b": 6,
+      "field": "emotion2",
+      "lemma_en": "fatigue",
+      "lemma_zh": "疲惫",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    },
+    {
+      "id": 1120,
+      "s3a": 13,
+      "s3b": 8,
+      "field": "emotion2",
+      "lemma_en": "loneliness",
+      "lemma_zh": "孤独",
+      "bfo_type": "Quality",
+      "place": [
+        {
+          "role": "C",
+          "type": "Quality"
+        }
+      ],
+      "nsm": [
+        "FEEL",
+        "GOOD"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "name": "Meeting",
+      "zh": "会议",
+      "extends": "GenericEvent",
+      "triggers": [
+        "meeting",
+        "会议",
+        "开会"
+      ],
+      "slots": [
+        {
+          "name": "host",
+          "bfoType": "Object",
+          "required": true
+        },
+        {
+          "name": "topic",
+          "bfoType": "GenericallyDependentContinuant",
+          "required": true
+        },
+        {
+          "name": "time",
+          "bfoType": "TemporalRegion",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "MedicalVisit",
+      "zh": "就诊",
+      "extends": "MedicalEvent",
+      "triggers": [
+        "visit",
+        "就诊",
+        "看病"
+      ],
+      "slots": [
+        {
+          "name": "patient",
+          "bfoType": "Object",
+          "required": true
+        },
+        {
+          "name": "doctor",
+          "bfoType": "Object",
+          "required": true
+        },
+        {
+          "name": "diagnosis",
+          "bfoType": "GenericallyDependentContinuant",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Meal",
+      "zh": "用餐",
+      "extends": "GenericEvent",
+      "triggers": [
+        "eat",
+        "meal",
+        "吃饭",
+        "用餐"
+      ],
+      "slots": [
+        {
+          "name": "diner",
+          "bfoType": "Object",
+          "required": true
+        },
+        {
+          "name": "food",
+          "bfoType": "Object",
+          "required": true
+        },
+        {
+          "name": "time",
+          "bfoType": "TemporalRegion",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "CityTrip",
+      "zh": "出行",
+      "extends": "GenericEvent",
+      "triggers": [
+        "trip",
+        "出行",
+        "坐车"
+      ],
+      "slots": [
+        {
+          "name": "traveler",
+          "bfoType": "Object",
+          "required": true
+        },
+        {
+          "name": "destination",
+          "bfoType": "Site",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "MediaPost",
+      "zh": "媒体发布",
+      "extends": "GenericEvent",
+      "triggers": [
+        "post",
+        "发布",
+        "上传"
+      ],
+      "slots": [
+        {
+          "name": "author",
+          "bfoType": "Object",
+          "required": true
+        },
+        {
+          "name": "content",
+          "bfoType": "Object",
+          "required": true
+        },
+        {
+          "name": "audience",
+          "bfoType": "Object",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "EmotionState",
+      "zh": "情绪状态",
+      "extends": "GenericEvent",
+      "triggers": [
+        "feel",
+        "情绪",
+        "感到"
+      ],
+      "slots": [
+        {
+          "name": "holder",
+          "bfoType": "Object",
+          "required": true
+        },
+        {
+          "name": "emotion",
+          "bfoType": "Quality",
+          "required": true
+        },
+        {
+          "name": "cause",
+          "bfoType": "GenericallyDependentContinuant",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

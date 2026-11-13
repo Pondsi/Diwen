@@ -9,6 +9,15 @@ import { mapText } from './index.js';
 const CJK = /[\u3400-\u9FFF\uF900-\uFAFF]/;
 const ASCII_WORD = /[A-Za-z]/;
 
+// 功能词（不承载命题内容；且不在词表中时才剔除）
+const STOPWORDS = new Set([
+  '的','了','在','是','我','你','他','她','它','我们','你们','他们','这','那','这个','那个','一个',
+  '和','与','及','或','但','而','就','都','也','还','很','更','最','不','没','会','能','要','把','被',
+  '对','从','到','向','往','于','为','以','因为','所以','如果','虽然','但是','然后','而且','并且','以及',
+  '等','啊','呢','吧','吗','呀','哦','嗯','着','过','地','得','之','其','此','该','每','各','些','么','什么',
+  '怎么','为什么','哪','哪里','谁','可以','应该','必须','需要','进行','通过','根据','按照','为了','或者',
+]);
+
 function unmatchedText(text, spans) {
   const covered = new Set();
   for (const s of spans) for (let i = s.start; i < s.end; i += 1) covered.add(i);
@@ -34,12 +43,21 @@ export function measureCoverage(cases, options = {}) {
   const rows = [];
   let hit = 0;
   let coverageSum = 0;
+  let contentSum = 0;
 
   for (const c of cases) {
     const r = mapText(c.text, lex, options);
     statusCount[r.status] += 1;
     if (r.roots.length > 0) hit += 1;
     coverageSum += r.coverage;
+    const isContent = (ch) => (CJK.test(ch) || ASCII_WORD.test(ch)) && !STOPWORDS.has(ch);
+    const contentChars = [...c.text].filter(isContent).length;
+    const spanChars = new Set();
+    for (const s of r.spans || []) for (let i = s.start; i < s.end; i += 1) spanChars.add(i);
+    let matchedContent = 0;
+    for (let i = 0; i < c.text.length; i += 1) if (spanChars.has(i) && isContent(c.text[i])) matchedContent += 1;
+    const contentCoverage = contentChars === 0 ? 0 : matchedContent / contentChars;
+    contentSum += contentCoverage;
     const gaps = bigrams(unmatchedText(c.text, r.spans || []));
     for (const g of gaps) gapCount.set(g, (gapCount.get(g) || 0) + 1);
     rows.push({
@@ -47,6 +65,7 @@ export function measureCoverage(cases, options = {}) {
       status: r.status,
       roots: r.roots,
       coverage: Number(r.coverage.toFixed(3)),
+      contentCoverage: Number(contentCoverage.toFixed(3)),
       gapBigrams: [...new Set(gaps)],
     });
   }
@@ -61,6 +80,7 @@ export function measureCoverage(cases, options = {}) {
     cases: rows.length,
     hitRate: Number((hit / rows.length).toFixed(4)),
     avgCoverage: Number((coverageSum / rows.length).toFixed(4)),
+    avgContentCoverage: Number((contentSum / rows.length).toFixed(4)),
     statusCount,
     inventory: {
       roots: roots.length,
@@ -77,7 +97,7 @@ export function formatCoverageReport(result, meta = {}) {
   const lines = [];
   lines.push('# 词表覆盖度量报告', '');
   if (meta.label) lines.push('> 数据集：' + meta.label);
-  lines.push('> 用例：' + result.cases + '；命中率（≥1 词根）：' + (result.hitRate * 100).toFixed(1) + '%；平均覆盖率：' + (result.avgCoverage * 100).toFixed(1) + '%。');
+  lines.push('> 用例：' + result.cases + '；命中率（≥1 词根）：' + (result.hitRate * 100).toFixed(1) + '%；平均字符覆盖率：' + (result.avgCoverage * 100).toFixed(1) + '%；内容词覆盖率：' + (result.avgContentCoverage * 100).toFixed(1) + '%。');
   lines.push('> 三态：STRUCTURED ' + result.statusCount.STRUCTURED + ' / FALLBACK_TEXT ' + result.statusCount.FALLBACK_TEXT + ' / REJECT ' + result.statusCount.REJECT + '。', '');
   lines.push('## 词表容量', '', '| 项 | 值 |', '|---|---|');
   lines.push('| 词根数 | ' + result.inventory.roots + ' |');
