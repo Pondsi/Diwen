@@ -120,6 +120,71 @@
       "diwen": {
         "reasoning": "x"
       }
+    },
+    {
+      "id": "agent-dispatch",
+      "kind": "structured",
+      "text": "智能体分派任务 执行 校验",
+      "tags": [
+        "多智能体"
+      ],
+      "diwen": {
+        "reasoning": "智能体分派任务并校验结果",
+        "words": [
+          {
+            "s1": "C_A",
+            "s2": "A",
+            "s3a": 0,
+            "s3b": 1,
+            "s4": "OBS",
+            "s5": "LG",
+            "s6": "PRED",
+            "s7": "N"
+          },
+          {
+            "s1": "S_I",
+            "s2": "A",
+            "s3a": 0,
+            "s3b": 3,
+            "s4": "OBS",
+            "s5": "LG",
+            "s6": "ARG",
+            "s7": "N"
+          },
+          {
+            "s1": "T_I",
+            "s2": "A",
+            "s3a": 0,
+            "s3b": 7,
+            "s4": "OBS",
+            "s5": "LG",
+            "s6": "ARG",
+            "s7": "N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "agent-corrupt",
+      "kind": "structured",
+      "text": "智能体证据链 损坏样本",
+      "tags": [
+        "多智能体"
+      ],
+      "diwen": {
+        "reasoning": "缺 words"
+      }
+    },
+    {
+      "id": "claim-ungrounded",
+      "kind": "structured",
+      "text": "",
+      "tags": [
+        "无接地"
+      ],
+      "diwen": {
+        "reasoning": "缺 words"
+      }
     }
   ],
   "cases": [
@@ -172,6 +237,21 @@
       "name": "标签命中：法律",
       "query": "法律",
       "expect": "STRUCTURED"
+    },
+    {
+      "name": "智能体分派命中结构化",
+      "query": "分派",
+      "expect": "STRUCTURED"
+    },
+    {
+      "name": "证据链损坏但可回退原文",
+      "query": "证据链",
+      "expect": "FALLBACK_TEXT"
+    },
+    {
+      "name": "无接地且无原文 → 拒绝",
+      "query": "无接地",
+      "expect": "REJECT"
     }
   ]
 }

@@ -50,6 +50,7 @@ export { GCD_KEYWORDS, auditSchemaKeywords, runGcdAcceptance } from './gcd/index
 export { downsample, perturb, slotAccuracy, robustnessMatrix, ROBUST_SLOTS } from './glyph/robustness.js';
 export { benchmarkDedup, formatDedupReport } from './codec/bench.js';
 export { toYaml, toOwl } from './lexicon/export.js';
+export { timeIt, runPerfSuite, formatPerfReport } from './bench/perf.js';
 export { mapText, matchRoots, lemmaIndex, evaluateMapping, formatMappingReport } from './mapping/index.js';
 export { loadLexiconAliases, validateLexiconAliases, LEXICON_ALIASES_PATH } from './mapping/index.js';
 export { evaluatePredicted, formatModelReport } from './mapping/model-eval.js';

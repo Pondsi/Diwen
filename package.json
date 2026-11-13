@@ -41,7 +41,8 @@
     "robustness": "node scripts/robustness-report.mjs",
     "gcf:dedup": "node scripts/gcf-dedup-report.mjs",
     "ontology": "node scripts/export-ontology.mjs",
-    "mapping:holdout": "node scripts/mapping-holdout.mjs"
+    "mapping:holdout": "node scripts/mapping-holdout.mjs",
+    "perf": "node scripts/perf-report.mjs"
   },
   "engines": {
     "node": ">=18"

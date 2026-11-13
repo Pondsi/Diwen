@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **613 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（237 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **618 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（240 个导出）。
 
 ```bash
-npm test                     # 全量自检（613 项）
+npm test                     # 全量自检（618 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -153,3 +153,11 @@ without the express written permission of the copyright holder.
 | 中文单字词根误命中（使用→使、好听→听） | 单字守卫名单（前后两字窗口），调参集 P 98.6→100、留出集 P 97.6 |
 | 词表外同义表达无法命中（改变/减轻/传输/验证/丢失） | data/lexicon-aliases.json 显式别名（可审计，不猜） |
 | 调参集满分可能过拟合 | 新增 19 条留出集（含 5 条自由文本），报告单独出 |
+
+## 性能与评测补强（2026-11-14）
+
+| 项 | 产物 | 结果 |
+|---|---|---|
+| 性能基准 | perf-report.md | 20/100/300/1000 词；validate 300 词 p50 0.4ms；1000 词与 500 边单独列出 |
+| kb-eval 扩充 | data/kb-eval.json | 条目 7→10、用例 10→13；三态 13/13、宏 F1 100% |
+| 断言去硬编码 | tests/run-all.js | audit 断言改为结构不变式（entries/structured/usable/invalid 关系），扩充数据集不再需要改断言 |
