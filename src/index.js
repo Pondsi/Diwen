@@ -47,6 +47,9 @@ export { canonicalizeWordOrder } from './normalize/semantic.js';
 export { loadRootAliases, validateAliases, aliasIndex, applyAliases, ALIASES_PATH } from './normalize/aliases.js';
 export { decideDrs, isDecided, DECISION } from './validate/decision.js';
 export { GCD_KEYWORDS, auditSchemaKeywords, runGcdAcceptance } from './gcd/index.js';
+export { downsample, perturb, slotAccuracy, robustnessMatrix, ROBUST_SLOTS } from './glyph/robustness.js';
+export { benchmarkDedup, formatDedupReport } from './codec/bench.js';
+export { toYaml, toOwl } from './lexicon/export.js';
 export { mapText, matchRoots, lemmaIndex, evaluateMapping, formatMappingReport } from './mapping/index.js';
 export { evaluatePredicted, formatModelReport } from './mapping/model-eval.js';
 

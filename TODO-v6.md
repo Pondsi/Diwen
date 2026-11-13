@@ -33,3 +33,11 @@
 - [x] L3 三值判定 decideDrs（sat/unsat/unknown + 预算降级）
 - [x] 多模型映射评测（2B / 8B / 27B）；仍需更大语料
 - [ ] 私有仓库未发布 npm；WArmy diwen-bridge 未建
+
+## 需求验收补强（2026-11-14）
+
+- [x] §九#3 低分辨率 + 色盲口径（robustness-report.md）
+- [x] §九#8 GCF 会话去重真实流量（gcf-dedup-report.md）
+- [x] §九#2 YAML 词典 + OWL 本体原型（data/roots.yaml / diwen-ontology.owl）
+- [ ] §九#2 HermiT 一致性检查（需 Java + jar，本机无 Java）
+- [ ] §九#1 XGrammar/llguidance token 级验证（需 Python）

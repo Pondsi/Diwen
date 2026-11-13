@@ -37,7 +37,10 @@
     "demo": "node src/cli.js demo",
     "gcd": "node scripts/gcd-compat.mjs",
     "mapping:model": "node scripts/mapping-model-eval.mjs",
-    "mapping:models": "node scripts/mapping-models-compare.mjs"
+    "mapping:models": "node scripts/mapping-models-compare.mjs",
+    "robustness": "node scripts/robustness-report.mjs",
+    "gcf:dedup": "node scripts/gcf-dedup-report.mjs",
+    "ontology": "node scripts/export-ontology.mjs"
   },
   "engines": {
     "node": ">=18"
