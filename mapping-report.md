@@ -5,26 +5,26 @@
 
 | 指标 | 值 |
 |---|---|
-| 用例数 | 29 |
-| 词根 micro precision | 98.3% |
-| 词根 micro recall | 100.0% |
-| 词根 micro F1 | 99.2% |
-| 词根集合完全命中 | 28/29（96.5%） |
-| 三态判定正确 | 29/29（100.0%） |
+| 用例数 | 65 |
+| 词根 micro precision | 98.6% |
+| 词根 micro recall | 96.7% |
+| 词根 micro F1 | 97.6% |
+| 词根集合完全命中 | 58/65（89.2%） |
+| 三态判定正确 | 64/65（98.5%） |
 | 期望词根未登记 | 0 |
 
 ## 分领域
 
 | 领域 | 用例 | 完全命中 | 三态正确 | 平均覆盖率 |
 |---|---|---|---|---|
-| agent | 6 | 6 | 6 | 55.4% |
-| medical | 4 | 3 | 4 | 43.1% |
-| legal | 5 | 5 | 5 | 47.0% |
-| engineering | 5 | 5 | 5 | 57.5% |
-| perception | 2 | 2 | 2 | 61.2% |
-| speech | 1 | 1 | 1 | 50.0% |
-| causation | 1 | 1 | 1 | 100.0% |
-| negative | 5 | 5 | 5 | 0.0% |
+| agent | 12 | 12 | 12 | 64.7% |
+| medical | 9 | 6 | 9 | 52.5% |
+| legal | 10 | 10 | 10 | 58.8% |
+| engineering | 10 | 8 | 10 | 61.5% |
+| perception | 6 | 5 | 6 | 65.9% |
+| speech | 4 | 4 | 4 | 60.3% |
+| causation | 4 | 4 | 4 | 95.0% |
+| negative | 10 | 9 | 9 | 2.0% |
 
 ## 逐条
 
@@ -59,3 +59,39 @@
 | neg-03 | negative | REJECT | REJECT | 0.0% | ✓ |
 | neg-04 | negative | REJECT | REJECT | 0.0% | ✓ |
 | neg-05 | negative | REJECT | REJECT | 0.0% | ✓ |
+| ag-07 | agent | STRUCTURED | STRUCTURED | 88.9% | ✓ |
+| ag-08 | agent | STRUCTURED | STRUCTURED | 44.4% | ✓ |
+| ag-09 | agent | STRUCTURED | STRUCTURED | 88.9% | ✓ |
+| ag-10 | agent | STRUCTURED | STRUCTURED | 66.7% | ✓ |
+| ag-11 | agent | STRUCTURED | STRUCTURED | 88.9% | ✓ |
+| ag-12 | agent | STRUCTURED | STRUCTURED | 66.7% | ✓ |
+| med-05 | medical | STRUCTURED | STRUCTURED | 75.0% | ✓ |
+| med-06 | medical | STRUCTURED | STRUCTURED | 75.0% | ✗ |
+| med-07 | medical | STRUCTURED | STRUCTURED | 50.0% | ✓ |
+| med-08 | medical | STRUCTURED | STRUCTURED | 33.3% | ✗ |
+| med-09 | medical | STRUCTURED | STRUCTURED | 66.7% | ✓ |
+| law-06 | legal | STRUCTURED | STRUCTURED | 44.4% | ✓ |
+| law-07 | legal | STRUCTURED | STRUCTURED | 66.7% | ✓ |
+| law-08 | legal | STRUCTURED | STRUCTURED | 88.9% | ✓ |
+| law-09 | legal | STRUCTURED | STRUCTURED | 66.7% | ✓ |
+| law-10 | legal | STRUCTURED | STRUCTURED | 85.7% | ✓ |
+| eng-06 | engineering | STRUCTURED | STRUCTURED | 44.4% | ✗ |
+| eng-07 | engineering | STRUCTURED | STRUCTURED | 88.9% | ✓ |
+| eng-08 | engineering | STRUCTURED | STRUCTURED | 100.0% | ✓ |
+| eng-09 | engineering | STRUCTURED | STRUCTURED | 50.0% | ✓ |
+| eng-10 | engineering | STRUCTURED | STRUCTURED | 44.4% | ✗ |
+| per-03 | perception | STRUCTURED | STRUCTURED | 55.6% | ✓ |
+| per-04 | perception | STRUCTURED | STRUCTURED | 57.1% | ✗ |
+| per-05 | perception | STRUCTURED | STRUCTURED | 75.0% | ✓ |
+| per-06 | perception | STRUCTURED | STRUCTURED | 85.7% | ✓ |
+| sp-02 | speech | STRUCTURED | STRUCTURED | 44.4% | ✓ |
+| sp-03 | speech | STRUCTURED | STRUCTURED | 66.7% | ✓ |
+| sp-04 | speech | STRUCTURED | STRUCTURED | 80.0% | ✓ |
+| cau-02 | causation | STRUCTURED | STRUCTURED | 100.0% | ✓ |
+| cau-03 | causation | STRUCTURED | STRUCTURED | 100.0% | ✓ |
+| cau-04 | causation | STRUCTURED | STRUCTURED | 80.0% | ✓ |
+| neg-06 | negative | REJECT | REJECT | 0.0% | ✓ |
+| neg-07 | negative | REJECT | REJECT | 0.0% | ✓ |
+| neg-08 | negative | STRUCTURED | REJECT | 20.0% | ✗ |
+| neg-09 | negative | REJECT | REJECT | 0.0% | ✓ |
+| neg-10 | negative | REJECT | REJECT | 0.0% | ✓ |

@@ -26,10 +26,10 @@
 ## 已知未完成（2026-11-13 盘点）
 
 - [ ] dsh 插件落地（需外部 dsh 运行时 + 模型凭据）
-- [ ] 同义改写与词序等价的语义收敛（当前只覆盖表示层冗余）
+- [x] 词根别名 + 词序等价（显式别名、ignoreWordOrder）
 - [x] 多模型对比报告（mapping-models-report.md）
 - [x] 视觉层呈现结构（toStructureSVG：scope 树 / relations 边）
-- [ ] GCD 约束解码实测（XGrammar / llguidance 报告）
-- [ ] L3 有界判定 complete=false 的策略说明与用例
+- [x] GCD 兼容性审计与语料（gcd-report.md）；真实引擎脚本待 Python 环境
+- [x] L3 三值判定 decideDrs（sat/unsat/unknown + 预算降级）
 - [x] 多模型映射评测（2B / 8B / 27B）；仍需更大语料
 - [ ] 私有仓库未发布 npm；WArmy diwen-bridge 未建

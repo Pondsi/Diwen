@@ -134,6 +134,27 @@
       "file": "src/mapping/index.js",
       "find": "  else if (words.some((w) => w.s6 === 'PRED')) status = 'STRUCTURED';",
       "replace": "  else if (words.some((w) => w.s6 === 'PRED')) status = 'FALLBACK_TEXT';"
+    },
+    {
+      "id": "M20-decision-budget",
+      "target": "预算超限降级 unknown",
+      "file": "src/validate/decision.js",
+      "find": "    if (/搜索空间过大|maxWork|BUDGET/.test(e.message || '')) {",
+      "replace": "    if (false) {"
+    },
+    {
+      "id": "M21-alias-apply",
+      "target": "词根别名替换",
+      "file": "src/normalize/aliases.js",
+      "find": "      const head = idx.get(key);",
+      "replace": "      const head = undefined;"
+    },
+    {
+      "id": "M22-gcd-audit-forbidden",
+      "target": "GCD 禁用关键字审计",
+      "file": "src/gcd/index.js",
+      "find": "      if (FORBIDDEN.includes(k)) forbidden.add(k);",
+      "replace": "      if (false) forbidden.add(k);"
     }
   ]
 }

@@ -3,11 +3,11 @@
 > 由 `npm run mutation` 生成。变异体 = 对核心源码做一处确定性改写，
 > 测试全通过即视为「存活」（说明断言没覆盖到该行为）。
 
-- 生成时间：2026-11-13T15:55:36.400Z
+- 生成时间：2026-11-13T16:15:23.813Z
 - 环境：Node v24.22.2
-- 变异体总数：19（有效 19，锚点失效 0，执行异常 0）
-- **杀死率：100.0%**（杀死 19 / 有效 19）
-- 总耗时：21.3 秒
+- 变异体总数：22（有效 22，锚点失效 0，执行异常 0）
+- **杀死率：100.0%**（杀死 22 / 有效 22）
+- 总耗时：25.4 秒
 
 ## 逐个结果
 
@@ -32,6 +32,9 @@
 | M17-structure-scope-range | 结构层 scope 越界检查 | `src/validate/structure.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M17-structure-scope-range:锚点命中 0 次（需恰好 1 次）：src/validate/structure.js |
 | M18-structure-relation-endpoint | 关系端点存在性检查 | `src/validate/structure.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M18-structure-relation-endpoint:锚点命中 0 次（需恰好 1 次）：src/validate/structure.js |
 | M19-mapping-status | 映射三态判定 | `src/mapping/index.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M19-mapping-status:锚点命中 0 次（需恰好 1 次）：src/mapping/index.js |
+| M20-decision-budget | 预算超限降级 unknown | `src/validate/decision.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M20-decision-budget:锚点命中 0 次（需恰好 1 次）：src/validate/decision.js |
+| M21-alias-apply | 词根别名替换 | `src/normalize/aliases.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M21-alias-apply:锚点命中 0 次（需恰好 1 次）：src/normalize/aliases.js |
+| M22-gcd-audit-forbidden | GCD 禁用关键字审计 | `src/gcd/index.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M22-gcd-audit-forbidden:锚点命中 0 次（需恰好 1 次）：src/gcd/index.js |
 
 ## 存活的变异体（需要补断言）
 

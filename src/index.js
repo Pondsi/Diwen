@@ -43,6 +43,10 @@ export { decodeSVG, inferCellSize, matrixAt } from './render/decode-svg.js';
 export { KnowledgeBase, createKB, GUARD_STATES, KB_PATH, evaluateSpec, formatGuardReport } from './kb/index.js';
 export { normalizeDoc, normalizeWord, normalizeRelations, canonicalJson, stableStringify, contentHash, equivalentDocs } from './normalize/index.js';
 export { normalizeSemantic, semanticCanonicalJson, equivalentSemantics } from './normalize/semantic.js';
+export { canonicalizeWordOrder } from './normalize/semantic.js';
+export { loadRootAliases, validateAliases, aliasIndex, applyAliases, ALIASES_PATH } from './normalize/aliases.js';
+export { decideDrs, isDecided, DECISION } from './validate/decision.js';
+export { GCD_KEYWORDS, auditSchemaKeywords, runGcdAcceptance } from './gcd/index.js';
 export { mapText, matchRoots, lemmaIndex, evaluateMapping, formatMappingReport } from './mapping/index.js';
 export { evaluatePredicted, formatModelReport } from './mapping/model-eval.js';
 

@@ -25,7 +25,7 @@ rows.sort((a, b) => b.f1 - a.f1);
 
 const lines = [];
 lines.push('# 迪文映射评测：多模型对比', '');
-lines.push('> 评测集：data/mapping-eval.json（29 条，7 个领域 + 5 条应拒收负例）。');
+lines.push('> 评测集：data/mapping-eval.json（' + spec.cases.length + ' 条，' + new Set(spec.cases.map((c) => c.domain)).size + ' 个领域，其中 ' + spec.cases.filter((c) => (c.expectStatus || '') === 'REJECT').length + ' 条应拒收负例）。');
 lines.push('> 口径：只允许输出词表内 lemma；词表外输出计入 unknown，不参与匹配。');
 lines.push('> baseline 为确定性词典最长匹配，代表"词表内可达性上界"。', '');
 lines.push('| 映射器 | Precision | Recall | F1 | 集合命中 | 三态正确 | 词表外 |', '|---|---|---|---|---|---|---|');

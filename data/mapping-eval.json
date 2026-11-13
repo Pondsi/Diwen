@@ -287,6 +287,380 @@
       "text": "系统偶尔卡顿",
       "gold": [],
       "expectStatus": "REJECT"
+    },
+    {
+      "id": "ag-07",
+      "domain": "agent",
+      "text": "校验证据后归档摘要",
+      "gold": [
+        "verify",
+        "evidence",
+        "archive",
+        "summarize"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "ag-08",
+      "domain": "agent",
+      "text": "连接失败则隔离节点",
+      "gold": [
+        "connect",
+        "isolate"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "ag-09",
+      "domain": "agent",
+      "text": "召回知识并取回证据",
+      "gold": [
+        "recall",
+        "knowledge",
+        "retrieve",
+        "evidence"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "ag-10",
+      "domain": "agent",
+      "text": "协作分派任务",
+      "gold": [
+        "collaborate",
+        "assign"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "ag-11",
+      "domain": "agent",
+      "text": "中止执行并收回委托",
+      "gold": [
+        "abort",
+        "execute",
+        "reclaim",
+        "delegate"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "ag-12",
+      "domain": "agent",
+      "text": "接地幻觉输出",
+      "gold": [
+        "ground",
+        "hallucinate"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "med-05",
+      "domain": "medical",
+      "text": "生命开始，随后死亡",
+      "gold": [
+        "live",
+        "begin",
+        "die"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "med-06",
+      "domain": "medical",
+      "text": "数量减少，属性改变",
+      "gold": [
+        "quantity",
+        "decrease",
+        "attribute",
+        "change"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "med-07",
+      "domain": "medical",
+      "text": "症状消失，整体恢复",
+      "gold": [
+        "vanish",
+        "whole"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "med-08",
+      "domain": "medical",
+      "text": "药物可能使症状减轻",
+      "gold": [
+        "possible",
+        "make",
+        "decrease"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "med-09",
+      "domain": "medical",
+      "text": "部分组织损坏",
+      "gold": [
+        "part",
+        "break"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "law-06",
+      "domain": "legal",
+      "text": "宣告判决并结束审理",
+      "gold": [
+        "declare",
+        "end"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "law-07",
+      "domain": "legal",
+      "text": "证人断言并报告证据",
+      "gold": [
+        "assert",
+        "report",
+        "evidence"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "law-08",
+      "domain": "legal",
+      "text": "拒绝支付并否认亏欠",
+      "gold": [
+        "refuse",
+        "pay",
+        "deny",
+        "owe"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "law-09",
+      "domain": "legal",
+      "text": "请求交换文件",
+      "gold": [
+        "request",
+        "exchange"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "law-10",
+      "domain": "legal",
+      "text": "承诺捐赠并支付",
+      "gold": [
+        "promise",
+        "donate",
+        "pay"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "eng-06",
+      "domain": "engineering",
+      "text": "增加带宽以加速传输",
+      "gold": [
+        "increase",
+        "accelerate",
+        "transfer"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "eng-07",
+      "domain": "engineering",
+      "text": "阻止延迟并修复损坏",
+      "gold": [
+        "prevent",
+        "delay",
+        "fix",
+        "break"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "eng-08",
+      "domain": "engineering",
+      "text": "开始观察变化",
+      "gold": [
+        "begin",
+        "observe",
+        "change"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "eng-09",
+      "domain": "engineering",
+      "text": "丢弃旧配置并归档",
+      "gold": [
+        "discard",
+        "archive"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "eng-10",
+      "domain": "engineering",
+      "text": "验证连接并记录结果",
+      "gold": [
+        "verify",
+        "connect",
+        "result"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "per-03",
+      "domain": "perception",
+      "text": "听见声音并注意变化",
+      "gold": [
+        "hear",
+        "notice",
+        "change"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "per-04",
+      "domain": "perception",
+      "text": "寻找丢失的证据",
+      "gold": [
+        "seek",
+        "lose",
+        "evidence"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "per-05",
+      "domain": "perception",
+      "text": "相信报告，怀疑结论",
+      "gold": [
+        "believe",
+        "report",
+        "doubt"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "per-06",
+      "domain": "perception",
+      "text": "理解并记住知识",
+      "gold": [
+        "understand",
+        "remember",
+        "knowledge"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "sp-02",
+      "domain": "speech",
+      "text": "报告事实并警告风险",
+      "gold": [
+        "report",
+        "warn"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "sp-03",
+      "domain": "speech",
+      "text": "否认指控并拒绝回答",
+      "gold": [
+        "deny",
+        "refuse",
+        "answer"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "sp-04",
+      "domain": "speech",
+      "text": "赞扬并同意",
+      "gold": [
+        "praise",
+        "agree"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "cau-02",
+      "domain": "causation",
+      "text": "变化导致结果不同",
+      "gold": [
+        "change",
+        "cause",
+        "result",
+        "different"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "cau-03",
+      "domain": "causation",
+      "text": "阻止损坏继续",
+      "gold": [
+        "prevent",
+        "break",
+        "continue"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "cau-04",
+      "domain": "causation",
+      "text": "创造新整体并毁灭部分",
+      "gold": [
+        "create",
+        "whole",
+        "destroy",
+        "part"
+      ],
+      "expectStatus": "STRUCTURED"
+    },
+    {
+      "id": "neg-06",
+      "domain": "negative",
+      "text": "今天阳光明媚",
+      "gold": [],
+      "expectStatus": "REJECT"
+    },
+    {
+      "id": "neg-07",
+      "domain": "negative",
+      "text": "他慢慢地走",
+      "gold": [],
+      "expectStatus": "REJECT"
+    },
+    {
+      "id": "neg-08",
+      "domain": "negative",
+      "text": "音乐很好听",
+      "gold": [],
+      "expectStatus": "REJECT"
+    },
+    {
+      "id": "neg-09",
+      "domain": "negative",
+      "text": "颜色很漂亮",
+      "gold": [],
+      "expectStatus": "REJECT"
+    },
+    {
+      "id": "neg-10",
+      "domain": "negative",
+      "text": "这本书很有趣",
+      "gold": [],
+      "expectStatus": "REJECT"
     }
   ]
 }

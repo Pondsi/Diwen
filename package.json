@@ -34,7 +34,10 @@
     "bench": "node scripts/bench.js",
     "mutation": "node scripts/mutation.js",
     "typecheck": "node scripts/typecheck.js",
-    "demo": "node src/cli.js demo"
+    "demo": "node src/cli.js demo",
+    "gcd": "node scripts/gcd-compat.mjs",
+    "mapping:model": "node scripts/mapping-model-eval.mjs",
+    "mapping:models": "node scripts/mapping-models-compare.mjs"
   },
   "engines": {
     "node": ">=18"
