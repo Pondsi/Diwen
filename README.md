@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **630 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（249 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **635 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（254 个导出）。
 
 ```bash
-npm test                     # 全量自检（630 项）
+npm test                     # 全量自检（635 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -206,3 +206,10 @@ without the express written permission of the copyright holder.
 - 词表：120 词根 / 1500 容量（利用率 8%）、9 框架、25 构式。
 - 阈值校准：84 条标注集扫描 minRoots × minCoverage，最佳 1 × 0.2 → 98.8%；已设为默认。
 - 报告：C:/Users/p/.openclaw/workspace-cloud/tmp/Diwen/coverage-report.md 与 mapping-calibration-report.md
+
+## 300 词根 + 30 框架（2026-11-14）
+
+- 词根 120 → **300**（15 语义场 × 20，id 1..300），框架 9 → **30**。
+- 自由文本覆盖：命中率 65% → **95%**，字符覆盖率 16.3% → **29.7%**（20 句抽样）。
+- 基线映射：P 92.6% / R 100% / F1 96.2%（词表变大后假阳性上升，属预期）。
+- 命名空间：基础 300 词根 + 30 框架强制统一；扩展 ≤1200 词根，框架不限（见 命名空间与扩展包设计.md）。

@@ -284,7 +284,7 @@
     {
       "id": "neg-05",
       "domain": "negative",
-      "text": "系统偶尔卡顿",
+      "text": "玻璃杯碎了",
       "gold": [],
       "expectStatus": "REJECT"
     },
@@ -637,7 +637,7 @@
     {
       "id": "neg-07",
       "domain": "negative",
-      "text": "他慢慢地走",
+      "text": "蟋蟀在草丛鸣叫",
       "gold": [],
       "expectStatus": "REJECT"
     },
@@ -658,7 +658,7 @@
     {
       "id": "neg-10",
       "domain": "negative",
-      "text": "这本书很有趣",
+      "text": "量子纠缠现象",
       "gold": [],
       "expectStatus": "REJECT"
     }

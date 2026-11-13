@@ -12,6 +12,7 @@ export { validateDocument, checkStructure } from './schema/index.js';
 export { TENSES, RELATION_TYPES, BFO_REF_TYPES, SCALAR_PATCH_FIELDS, parentsOf } from './validate/structure.js';
 
 export { loadLexicon, validateLexicon, buildIndex } from './lexicon/index.js';
+export { validateNamespacePack, mergeLexicon, BASE_ROOTS, MAX_CUSTOM_ROOTS, BASE_FRAMES } from './lexicon/namespace.js';
 
 export { loadFrames, validateFrames, resolvedSlots, matchFrame, instantiate, frameStats } from './frames/index.js';
 

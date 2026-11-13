@@ -44,9 +44,15 @@
 
 ## 审计后仍待完善（2026-11-14，不含 dsh）
 
-- [ ] 自由文本映射召回：留出集 natural 子集显示口语/隐含表达仍会漏（需模型辅助映射，不是扩词根）
+- [x] 扩词表到 300 词根 / 30 框架（自由文本命中 95%、字符覆盖 29.7%）
+- [ ] 自由文本映射召回：仍会漏，需模型辅助映射
 - [x] 性能基准：20/100/300/1000 词、10/100/500 边（perf-report.md）
 - [x] CLI 覆盖：structure / mapping-eval / gcd / perf / robustness
 - [x] 类型收窄：DiwenDocument/Word/Relation/DecisionResult/MappingResult/DRSLike
 - [x] kb-eval 扩到 13 例并改为结构不变式断言；门控阈值仍需真实分布校准
 - [x] patch 字段白名单单一来源（运行时由常量覆盖 Schema，JSON 仅快照）
+
+## 命名空间（2026-11-14）
+
+- [x] 基础 300 + 30 强制统一；扩展 ≤1200 词根、框架不限（src/lexicon/namespace.js）
+- [ ] 包哈希与文档级 namespace 元数据接入 L1（当前仅校验包）

@@ -357,5 +357,728 @@
         "zh": "通道"
       }
     ]
+  },
+  {
+    "name": "StateChange",
+    "zh": "状态变化",
+    "extends": "GenericEvent",
+    "triggers": [
+      "change",
+      "become"
+    ],
+    "slots": [
+      {
+        "name": "before",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "变化前"
+      },
+      {
+        "name": "after",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "变化后"
+      },
+      {
+        "name": "cause",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "原因"
+      }
+    ]
+  },
+  {
+    "name": "Causation",
+    "zh": "因果",
+    "extends": "GenericEvent",
+    "triggers": [
+      "cause",
+      "result"
+    ],
+    "slots": [
+      {
+        "name": "cause",
+        "bfoType": "Occurrent",
+        "required": false,
+        "zh": "因"
+      },
+      {
+        "name": "effect",
+        "bfoType": "Occurrent",
+        "required": false,
+        "zh": "果"
+      },
+      {
+        "name": "mechanism",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "机制"
+      }
+    ]
+  },
+  {
+    "name": "SpatialMotion",
+    "zh": "空间位移",
+    "extends": "GenericEvent",
+    "triggers": [
+      "move",
+      "go"
+    ],
+    "slots": [
+      {
+        "name": "mover",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "移动者"
+      },
+      {
+        "name": "source",
+        "bfoType": "SpatialRegion",
+        "required": false,
+        "zh": "起点"
+      },
+      {
+        "name": "target",
+        "bfoType": "SpatialRegion",
+        "required": false,
+        "zh": "终点"
+      },
+      {
+        "name": "path",
+        "bfoType": "SpatialRegion",
+        "required": false,
+        "zh": "路径"
+      }
+    ]
+  },
+  {
+    "name": "TemporalEvent",
+    "zh": "时间事件",
+    "extends": "GenericEvent",
+    "triggers": [
+      "during",
+      "when"
+    ],
+    "slots": [
+      {
+        "name": "start",
+        "bfoType": "TemporalRegion",
+        "required": false,
+        "zh": "开始"
+      },
+      {
+        "name": "end",
+        "bfoType": "TemporalRegion",
+        "required": false,
+        "zh": "结束"
+      },
+      {
+        "name": "duration",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "时长"
+      }
+    ]
+  },
+  {
+    "name": "QuantityChange",
+    "zh": "数量变化",
+    "extends": "GenericEvent",
+    "triggers": [
+      "increase",
+      "decrease"
+    ],
+    "slots": [
+      {
+        "name": "object",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "对象"
+      },
+      {
+        "name": "from",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "原值"
+      },
+      {
+        "name": "to",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "新值"
+      },
+      {
+        "name": "amount",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "幅度"
+      }
+    ]
+  },
+  {
+    "name": "Comparison",
+    "zh": "比较",
+    "extends": "GenericEvent",
+    "triggers": [
+      "compare",
+      "more"
+    ],
+    "slots": [
+      {
+        "name": "left",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "左项"
+      },
+      {
+        "name": "right",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "右项"
+      },
+      {
+        "name": "dimension",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "维度"
+      }
+    ]
+  },
+  {
+    "name": "PossessionTransfer",
+    "zh": "领属转移",
+    "extends": "GenericEvent",
+    "triggers": [
+      "give",
+      "transfer"
+    ],
+    "slots": [
+      {
+        "name": "from",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "原持有者"
+      },
+      {
+        "name": "to",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "新持有者"
+      },
+      {
+        "name": "item",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "对象"
+      },
+      {
+        "name": "mode",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "方式"
+      }
+    ]
+  },
+  {
+    "name": "Communication",
+    "zh": "交际",
+    "extends": "GenericEvent",
+    "triggers": [
+      "say",
+      "report"
+    ],
+    "slots": [
+      {
+        "name": "sender",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "发送者"
+      },
+      {
+        "name": "receiver",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "接收者"
+      },
+      {
+        "name": "content",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "内容"
+      },
+      {
+        "name": "channel",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "渠道"
+      }
+    ]
+  },
+  {
+    "name": "Commitment",
+    "zh": "承诺",
+    "extends": "GenericEvent",
+    "triggers": [
+      "promise",
+      "commit"
+    ],
+    "slots": [
+      {
+        "name": "agent",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "承诺者"
+      },
+      {
+        "name": "action",
+        "bfoType": "Occurrent",
+        "required": false,
+        "zh": "承诺事项"
+      },
+      {
+        "name": "deadline",
+        "bfoType": "TemporalRegion",
+        "required": false,
+        "zh": "期限"
+      },
+      {
+        "name": "condition",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "条件"
+      }
+    ]
+  },
+  {
+    "name": "Evidence",
+    "zh": "证据",
+    "extends": "GenericEvent",
+    "triggers": [
+      "evidence",
+      "verify"
+    ],
+    "slots": [
+      {
+        "name": "claim",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "主张"
+      },
+      {
+        "name": "source",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "来源"
+      },
+      {
+        "name": "strength",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "强度"
+      }
+    ]
+  },
+  {
+    "name": "MedicalDiagnosis",
+    "zh": "医疗诊断",
+    "extends": "GenericEvent",
+    "triggers": [
+      "diagnose",
+      "symptom"
+    ],
+    "slots": [
+      {
+        "name": "patient",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "患者"
+      },
+      {
+        "name": "symptom",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "症状"
+      },
+      {
+        "name": "disease",
+        "bfoType": "Disposition",
+        "required": false,
+        "zh": "疾病"
+      },
+      {
+        "name": "evidence",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "证据"
+      }
+    ]
+  },
+  {
+    "name": "MedicalTreatment",
+    "zh": "医疗处置",
+    "extends": "GenericEvent",
+    "triggers": [
+      "treat",
+      "dose"
+    ],
+    "slots": [
+      {
+        "name": "patient",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "患者"
+      },
+      {
+        "name": "intervention",
+        "bfoType": "Process",
+        "required": false,
+        "zh": "处置"
+      },
+      {
+        "name": "dose",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "剂量"
+      },
+      {
+        "name": "route",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "途径"
+      },
+      {
+        "name": "frequency",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "频次"
+      }
+    ]
+  },
+  {
+    "name": "LegalClause",
+    "zh": "法律条款",
+    "extends": "GenericEvent",
+    "triggers": [
+      "clause",
+      "shall"
+    ],
+    "slots": [
+      {
+        "name": "party",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "当事方"
+      },
+      {
+        "name": "obligation",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "义务"
+      },
+      {
+        "name": "condition",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "条件"
+      },
+      {
+        "name": "penalty",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "罚则"
+      }
+    ]
+  },
+  {
+    "name": "LegalVerdict",
+    "zh": "裁判",
+    "extends": "GenericEvent",
+    "triggers": [
+      "verdict",
+      "judge"
+    ],
+    "slots": [
+      {
+        "name": "court",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "法院"
+      },
+      {
+        "name": "case",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "案件"
+      },
+      {
+        "name": "holding",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "裁判要点"
+      },
+      {
+        "name": "date",
+        "bfoType": "TemporalRegion",
+        "required": false,
+        "zh": "日期"
+      }
+    ]
+  },
+  {
+    "name": "ContractDeal",
+    "zh": "合同交易",
+    "extends": "GenericEvent",
+    "triggers": [
+      "contract",
+      "deal"
+    ],
+    "slots": [
+      {
+        "name": "buyer",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "买方"
+      },
+      {
+        "name": "seller",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "卖方"
+      },
+      {
+        "name": "subject",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "标的"
+      },
+      {
+        "name": "price",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "价款"
+      },
+      {
+        "name": "term",
+        "bfoType": "TemporalRegion",
+        "required": false,
+        "zh": "期限"
+      }
+    ]
+  },
+  {
+    "name": "EngineeringIncident",
+    "zh": "工程事故",
+    "extends": "GenericEvent",
+    "triggers": [
+      "incident",
+      "outage"
+    ],
+    "slots": [
+      {
+        "name": "system",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "系统"
+      },
+      {
+        "name": "symptom",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "现象"
+      },
+      {
+        "name": "cause",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "原因"
+      },
+      {
+        "name": "impact",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "影响"
+      }
+    ]
+  },
+  {
+    "name": "Deployment",
+    "zh": "部署",
+    "extends": "GenericEvent",
+    "triggers": [
+      "deploy",
+      "release"
+    ],
+    "slots": [
+      {
+        "name": "artifact",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "制品"
+      },
+      {
+        "name": "environment",
+        "bfoType": "Site",
+        "required": false,
+        "zh": "环境"
+      },
+      {
+        "name": "version",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "版本"
+      },
+      {
+        "name": "result",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "结果"
+      }
+    ]
+  },
+  {
+    "name": "Testing",
+    "zh": "测试",
+    "extends": "GenericEvent",
+    "triggers": [
+      "test",
+      "verify"
+    ],
+    "slots": [
+      {
+        "name": "target",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "被测对象"
+      },
+      {
+        "name": "case",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "用例"
+      },
+      {
+        "name": "expected",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "期望"
+      },
+      {
+        "name": "actual",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "实际"
+      }
+    ]
+  },
+  {
+    "name": "EducationLesson",
+    "zh": "教学",
+    "extends": "GenericEvent",
+    "triggers": [
+      "teach",
+      "learn"
+    ],
+    "slots": [
+      {
+        "name": "teacher",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "教师"
+      },
+      {
+        "name": "student",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "学生"
+      },
+      {
+        "name": "content",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "内容"
+      },
+      {
+        "name": "goal",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "目标"
+      }
+    ]
+  },
+  {
+    "name": "CommerceTransaction",
+    "zh": "商业交易",
+    "extends": "GenericEvent",
+    "triggers": [
+      "buy",
+      "sell"
+    ],
+    "slots": [
+      {
+        "name": "buyer",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "买方"
+      },
+      {
+        "name": "seller",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "卖方"
+      },
+      {
+        "name": "item",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "商品"
+      },
+      {
+        "name": "amount",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "金额"
+      },
+      {
+        "name": "invoice",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "票据"
+      }
+    ]
+  },
+  {
+    "name": "TransportRoute",
+    "zh": "运输路线",
+    "extends": "GenericEvent",
+    "triggers": [
+      "route",
+      "ship"
+    ],
+    "slots": [
+      {
+        "name": "origin",
+        "bfoType": "Site",
+        "required": false,
+        "zh": "起点"
+      },
+      {
+        "name": "destination",
+        "bfoType": "Site",
+        "required": false,
+        "zh": "终点"
+      },
+      {
+        "name": "carrier",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "承运方"
+      },
+      {
+        "name": "eta",
+        "bfoType": "TemporalRegion",
+        "required": false,
+        "zh": "预计到达"
+      }
+    ]
   }
 ]
