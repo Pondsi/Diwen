@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **624 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（244 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **630 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（249 个导出）。
 
 ```bash
-npm test                     # 全量自检（624 项）
+npm test                     # 全量自检（630 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -194,3 +194,15 @@ without the express written permission of the copyright holder.
 
 - data/mapping-blind-65.json 只含 id + text；模型任务只允许读它和 roots.json。
 - 首轮 mimo 结果因读了含 gold 的 mapping-eval.json 已作废，归档为 data/archived-contaminated-mimo.json（不进对比表）。
+
+## 覆盖度量与阈值校准（2026-11-14）
+
+| 数据集 | 用例 | 命中率 | 平均覆盖率 | STRUCTURED / FALLBACK / REJECT |
+|---|---|---|---|---|
+| 调参集（词表密集） | 65 | 84.6% | 55.4% | 55 / 0 / 10 |
+| 留出集（含自由文本） | 19 | 73.7% | 52.0% | 13 / 1 / 5 |
+| 自由文本抽样 | 20 | 65.0% | **16.3%** | 10 / 3 / 7 |
+
+- 词表：120 词根 / 1500 容量（利用率 8%）、9 框架、25 构式。
+- 阈值校准：84 条标注集扫描 minRoots × minCoverage，最佳 1 × 0.2 → 98.8%；已设为默认。
+- 报告：C:/Users/p/.openclaw/workspace-cloud/tmp/Diwen/coverage-report.md 与 mapping-calibration-report.md

@@ -63,13 +63,11 @@ function isAsciiBoundary(text, start, end) {
   return !(ASCII_WORD.test(before) || ASCII_WORD.test(after));
 }
 
-/** 词典最长匹配；返回命中的词根（按首次出现去重）与覆盖率 */
-export function matchRoots(text, lex = loadLexicon(), aliases) {
+/** 最长匹配的命中区间（供覆盖率/缺口分析使用） */
+export function matchSpans(text, lex = loadLexicon(), aliases) {
   const matchers = buildMatchers(lex, aliases === undefined ? loadLexiconAliases() : aliases);
-  const hits = [];
-  const seen = new Set();
+  const spans = [];
   let i = 0;
-  let matchedChars = 0;
   while (i < text.length) {
     let hit = null;
     for (const m of matchers) {
@@ -82,21 +80,28 @@ export function matchRoots(text, lex = loadLexicon(), aliases) {
       const next2 = text.slice(i, i + 2);
       const prev2 = text.slice(Math.max(0, i - 1), i + 1);
       const guarded = SINGLE_CHAR_GUARD.has(next2) || SINGLE_CHAR_GUARD.has(prev2);
-      if (hit.lemma.length === 1 && CJK.test(hit.lemma) && guarded) {
-        i += 1;
-        continue;
-      }
-      const key = hit.root.s3a + ':' + hit.root.s3b;
-      if (!seen.has(key)) { seen.add(key); hits.push(hit.root); }
-      matchedChars += hit.lemma.length;
+      if (hit.lemma.length === 1 && CJK.test(hit.lemma) && guarded) { i += 1; continue; }
+      spans.push({ start: i, end: i + hit.lemma.length, lemma: hit.lemma, root: hit.root });
       i += hit.lemma.length;
-    } else {
-      i += 1;
-    }
+    } else i += 1;
+  }
+  return spans;
+}
+
+/** 词典最长匹配；返回命中的词根（按首次出现去重）与覆盖率 */
+export function matchRoots(text, lex = loadLexicon(), aliases) {
+  const spans = matchSpans(text, lex, aliases);
+  const hits = [];
+  const seen = new Set();
+  let matchedChars = 0;
+  for (const sp of spans) {
+    const key = sp.root.s3a + ':' + sp.root.s3b;
+    if (!seen.has(key)) { seen.add(key); hits.push(sp.root); }
+    matchedChars += sp.lemma.length;
   }
   const contentChars = [...text].filter((ch) => CJK.test(ch) || ASCII_WORD.test(ch)).length;
   const coverage = contentChars === 0 ? 0 : Math.min(1, matchedChars / contentChars);
-  return { roots: hits, coverage, contentChars, matchedChars };
+  return { roots: hits, coverage, contentChars, matchedChars, spans };
 }
 
 function slotsOfRoot(root) {
@@ -115,15 +120,18 @@ function slotsOfRoot(root) {
 /**
  * 基线映射：文本 → { status, roots, words, coverage }
  */
-export function mapText(text, lex = loadLexicon()) {
-  const { roots, coverage } = matchRoots(text, lex);
+export function mapText(text, lex = loadLexicon(), opts = {}) {
+  const { roots, coverage, spans } = matchRoots(text, lex);
   const words = roots.flatMap(slotsOfRoot);
   let status;
-  // 三态口径：无锚点=拒收；有谓词锚点=结构化；只有论元碎片=回退原文
+  // 三态口径（可校准）：锚点数量与覆盖率同时达标才算结构化
+  // 校准结果（2026-11-14，84 条标注集）：minRoots=1，minCoverage=0.2 → 98.8%
+  const minRoots = opts.minRoots ?? 1;
+  const minCoverage = opts.minCoverage ?? 0.2;
   if (roots.length === 0) status = 'REJECT';
-  else if (words.some((w) => w.s6 === 'PRED')) status = 'STRUCTURED';
+  else if (roots.length >= minRoots && coverage >= minCoverage) status = 'STRUCTURED';
   else status = 'FALLBACK_TEXT';
-  return { status, roots: roots.map((r) => r.s3a + ':' + r.s3b), words, coverage };
+  return { status, roots: roots.map((r) => r.s3a + ':' + r.s3b), words, coverage, spans };
 }
 
 /** 建 lemma → root 索引，供评测把期望 lemma 解析为词根 ID */

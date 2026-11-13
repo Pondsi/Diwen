@@ -1,0 +1,92 @@
+// 覆盖度量：词表到底能覆盖多少自然语文本（不是"映射准不准"）。
+//
+// 指标：命中词根数、字符覆盖率、三态分布、未命中片段（用于补词表）。
+// 同时给出容量口径：词根数 / 组合空间（1500）。
+
+import { loadLexicon } from '../lexicon/index.js';
+import { mapText } from './index.js';
+
+const CJK = /[\u3400-\u9FFF\uF900-\uFAFF]/;
+const ASCII_WORD = /[A-Za-z]/;
+
+function unmatchedText(text, spans) {
+  const covered = new Set();
+  for (const s of spans) for (let i = s.start; i < s.end; i += 1) covered.add(i);
+  let out = '';
+  for (let i = 0; i < text.length; i += 1) out += covered.has(i) ? ' ' : text[i];
+  return out;
+}
+
+function bigrams(text) {
+  const out = [];
+  const clean = text.replace(/\s+/g, '');
+  for (let i = 0; i + 1 < clean.length; i += 1) {
+    const pair = clean.slice(i, i + 2);
+    if (CJK.test(pair[0]) && CJK.test(pair[1])) out.push(pair);
+  }
+  return out;
+}
+
+export function measureCoverage(cases, options = {}) {
+  const lex = options.lexicon || loadLexicon();
+  const statusCount = { STRUCTURED: 0, FALLBACK_TEXT: 0, REJECT: 0 };
+  const gapCount = new Map();
+  const rows = [];
+  let hit = 0;
+  let coverageSum = 0;
+
+  for (const c of cases) {
+    const r = mapText(c.text, lex, options);
+    statusCount[r.status] += 1;
+    if (r.roots.length > 0) hit += 1;
+    coverageSum += r.coverage;
+    const gaps = bigrams(unmatchedText(c.text, r.spans || []));
+    for (const g of gaps) gapCount.set(g, (gapCount.get(g) || 0) + 1);
+    rows.push({
+      id: c.id,
+      status: r.status,
+      roots: r.roots,
+      coverage: Number(r.coverage.toFixed(3)),
+      gapBigrams: [...new Set(gaps)],
+    });
+  }
+
+  const roots = lex.roots;
+  const fields = {};
+  for (const r of roots) fields[r.field] = (fields[r.field] || 0) + 1;
+  const capacity = 60 * 25;
+  const topGaps = [...gapCount.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 20);
+
+  return {
+    cases: rows.length,
+    hitRate: Number((hit / rows.length).toFixed(4)),
+    avgCoverage: Number((coverageSum / rows.length).toFixed(4)),
+    statusCount,
+    inventory: {
+      roots: roots.length,
+      capacity,
+      utilization: Number((roots.length / capacity).toFixed(4)),
+      fields,
+    },
+    topGaps,
+    rows,
+  };
+}
+
+export function formatCoverageReport(result, meta = {}) {
+  const lines = [];
+  lines.push('# 词表覆盖度量报告', '');
+  if (meta.label) lines.push('> 数据集：' + meta.label);
+  lines.push('> 用例：' + result.cases + '；命中率（≥1 词根）：' + (result.hitRate * 100).toFixed(1) + '%；平均覆盖率：' + (result.avgCoverage * 100).toFixed(1) + '%。');
+  lines.push('> 三态：STRUCTURED ' + result.statusCount.STRUCTURED + ' / FALLBACK_TEXT ' + result.statusCount.FALLBACK_TEXT + ' / REJECT ' + result.statusCount.REJECT + '。', '');
+  lines.push('## 词表容量', '', '| 项 | 值 |', '|---|---|');
+  lines.push('| 词根数 | ' + result.inventory.roots + ' |');
+  lines.push('| 组合空间 | ' + result.inventory.capacity + ' |');
+  lines.push('| 利用率 | ' + (result.inventory.utilization * 100).toFixed(1) + '% |');
+  lines.push('| 语义场 | ' + Object.entries(result.inventory.fields).map(([k, v]) => k + ' ' + v).join('、') + ' |', '');
+  lines.push('## 未命中二元片段（Top 20）', '', '| 片段 | 次数 |', '|---|---|');
+  for (const [g, n] of result.topGaps) lines.push('| ' + g + ' | ' + n + ' |');
+  lines.push('', '## 逐条', '', '| id | 状态 | 覆盖率 | 词根 |', '|---|---|---|---|');
+  for (const r of result.rows) lines.push('| ' + r.id + ' | ' + r.status + ' | ' + (r.coverage * 100).toFixed(0) + '% | ' + r.roots.join(',') + ' |');
+  return lines.join('\n') + '\n';
+}

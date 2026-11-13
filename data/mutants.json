@@ -132,8 +132,8 @@
       "id": "M19-mapping-status",
       "target": "映射三态判定",
       "file": "src/mapping/index.js",
-      "find": "  else if (words.some((w) => w.s6 === 'PRED')) status = 'STRUCTURED';",
-      "replace": "  else if (words.some((w) => w.s6 === 'PRED')) status = 'FALLBACK_TEXT';"
+      "find": "  else if (roots.length >= minRoots && coverage >= minCoverage) status = 'STRUCTURED';",
+      "replace": "  else if (roots.length >= minRoots && coverage >= minCoverage) status = 'FALLBACK_TEXT';"
     },
     {
       "id": "M20-decision-budget",

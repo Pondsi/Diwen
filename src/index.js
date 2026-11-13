@@ -54,6 +54,8 @@ export { timeIt, runPerfSuite, formatPerfReport } from './bench/perf.js';
 export { mapText, matchRoots, lemmaIndex, evaluateMapping, formatMappingReport } from './mapping/index.js';
 export { loadLexiconAliases, validateLexiconAliases, LEXICON_ALIASES_PATH } from './mapping/index.js';
 export { buildMappingPrompt, parseMappingResponse, evaluateModelResponse } from './mapping/protocol.js';
+export { evaluateThresholds, formatCalibrationReport, DEFAULT_GRID } from './mapping/calibrate.js';
+export { measureCoverage, formatCoverageReport } from './mapping/coverage.js';
 export { evaluatePredicted, formatModelReport } from './mapping/model-eval.js';
 
 export { SYLLABLE_SLOTS, SLOT_WEIGHTS, syllableFor, isValidSyllable, parseSyllable, slotsToKey, syllableIndex, toneFor, TONE_CONTOURS } from './phon/syllables.js';
