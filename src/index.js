@@ -41,7 +41,9 @@ export { decodeSVG, inferCellSize, matrixAt } from './render/decode-svg.js';
 
 export { KnowledgeBase, createKB, GUARD_STATES, KB_PATH, evaluateSpec, formatGuardReport } from './kb/index.js';
 export { normalizeDoc, normalizeWord, normalizeRelations, canonicalJson, stableStringify, contentHash, equivalentDocs } from './normalize/index.js';
+export { normalizeSemantic, semanticCanonicalJson, equivalentSemantics } from './normalize/semantic.js';
 export { mapText, matchRoots, lemmaIndex, evaluateMapping, formatMappingReport } from './mapping/index.js';
+export { evaluatePredicted, formatModelReport } from './mapping/model-eval.js';
 
 export { SYLLABLE_SLOTS, SLOT_WEIGHTS, syllableFor, isValidSyllable, parseSyllable, slotsToKey, syllableIndex, toneFor, TONE_CONTOURS } from './phon/syllables.js';
 export { slotDomain, buildProbeGrid, buildLookupTables, slotsForSyllable, checkPhonS8Consistency } from './phon/consistency.js';

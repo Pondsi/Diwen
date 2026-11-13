@@ -22,3 +22,13 @@
 - [x] P1 `normalize(doc)` 规范形（幂等 + 等价类收敛）——"唯一可逆"的前提
 - [x] P1 18 个 `inferred` 构式固化（补语义公理、类型规则、反例）
 - [x] P2 开放概念外挂 `ref:{scheme,id,type}`（无显式类型即拒收）
+
+## 已知未完成（2026-11-13 盘点）
+
+- [ ] dsh 插件落地（需外部 dsh 运行时 + 模型凭据）
+- [ ] 同义改写与词序等价的语义收敛（当前只覆盖表示层冗余）
+- [ ] 视觉层呈现结构（scope 树 / relations 边）
+- [ ] GCD 约束解码实测（XGrammar / llguidance 报告）
+- [ ] L3 有界判定 complete=false 的策略说明与用例
+- [ ] 真实模型映射仅测了 qwen3:8b，需多模型与更大语料
+- [ ] 私有仓库未发布 npm；WArmy diwen-bridge 未建

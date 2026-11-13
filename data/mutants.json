@@ -99,6 +99,41 @@
       "file": "src/core/s8.js",
       "find": "const dotCount = 5 + (code % 3);",
       "replace": "const dotCount = 5 + (code % 4);"
+    },
+    {
+      "id": "M15-norm-relations-dedupe",
+      "target": "规范形关系去重",
+      "file": "src/normalize/index.js",
+      "find": "    if (seen.has(k)) continue;",
+      "replace": "    if (false) continue;"
+    },
+    {
+      "id": "M16-axiom-requires",
+      "target": "公理前置检查",
+      "file": "src/compose/axioms.js",
+      "find": "    if (!have.has(k)) violations.push",
+      "replace": "    if (false) violations.push"
+    },
+    {
+      "id": "M17-structure-scope-range",
+      "target": "结构层 scope 越界检查",
+      "file": "src/validate/structure.js",
+      "find": "      } else if (w.scope < 0 || w.scope >= n) {",
+      "replace": "      } else if (false) {"
+    },
+    {
+      "id": "M18-structure-relation-endpoint",
+      "target": "关系端点存在性检查",
+      "file": "src/validate/structure.js",
+      "find": "        if (typeof e.from === 'string' && e.from.length > 0 && !ids.has(e.from)) {",
+      "replace": "        if (false) {"
+    },
+    {
+      "id": "M19-mapping-status",
+      "target": "映射三态判定",
+      "file": "src/mapping/index.js",
+      "find": "  else if (words.some((w) => w.s6 === 'PRED')) status = 'STRUCTURED';",
+      "replace": "  else if (words.some((w) => w.s6 === 'PRED')) status = 'FALLBACK_TEXT';"
     }
   ]
 }

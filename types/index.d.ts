@@ -371,6 +371,9 @@ export declare function canonicalJson(doc: unknown): string;
 export declare function stableStringify(value: unknown): string;
 export declare function contentHash(doc: unknown): number;
 export declare function equivalentDocs(a: unknown, b: unknown): boolean;
+export declare function normalizeSemantic(doc: unknown): unknown;
+export declare function semanticCanonicalJson(doc: unknown): string;
+export declare function equivalentSemantics(a: unknown, b: unknown): boolean;
 export declare function loadAxioms(path?: string): unknown;
 export declare function validateAxioms(data: unknown, constructions?: unknown[]): ValidationResult;
 export declare function axiomFor(key: string | number, data?: unknown): unknown | null;
@@ -382,6 +385,8 @@ export declare function matchRoots(text: string, lex?: unknown): { roots: unknow
 export declare function lemmaIndex(lex?: unknown): Map<string, unknown>;
 export declare function evaluateMapping(cases: unknown[], options?: unknown): Record<string, unknown>;
 export declare function formatMappingReport(result: unknown): string;
+export declare function evaluatePredicted(cases: unknown[], predictions: Record<string, string[]>, options?: unknown): Record<string, unknown>;
+export declare function formatModelReport(result: unknown, meta?: { model?: string }): string;
 export declare function loadLexicon(path?: string): LexiconData;
 export declare function validateLexicon(roots: unknown): ValidationResult;
 export declare function buildIndex(roots: unknown): LexiconIndex;

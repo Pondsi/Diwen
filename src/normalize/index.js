@@ -83,7 +83,11 @@ export function normalizeDoc(doc) {
     );
   }
   if (Array.isArray(doc.words)) out.words = doc.words.map(normalizeWord);
-  if (doc.relations !== undefined) out.relations = normalizeRelations(doc.relations);
+  if (doc.relations !== undefined) {
+    const rels = normalizeRelations(doc.relations);
+    // 空关系集与"没有 relations 字段"语义相同，统一收敛为省略
+    if (Array.isArray(rels) && rels.length > 0) out.relations = rels;
+  }
   if (Array.isArray(doc.patch)) {
     out.patch = doc.patch.map((p) => (p && typeof p === 'object'
       ? orderedObject({ ...p }, ['word_index', 'field', 'value'])
@@ -93,6 +97,8 @@ export function normalizeDoc(doc) {
   for (const k of Object.keys(doc).sort()) {
     if (!(k in out) && doc[k] !== undefined) out[k] = doc[k];
   }
+  // 空关系集与无字段等价（收敛为省略）
+  if (Array.isArray(out.relations) && out.relations.length === 0) delete out.relations;
   return out;
 }
 

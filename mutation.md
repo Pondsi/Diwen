@@ -3,11 +3,11 @@
 > 由 `npm run mutation` 生成。变异体 = 对核心源码做一处确定性改写，
 > 测试全通过即视为「存活」（说明断言没覆盖到该行为）。
 
-- 生成时间：2026-11-12T06:09:52.776Z
+- 生成时间：2026-11-13T15:55:36.400Z
 - 环境：Node v24.22.2
-- 变异体总数：14（有效 14，锚点失效 0，执行异常 0）
-- **杀死率：100.0%**（杀死 14 / 有效 14）
-- 总耗时：8.6 秒
+- 变异体总数：19（有效 19，锚点失效 0，执行异常 0）
+- **杀死率：100.0%**（杀死 19 / 有效 19）
+- 总耗时：21.3 秒
 
 ## 逐个结果
 
@@ -27,6 +27,11 @@
 | M12-pad-zero | pad=0 的空值语义（?? → ||） | `src/render/index.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M12-pad-zero:锚点命中 0 次（需恰好 1 次）：src/render/index.js |
 | M13-deep-equal | 深比较自反性 | `src/codec/patch.js` | ✅ 杀死 | ✗ CLI diff 文本含原值 |
 | M14-s8-dot-count | S8 点阵点数公式 | `src/core/s8.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M14-s8-dot-count:锚点命中 0 次（需恰好 1 次）：src/core/s8.js |
+| M15-norm-relations-dedupe | 规范形关系去重 | `src/normalize/index.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M15-norm-relations-dedupe:锚点命中 0 次（需恰好 1 次）：src/normalize/index.js |
+| M16-axiom-requires | 公理前置检查 | `src/compose/axioms.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M16-axiom-requires:锚点命中 0 次（需恰好 1 次）：src/compose/axioms.js |
+| M17-structure-scope-range | 结构层 scope 越界检查 | `src/validate/structure.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M17-structure-scope-range:锚点命中 0 次（需恰好 1 次）：src/validate/structure.js |
+| M18-structure-relation-endpoint | 关系端点存在性检查 | `src/validate/structure.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M18-structure-relation-endpoint:锚点命中 0 次（需恰好 1 次）：src/validate/structure.js |
+| M19-mapping-status | 映射三态判定 | `src/mapping/index.js` | ✅ 杀死 | ✗ MUT 现源锚点全部有效（防目录过期） — M19-mapping-status:锚点命中 0 次（需恰好 1 次）：src/mapping/index.js |
 
 ## 存活的变异体（需要补断言）
 

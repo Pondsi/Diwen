@@ -2,6 +2,7 @@
 // 纯函数、无副作用。深度上限 MAX_DEPTH = 5（认知科学支持的工程边界）。
 import { S3B_BY_INDEX, S3B_BY_ID } from '../core/constants.js';
 import { isSubtype, joinType, typeDepth } from '../core/types.js';
+import { axiomFor, checkInstance } from './axioms.js';
 
 /** 认知科学支持的组合深度工程边界 */
 export const MAX_DEPTH = 5;
@@ -57,7 +58,7 @@ export function unifySignature(construction, argTypes = []) {
  * @param {Array<{bfo_type:string, lemma_en?:string}>} args
  * @returns {{ok: boolean, entry: object|null, errors: string[]}}
  */
-export function composeRoot(baseEntry, construction, args = []) {
+export function composeRoot(baseEntry, construction, args = [], opts = {}) {
   if (!baseEntry) return { ok: false, entry: null, errors: ['MISSING_BASE_ENTRY'] };
   const c = resolveConstruction(construction);
   if (!c) return { ok: false, entry: null, errors: ['UNKNOWN_CONSTRUCTION'] };
@@ -65,6 +66,16 @@ export function composeRoot(baseEntry, construction, args = []) {
   const argTypes = args.map((a) => a?.bfo_type);
   const unified = unifySignature(c, argTypes);
   if (!unified.ok) return { ok: false, entry: null, errors: unified.errors };
+
+  // 公理闸门：给出事实时，必须满足该构式的 requires/excludes
+  if (Array.isArray(opts.facts)) {
+    const ax = axiomFor(c.index);
+    if (!ax) return { ok: false, entry: null, errors: [`MISSING_AXIOM: ${c.id}`] };
+    const axiomCheck = checkInstance(ax, opts.facts);
+    if (!axiomCheck.ok) {
+      return { ok: false, entry: null, errors: axiomCheck.violations.map((v) => `AXIOM_VIOLATION: ${v}`) };
+    }
+  }
 
   const place = [
     ...(baseEntry.place || []),
@@ -127,6 +138,17 @@ export function composeRecursive(spec, opts = {}) {
       if (!unified.ok) {
         errors.push(...unified.errors);
         return { type: null, depth: curDepth + 1 };
+      }
+      if (Array.isArray(step.facts)) {
+        const c = typeof step.construction === 'number' || typeof step.construction === 'string'
+          ? step.construction
+          : step.construction && step.construction.index;
+        const ax = axiomFor(c);
+        if (!ax) errors.push('MISSING_AXIOM: ' + String(c));
+        else {
+          const axiomCheck = checkInstance(ax, step.facts);
+          if (!axiomCheck.ok) errors.push(...axiomCheck.violations.map((v) => 'AXIOM_VIOLATION: ' + v));
+        }
       }
       current = unified.outputType ?? current;
       curDepth += 1;
