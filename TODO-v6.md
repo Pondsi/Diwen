@@ -27,8 +27,9 @@
 
 - [ ] dsh 插件落地（需外部 dsh 运行时 + 模型凭据）
 - [ ] 同义改写与词序等价的语义收敛（当前只覆盖表示层冗余）
-- [ ] 视觉层呈现结构（scope 树 / relations 边）
+- [x] 多模型对比报告（mapping-models-report.md）
+- [x] 视觉层呈现结构（toStructureSVG：scope 树 / relations 边）
 - [ ] GCD 约束解码实测（XGrammar / llguidance 报告）
 - [ ] L3 有界判定 complete=false 的策略说明与用例
-- [ ] 真实模型映射仅测了 qwen3:8b，需多模型与更大语料
+- [x] 多模型映射评测（2B / 8B / 27B）；仍需更大语料
 - [ ] 私有仓库未发布 npm；WArmy diwen-bridge 未建

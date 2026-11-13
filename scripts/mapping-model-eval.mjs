@@ -47,21 +47,36 @@ function extractJson(text) {
   return null;
 }
 
-const res = await fetch('http://127.0.0.1:11434/api/generate', {
-  method: 'POST',
-  headers: { 'content-type': 'application/json' },
-  body: JSON.stringify({
-    model,
-    prompt,
-    stream: false,
-    format: 'json',
-    think: false,
-    options: { temperature: 0, num_predict: 2000 },
-  }),
-  signal: AbortSignal.timeout(300000),
-});
-if (!res.ok) throw new Error('Ollama HTTP ' + res.status);
-const payload = await res.json();
+async function callOllama(body) {
+  const res = await fetch('http://127.0.0.1:11434/api/generate', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(300000),
+  });
+  if (!res.ok) {
+    const detail = await res.text();
+    const err = new Error('Ollama HTTP ' + res.status + ': ' + detail.slice(0, 200));
+    err.status = res.status;
+    throw err;
+  }
+  return res.json();
+}
+
+const baseBody = {
+  model,
+  prompt,
+  stream: false,
+  options: { temperature: 0, num_predict: 2000 },
+};
+let payload;
+try {
+  payload = await callOllama({ ...baseBody, format: 'json', think: false });
+} catch (e) {
+  if (e.status !== 400) throw e;
+  // 部分模型不支持 format=json / think，退回纯文本并自行抽取 JSON
+  payload = await callOllama(baseBody);
+}
 const parsed = extractJson(payload.response || '');
 if (!parsed || !Array.isArray(parsed.results)) {
   fs.writeFileSync(join(ROOT, 'data', 'mapping-predictions-' + model.replace(/[^a-z0-9.-]/gi, '_') + '.raw.txt'), payload.response || '', 'utf8');

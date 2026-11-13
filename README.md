@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **557 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（19/19）；`types/index.d.ts` 全量类型声明（212 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **562 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（19/19）；`types/index.d.ts` 全量类型声明（213 个导出）。
 
 ```bash
-npm test                     # 全量自检（557 项）
+npm test                     # 全量自检（562 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -107,7 +107,8 @@ without the express written permission of the copyright holder.
 
 | 能力 | 入口 | 结果 |
 |---|---|---|
-| 模型映射评测 | scripts/mapping-model-eval.mjs | qwen3:8b：P 100% / R 76.3% / F1 86.5%，集合命中 15/29，三态 100% |
+| 模型映射评测 | scripts/mapping-model-eval.mjs | 2B F1 79.2% → 8B 86.5% → 27B 96.5%；召回随规模提升，precision 恒 ~100%（见 mapping-models-report.md） |
 | 语义等价收敛 | normalizeSemantic / equivalentSemantics | scope 与 SCOPE 边等价、COREF 方向、time 缺省；幂等 |
 | 公理闸门 | composeRoot(..., {facts}) / composeRecursive | 组合结果必须满足 requires/excludes，否则 AXIOM_VIOLATION |
 | 变异覆盖 | data/mutants.json | 新增 5 个变异体覆盖 normalize/axioms/structure/mapping，19/19 全杀 |
+| 结构视图 | toStructureSVG | scope 树与 relations 边的 SVG 辅助视图，与 9 格图同源派生 |

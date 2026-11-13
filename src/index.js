@@ -29,6 +29,7 @@ export { encode, decode, roundTrip, compareToJson, estimateTokens, GcfSession, M
 export { diffDocument, applyPatch, encodePatch, decodePatch, comparePatchSize, patchRoundTrip, validatePatch, deepEqual, PATCH_VERSION } from './codec/patch.js';
 
 export { renderCells, renderDocument, wordCellsOf, decodeCells, describeS8, SLOT_POSITION, decodeDocument, flattenCells, flattenDocument, roundTripWord, roundTripDocument, toSVG, toAscii, slotsOf, CELL_SIZE, CELL_GAP, OUTER_PAD, CORNER_SIZE, WORD_GAP, MAX_COLUMNS, DOC_FORMAT } from './render/index.js';
+export { toStructureSVG } from './render/structure.js';
 export {
   encodeOuter, decodeOuter, renderOuterSpec, parseOuterSvg, outerRoundTrip,
   normalizeForce, fnv1a32, bitsOf32, bitsTo32, confidenceTicks, verifyGrounding,

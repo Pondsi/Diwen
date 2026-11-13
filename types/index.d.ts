@@ -387,6 +387,7 @@ export declare function evaluateMapping(cases: unknown[], options?: unknown): Re
 export declare function formatMappingReport(result: unknown): string;
 export declare function evaluatePredicted(cases: unknown[], predictions: Record<string, string[]>, options?: unknown): Record<string, unknown>;
 export declare function formatModelReport(result: unknown, meta?: { model?: string }): string;
+export declare function toStructureSVG(doc: unknown, opts?: { columns?: number; title?: string }): string;
 export declare function loadLexicon(path?: string): LexiconData;
 export declare function validateLexicon(roots: unknown): ValidationResult;
 export declare function buildIndex(roots: unknown): LexiconIndex;

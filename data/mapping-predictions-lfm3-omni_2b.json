@@ -1,0 +1,146 @@
+{
+  "model": "lfm3-omni:2b",
+  "generatedAt": "2026-11-13T16:00:46.678Z",
+  "predictions": {
+    "ag-01": [
+      "分派",
+      "execute",
+      "verify"
+    ],
+    "ag-02": [
+      "委托",
+      "receive",
+      "reclaim"
+    ],
+    "ag-03": [
+      "召回",
+      "retrieve",
+      "evidence"
+    ],
+    "ag-04": [
+      "隔离",
+      "connect"
+    ],
+    "ag-05": [
+      "归档",
+      "summarize"
+    ],
+    "ag-06": [
+      "派遣",
+      "collaborate"
+    ],
+    "med-01": [
+      "出现",
+      "use",
+      "pain",
+      "reduce"
+    ],
+    "med-02": [
+      "消失",
+      "stable"
+    ],
+    "med-03": [
+      "药物",
+      "stop",
+      "halt"
+    ],
+    "med-04": [
+      "增加",
+      "damage",
+      "harm"
+    ],
+    "law-01": [
+      "同意",
+      "declare",
+      "start"
+    ],
+    "law-02": [
+      "违反",
+      "pay",
+      "compensate"
+    ],
+    "law-03": [
+      "报告",
+      "assert",
+      "truth"
+    ],
+    "law-04": [
+      "否认",
+      "deny",
+      "deny"
+    ],
+    "law-05": [
+      "请求",
+      "refuse",
+      "deny"
+    ],
+    "eng-01": [
+      "开始",
+      "observe",
+      "test"
+    ],
+    "eng-02": [
+      "修复",
+      "fix",
+      "repair"
+    ],
+    "eng-03": [
+      "增加",
+      "cache",
+      "reduce"
+    ],
+    "eng-04": [
+      "校验",
+      "archive",
+      "verify"
+    ],
+    "eng-05": [
+      "丢弃",
+      "discard"
+    ],
+    "per-01": [
+      "看到",
+      "ignore",
+      "neglect"
+    ],
+    "per-02": [
+      "理解",
+      "remember",
+      "retain"
+    ],
+    "sp-01": [
+      "警告",
+      "blame",
+      "warn"
+    ],
+    "cau-01": [
+      "变化",
+      "affect",
+      "impact"
+    ],
+    "neg-01": [
+      "天气",
+      "good",
+      "clouds"
+    ],
+    "neg-02": [
+      "紫色",
+      "clouds"
+    ],
+    "neg-03": [
+      "今天",
+      "weather",
+      "suitable"
+    ],
+    "neg-04": [
+      "头疼",
+      "severe",
+      "pain"
+    ],
+    "neg-05": [
+      "系统",
+      "crash",
+      "glitch"
+    ]
+  }
+}
