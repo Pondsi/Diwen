@@ -121,7 +121,7 @@ S3a 与 S3b 合起来标识词根（60×25 = 1500 个组合），语义原语总
   "s3aPx": 12,
   "minHamming": 6,
   "nsmCount": 65,
-  "s3aMax": 59,
+  "s3aMax": 149,
   "s3bMax": 24,
   "s1Count": 45,
   "readingOrder": ["S1", "S2", "S4", "S6", "S3a", "S5", "S7", "S3b", "S8"],

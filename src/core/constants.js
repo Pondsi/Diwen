@@ -59,10 +59,10 @@ export const S2_VALUES = [...Object.keys(S2), '?'];
 // 组合空间 60 × 25 = 1500，覆盖约 1200 词根槽位
 // ---------------------------------------------------------------------------
 export const S3A_MIN = 0;
-export const S3A_MAX = 59;
+export const S3A_MAX = 149;
 export const S3B_MIN = 0;
 export const S3B_MAX = 24;
-export const COMBINATION_SPACE = (S3A_MAX - S3A_MIN + 1) * (S3B_MAX - S3B_MIN + 1); // 1500
+export const COMBINATION_SPACE = (S3A_MAX - S3A_MIN + 1) * (S3B_MAX - S3B_MIN + 1); // 3750
 
 // ---------------------------------------------------------------------------
 // S4：示证（6）

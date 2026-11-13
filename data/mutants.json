@@ -6,8 +6,8 @@
       "id": "M01-s3a-max",
       "target": "S3a 取值上界",
       "file": "src/core/constants.js",
-      "find": "export const S3A_MAX = 59;",
-      "replace": "export const S3A_MAX = 58;"
+      "find": "export const S3A_MAX = 149;",
+      "replace": "export const S3A_MAX = 148;"
     },
     {
       "id": "M02-s3b-max",

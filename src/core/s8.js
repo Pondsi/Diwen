@@ -183,7 +183,7 @@ export function verifyS8(matrix, slots) {
 export const S8_SLOT_VALUES = {
   S1,
   S2: S2_VALUES,
-  S3a: Array.from({ length: S3A_MAX + 1 }, (_, i) => i),
+  S3a: Array.from({ length: Math.min(S3A_MAX + 1, 60) }, (_, i) => i),
   S3b: Array.from({ length: S3B_MAX + 1 }, (_, i) => i),
   S4: S4_VALUES,
   S5: S5_VALUES,

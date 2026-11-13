@@ -214,7 +214,7 @@ const SKELETONS_B = [
 ];
 
 export const S3A_GLYPHS = buildSet({
-  count: 60,
+  count: 150,
   size: SIZE_A,
   bandRows: BAND_ROWS_A,
   skeletons: SKELETONS_A,
@@ -254,7 +254,7 @@ export function verifyConstraints(opts = {}) {
   const minHamming = opts.minHamming ?? 6;
   const violations = [];
 
-  if (S3A_GLYPHS.length !== 60) violations.push(`S3A_GLYPHS 数量应为 60，实际 ${S3A_GLYPHS.length}`);
+  if (S3A_GLYPHS.length !== 150) violations.push(`S3A_GLYPHS 数量应为 150，实际 ${S3A_GLYPHS.length}`);
   if (S3B_MARKERS.length !== 25) violations.push(`S3B_MARKERS 数量应为 25，实际 ${S3B_MARKERS.length}`);
   S3A_GLYPHS.forEach((g, i) => {
     if (g.length !== SIZE_A || g.some((row) => row.length !== SIZE_A)) violations.push(`S3A[${i}] 尺寸非 ${SIZE_A}×${SIZE_A}`);
