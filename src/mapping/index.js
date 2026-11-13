@@ -127,7 +127,7 @@ export function mapText(text, lex = loadLexicon(), opts = {}) {
   // 三态口径（可校准）：锚点数量与覆盖率同时达标才算结构化
   // 校准结果（2026-11-14，84 条标注集）：minRoots=1，minCoverage=0.2 → 98.8%
   const minRoots = opts.minRoots ?? 1;
-  const minCoverage = opts.minCoverage ?? 0.2;
+  const minCoverage = opts.minCoverage ?? 0.4;
   if (roots.length === 0) status = 'REJECT';
   else if (roots.length >= minRoots && coverage >= minCoverage) status = 'STRUCTURED';
   else status = 'FALLBACK_TEXT';

@@ -1080,5 +1080,163 @@
         "zh": "预计到达"
       }
     ]
+  },
+  {
+    "name": "Meeting",
+    "zh": "会议",
+    "extends": "GenericEvent",
+    "triggers": [
+      "meeting",
+      "会议",
+      "开会"
+    ],
+    "slots": [
+      {
+        "name": "host",
+        "bfoType": "Object",
+        "required": true
+      },
+      {
+        "name": "topic",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": true
+      },
+      {
+        "name": "time",
+        "bfoType": "TemporalRegion",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "MedicalVisit",
+    "zh": "就诊",
+    "extends": "MedicalEvent",
+    "triggers": [
+      "visit",
+      "就诊",
+      "看病"
+    ],
+    "slots": [
+      {
+        "name": "patient",
+        "bfoType": "Object",
+        "required": true
+      },
+      {
+        "name": "doctor",
+        "bfoType": "Object",
+        "required": true
+      },
+      {
+        "name": "diagnosis",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "Meal",
+    "zh": "用餐",
+    "extends": "GenericEvent",
+    "triggers": [
+      "eat",
+      "meal",
+      "吃饭",
+      "用餐"
+    ],
+    "slots": [
+      {
+        "name": "diner",
+        "bfoType": "Object",
+        "required": true
+      },
+      {
+        "name": "food",
+        "bfoType": "Object",
+        "required": true
+      },
+      {
+        "name": "time",
+        "bfoType": "TemporalRegion",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "CityTrip",
+    "zh": "出行",
+    "extends": "GenericEvent",
+    "triggers": [
+      "trip",
+      "出行",
+      "坐车"
+    ],
+    "slots": [
+      {
+        "name": "traveler",
+        "bfoType": "Object",
+        "required": true
+      },
+      {
+        "name": "destination",
+        "bfoType": "Site",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "MediaPost",
+    "zh": "媒体发布",
+    "extends": "GenericEvent",
+    "triggers": [
+      "post",
+      "发布",
+      "上传"
+    ],
+    "slots": [
+      {
+        "name": "author",
+        "bfoType": "Object",
+        "required": true
+      },
+      {
+        "name": "content",
+        "bfoType": "Object",
+        "required": true
+      },
+      {
+        "name": "audience",
+        "bfoType": "Object",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "EmotionState",
+    "zh": "情绪状态",
+    "extends": "GenericEvent",
+    "triggers": [
+      "feel",
+      "情绪",
+      "感到"
+    ],
+    "slots": [
+      {
+        "name": "holder",
+        "bfoType": "Object",
+        "required": true
+      },
+      {
+        "name": "emotion",
+        "bfoType": "Quality",
+        "required": true
+      },
+      {
+        "name": "cause",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false
+      }
+    ]
   }
 ]

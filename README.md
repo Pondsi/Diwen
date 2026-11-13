@@ -23,10 +23,10 @@
 
 ## v6.0 代码实现（可运行原型，`src/`）
 
-零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **639 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（254 个导出）。
+零依赖 Node.js（≥18）模块化实现，`npm test` 全量自检 **635 项全部通过**；`npm run mutation` 变异测试杀死率 **100%**（22/22）；`types/index.d.ts` 全量类型声明（254 个导出）。
 
 ```bash
-npm test                     # 全量自检（639 项）
+npm test                     # 全量自检（635 项）
 npm run bench                # 组合引擎基准，生成 bench.md（深度/宽度增长曲线）
 npm run mutation             # 变异测试：14 个变异体逐个打靶，生成 mutation.md
 npm run typecheck            # types/index.d.ts 的 tsc --strict 校验（typescript 可用时）
@@ -220,3 +220,7 @@ without the express written permission of the copyright holder.
 - extensions/everyday-120.json（120 词根 + 6 框架）与 extensions/everyday-60.json（60 词根）。
 - 合并 480 词根；调参自由文本内容覆盖 70.8%，未参与补词的留出自由文本仅 31.1%。
 - 报告：C:/Users/p/.openclaw/workspace-cloud/tmp/Diwen/coverage-extended-report.md
+
+## 基础包扩容到 613（2026-11-14）
+- 基础包 480 → 613 词根（含 133 个日常概念），框架 36。
+- 盲测 B：内容覆盖 31.2% → 48.9%；盲测 C（新）：46.1%。目标 60% 尚未达到。
