@@ -9,6 +9,9 @@ import { loadLexicon } from '../src/lexicon/index.js';
 import {
   loadSurfacePack, listLanguages, matchSurfaces, mergeSurfacePacks, SURFACE_DIR,
 } from '../src/lexicon/surfaces.js';
+import {
+  encodeMeasurement, decodeMeasurement, measurementsEqual, normalizeNumber,
+} from '../src/compose/measurement.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -98,6 +101,30 @@ export function runV7(check, section) {
   const jaIds = jaSent.ids.slice().sort((a, b) => a - b).join(',');
   check('中文与日文同句得同概念集', zhIds === jaIds, zhIds + ' vs ' + jaIds);
   check('中文覆盖率为 1', zhSent.coverage === 1, String(zhSent.coverage));
+
+  section('V7 非语言内容');
+  const temp = { quantity: 9001, value: 23.5, unit: 9002 };
+  const payload = encodeMeasurement(temp);
+  const back = decodeMeasurement(payload);
+  check('测量值往返无损', back.value === 23.5 && back.quantity === 9001 && back.unit === 9002);
+
+  check('测量值规范化稳定', measurementsEqual({ quantity: 1, value: 23.5, unit: 2 }, { quantity: 1, value: 23.50, unit: 2 }));
+  check('规范化 23.50 与 23.5 相同', JSON.stringify(normalizeNumber(23.50)) === JSON.stringify(normalizeNumber(23.5)));
+  check('负值测量往返', decodeMeasurement(encodeMeasurement({ quantity: 3, value: -40, unit: 4 })).value === -40);
+  check('零值测量往返', decodeMeasurement(encodeMeasurement({ quantity: 3, value: 0, unit: 4 })).value === 0);
+  check('整数大值往返', decodeMeasurement(encodeMeasurement({ quantity: 3, value: 1000000, unit: 4 })).value === 1000000);
+  check('小数值往返', decodeMeasurement(encodeMeasurement({ quantity: 3, value: 0.001, unit: 4 })).value === 0.001);
+
+  let rejected = false;
+  try { encodeMeasurement({ quantity: 3, value: NaN, unit: 4 }); } catch (e) { rejected = true; }
+  check('NaN 被拒', rejected);
+  let rejectedId = false;
+  try { encodeMeasurement({ quantity: -1, value: 1, unit: 4 }); } catch (e) { rejectedId = true; }
+  check('非法概念 id 被拒', rejectedId);
+
+  const coord = { quantity: 9100, value: 31.2, unit: 9101 };
+  const coordBack = decodeMeasurement(encodeMeasurement(coord));
+  check('坐标分量往返', coordBack.value === 31.2);
 
   const v7Report = { space: ROOT_SPACE, languages: langs, concepts: lex.size };
   return v7Report;

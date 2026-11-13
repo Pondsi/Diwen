@@ -252,3 +252,9 @@ without the express written permission of the copyright holder.
 - 私有包用 mergeSurfacePacks 覆盖合并，编号 1056..1048575 留给私有概念。
 - 概念 1055，语义场 56，自检 654 项全过；六语样例覆盖率 33.2%（机制验证值）。
 - 详见 迪文-v7-语言无关架构.md。
+
+## 基础包 1116（2026-11-14 通用概念批）
+- 1055 → 1116：补 61 个跨语言通用概念（身体部位/自然物/动作/性质/物品/社会/抽象/量词）。
+- 新增 src/compose/measurement.js：非语言确定性内容（测量值）编码，往返无损。
+- 覆盖率：zh 样例 77.0%、holdout 61.9%、blind-e 69.7%、mapping-holdout 76.5%。
+- v1 组合占用 1116/1500；2^20 概念空间仍为 0.1%。
