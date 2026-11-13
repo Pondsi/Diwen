@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const D = 'C:/Users/p/.openclaw/workspace-cloud/tmp/Diwen/';
+let t = fs.readFileSync(D + 'tests/run-all.js', 'utf8');
+t = t.split('1057 条 / 52 语义场').join('1057 条 / 55 语义场');
+t = t.split("check('语义场 52 个', lex.fields().length === 52").join("check('语义场 55 个', lex.fields().length === 55");
+fs.writeFileSync(D + 'tests/run-all.js', t, 'utf8');
+let s = fs.readFileSync(D + 'tests/selftest.js', 'utf8');
+s = s.split('lex.fields().length === 52').join('lex.fields().length === 55');
+fs.writeFileSync(D + 'tests/selftest.js', s, 'utf8');
+process.stdout.write('ok');
