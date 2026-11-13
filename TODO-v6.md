@@ -13,3 +13,12 @@
 - [x] 8. GCF 集成（产出物：JSON → gcf.encode → 传输 → gcf.decode → 校验 的集成管道）
 - [ ] 9. dsh 集成原型（产出物：`to_diwen`/`from_diwen` 工具插件）——需外部 dsh 运行时 + DeepSeek Beta strict 环境，插件接口已预留
 - [x] 10. 混合知识库原型（产出物：并行检索原型，含 StructGuard 三态门控测试）——`src/kb`：`searchParallel` 双路并行检索 + `query` 三态门控 + `evaluate` 门控评测（`data/kb-eval.json`，10 用例准确率 100%）
+
+
+## P0/P1 结构层（2026-11-13）
+
+- [x] P0 文档层结构字段：`scope`（单父树）/ `tense` / `time` + `checkStructure`（自检 517 项）
+- [ ] P1 `wid` 稳定局部 ID + `relations[]`（共指 / 非局部依赖 / 并列）+ 一致性规则
+- [ ] P1 `normalize(doc)` 规范形（幂等 + 等价类收敛）——"唯一可逆"的前提
+- [ ] P1 18 个 `inferred` 构式固化（补语义公理、类型规则、反例）
+- [ ] P2 开放概念外挂 `ref:{scheme,id,type}`（无显式类型即拒收）

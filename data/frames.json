@@ -3,53 +3,359 @@
     "name": "GenericEvent",
     "zh": "通用事件",
     "extends": null,
-    "triggers": ["happen", "do"],
+    "triggers": [
+      "happen",
+      "do"
+    ],
     "slots": [
-      { "name": "time", "bfoType": "TemporalRegion", "required": false, "zh": "时间" },
-      { "name": "place", "bfoType": "SpatialRegion", "required": false, "zh": "地点" },
-      { "name": "reason", "bfoType": "GenericallyDependentContinuant", "required": false, "zh": "原因" },
-      { "name": "purpose", "bfoType": "GenericallyDependentContinuant", "required": false, "zh": "目的" },
-      { "name": "beneficiary", "bfoType": "Object", "required": false, "zh": "受益者" },
-      { "name": "instrument", "bfoType": "Object", "required": false, "zh": "工具" }
+      {
+        "name": "time",
+        "bfoType": "TemporalRegion",
+        "required": false,
+        "zh": "时间"
+      },
+      {
+        "name": "place",
+        "bfoType": "SpatialRegion",
+        "required": false,
+        "zh": "地点"
+      },
+      {
+        "name": "reason",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "原因"
+      },
+      {
+        "name": "purpose",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "目的"
+      },
+      {
+        "name": "beneficiary",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "受益者"
+      },
+      {
+        "name": "instrument",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "工具"
+      }
     ]
   },
   {
     "name": "MedicalEvent",
     "zh": "医疗事件",
     "extends": "GenericEvent",
-    "triggers": ["treat", "diagnose", "prescribe"],
+    "triggers": [
+      "treat",
+      "diagnose",
+      "prescribe"
+    ],
     "slots": [
-      { "name": "dose", "bfoType": "Quality", "required": false, "zh": "剂量" },
-      { "name": "route", "bfoType": "Quality", "required": false, "zh": "给药途径" },
-      { "name": "frequency", "bfoType": "TemporalRegion", "required": false, "zh": "频次" },
-      { "name": "contraindication", "bfoType": "Disposition", "required": false, "zh": "禁忌症" },
-      { "name": "patient", "bfoType": "Object", "required": false, "zh": "患者" }
+      {
+        "name": "dose",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "剂量"
+      },
+      {
+        "name": "route",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "给药途径"
+      },
+      {
+        "name": "frequency",
+        "bfoType": "TemporalRegion",
+        "required": false,
+        "zh": "频次"
+      },
+      {
+        "name": "contraindication",
+        "bfoType": "Disposition",
+        "required": false,
+        "zh": "禁忌症"
+      },
+      {
+        "name": "patient",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "患者"
+      }
     ]
   },
   {
     "name": "LegalEvent",
     "zh": "法律事件",
     "extends": "GenericEvent",
-    "triggers": ["sue", "obligate", "adjudicate"],
+    "triggers": [
+      "sue",
+      "obligate",
+      "adjudicate"
+    ],
     "slots": [
-      { "name": "obligor", "bfoType": "Role", "required": false, "zh": "义务人" },
-      { "name": "obligee", "bfoType": "Role", "required": false, "zh": "权利人" },
-      { "name": "obligation", "bfoType": "GenericallyDependentContinuant", "required": false, "zh": "义务内容" },
-      { "name": "deadline", "bfoType": "TemporalRegion", "required": false, "zh": "期限" },
-      { "name": "jurisdiction", "bfoType": "Site", "required": false, "zh": "管辖地" }
+      {
+        "name": "obligor",
+        "bfoType": "Role",
+        "required": false,
+        "zh": "义务人"
+      },
+      {
+        "name": "obligee",
+        "bfoType": "Role",
+        "required": false,
+        "zh": "权利人"
+      },
+      {
+        "name": "obligation",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "义务内容"
+      },
+      {
+        "name": "deadline",
+        "bfoType": "TemporalRegion",
+        "required": false,
+        "zh": "期限"
+      },
+      {
+        "name": "jurisdiction",
+        "bfoType": "Site",
+        "required": false,
+        "zh": "管辖地"
+      }
     ]
   },
   {
     "name": "EngineeringEvent",
     "zh": "工程事件",
     "extends": "GenericEvent",
-    "triggers": ["build", "fabricate", "calibrate"],
+    "triggers": [
+      "build",
+      "fabricate",
+      "calibrate"
+    ],
     "slots": [
-      { "name": "material", "bfoType": "Object", "required": false, "zh": "材料" },
-      { "name": "tolerance", "bfoType": "Quality", "required": false, "zh": "公差" },
-      { "name": "load", "bfoType": "Quality", "required": false, "zh": "载荷" },
-      { "name": "standard", "bfoType": "Function", "required": false, "zh": "标准" },
-      { "name": "procedure", "bfoType": "Process", "required": false, "zh": "工序" }
+      {
+        "name": "material",
+        "bfoType": "Object",
+        "required": false,
+        "zh": "材料"
+      },
+      {
+        "name": "tolerance",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "公差"
+      },
+      {
+        "name": "load",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "载荷"
+      },
+      {
+        "name": "standard",
+        "bfoType": "Function",
+        "required": false,
+        "zh": "标准"
+      },
+      {
+        "name": "procedure",
+        "bfoType": "Process",
+        "required": false,
+        "zh": "工序"
+      }
+    ]
+  },
+  {
+    "name": "TaskAssignment",
+    "zh": "任务分派",
+    "extends": "GenericEvent",
+    "triggers": [
+      "assign",
+      "dispatch",
+      "delegate"
+    ],
+    "slots": [
+      {
+        "name": "assigner",
+        "bfoType": "Role",
+        "required": false,
+        "zh": "分派者"
+      },
+      {
+        "name": "assignee",
+        "bfoType": "Role",
+        "required": false,
+        "zh": "执行者"
+      },
+      {
+        "name": "task",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "任务"
+      },
+      {
+        "name": "priority",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "优先级"
+      },
+      {
+        "name": "deadline",
+        "bfoType": "TemporalRegion",
+        "required": false,
+        "zh": "期限"
+      }
+    ]
+  },
+  {
+    "name": "MemoryRecall",
+    "zh": "记忆召回",
+    "extends": "GenericEvent",
+    "triggers": [
+      "recall",
+      "retrieve",
+      "remember"
+    ],
+    "slots": [
+      {
+        "name": "querier",
+        "bfoType": "Role",
+        "required": false,
+        "zh": "查询者"
+      },
+      {
+        "name": "query",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "查询串"
+      },
+      {
+        "name": "evidence",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "证据"
+      },
+      {
+        "name": "scope",
+        "bfoType": "Site",
+        "required": false,
+        "zh": "作用域"
+      }
+    ]
+  },
+  {
+    "name": "KnowledgeClaim",
+    "zh": "知识断言",
+    "extends": "GenericEvent",
+    "triggers": [
+      "claim",
+      "assert",
+      "know"
+    ],
+    "slots": [
+      {
+        "name": "claimer",
+        "bfoType": "Role",
+        "required": false,
+        "zh": "断言者"
+      },
+      {
+        "name": "proposition",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "命题"
+      },
+      {
+        "name": "grounding",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "接地证据"
+      },
+      {
+        "name": "confidence",
+        "bfoType": "Quality",
+        "required": false,
+        "zh": "置信度"
+      }
+    ]
+  },
+  {
+    "name": "ToolInvocation",
+    "zh": "工具调用",
+    "extends": "GenericEvent",
+    "triggers": [
+      "invoke",
+      "call",
+      "execute"
+    ],
+    "slots": [
+      {
+        "name": "caller",
+        "bfoType": "Role",
+        "required": false,
+        "zh": "调用者"
+      },
+      {
+        "name": "tool",
+        "bfoType": "Function",
+        "required": false,
+        "zh": "工具"
+      },
+      {
+        "name": "arguments",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "参数"
+      },
+      {
+        "name": "result",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "结果"
+      }
+    ]
+  },
+  {
+    "name": "AgentMessage",
+    "zh": "智能体消息",
+    "extends": "GenericEvent",
+    "triggers": [
+      "message",
+      "send",
+      "communicate"
+    ],
+    "slots": [
+      {
+        "name": "sender",
+        "bfoType": "Role",
+        "required": false,
+        "zh": "发送者"
+      },
+      {
+        "name": "receiver",
+        "bfoType": "Role",
+        "required": false,
+        "zh": "接收者"
+      },
+      {
+        "name": "content",
+        "bfoType": "GenericallyDependentContinuant",
+        "required": false,
+        "zh": "内容"
+      },
+      {
+        "name": "channel",
+        "bfoType": "Site",
+        "required": false,
+        "zh": "通道"
+      }
     ]
   }
 ]

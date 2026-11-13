@@ -50,7 +50,24 @@
               "upper": { "type": "number", "minimum": 0, "maximum": 1 }
             }
           },
-          "grounding_id": { "type": "string" }
+          "grounding_id": {
+        "type": "string"
+      },
+      "scope": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "tense": {
+        "enum": [
+          "PAST",
+          "PRES",
+          "FUT"
+        ]
+      },
+      "time": {
+        "type": "string",
+        "minLength": 1
+      }
         }
       }
     }

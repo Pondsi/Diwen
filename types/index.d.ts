@@ -359,6 +359,9 @@ export declare function normalizeSlots(input: unknown): SlotValues;
 // ---------- Schema / 词典 / 框架 ----------
 
 export declare function validateDocument(doc: unknown): ValidationResult;
+export declare function checkStructure(words: unknown[]): ValidationResult;
+export declare function parentsOf(words: unknown[]): Array<number | null>;
+export declare const TENSES: readonly string[];
 export declare function loadLexicon(path?: string): LexiconData;
 export declare function validateLexicon(roots: unknown): ValidationResult;
 export declare function buildIndex(roots: unknown): LexiconIndex;
