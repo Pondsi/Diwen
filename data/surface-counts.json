@@ -1,137 +1,137 @@
 [
- {
-  "lang": "ar",
-  "count": 321,
-  "script": "arabic"
- },
- {
-  "lang": "cs",
-  "count": 320,
-  "script": "latin"
- },
- {
-  "lang": "da",
-  "count": 318,
-  "script": "latin"
- },
- {
-  "lang": "de",
-  "count": 334,
-  "script": "latin"
- },
- {
-  "lang": "en",
-  "count": 1409,
-  "script": "latin"
- },
- {
-  "lang": "eo",
-  "count": 322,
-  "script": "latin"
- },
- {
-  "lang": "es",
-  "count": 333,
-  "script": "latin"
- },
- {
-  "lang": "fa",
-  "count": 317,
-  "script": "arabic"
- },
- {
-  "lang": "fr",
-  "count": 328,
-  "script": "latin"
- },
- {
-  "lang": "hi",
-  "count": 318,
-  "script": "devanagari"
- },
- {
-  "lang": "hu",
-  "count": 318,
-  "script": "latin"
- },
- {
-  "lang": "id",
-  "count": 313,
-  "script": "latin"
- },
- {
-  "lang": "it",
-  "count": 322,
-  "script": "latin"
- },
- {
-  "lang": "ja",
-  "count": 331,
-  "script": "kana"
- },
- {
-  "lang": "ko",
-  "count": 319,
-  "script": "hangul"
- },
- {
-  "lang": "nb",
-  "count": 319,
-  "script": "latin"
- },
- {
-  "lang": "nl",
-  "count": 318,
-  "script": "latin"
- },
- {
-  "lang": "pl",
-  "count": 320,
-  "script": "latin"
- },
- {
-  "lang": "pt",
-  "count": 322,
-  "script": "latin"
- },
- {
-  "lang": "ru",
-  "count": 316,
-  "script": "cyrillic"
- },
- {
-  "lang": "sv",
-  "count": 319,
-  "script": "latin"
- },
- {
-  "lang": "th",
-  "count": 319,
-  "script": "thai"
- },
- {
-  "lang": "tr",
-  "count": 316,
-  "script": "latin"
- },
- {
-  "lang": "uk",
-  "count": 321,
-  "script": "cyrillic"
- },
- {
-  "lang": "vi",
-  "count": 319,
-  "script": "latin"
- },
- {
-  "lang": "zh",
-  "count": 1413,
-  "script": "han"
- },
- {
-  "lang": "zh-TW",
-  "count": 322,
-  "script": "han"
- }
+  {
+    "lang": "ar",
+    "count": 3039,
+    "script": "arabic"
+  },
+  {
+    "lang": "cs",
+    "count": 3039,
+    "script": "latin"
+  },
+  {
+    "lang": "da",
+    "count": 3039,
+    "script": "latin"
+  },
+  {
+    "lang": "de",
+    "count": 3049,
+    "script": "latin"
+  },
+  {
+    "lang": "en",
+    "count": 3045,
+    "script": "latin"
+  },
+  {
+    "lang": "eo",
+    "count": 3039,
+    "script": "latin"
+  },
+  {
+    "lang": "es",
+    "count": 3056,
+    "script": "latin"
+  },
+  {
+    "lang": "fa",
+    "count": 3113,
+    "script": "arabic"
+  },
+  {
+    "lang": "fr",
+    "count": 3058,
+    "script": "latin"
+  },
+  {
+    "lang": "hi",
+    "count": 3076,
+    "script": "devanagari"
+  },
+  {
+    "lang": "hu",
+    "count": 3084,
+    "script": "latin"
+  },
+  {
+    "lang": "id",
+    "count": 3061,
+    "script": "latin"
+  },
+  {
+    "lang": "it",
+    "count": 3068,
+    "script": "latin"
+  },
+  {
+    "lang": "ja",
+    "count": 3054,
+    "script": "kana"
+  },
+  {
+    "lang": "ko",
+    "count": 3055,
+    "script": "hangul"
+  },
+  {
+    "lang": "nb",
+    "count": 3061,
+    "script": "latin"
+  },
+  {
+    "lang": "nl",
+    "count": 3057,
+    "script": "latin"
+  },
+  {
+    "lang": "pl",
+    "count": 3086,
+    "script": "latin"
+  },
+  {
+    "lang": "pt",
+    "count": 3059,
+    "script": "latin"
+  },
+  {
+    "lang": "ru",
+    "count": 3082,
+    "script": "cyrillic"
+  },
+  {
+    "lang": "sv",
+    "count": 3055,
+    "script": "latin"
+  },
+  {
+    "lang": "th",
+    "count": 3039,
+    "script": "thai"
+  },
+  {
+    "lang": "tr",
+    "count": 3039,
+    "script": "latin"
+  },
+  {
+    "lang": "uk",
+    "count": 3039,
+    "script": "cyrillic"
+  },
+  {
+    "lang": "vi",
+    "count": 3039,
+    "script": "latin"
+  },
+  {
+    "lang": "zh",
+    "count": 3049,
+    "script": "han"
+  },
+  {
+    "lang": "zh-TW",
+    "count": 3039,
+    "script": "han"
+  }
 ]

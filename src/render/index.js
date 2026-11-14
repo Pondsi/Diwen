@@ -10,7 +10,7 @@ import {
   GRID_LAYOUT, READING_ORDER, SLOT_TO_FIELD, DATA_SLOTS,
   PRAGMATIC_CLASSES, DIWEN_VERSION,
 } from '../core/constants.js';
-import { computeS8, hamming, localizeS8 } from '../core/s8.js';
+import { computeS8, hamming, localizeS8, s8Code, s8Matrix } from '../core/s8.js';
 import { patternFor, valueForPattern } from './pattern.js';
 import { encodeOuter, decodeOuter, renderOuterSpec } from './outer.js';
 import { glyphToAscii } from '../glyph/primitives.js';
@@ -37,14 +37,20 @@ export function slotsOf(word) {
   return out;
 }
 
+/** S8 校验格算法版本：v2 = 逐格签名（当前默认）· legacy = 加权和+LCG（d138c46 之前，用于复现旧文档） */
+export const S8_MODES = ['v2', 'legacy'];
+
 /**
  * 单个词 → 3×3 点阵（含 S8 校验格）。
  * @param {object} word 机器层词对象（s1..s7）
  * @param {number} [index] 词序（仅用于报错定位）
+ * @param {{s8Mode?: 'v2'|'legacy'}} [opts] s8Mode=legacy 用旧算法算校验格，可逐字节复现历史文档
  * @returns {Array<Array<Array<number>>>}
  */
-export function wordCellsOf(word, index = 0) {
+export function wordCellsOf(word, index = 0, opts = {}) {
   if (!word || typeof word !== 'object') throw new TypeError(`words[${index}] 不是对象`);
+  const s8Mode = opts.s8Mode ?? 'v2';
+  if (!S8_MODES.includes(s8Mode)) throw new Error(`s8Mode 只能是 ${S8_MODES.join(' / ')}（实际 ${s8Mode}）`);
   const bySlot = new Map();
   for (const slot of DATA_SLOTS) {
     const field = SLOT_TO_FIELD[slot];
@@ -52,7 +58,8 @@ export function wordCellsOf(word, index = 0) {
     if (value === undefined) throw new Error(`words[${index}].${field} 缺失`);
     bySlot.set(slot, patternFor(slot, value));
   }
-  bySlot.set('S8', computeS8(word));
+  // 旧算法：加权和 → LCG 点阵；新算法：8 行签名（每格一行，可定位篡改）。
+  bySlot.set('S8', s8Mode === 'legacy' ? s8Matrix(s8Code(word)) : computeS8(word));
   return GRID_LAYOUT.map((row) => row.map((slot) => bySlot.get(slot)));
 }
 
@@ -60,7 +67,7 @@ export function wordCellsOf(word, index = 0) {
  * 单词文档 → 9 格点阵（向后兼容入口）。
  * 多词请用 renderDocument。
  */
-export function renderCells(doc) {
+export function renderCells(doc, opts = {}) {
   if (!doc || typeof doc !== 'object') throw new TypeError('renderCells 需要 JSON 对象');
   const words = doc.words;
   if (!Array.isArray(words) || words.length !== 1) {
@@ -69,7 +76,7 @@ export function renderCells(doc) {
     );
   }
   const word = words[0];
-  return { cells: wordCellsOf(word, 0), grid: GRID_LAYOUT, warnings: [], word, doc };
+  return { cells: wordCellsOf(word, 0, opts), grid: GRID_LAYOUT, warnings: [], word, doc };
 }
 
 /**
@@ -121,14 +128,17 @@ export function renderDocument(doc, opts = {}) {
       confidence: word.confidence,
       grounding_id: word.grounding_id,
     });
-    return { index, word, cells: wordCellsOf(word, index), outer, x, y, width: blockW, height: blockH };
+    return { index, word, cells: wordCellsOf(word, index, opts), outer, x, y, width: blockW, height: blockH };
   });
 
   const layout = {
     cell, gap, pad, wordGap, blockW, blockH, columns, rows, width, height,
-    maxWidth: Number.isFinite(opts.maxWidth) ? opts.maxWidth : null,
-    fits,
   };
+  // layoutExtras=false 复现旧版 payload（旧版 layout 没有 maxWidth/fits 两个字段）。
+  if (opts.layoutExtras !== false) {
+    layout.maxWidth = Number.isFinite(opts.maxWidth) ? opts.maxWidth : null;
+    layout.fits = fits;
+  }
   return { words, layout, grid: GRID_LAYOUT, doc };
 }
 
@@ -193,8 +203,15 @@ export function decodeCells(cells) {
   const dist = hamming(expected, actual);
   let s8 = { ok: true, dist: 0, reason: 'CLEAN', culprits: [] };
   if (dist !== 0) {
-    s8 = localizeS8(ordered, actual);
-    errors.push(`S8: 校验格不匹配（${describeS8(s8)}）`);
+    // 向后兼容：d138c46 之前生成的文档用的是「加权和 → LCG 点阵」老算法。
+    // 老算法命中就不算篡改（只标记 LEGACY），否则才做逐格篡改定位。
+    const legacyDist = hamming(s8Matrix(s8Code(ordered)), actual);
+    if (legacyDist === 0) {
+      s8 = { ok: true, dist: 0, reason: 'LEGACY', culprits: [], legacy: true };
+    } else {
+      s8 = localizeS8(ordered, actual);
+      errors.push(`S8: 校验格不匹配（${describeS8(s8)}）`);
+    }
   }
 
   return { ok: errors.length === 0, word: errors.length === 0 ? ordered : null, errors, s8 };
@@ -208,6 +225,7 @@ export function decodeCells(cells) {
 export function describeS8(s8) {
   if (!s8) return 'S8: 未做校验';
   if (s8.reason === 'CLEAN') return 'S8: 校验通过';
+  if (s8.reason === 'LEGACY') return 'S8: 校验通过（旧版校验算法，属 d138c46 之前的文档）';
   if (s8.reason === 'SHAPE') return 'S8: 取值或结构非法，无法定位';
   const dataHits = s8.culprits.filter((c) => c.kind === 'DATA_CELL');
   const rowHits = s8.culprits.filter((c) => c.kind === 'S8_ROW');

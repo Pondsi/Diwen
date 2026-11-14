@@ -266,3 +266,65 @@ decode(render(json)) ≡ json 的语义等价（words 逐字段）
 - S8 仅视觉校验，非密码学强度；数据格与校验格同时被改无法区分。
 - 外环只存 32 位指纹（可核验、不可逆推），全串必须由机器层提供。
 - 图案反查是封闭集查表，不支持手绘/失真图案的容错识别。
+
+---
+
+## 11. v7 格式：概念码文档（`diwen-code/1`）
+
+v1（`diwen-doc/1`）用九宫格装七个数据槽 + S8，一个词一块。v7 是并列的新格式：
+一个词只携带一个 **20 位概念编号**，把编号直接铺成点阵。两套格式互不替代，
+v1 文档不需要迁移，`src/render/index.js` 保持不变；v7 实现在 `src/render/v7.js`。
+
+### 11.1 编号与码字
+
+- 概念空间 `ROOT_SPACE = 2^20 = 1,048,576`，编号 `0 .. 1048575`。
+- `CODE_S3A = 12`：高 12 位，用 **12×12 重复码**承载（每 bit 占 12 格）。
+- `CODE_S3B = 8`：低 8 位，用 **8×8 重复码**承载（每 bit 占 8 格）。
+- 解码按每格多数表决，得到 12 + 8 位后合成编号；单块内翻转不超过半数仍可正确解码。
+
+### 11.2 几何常量
+
+| 常量 | 值 | 含义 |
+| --- | --- | --- |
+| `V7_CELL_PX` | 8 | 单 bit 格显示边长（px） |
+| `V7_CELL_GAP` | 2 | 格间距（px） |
+| `V7_BLOCK_GAP` | 24 | 词块间距（px） |
+| `V7_OUTER_PAD` | 24 | 外环留白（px） |
+| `V7_MAX_COLUMNS` | 8 | 单行最多词块数 |
+| `V7_BLOCK_W` / `V7_BLOCK_H` | 118 / 118 | 12 格主块边长（正方形） |
+
+主块（S3a）在上，附属块（S3b）紧贴主块下方，两者水平左对齐。
+
+### 11.3 版面公式
+
+对 `n` 个概念、列数 `columns = min(maxColumns, max(1, n))`、`rows = ceil(n / columns)`：
+
+```
+width  = V7_OUTER_PAD*2 + columns*V7_BLOCK_W + (columns-1)*V7_BLOCK_GAP
+height = V7_OUTER_PAD*2 + rows*V7_BLOCK_H    + (rows-1)*V7_BLOCK_GAP
+x(i)   = V7_OUTER_PAD + (i % columns)     * (V7_BLOCK_W + V7_BLOCK_GAP)
+y(i)   = V7_OUTER_PAD + floor(i/columns)  * (V7_BLOCK_H + V7_BLOCK_GAP)
+```
+
+纯算术、无随机量，同一输入必得同一版面。
+
+### 11.4 SVG 与分组
+
+- 每词一个 `<g class="concept" data-index data-x data-y>`，内部只为置 1 的 bit 输出 `<rect>`。
+- `<metadata>` 记录 `generator/version/format/columns/words`。
+- 同一文档两次渲染**逐字节一致**；换配色只改 `fill`，不影响几何与解码。
+
+### 11.5 不变式与容错
+
+- `v7RoundTrip(doc).ok === true`：渲染后解码得到原概念列表，`correctedCells === 0`。
+- 单块翻一格仍解回原编号；翻过半数会解错，这是重复码的已知上限（与 v1 的 S8 限制同源）。
+- 空 `concepts`、越界 id、非整数 id 一律在入口抛错，不进入渲染。
+
+### 11.6 实现检查清单（v7）
+
+1. `V7_DOC_FORMAT === 'diwen-code/1'`。
+2. S3a 块 12×12、S3b 块 8×8，主块在上、附属块在下。
+3. 版面公式与 11.3 逐项一致。
+4. 同文档渲染两次逐字节一致。
+5. 单概念与多概念往返均无损。
+6. v1 渲染产物不受 v7 实现影响。

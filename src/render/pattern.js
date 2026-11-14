@@ -9,7 +9,7 @@ import {
 } from '../glyph/primitives.js';
 import {
   S1, S2_VALUES, S4_VALUES, S5_VALUES, S6_VALUES, S7_VALUES,
-  CELL_PX,
+  CELL_PX, S3A_MIN, S3A_MAX, S3B_MIN, S3B_MAX,
 } from '../core/constants.js';
 
 const SIZE = CELL_PX; // 8
@@ -129,8 +129,9 @@ const SLOT_DRAW = {
 export const SLOT_VALUES = {
   S1,
   S2: S2_VALUES,
-  S3a: Array.from({ length: 60 }, (_, i) => i),
-  S3b: Array.from({ length: 25 }, (_, i) => i),
+  // 由常量推导，禁止硬编码：S3A 已放开到 149，S3b 到 24。
+  S3a: Array.from({ length: S3A_MAX - S3A_MIN + 1 }, (_, i) => S3A_MIN + i),
+  S3b: Array.from({ length: S3B_MAX - S3B_MIN + 1 }, (_, i) => S3B_MIN + i),
   S4: S4_VALUES,
   S5: S5_VALUES,
   S6: S6_VALUES,

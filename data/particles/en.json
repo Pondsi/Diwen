@@ -1,0 +1,53 @@
+{
+  "format": "diwen-particle/1",
+  "lang": "en",
+  "script": "latin",
+  "note": "语法词（功能词）不占词根概念，只承担结构标记；命中计为已解析字，不产生概念 id。",
+  "roles": {
+    "DET": "限定词",
+    "CONJ": "连词",
+    "PREP": "介词",
+    "PRON": "代词",
+    "AUX": "助动词/系词",
+    "NEG": "否定",
+    "Q": "疑问词",
+    "DEG": "程度/量化",
+    "SUB": "从属连词",
+    "PART": "小品词"
+  },
+  "particles": {
+    "a": "DET", "an": "DET", "the": "DET",
+    "and": "CONJ", "or": "CONJ", "but": "CONJ", "so": "CONJ", "nor": "CONJ",
+    "if": "SUB", "then": "SUB", "because": "SUB", "while": "SUB", "before": "SUB", "after": "SUB",
+    "until": "SUB", "since": "SUB", "though": "SUB", "although": "SUB", "unless": "SUB",
+    "whether": "SUB", "than": "SUB", "as": "SUB",
+    "of": "PREP", "in": "PREP", "on": "PREP", "at": "PREP", "to": "PREP", "for": "PREP",
+    "with": "PREP", "by": "PREP", "from": "PREP", "into": "PREP", "over": "PREP", "under": "PREP",
+    "about": "PREP", "during": "PREP", "between": "PREP", "through": "PREP", "without": "PREP",
+    "i": "PRON", "me": "PRON", "my": "PRON", "mine": "PRON",
+    "you": "PRON", "your": "PRON", "yours": "PRON",
+    "he": "PRON", "him": "PRON", "his": "PRON",
+    "she": "PRON", "her": "PRON", "hers": "PRON",
+    "it": "PRON", "its": "PRON",
+    "we": "PRON", "us": "PRON", "our": "PRON", "ours": "PRON",
+    "they": "PRON", "them": "PRON", "their": "PRON", "theirs": "PRON",
+    "this": "PRON", "that": "PRON", "these": "PRON", "those": "PRON",
+    "there": "PRON", "here": "PRON", "who": "PRON", "whom": "PRON", "whose": "PRON",
+    "be": "AUX", "am": "AUX", "is": "AUX", "are": "AUX", "was": "AUX", "were": "AUX",
+    "been": "AUX", "being": "AUX", "have": "AUX", "has": "AUX", "had": "AUX",
+    "do": "AUX", "does": "AUX", "did": "AUX", "will": "AUX", "would": "AUX",
+    "can": "AUX", "could": "AUX", "may": "AUX", "might": "AUX", "must": "AUX",
+    "shall": "AUX", "should": "AUX",
+    "not": "NEG", "no": "NEG", "yes": "PART",
+    "what": "Q", "which": "Q", "when": "Q", "where": "Q", "why": "Q", "how": "Q",
+    "all": "DEG", "any": "DEG", "some": "DEG", "each": "DEG", "every": "DEG",
+    "other": "DEG", "such": "DEG", "own": "DEG", "same": "DEG",
+    "too": "DEG", "very": "DEG", "just": "DEG", "also": "DEG",
+    "more": "DEG", "most": "DEG", "much": "DEG", "many": "DEG",
+    "few": "DEG", "little": "DEG", "both": "DEG", "either": "DEG", "neither": "DEG"
+    ,"again": "DEG", "together": "DEG", "o'clock": "DEG", "please": "PART"
+    ,"down": "PREP", "off": "PREP", "up": "PREP", "out": "PREP", "away": "PREP"
+    ,"already": "DEG", "still": "DEG", "yet": "DEG", "soon": "DEG", "often": "DEG"
+    ,"always": "DEG", "never": "DEG", "sometimes": "DEG", "usually": "DEG"
+  }
+}
