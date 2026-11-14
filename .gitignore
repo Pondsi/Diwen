@@ -9,3 +9,6 @@ test-*.svg
 test-*.json
 test*.gcf
 node_modules/
+
+# 多语言翻译中间产物（已合并进 data/surfaces/，可复现）
+tmp/lang/

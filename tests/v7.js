@@ -64,7 +64,7 @@ export function runV7(check, section) {
 
   section('V7 多语言表层');
   const langs = listLanguages(SURFACE_DIR);
-  check('表层包 6 种语言', langs.length === 6, langs.join(','));
+  check('表层包 27 种语言', langs.length === 27, langs.join(','));
   const packs = {};
   let packOk = true;
   for (const l of langs) {
@@ -74,11 +74,13 @@ export function runV7(check, section) {
   }
   check('每包 lang 自洽且条目 >= 40', packOk);
 
+  // 六语言同概念检验：27 语言中仅这 6 种有对照译文（zh/en 全表 + ja/es/de/fr 核心包）
+  const WORD_LANGS = ['zh', 'en', 'ja', 'es', 'de', 'fr'];
   const word = { zh: '水', en: 'water', ja: '水', es: 'agua', de: 'Wasser', fr: 'eau' };
   const idsByLang = {};
   let sameConcept = true;
   let baseId = null;
-  for (const l of langs) {
+  for (const l of WORD_LANGS) {
     const m = matchSurfaces(word[l], l, { pack: packs[l] });
     idsByLang[l] = m.ids[0];
     if (baseId === null) baseId = m.ids[0];

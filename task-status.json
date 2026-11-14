@@ -1,69 +1,69 @@
 {
-  "task": "迪文完善（2026-11-14 主人六条要求）",
-  "startedAt": "2026-11-14T04:20:00+08:00",
-  "repo": "C:\\Users\\p\\.openclaw\\workspace-cloud\\tmp\\Diwen",
-  "completionRule": "所有 milestones[].done === true 即任务完成",
-  "automation": {
-    "jobId": "213300e0-849c-421f-b18d-47453118224c",
-    "name": "迪文任务推进",
-    "everyMs": 1800000,
-    "note": "任务完成时由自动推进轮调用 automations remove 删除本 jobId"
+ "task": "迪文完善（2026-11-14 主人六条要求）",
+ "startedAt": "2026-11-14T04:20:00+08:00",
+ "repo": "C:\\Users\\p\\.openclaw\\workspace-cloud\\tmp\\Diwen",
+ "completionRule": "所有 milestones[].done === true 即任务完成",
+ "automation": {
+  "jobId": "213300e0-849c-421f-b18d-47453118224c",
+  "name": "迪文任务推进",
+  "everyMs": 1800000,
+  "note": "任务完成时由自动推进轮调用 automations remove 删除本 jobId"
+ },
+ "milestones": [
+  {
+   "id": "m1",
+   "name": "扩码本到 100 万（20bit 概念码）",
+   "done": true,
+   "note": "src/core/rootcode.js，2^20=1048576，S3a 12bit×12重复 + S3b 8bit×8重复，测试全过"
   },
-  "milestones": [
-    {
-      "id": "m1",
-      "name": "扩码本到 100 万（20bit 概念码）",
-      "done": true,
-      "note": "src/core/rootcode.js，2^20=1048576，S3a 12bit×12重复 + S3b 8bit×8重复，测试全过"
-    },
-    {
-      "id": "m2",
-      "name": "迪文转换所有自然语言（概念层与表层分离）",
-      "done": true,
-      "note": "src/lexicon/surfaces.js + data/surfaces/{zh,en,ja,es,de,fr}.json；六语「水」映射同概念已测"
-    },
-    {
-      "id": "m3",
-      "name": "只转换确定性内容，含非语言信息（测量值原型）",
-      "done": true,
-      "note": "src/compose/measurement.js，规范化整数尾数+指数，往返无损"
-    },
-    {
-      "id": "m4",
-      "name": "私有词根包机制",
-      "done": true,
-      "note": "mergeSurfacePacks 覆盖合并；私有概念区间 1057..1048575"
-    },
-    {
-      "id": "m5",
-      "name": "概念扩到 3000",
-      "done": false,
-      "note": "当前 1362，码本已从 1500 扩至 3750（S3A 60→150）；目标 3000+；还需 ~1638 个"
-    },
-    {
-      "id": "m6",
-      "name": "每语言表层包到 3000 条",
-      "done": false,
-      "note": "zh/en 1362，ja 77、es 79、de 85、fr 75；本批合并 4 个子代理表层包（+31/+33/+39/+29）"
-    },
-    {
-      "id": "m7",
-      "name": "基础包覆盖 95%+ 所有语言日常用语",
-      "done": false,
-      "note": "当前六语合计约 33.2%（基于 46 条基线）；本批后待重测"
-    },
-    {
-      "id": "m8",
-      "name": "每语言 50 句验收语料，逐语言覆盖率 ≥90%",
-      "done": false,
-      "note": "待 m6 完成后建语料并实测"
-    },
-    {
-      "id": "m9",
-      "name": "v1/v7 双格式渲染器（旧文档逐字节不变）",
-      "done": false,
-      "note": "待做"
-    }
-  ],
-  "lastReport": "2026-11-14 05:35 码本扩容：S3A 60→150（组合空间 1500→3750），解除 m5 瓶颈；S8 槽位取值域保持 60 不变（6-bit 签名上限）；664 项全过 + SELFTEST OK"
+  {
+   "id": "m2",
+   "name": "迪文转换所有自然语言（概念层与表层分离）",
+   "done": true,
+   "note": "src/lexicon/surfaces.js + data/surfaces/ 27 语言表层包（zh=1413、en=1409、其余 25 语言 313~334）；六语「水」同概念已测"
+  },
+  {
+   "id": "m3",
+   "name": "只转换确定性内容，含非语言信息（测量值原型）",
+   "done": true,
+   "note": "src/compose/measurement.js，规范化整数尾数+指数，往返无损"
+  },
+  {
+   "id": "m4",
+   "name": "私有词根包机制",
+   "done": true,
+   "note": "mergeSurfacePacks 覆盖合并；私有概念区间 1057..1048575"
+  },
+  {
+   "id": "m5",
+   "name": "概念扩到 3000",
+   "done": false,
+   "note": "当前 1362，码本已从 1500 扩至 3750（S3A 60→150）；目标 3000+；还需 ~1638 个"
+  },
+  {
+   "id": "m6",
+   "name": "每语言表层包到 3000 条",
+   "done": false,
+   "note": "zh=1413、en=1409，其余 25 语言核心 322 词全量翻译合并（313~334 条/语言，同形词合并致略低）；待扩到 3000"
+  },
+  {
+   "id": "m7",
+   "name": "基础包覆盖 95%+ 所有语言日常用语",
+   "done": false,
+   "note": "当前六语合计约 33.2%（基于 46 条基线）；本批后待重测"
+  },
+  {
+   "id": "m8",
+   "name": "每语言 50 句验收语料，逐语言覆盖率 ≥90%",
+   "done": false,
+   "note": "待 m6 完成后建语料并实测"
+  },
+  {
+   "id": "m9",
+   "name": "v1/v7 双格式渲染器（旧文档逐字节不变）",
+   "done": false,
+   "note": "待做"
+  }
+ ],
+ "lastReport": "2026-11-14 09:10 27 语言表层包全部落地：21 个新语言核心 322 词翻译 + 合并（missing=0 empty=0）；测试断言更新（词根 1403/81 场 + SURFACE 27 语言块 + v7 六语限定）；695 项全过 + SELFTEST OK；HOLDOUT F1 0.78→0.77 台账留痕"
 }

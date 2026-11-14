@@ -1,0 +1,1934 @@
+[
+  {
+    "id": 1363,
+    "en": "I",
+    "zh": "我",
+    "field": "corePron1"
+  },
+  {
+    "id": 1364,
+    "en": "you",
+    "zh": "你",
+    "field": "corePron1"
+  },
+  {
+    "id": 1365,
+    "en": "he",
+    "zh": "他",
+    "field": "corePron1"
+  },
+  {
+    "id": 1366,
+    "en": "she",
+    "zh": "她",
+    "field": "corePron1"
+  },
+  {
+    "id": 1367,
+    "en": "we",
+    "zh": "我们",
+    "field": "corePron1"
+  },
+  {
+    "id": 1368,
+    "en": "they",
+    "zh": "他们",
+    "field": "corePron1"
+  },
+  {
+    "id": 1369,
+    "en": "who",
+    "zh": "谁",
+    "field": "corePron1"
+  },
+  {
+    "id": 1370,
+    "en": "what",
+    "zh": "什么",
+    "field": "corePron1"
+  },
+  {
+    "id": 1371,
+    "en": "one",
+    "zh": "一",
+    "field": "corePron1"
+  },
+  {
+    "id": 1372,
+    "en": "two",
+    "zh": "二",
+    "field": "corePron1"
+  },
+  {
+    "id": 1373,
+    "en": "three",
+    "zh": "三",
+    "field": "corePron1"
+  },
+  {
+    "id": 1374,
+    "en": "four",
+    "zh": "四",
+    "field": "corePron1"
+  },
+  {
+    "id": 1375,
+    "en": "five",
+    "zh": "五",
+    "field": "corePron1"
+  },
+  {
+    "id": 1376,
+    "en": "ten",
+    "zh": "十",
+    "field": "corePron1"
+  },
+  {
+    "id": 173,
+    "en": "half",
+    "zh": "一半",
+    "field": "quantity"
+  },
+  {
+    "id": 965,
+    "en": "water",
+    "zh": "水",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 535,
+    "en": "fire",
+    "zh": "火",
+    "field": "everyday3c"
+  },
+  {
+    "id": 1065,
+    "en": "earth",
+    "zh": "土地",
+    "field": "universal5"
+  },
+  {
+    "id": 534,
+    "en": "wind",
+    "zh": "风",
+    "field": "everyday3c"
+  },
+  {
+    "id": 523,
+    "en": "mountain",
+    "zh": "山",
+    "field": "everyday3c"
+  },
+  {
+    "id": 522,
+    "en": "river",
+    "zh": "河",
+    "field": "everyday3c"
+  },
+  {
+    "id": 969,
+    "en": "sea",
+    "zh": "海",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 1138,
+    "en": "lake",
+    "zh": "湖",
+    "field": "bodyNat0_1"
+  },
+  {
+    "id": 529,
+    "en": "moon",
+    "zh": "月亮",
+    "field": "everyday3c"
+  },
+  {
+    "id": 528,
+    "en": "sun",
+    "zh": "太阳",
+    "field": "everyday3c"
+  },
+  {
+    "id": 530,
+    "en": "star",
+    "zh": "星星",
+    "field": "everyday3c"
+  },
+  {
+    "id": 527,
+    "en": "sky",
+    "zh": "天空",
+    "field": "everyday3c"
+  },
+  {
+    "id": 147,
+    "en": "day",
+    "zh": "白天",
+    "field": "time"
+  },
+  {
+    "id": 148,
+    "en": "night",
+    "zh": "夜晚",
+    "field": "time"
+  },
+  {
+    "id": 532,
+    "en": "rain",
+    "zh": "雨",
+    "field": "everyday3c"
+  },
+  {
+    "id": 533,
+    "en": "snow",
+    "zh": "雪",
+    "field": "everyday3c"
+  },
+  {
+    "id": 432,
+    "en": "ice",
+    "zh": "冰",
+    "field": "everyday2a"
+  },
+  {
+    "id": 536,
+    "en": "stone",
+    "zh": "石头",
+    "field": "everyday3c"
+  },
+  {
+    "id": 531,
+    "en": "cloud",
+    "zh": "云",
+    "field": "everyday3c"
+  },
+  {
+    "id": 1377,
+    "en": "lightning",
+    "zh": "闪电",
+    "field": "corePron1"
+  },
+  {
+    "id": 1131,
+    "en": "thunder",
+    "zh": "雷",
+    "field": "bodyNat0_0"
+  },
+  {
+    "id": 1066,
+    "en": "sand",
+    "zh": "沙子",
+    "field": "universal5"
+  },
+  {
+    "id": 967,
+    "en": "forest",
+    "zh": "林",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 1137,
+    "en": "valley",
+    "zh": "谷",
+    "field": "bodyNat0_1"
+  },
+  {
+    "id": 970,
+    "en": "island",
+    "zh": "岛",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 951,
+    "en": "person",
+    "zh": "人",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 953,
+    "en": "head",
+    "zh": "头",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 952,
+    "en": "hand",
+    "zh": "手",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 955,
+    "en": "eye",
+    "zh": "眼",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 956,
+    "en": "ear",
+    "zh": "耳",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 957,
+    "en": "mouth",
+    "zh": "嘴",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 1117,
+    "en": "nose",
+    "zh": "鼻",
+    "field": "bodyNat0_0"
+  },
+  {
+    "id": 1118,
+    "en": "tongue",
+    "zh": "舌",
+    "field": "bodyNat0_0"
+  },
+  {
+    "id": 954,
+    "en": "heart",
+    "zh": "心",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 959,
+    "en": "foot",
+    "zh": "脚",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 1057,
+    "en": "tooth",
+    "zh": "牙齿",
+    "field": "universal5"
+  },
+  {
+    "id": 1056,
+    "en": "hair",
+    "zh": "头发",
+    "field": "universal5"
+  },
+  {
+    "id": 962,
+    "en": "blood",
+    "zh": "血",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 961,
+    "en": "bone",
+    "zh": "骨",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 963,
+    "en": "skin",
+    "zh": "皮",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 958,
+    "en": "face",
+    "zh": "脸",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 1058,
+    "en": "finger",
+    "zh": "手指",
+    "field": "universal5"
+  },
+  {
+    "id": 1124,
+    "en": "belly",
+    "zh": "腹",
+    "field": "bodyNat0_0"
+  },
+  {
+    "id": 130,
+    "en": "back",
+    "zh": "后",
+    "field": "space"
+  },
+  {
+    "id": 1060,
+    "en": "neck",
+    "zh": "脖子",
+    "field": "universal5"
+  },
+  {
+    "id": 960,
+    "en": "leg",
+    "zh": "腿",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 1059,
+    "en": "arm",
+    "zh": "手臂",
+    "field": "universal5"
+  },
+  {
+    "id": 1062,
+    "en": "knee",
+    "zh": "膝盖",
+    "field": "universal5"
+  },
+  {
+    "id": 1378,
+    "en": "breast",
+    "zh": "乳房",
+    "field": "corePron1"
+  },
+  {
+    "id": 1130,
+    "en": "muscle",
+    "zh": "肌肉",
+    "field": "bodyNat0_0"
+  },
+  {
+    "id": 1155,
+    "en": "dog",
+    "zh": "狗",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1156,
+    "en": "cat",
+    "zh": "猫",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 977,
+    "en": "bird",
+    "zh": "鸟",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 972,
+    "en": "fish",
+    "zh": "鱼",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 973,
+    "en": "horse",
+    "zh": "马",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 1379,
+    "en": "cow",
+    "zh": "母牛",
+    "field": "corePron1"
+  },
+  {
+    "id": 979,
+    "en": "sheep",
+    "zh": "羊",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 980,
+    "en": "chicken",
+    "zh": "鸡",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 978,
+    "en": "pig",
+    "zh": "猪",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 1165,
+    "en": "snake",
+    "zh": "蛇",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1160,
+    "en": "bear",
+    "zh": "熊",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1161,
+    "en": "wolf",
+    "zh": "狼",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1162,
+    "en": "fox",
+    "zh": "狐",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1163,
+    "en": "elephant",
+    "zh": "象",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1164,
+    "en": "monkey",
+    "zh": "猴",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1158,
+    "en": "rabbit",
+    "zh": "兔",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 610,
+    "en": "mouse",
+    "zh": "鼠标",
+    "field": "everyday3g"
+  },
+  {
+    "id": 1154,
+    "en": "insect",
+    "zh": "虫",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1152,
+    "en": "animal",
+    "zh": "动物",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1380,
+    "en": "wing",
+    "zh": "翅膀",
+    "field": "corePron1"
+  },
+  {
+    "id": 984,
+    "en": "egg",
+    "zh": "蛋",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 1381,
+    "en": "horn",
+    "zh": "角",
+    "field": "corePron1"
+  },
+  {
+    "id": 1382,
+    "en": "tail",
+    "zh": "尾巴",
+    "field": "corePron1"
+  },
+  {
+    "id": 524,
+    "en": "tree",
+    "zh": "树",
+    "field": "everyday3c"
+  },
+  {
+    "id": 525,
+    "en": "flower",
+    "zh": "花",
+    "field": "everyday3c"
+  },
+  {
+    "id": 526,
+    "en": "grass",
+    "zh": "草",
+    "field": "everyday3c"
+  },
+  {
+    "id": 1068,
+    "en": "leaf",
+    "zh": "叶子",
+    "field": "universal5"
+  },
+  {
+    "id": 1141,
+    "en": "root",
+    "zh": "根",
+    "field": "bodyNat0_1"
+  },
+  {
+    "id": 1069,
+    "en": "seed",
+    "zh": "种子",
+    "field": "universal5"
+  },
+  {
+    "id": 356,
+    "en": "fruit",
+    "zh": "水果",
+    "field": "food2"
+  },
+  {
+    "id": 966,
+    "en": "wood",
+    "zh": "木",
+    "field": "coreSingle1"
+  },
+  {
+    "id": 1151,
+    "en": "bamboo",
+    "zh": "竹",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1150,
+    "en": "pine",
+    "zh": "松",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1148,
+    "en": "crop",
+    "zh": "庄稼",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1149,
+    "en": "grain",
+    "zh": "谷物",
+    "field": "bodyNat1_0"
+  },
+  {
+    "id": 1383,
+    "en": "apple",
+    "zh": "苹果",
+    "field": "corePron2"
+  },
+  {
+    "id": 1384,
+    "en": "bread",
+    "zh": "面包",
+    "field": "corePron2"
+  },
+  {
+    "id": 358,
+    "en": "rice",
+    "zh": "米",
+    "field": "food2"
+  },
+  {
+    "id": 352,
+    "en": "salt",
+    "zh": "盐",
+    "field": "food2"
+  },
+  {
+    "id": 985,
+    "en": "milk",
+    "zh": "奶",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 357,
+    "en": "meat",
+    "zh": "肉",
+    "field": "food2"
+  },
+  {
+    "id": 354,
+    "en": "oil",
+    "zh": "油",
+    "field": "food2"
+  },
+  {
+    "id": 982,
+    "en": "tea",
+    "zh": "茶",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 983,
+    "en": "wine",
+    "zh": "酒",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 999,
+    "en": "eat",
+    "zh": "吃",
+    "field": "coreSingle3"
+  },
+  {
+    "id": 1036,
+    "en": "drink",
+    "zh": "喝",
+    "field": "universal1"
+  },
+  {
+    "id": 21,
+    "en": "see",
+    "zh": "看",
+    "field": "perception"
+  },
+  {
+    "id": 22,
+    "en": "hear",
+    "zh": "听",
+    "field": "perception"
+  },
+  {
+    "id": 31,
+    "en": "say",
+    "zh": "说",
+    "field": "speech"
+  },
+  {
+    "id": 1005,
+    "en": "speak",
+    "zh": "讲",
+    "field": "coreSingle3"
+  },
+  {
+    "id": 436,
+    "en": "walk",
+    "zh": "散步",
+    "field": "everyday2a"
+  },
+  {
+    "id": 1019,
+    "en": "run",
+    "zh": "跑",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 1003,
+    "en": "sit",
+    "zh": "坐",
+    "field": "coreSingle3"
+  },
+  {
+    "id": 1015,
+    "en": "stand",
+    "zh": "站",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 1018,
+    "en": "sleep",
+    "zh": "睡",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 1233,
+    "en": "wake",
+    "zh": "醒",
+    "field": "actVerb1_1"
+  },
+  {
+    "id": 1017,
+    "en": "laugh",
+    "zh": "笑",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 1070,
+    "en": "cry",
+    "zh": "哭",
+    "field": "universal5"
+  },
+  {
+    "id": 11,
+    "en": "give",
+    "zh": "给予",
+    "field": "giving"
+  },
+  {
+    "id": 1002,
+    "en": "take",
+    "zh": "拿",
+    "field": "coreSingle3"
+  },
+  {
+    "id": 61,
+    "en": "buy",
+    "zh": "买",
+    "field": "giving"
+  },
+  {
+    "id": 62,
+    "en": "sell",
+    "zh": "卖",
+    "field": "giving"
+  },
+  {
+    "id": 1000,
+    "en": "think",
+    "zh": "想",
+    "field": "coreSingle3"
+  },
+  {
+    "id": 25,
+    "en": "know",
+    "zh": "知道",
+    "field": "perception"
+  },
+  {
+    "id": 409,
+    "en": "love",
+    "zh": "爱",
+    "field": "emotion2"
+  },
+  {
+    "id": 412,
+    "en": "fear",
+    "zh": "恐惧",
+    "field": "emotion2"
+  },
+  {
+    "id": 1042,
+    "en": "work",
+    "zh": "工作",
+    "field": "universal1"
+  },
+  {
+    "id": 1072,
+    "en": "play",
+    "zh": "玩",
+    "field": "universal5"
+  },
+  {
+    "id": 1021,
+    "en": "swim",
+    "zh": "游",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 1020,
+    "en": "fly",
+    "zh": "飞",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 1016,
+    "en": "hit",
+    "zh": "打",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 1186,
+    "en": "throw",
+    "zh": "扔",
+    "field": "actVerb0_0"
+  },
+  {
+    "id": 1187,
+    "en": "catch",
+    "zh": "接",
+    "field": "actVerb0_0"
+  },
+  {
+    "id": 1001,
+    "en": "open",
+    "zh": "开",
+    "field": "coreSingle3"
+  },
+  {
+    "id": 1047,
+    "en": "close",
+    "zh": "关闭",
+    "field": "universal1"
+  },
+  {
+    "id": 1385,
+    "en": "come",
+    "zh": "来",
+    "field": "corePron2"
+  },
+  {
+    "id": 1386,
+    "en": "go",
+    "zh": "去",
+    "field": "corePron2"
+  },
+  {
+    "id": 1387,
+    "en": "hide",
+    "zh": "藏",
+    "field": "corePron2"
+  },
+  {
+    "id": 1176,
+    "en": "lie",
+    "zh": "躺",
+    "field": "actVerb0_0"
+  },
+  {
+    "id": 1071,
+    "en": "dance",
+    "zh": "跳舞",
+    "field": "universal5"
+  },
+  {
+    "id": 1026,
+    "en": "sing",
+    "zh": "唱",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 244,
+    "en": "write",
+    "zh": "写",
+    "field": "education"
+  },
+  {
+    "id": 243,
+    "en": "read",
+    "zh": "读",
+    "field": "education"
+  },
+  {
+    "id": 1022,
+    "en": "wash",
+    "zh": "洗",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 1023,
+    "en": "cut",
+    "zh": "切",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 1025,
+    "en": "burn",
+    "zh": "烧",
+    "field": "coreSingle4"
+  },
+  {
+    "id": 4,
+    "en": "die",
+    "zh": "死亡",
+    "field": "existence"
+  },
+  {
+    "id": 3,
+    "en": "live",
+    "zh": "生命",
+    "field": "existence"
+  },
+  {
+    "id": 1234,
+    "en": "rest",
+    "zh": "歇",
+    "field": "actVerb1_1"
+  },
+  {
+    "id": 1235,
+    "en": "smile",
+    "zh": "微笑",
+    "field": "actVerb1_1"
+  },
+  {
+    "id": 1237,
+    "en": "count",
+    "zh": "数",
+    "field": "actVerb2"
+  },
+  {
+    "id": 1240,
+    "en": "start",
+    "zh": "始",
+    "field": "actVerb2"
+  },
+  {
+    "id": 808,
+    "en": "search",
+    "zh": "搜索",
+    "field": "freq5e"
+  },
+  {
+    "id": 73,
+    "en": "find",
+    "zh": "找到",
+    "field": "perception"
+  },
+  {
+    "id": 167,
+    "en": "big",
+    "zh": "大",
+    "field": "quantity"
+  },
+  {
+    "id": 168,
+    "en": "small",
+    "zh": "小",
+    "field": "quantity"
+  },
+  {
+    "id": 181,
+    "en": "good",
+    "zh": "好",
+    "field": "evaluation"
+  },
+  {
+    "id": 182,
+    "en": "bad",
+    "zh": "坏",
+    "field": "evaluation"
+  },
+  {
+    "id": 1037,
+    "en": "hot",
+    "zh": "热",
+    "field": "universal1"
+  },
+  {
+    "id": 1038,
+    "en": "cold",
+    "zh": "冷",
+    "field": "universal1"
+  },
+  {
+    "id": 1260,
+    "en": "new",
+    "zh": "新",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1261,
+    "en": "old",
+    "zh": "旧",
+    "field": "qualAdj0_1"
+  },
+  {
+    "id": 1241,
+    "en": "long",
+    "zh": "长",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1388,
+    "en": "low",
+    "zh": "低",
+    "field": "corePron2"
+  },
+  {
+    "id": 1243,
+    "en": "wide",
+    "zh": "宽",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1244,
+    "en": "narrow",
+    "zh": "窄",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1245,
+    "en": "thick",
+    "zh": "厚",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1246,
+    "en": "thin",
+    "zh": "薄",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1247,
+    "en": "deep",
+    "zh": "深",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1248,
+    "en": "shallow",
+    "zh": "浅",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1249,
+    "en": "round",
+    "zh": "圆",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1250,
+    "en": "flat",
+    "zh": "平",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1251,
+    "en": "hard",
+    "zh": "硬",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1252,
+    "en": "soft",
+    "zh": "软",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1253,
+    "en": "sharp",
+    "zh": "尖",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1254,
+    "en": "dull",
+    "zh": "钝",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1255,
+    "en": "rough",
+    "zh": "糙",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1256,
+    "en": "warm",
+    "zh": "暖",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1257,
+    "en": "cool",
+    "zh": "凉",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1258,
+    "en": "wet",
+    "zh": "湿",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1226,
+    "en": "dry",
+    "zh": "晾",
+    "field": "actVerb1_1"
+  },
+  {
+    "id": 1259,
+    "en": "dirty",
+    "zh": "脏",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1225,
+    "en": "clean",
+    "zh": "扫",
+    "field": "actVerb1_0"
+  },
+  {
+    "id": 1266,
+    "en": "bright",
+    "zh": "亮",
+    "field": "qualAdj0_1"
+  },
+  {
+    "id": 1267,
+    "en": "dark",
+    "zh": "暗",
+    "field": "qualAdj0_1"
+  },
+  {
+    "id": 1268,
+    "en": "loud",
+    "zh": "响",
+    "field": "qualAdj0_1"
+  },
+  {
+    "id": 1269,
+    "en": "quiet",
+    "zh": "静",
+    "field": "qualAdj0_1"
+  },
+  {
+    "id": 343,
+    "en": "sweet",
+    "zh": "甜",
+    "field": "food2"
+  },
+  {
+    "id": 1271,
+    "en": "sour",
+    "zh": "酸",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1270,
+    "en": "bitter",
+    "zh": "苦",
+    "field": "qualAdj0_1"
+  },
+  {
+    "id": 1272,
+    "en": "spicy",
+    "zh": "辣",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1273,
+    "en": "fragrant",
+    "zh": "香",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1274,
+    "en": "stinky",
+    "zh": "臭",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1275,
+    "en": "red",
+    "zh": "红",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1276,
+    "en": "yellow",
+    "zh": "黄",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1277,
+    "en": "blue",
+    "zh": "蓝",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1278,
+    "en": "green",
+    "zh": "绿",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1279,
+    "en": "black",
+    "zh": "黑",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1280,
+    "en": "white",
+    "zh": "白",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1281,
+    "en": "gray",
+    "zh": "灰",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1282,
+    "en": "beautiful",
+    "zh": "美",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1283,
+    "en": "ugly",
+    "zh": "丑",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1284,
+    "en": "kind",
+    "zh": "善",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1285,
+    "en": "cruel",
+    "zh": "恶",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1286,
+    "en": "polite",
+    "zh": "礼",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1287,
+    "en": "rude",
+    "zh": "粗",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1288,
+    "en": "honest",
+    "zh": "诚",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1289,
+    "en": "lazy",
+    "zh": "懒",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1290,
+    "en": "alive",
+    "zh": "活",
+    "field": "qualAdj1_0"
+  },
+  {
+    "id": 1291,
+    "en": "dead",
+    "zh": "死",
+    "field": "qualAdj1_1"
+  },
+  {
+    "id": 1292,
+    "en": "famous",
+    "zh": "名",
+    "field": "qualAdj1_1"
+  },
+  {
+    "id": 1293,
+    "en": "common",
+    "zh": "常",
+    "field": "qualAdj1_1"
+  },
+  {
+    "id": 1294,
+    "en": "rare",
+    "zh": "稀",
+    "field": "qualAdj1_1"
+  },
+  {
+    "id": 1295,
+    "en": "certain",
+    "zh": "定",
+    "field": "qualAdj1_1"
+  },
+  {
+    "id": 1296,
+    "en": "necessary",
+    "zh": "要",
+    "field": "qualAdj1_1"
+  },
+  {
+    "id": 1297,
+    "en": "enough",
+    "zh": "够",
+    "field": "qualAdj1_1"
+  },
+  {
+    "id": 1298,
+    "en": "same",
+    "zh": "同",
+    "field": "qualAdj1_1"
+  },
+  {
+    "id": 1299,
+    "en": "final",
+    "zh": "终",
+    "field": "qualAdj1_1"
+  },
+  {
+    "id": 1300,
+    "en": "ancient",
+    "zh": "古",
+    "field": "qualAdj1_1"
+  },
+  {
+    "id": 1301,
+    "en": "modern",
+    "zh": "今",
+    "field": "qualAdj2"
+  },
+  {
+    "id": 1302,
+    "en": "wild",
+    "zh": "野",
+    "field": "qualAdj2"
+  },
+  {
+    "id": 1303,
+    "en": "dense",
+    "zh": "密",
+    "field": "qualAdj2"
+  },
+  {
+    "id": 1304,
+    "en": "tight",
+    "zh": "紧",
+    "field": "qualAdj2"
+  },
+  {
+    "id": 1305,
+    "en": "straight",
+    "zh": "直",
+    "field": "qualAdj2"
+  },
+  {
+    "id": 1310,
+    "en": "blind",
+    "zh": "瞎",
+    "field": "qualAdj2"
+  },
+  {
+    "id": 1311,
+    "en": "deaf",
+    "zh": "聋",
+    "field": "qualAdj2"
+  },
+  {
+    "id": 165,
+    "en": "heavy",
+    "zh": "重",
+    "field": "quantity"
+  },
+  {
+    "id": 166,
+    "en": "light",
+    "zh": "轻",
+    "field": "quantity"
+  },
+  {
+    "id": 54,
+    "en": "full",
+    "zh": "满",
+    "field": "existence"
+  },
+  {
+    "id": 53,
+    "en": "empty",
+    "zh": "空",
+    "field": "existence"
+  },
+  {
+    "id": 227,
+    "en": "fast",
+    "zh": "快",
+    "field": "technology"
+  },
+  {
+    "id": 228,
+    "en": "slow",
+    "zh": "慢",
+    "field": "technology"
+  },
+  {
+    "id": 128,
+    "en": "right",
+    "zh": "右",
+    "field": "space"
+  },
+  {
+    "id": 190,
+    "en": "wrong",
+    "zh": "错误",
+    "field": "evaluation"
+  },
+  {
+    "id": 125,
+    "en": "near",
+    "zh": "近",
+    "field": "space"
+  },
+  {
+    "id": 126,
+    "en": "far",
+    "zh": "远",
+    "field": "space"
+  },
+  {
+    "id": 1087,
+    "en": "strong",
+    "zh": "强壮",
+    "field": "universal6"
+  },
+  {
+    "id": 1088,
+    "en": "weak",
+    "zh": "虚弱",
+    "field": "universal6"
+  },
+  {
+    "id": 1262,
+    "en": "young",
+    "zh": "幼",
+    "field": "qualAdj0_1"
+  },
+  {
+    "id": 1242,
+    "en": "tall",
+    "zh": "高",
+    "field": "qualAdj0_0"
+  },
+  {
+    "id": 1085,
+    "en": "sick",
+    "zh": "生病",
+    "field": "universal6"
+  },
+  {
+    "id": 990,
+    "en": "house",
+    "zh": "房",
+    "field": "coreSingle2"
+  },
+  {
+    "id": 1389,
+    "en": "home",
+    "zh": "家",
+    "field": "corePron2"
+  },
+  {
+    "id": 508,
+    "en": "door",
+    "zh": "门",
+    "field": "everyday3b"
+  },
+  {
+    "id": 1053,
+    "en": "road",
+    "zh": "路",
+    "field": "universal4"
+  },
+  {
+    "id": 995,
+    "en": "city",
+    "zh": "市",
+    "field": "coreSingle3"
+  },
+  {
+    "id": 996,
+    "en": "country",
+    "zh": "国",
+    "field": "coreSingle3"
+  },
+  {
+    "id": 1054,
+    "en": "money",
+    "zh": "钱",
+    "field": "universal4"
+  },
+  {
+    "id": 255,
+    "en": "book",
+    "zh": "书",
+    "field": "education"
+  },
+  {
+    "id": 254,
+    "en": "school",
+    "zh": "学校",
+    "field": "education"
+  },
+  {
+    "id": 201,
+    "en": "friend",
+    "zh": "朋友",
+    "field": "social"
+  },
+  {
+    "id": 1055,
+    "en": "mother",
+    "zh": "母亲",
+    "field": "universal4"
+  },
+  {
+    "id": 1040,
+    "en": "father",
+    "zh": "父亲",
+    "field": "universal1"
+  },
+  {
+    "id": 1326,
+    "en": "son",
+    "zh": "子",
+    "field": "objSoc0_0"
+  },
+  {
+    "id": 1390,
+    "en": "daughter",
+    "zh": "女儿",
+    "field": "corePron2"
+  },
+  {
+    "id": 1327,
+    "en": "brother",
+    "zh": "兄",
+    "field": "objSoc0_0"
+  },
+  {
+    "id": 1328,
+    "en": "sister",
+    "zh": "妹",
+    "field": "objSoc0_0"
+  },
+  {
+    "id": 1329,
+    "en": "king",
+    "zh": "王",
+    "field": "objSoc0_0"
+  },
+  {
+    "id": 1330,
+    "en": "soldier",
+    "zh": "兵",
+    "field": "objSoc0_0"
+  },
+  {
+    "id": 1332,
+    "en": "priest",
+    "zh": "僧",
+    "field": "objSoc0_1"
+  },
+  {
+    "id": 1333,
+    "en": "farmer",
+    "zh": "农",
+    "field": "objSoc0_1"
+  },
+  {
+    "id": 1337,
+    "en": "merchant",
+    "zh": "商",
+    "field": "objSoc0_1"
+  },
+  {
+    "id": 1338,
+    "en": "guest",
+    "zh": "客",
+    "field": "objSoc0_1"
+  },
+  {
+    "id": 1339,
+    "en": "host",
+    "zh": "主",
+    "field": "objSoc0_1"
+  },
+  {
+    "id": 1340,
+    "en": "word",
+    "zh": "词",
+    "field": "objSoc0_1"
+  },
+  {
+    "id": 1341,
+    "en": "story",
+    "zh": "故事",
+    "field": "objSoc0_1"
+  },
+  {
+    "id": 1343,
+    "en": "song",
+    "zh": "歌",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1344,
+    "en": "grief",
+    "zh": "悲",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1345,
+    "en": "thought",
+    "zh": "思",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1346,
+    "en": "time",
+    "zh": "时",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 543,
+    "en": "year",
+    "zh": "年",
+    "field": "everyday3d"
+  },
+  {
+    "id": 1347,
+    "en": "season",
+    "zh": "季",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1348,
+    "en": "spring",
+    "zh": "春",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1349,
+    "en": "summer",
+    "zh": "夏",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1350,
+    "en": "autumn",
+    "zh": "秋",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1351,
+    "en": "winter",
+    "zh": "冬",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1352,
+    "en": "luck",
+    "zh": "运",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1353,
+    "en": "fate",
+    "zh": "命",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1354,
+    "en": "courage",
+    "zh": "勇",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1355,
+    "en": "honor",
+    "zh": "荣",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1356,
+    "en": "will",
+    "zh": "志",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1357,
+    "en": "color",
+    "zh": "色",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1358,
+    "en": "speed",
+    "zh": "速",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1359,
+    "en": "piece",
+    "zh": "个",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1360,
+    "en": "layer",
+    "zh": "层",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1361,
+    "en": "row",
+    "zh": "排",
+    "field": "objSoc1_0"
+  },
+  {
+    "id": 1362,
+    "en": "unit",
+    "zh": "单位",
+    "field": "objSoc1_1"
+  },
+  {
+    "id": 37,
+    "en": "name",
+    "zh": "命名",
+    "field": "speech"
+  },
+  {
+    "id": 745,
+    "en": "war",
+    "zh": "战争",
+    "field": "freq5b"
+  },
+  {
+    "id": 1099,
+    "en": "peace",
+    "zh": "和平",
+    "field": "universal7"
+  },
+  {
+    "id": 1391,
+    "en": "language",
+    "zh": "语言",
+    "field": "corePron2"
+  },
+  {
+    "id": 259,
+    "en": "question",
+    "zh": "问题",
+    "field": "education"
+  },
+  {
+    "id": 33,
+    "en": "answer",
+    "zh": "回答",
+    "field": "speech"
+  },
+  {
+    "id": 57,
+    "en": "true",
+    "zh": "真",
+    "field": "existence"
+  },
+  {
+    "id": 58,
+    "en": "false",
+    "zh": "假",
+    "field": "existence"
+  },
+  {
+    "id": 733,
+    "en": "world",
+    "zh": "世界",
+    "field": "freq5a"
+  },
+  {
+    "id": 1392,
+    "en": "god",
+    "zh": "神",
+    "field": "corePron2"
+  },
+  {
+    "id": 1393,
+    "en": "spirit",
+    "zh": "精神",
+    "field": "corePron2"
+  },
+  {
+    "id": 1394,
+    "en": "soul",
+    "zh": "灵魂",
+    "field": "corePron2"
+  },
+  {
+    "id": 1395,
+    "en": "mind",
+    "zh": "心智",
+    "field": "corePron2"
+  },
+  {
+    "id": 407,
+    "en": "hope",
+    "zh": "希望",
+    "field": "emotion2"
+  },
+  {
+    "id": 411,
+    "en": "joy",
+    "zh": "喜悦",
+    "field": "emotion2"
+  },
+  {
+    "id": 1396,
+    "en": "pain",
+    "zh": "疼痛",
+    "field": "corePron2"
+  },
+  {
+    "id": 1397,
+    "en": "hunger",
+    "zh": "饥饿",
+    "field": "corePron2"
+  },
+  {
+    "id": 1398,
+    "en": "thirst",
+    "zh": "口渴",
+    "field": "corePron2"
+  },
+  {
+    "id": 1399,
+    "en": "sickness",
+    "zh": "疾病",
+    "field": "corePron2"
+  },
+  {
+    "id": 333,
+    "en": "medicine",
+    "zh": "药物",
+    "field": "health2"
+  },
+  {
+    "id": 331,
+    "en": "doctor",
+    "zh": "医生",
+    "field": "health2"
+  },
+  {
+    "id": 207,
+    "en": "teacher",
+    "zh": "教师",
+    "field": "social"
+  },
+  {
+    "id": 208,
+    "en": "student",
+    "zh": "学生",
+    "field": "social"
+  },
+  {
+    "id": 206,
+    "en": "child",
+    "zh": "子女",
+    "field": "social"
+  },
+  {
+    "id": 1400,
+    "en": "baby",
+    "zh": "婴儿",
+    "field": "corePron2"
+  },
+  {
+    "id": 1401,
+    "en": "man",
+    "zh": "男人",
+    "field": "corePron2"
+  },
+  {
+    "id": 1039,
+    "en": "woman",
+    "zh": "女",
+    "field": "universal1"
+  },
+  {
+    "id": 1402,
+    "en": "boy",
+    "zh": "男孩",
+    "field": "corePron2"
+  },
+  {
+    "id": 1403,
+    "en": "girl",
+    "zh": "女孩",
+    "field": "corePron3"
+  },
+  {
+    "id": 353,
+    "en": "sugar",
+    "zh": "糖",
+    "field": "food2"
+  }
+]
