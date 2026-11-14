@@ -109,28 +109,31 @@ export function s8ScrambleId(slot, id) {
 
 /**
  * 槽位取值 → 8 位签名（S8 的一行）。
- * 低 6 位 = 该值在本槽取值表序号的 6 位双射扰乱码（各槽最多 60 个值）；
- * 第 6 位 = 低 6 位的偶校验；第 7 位恒 0（保留）。
+ * 低 6 位 = 该值在本槽取值表序号的 6 位双射扰乱码；
+ * 第 6 位 = 低 6 位的偶校验；第 7 位 = 岸位（0 = 序号 0..63，1 = 序号 64..127）。
+ * 岸位使每槽可容纳 128 个取值（v6.1 扩码本：S3a 0..127 × S3b 0..24 = 3200 ≥ 3000 概念）。
+ * 对序号 0..63 的旧签名完全向后兼容（岸位仍为 0）。
  * 同一槽内不同取值的签名必然不同 → 单格改动一定能被检出并定位到行。
  */
 export function s8SlotSignature(slot, value) {
   const values = S8_SLOT_VALUES[slot];
   if (!values) return null;
   const id = values.indexOf(value);
-  if (id < 0 || id > 0x3f) return null;
-  const code = s8ScrambleId(slot, id);
-  return code | ((popcount(code) & 1) << 6);
+  if (id < 0 || id > 0x7f) return null;
+  const half = id >= 0x40 ? 1 : 0;
+  const code = s8ScrambleId(slot, id - half * 0x40);
+  return code | ((popcount(code) & 1) << 6) | (half << 7);
 }
 
-/** 8 位签名 → 槽位取值；保留位或偶校验不对、序号越界则返回 null */
+/** 8 位签名 → 槽位取值；偶校验不对、序号越界则返回 null */
 export function s8SignatureValue(slot, sig) {
   const values = S8_SLOT_VALUES[slot];
   if (!values || !Number.isInteger(sig) || sig < 0 || sig > 0xff) return null;
-  if (sig & 0x80) return null;
   const code = sig & 0x3f;
   if (((sig >> 6) & 1) !== (popcount(code) & 1)) return null;
-  for (let i = 0; i < values.length; i += 1) {
-    if (s8ScrambleId(slot, i) === code) return values[i];
+  const limit = Math.min(values.length, 128);
+  for (let i = 0; i < limit; i += 1) {
+    if (s8SlotSignature(slot, values[i]) === sig) return values[i];
   }
   return null;
 }
@@ -183,7 +186,7 @@ export function verifyS8(matrix, slots) {
 export const S8_SLOT_VALUES = {
   S1,
   S2: S2_VALUES,
-  S3a: Array.from({ length: Math.min(S3A_MAX + 1, 60) }, (_, i) => i),
+  S3a: Array.from({ length: Math.min(S3A_MAX + 1, 128) }, (_, i) => i),
   S3b: Array.from({ length: S3B_MAX + 1 }, (_, i) => i),
   S4: S4_VALUES,
   S5: S5_VALUES,

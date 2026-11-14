@@ -2,15 +2,17 @@
 //
 // 规则（可执行）：
 //   · 基础套装不可改：扩展包只能新增，不能覆盖基础词根/框架。
-//   · 词根上限：基础 300 + 扩展 ≤ 1200 = 1500（编码空间上限）。
+//   · 词根上限：基础 300 + 扩展受编码空间约束（v6.1: s3a 0..127 × s3b 0..24 = 3200）。
 //   · 词形全局唯一：跨包重名会导致映射歧义，直接拒绝。
 //   · (s3a,s3b) 全局唯一：由 validateLexicon 保证。
 //   · 框架：基础 30 个；扩展数量不设上限（只有命名唯一与继承合法性）。
 
 import { validateLexicon } from './index.js';
+import { S3A_MAX, S3B_MAX } from '../core/constants.js';
 
 export const BASE_ROOTS = 300;
-export const MAX_CUSTOM_ROOTS = 1200;
+export const CODEC_SPACE = (S3A_MAX + 1) * (S3B_MAX + 1);
+export const MAX_CUSTOM_ROOTS = CODEC_SPACE - BASE_ROOTS;
 export const BASE_FRAMES = 30;
 
 export function validateNamespacePack(pack, baseLex, baseFrames = []) {
@@ -23,7 +25,7 @@ export function validateNamespacePack(pack, baseLex, baseFrames = []) {
 
   const roots = Array.isArray(p.roots) ? p.roots : [];
   if (roots.length > MAX_CUSTOM_ROOTS) errors.push('扩展词根超过上限 ' + MAX_CUSTOM_ROOTS + '（实为 ' + roots.length + '）');
-  if (baseLex && baseLex.size + roots.length > 1500) errors.push('总词根超过编码空间 1500');
+  if (baseLex && baseLex.size + roots.length > CODEC_SPACE) errors.push('总词根超过编码空间 ' + CODEC_SPACE);
 
   const baseEn = new Set((baseLex ? baseLex.roots : []).map((r) => r.lemma_en));
   const baseZh = new Set((baseLex ? baseLex.roots : []).map((r) => r.lemma_zh));
