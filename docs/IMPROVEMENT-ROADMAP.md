@@ -88,3 +88,5 @@
 - [待追加] 中文阶段2 L2等价标注/真实域扩样 …
 - [round143-扩样] 真实域扩至36例(12+24，free-text blind-b..f)。扩样24例(11null/13命中)增强d3：t60=0.708/t40=0.708/**校准t70=0.75**。边界义(打开投影仪=turn-on、严重=severe)从严null。**真实域泛化缺口确认：候选库存覆盖限制（大量未收录义公理④null被模型过映射）→ 指向覆盖扩张为关键下一步**。L2标注经分析边际收益小+基线漂移+多义风险→暂不做（用增强层代替）。
 - [round144] C3 ensemble(deepseek-v4-pro+glm-5.3+kimi-k3.1-pro，2-D key，排除cc/ultraspeed) holdout110 运行中；C14 云内级联待做。key 仅内存。
+- [round144-bug] 首跑 ensemble 0.7182（远低于单ds 0.9727）：**deepseek-v4-pro 返回 sense_key 带拼音后缀「former (lǎo)」→查表失败→null**；glm-5.3 较弱。修复 normalizeKey（剥离拼音/括号后缀再投票）。重跑中。
+- [round144-结果] 归一化后 ensemble(deepseek-v4-pro+glm-5.3+kimi-k3.1-pro)=**0.9636**≈单ds 0.9727(gained2/lost3)。**跨家族集成与单模型相当→佐证无单家族过拟合**；glm-5.3弱拖累。可选加权投票/换强成员(gpt-6-sol)提升。C3 完成。

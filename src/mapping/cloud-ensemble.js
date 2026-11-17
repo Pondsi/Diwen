@@ -13,6 +13,16 @@ function loadKeys() {
     else if (t.startsWith('http')) base = t; }
   return { keys, base: base || 'https://8888ok.cc/v1' };
 }
+// 归一化 sense_key：模型可能附加拼音/括号（如 "former (lǎo)"），剥离后匹配候选键
+function normalizeKey(raw, senses) {
+  if (raw == null) return null;
+  const keys = senses.map((s) => s.sense_key);
+  if (keys.includes(raw)) return raw;
+  const stripped = String(raw).split(/[\s(（[]/)[0];
+  if (keys.includes(stripped)) return stripped;
+  const hit = keys.find((k) => String(raw).startsWith(k + ' ') || String(raw).startsWith(k + '(') || String(raw).startsWith(k + '（'));
+  return hit || null;
+}
 // C3 多家族 ensemble：对每例用多个模型选义，多数表决
 export async function ensembleSelect(cases, candidates, opts = {}) {
   const { keys, base } = loadKeys();
@@ -35,7 +45,14 @@ export async function ensembleSelect(cases, candidates, opts = {}) {
       try {
         const raw = await openAICompatibleTransport(prompt, schema, cfg);
         const parsed = parseSenseSelectionResponse(raw);
-        if (parsed.ok) Object.assign(preds, senseSelectionPredictions(chunk, parsed.selections, candidates));
+        if (parsed.ok) {
+          const norm = {};
+          for (const c of chunk) {
+            const senses = candidates.entries.find((e) => e.surface === c.surface)?.senses || [];
+            norm[c.id] = normalizeKey(parsed.selections[c.id], senses);
+          }
+          Object.assign(preds, senseSelectionPredictions(chunk, norm, candidates));
+        }
       } catch (e) { /* 单模型失败跳过 */ }
     }
     perModel.push({ model: sp.model, preds });
