@@ -59,6 +59,9 @@ export { evaluateThresholds, formatCalibrationReport, DEFAULT_GRID } from './map
 export { measureCoverage, formatCoverageReport } from './mapping/coverage.js';
 export { evaluatePredicted, formatModelReport } from './mapping/model-eval.js';
 export { mapChinese, describeConcept, fillContractToDoc, loadCandidates, CANDIDATES_PATH } from './mapping/pipeline.js';
+export { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD } from './mapping/wsd-enhance.js';
+export { decisionSelect } from './mapping/decision-provider.js';
+export { retrieveFewshot, escalationFlag, buildCritiquePrompt } from './mapping/cloud-enhance.js';
 export { selectSenses, evaluateAdapter, deterministicSelect, PROVIDER_PRESETS, resolveProvider } from './mapping/model-adapter.js';
 export { wrapAsFillContract, validateFillContract, validateCandidateChoice, rootIndex } from './mapping/fill-contract.js';
 export { buildSenseSelectionPrompt, parseSenseSelectionResponse, senseSelectionPredictions, candidateIndex, evaluateSenseSelection, dualStrategyDivergence } from './mapping/sense-selection.js';

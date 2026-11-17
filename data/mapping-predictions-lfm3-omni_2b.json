@@ -1,0 +1,398 @@
+{
+  "model": "lfm3-omni:2b",
+  "generatedAt": "2026-11-13T16:12:40.328Z",
+  "predictions": {
+    "ag-01": [
+      "分派",
+      "exist",
+      "part",
+      "whole"
+    ],
+    "ag-02": [
+      "委托",
+      "give",
+      "receive",
+      "own"
+    ],
+    "ag-03": [
+      "召回",
+      "recall",
+      "evidence"
+    ],
+    "ag-04": [
+      "隔离",
+      "isolate",
+      "connect"
+    ],
+    "ag-05": [
+      "归档",
+      "archive"
+    ],
+    "ag-06": [
+      "派遣",
+      "assign",
+      "transfer"
+    ],
+    "ag-07": [
+      "校验",
+      "verify",
+      "verify",
+      "verify"
+    ],
+    "ag-08": [
+      "连接",
+      "connect",
+      "connect",
+      "connect"
+    ],
+    "ag-09": [
+      "召回",
+      "recall",
+      "recall",
+      "recall"
+    ],
+    "ag-10": [
+      "协作",
+      "collaborate",
+      "dispatch",
+      "dispatch"
+    ],
+    "ag-11": [
+      "中止",
+      "abort",
+      "terminate",
+      "terminate"
+    ],
+    "ag-12": [
+      "接地",
+      "ground",
+      "ground",
+      "ground"
+    ],
+    "med-01": [
+      "出现",
+      "appear",
+      "show",
+      "present"
+    ],
+    "med-02": [
+      "消失",
+      "disappear",
+      "vanish"
+    ],
+    "med-03": [
+      "药物",
+      "drug",
+      "cause",
+      "make",
+      "produce"
+    ],
+    "med-04": [
+      "剂量",
+      "dose",
+      "increase",
+      "increase",
+      "increase"
+    ],
+    "med-05": [
+      "生命",
+      "life",
+      "start",
+      "begin",
+      "start"
+    ],
+    "med-06": [
+      "数量",
+      "quantity",
+      "decrease",
+      "decrease",
+      "decrease"
+    ],
+    "med-07": [
+      "症状",
+      "symptom",
+      "improve",
+      "improve",
+      "improve"
+    ],
+    "med-08": [
+      "药物",
+      "drug",
+      "reduce",
+      "reduce",
+      "reduce"
+    ],
+    "med-09": [
+      "部分",
+      "organ",
+      "damage",
+      "damage",
+      "damage"
+    ],
+    "law-01": [
+      "同意",
+      "agree",
+      "agree",
+      "agree"
+    ],
+    "law-02": [
+      "违反",
+      "violate",
+      "break",
+      "break",
+      "break"
+    ],
+    "law-03": [
+      "证人",
+      "witness",
+      "report",
+      "report",
+      "report"
+    ],
+    "law-04": [
+      "否认",
+      "deny",
+      "deny",
+      "deny"
+    ],
+    "law-05": [
+      "请求",
+      "request",
+      "request",
+      "request"
+    ],
+    "law-06": [
+      "宣告",
+      "declare",
+      "declare",
+      "declare"
+    ],
+    "law-07": [
+      "证人",
+      "witness",
+      "testify",
+      "testify",
+      "testify"
+    ],
+    "law-08": [
+      "拒绝",
+      "refuse",
+      "refuse",
+      "refuse"
+    ],
+    "law-09": [
+      "请求",
+      "request",
+      "request",
+      "request"
+    ],
+    "law-10": [
+      "承诺",
+      "promise",
+      "commit",
+      "commit"
+    ],
+    "eng-01": [
+      "开始",
+      "start",
+      "start",
+      "start"
+    ],
+    "eng-02": [
+      "修复",
+      "fix",
+      "repair",
+      "repair"
+    ],
+    "eng-03": [
+      "增加",
+      "increase",
+      "increase",
+      "increase"
+    ],
+    "eng-04": [
+      "校验",
+      "verify",
+      "verify",
+      "verify"
+    ],
+    "eng-05": [
+      "丢弃",
+      "discard",
+      "discard",
+      "discard"
+    ],
+    "per-01": [
+      "看到",
+      "notice",
+      "notice",
+      "notice"
+    ],
+    "per-02": [
+      "理解",
+      "understand",
+      "remember",
+      "remember"
+    ],
+    "per-03": [
+      "听见",
+      "hear",
+      "hear",
+      "hear"
+    ],
+    "per-04": [
+      "寻找",
+      "find",
+      "find",
+      "find"
+    ],
+    "per-05": [
+      "相信",
+      "believe",
+      "believe",
+      "believe"
+    ],
+    "per-06": [
+      "理解",
+      "understand",
+      "remember",
+      "remember"
+    ],
+    "sp-01": [
+      "警告",
+      "warn",
+      "warn",
+      "warn"
+    ],
+    "sp-02": [
+      "报告",
+      "report",
+      "report",
+      "report"
+    ],
+    "sp-03": [
+      "否认",
+      "deny",
+      "deny",
+      "deny"
+    ],
+    "sp-04": [
+      "赞扬",
+      "praise",
+      "praise",
+      "praise"
+    ],
+    "cau-01": [
+      "变化",
+      "change",
+      "change",
+      "change"
+    ],
+    "cau-02": [
+      "变化",
+      "change",
+      "change",
+      "change"
+    ],
+    "cau-03": [
+      "阻止",
+      "prevent",
+      "prevent",
+      "prevent"
+    ],
+    "cau-04": [
+      "创造",
+      "create",
+      "create",
+      "create"
+    ],
+    "neg-01": [
+      "天气",
+      "weather",
+      "sunny",
+      "sunny"
+    ],
+    "neg-02": [
+      "紫色的",
+      "purple_clouds",
+      "purple_clouds"
+    ],
+    "neg-03": [
+      "今天天气",
+      "today_weather",
+      "nice_weather",
+      "nice_weather"
+    ],
+    "neg-04": [
+      "患者",
+      "headache",
+      "headache",
+      "severe headache"
+    ],
+    "neg-05": [
+      "系统",
+      "system",
+      "occasional",
+      "occasional"
+    ],
+    "eng-06": [
+      "增加",
+      "increase",
+      "increase",
+      "increase"
+    ],
+    "eng-07": [
+      "阻止",
+      "prevent",
+      "prevent",
+      "prevent"
+    ],
+    "eng-08": [
+      "开始",
+      "start",
+      "start",
+      "start"
+    ],
+    "eng-09": [
+      "丢弃",
+      "discard",
+      "discard",
+      "discard"
+    ],
+    "eng-10": [
+      "验证",
+      "verify",
+      "verify",
+      "verify"
+    ],
+    "neg-06": [
+      "今天",
+      "sunny",
+      "sunny"
+    ],
+    "neg-07": [
+      "他",
+      "slowly",
+      "slowly",
+      "slowly"
+    ],
+    "neg-08": [
+      "音乐",
+      "music",
+      "good",
+      "good"
+    ],
+    "neg-09": [
+      "颜色",
+      "color",
+      "beautiful",
+      "beautiful"
+    ],
+    "neg-10": [
+      "这本",
+      "book",
+      "interesting",
+      "interesting"
+    ]
+  }
+}

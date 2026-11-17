@@ -14,9 +14,11 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { loadLexicon } from '../lexicon/index.js';
 import { mapText } from './index.js';
-import { selectSenses } from './model-adapter.js';
+import { selectSenses, openAICompatibleTransport } from './model-adapter.js';
 import { candidateIndex } from './sense-selection.js';
 import { wrapAsFillContract, validateFillContract, rootIndex } from './fill-contract.js';
+import { buildEnhanceAddon } from './wsd-enhance.js';
+import { decisionSelect } from './decision-provider.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const CANDIDATES_PATH = join(__dirname, '..', '..', 'data', 'zh-sense-candidates.json');
@@ -126,10 +128,17 @@ export async function mapChinese(text, opts = {}) {
     fallbackReason = 'no-candidate-spans';        // 无候选表覆盖的词，机械结果即最终
   } else {
     const providers = modelMode === 'deterministic' ? [] : (opts.providers || ['local']);
-    const selOpts = { providers, transport: opts.transport, maxRetries: opts.maxRetries, maxInvalidRate: opts.maxInvalidRate };
+    const baseTransport = opts.transport || openAICompatibleTransport;
+    const addon = opts.enhance ? buildEnhanceAddon([...new Set(baseCases.map((c) => c.surface))]) : '';
+    const selOpts = { providers, transport: addon ? (p, s, c) => baseTransport(p + addon, s, c) : opts.transport, maxRetries: opts.maxRetries, maxInvalidRate: opts.maxInvalidRate };
     let predsByToken;
 
-    if (modelMode === 'deterministic') {
+    if (modelMode === 'decision') {
+      // 决策模型（ollama --ask --choice + __none__ + 校准拒答），本地实时路径。
+      const sel = decisionSelect(baseCases, candidates, { model: opts.decisionModel, threshold: opts.threshold });
+      selection = sel.audit; modelUsed = true; fallbackReason = null;
+      predsByToken = candidateTokens.map((t, i) => sel.predictions[baseCases[i].id]);
+    } else if (modelMode === 'deterministic') {
       // 确定性离线 MFS 基线（零网络、无 id 脆弱性）：providers=[] 触发 selectSenses 内置保底。
       const scoped = baseCases.map((c, i) => ({ id: 'd' + i, ...c }));
       const sel = await selectSenses(scoped, candidates, selOpts);

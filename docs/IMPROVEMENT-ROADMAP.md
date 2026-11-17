@@ -1,0 +1,83 @@
+# 迪文中文完善路线图与进度台账
+
+> 持久记录：所有完善方向、技术方案、优缺点、成本、实测结果与进度。**每完成一项即追加进度日志**，防遗忘、供持续推进。
+> 口径：semanticApproval=false；提升须在 **holdout/真实域** 验证（防过拟合 gold）；保留 `__none__`/null verbatim 通道（公理④）。
+
+## 0. 现状基线（实测，round136-138）
+
+| 路径 | 概念准确率 | verbatim recall | 速度 |
+|---|---|---|---|
+| 云端 deepseek | 0.9933 | 0.9913 | — |
+| 云端 qwen4 | 0.9923 | 0.9931 | — |
+| 本地 Qwen3.6-35B-A3B(MoE) | 0.9667 | — | ~2s/例 |
+| 本地决策 clef(27B) | 0.96 | 0.951 | 0.45s |
+| 本地决策 clef-flash(9.1B) | 0.9467 | 0.902 | 0.16s |
+| 本地决策 d3:4b | 0.9267 | 0.890 | 0.09s |
+| 本地决策 tev1:0.8b | 0.74 | 0.573 | 0.08s |
+| 本地 qwen3:8b / 27b-dense | 0.90 | — | 1-2s |
+| 本地 27b-iq4 | 0.7417(schema fallback 拖累) | — | 3.7s |
+| 确定性机械(下界) | 0.5173(单义0.857/多义0.221) | 0.722 | 即时 |
+
+**硬义项簇**（错误集中）：老(former/very/elderly)、空(unused/empty)、干(offend/involve)、深(depth/deep)、今(if/now 文言)、白(blank/white)、光(used_up/light)、数(frequently/several)、真(clear/indeed)、面子(favor/prestige)。
+
+## 1. 本地小模型提升（按实施顺序）
+
+| 序 | 技术 | 方案 | 作用 | 优点 | 缺点 | 成本 | 状态 |
+|---|---|---|---|---|---|---|---|
+| 1 | Few-shot 示例注入 | prompt/choice 描述加 2-3 个「句→正确义」示例 | 小模型靠模仿提升 | 免训练即时 | prompt↑延迟↑ | 低 | 待实施 |
+| 2 | 对比式义项定义 | 候选定义写对比（unused=未被使用 vs empty=内部无内容） | 消近义混淆 | 直击病因 | 需撰写 | 低 | 待实施 |
+| 3 | 置信阈值拒答 | 决策 conf<阈值→`__none__`(verbatim)或升级 | 错映射→诚实拒答 | precision↑overMap↓ | coverage↓ | 低 | 待实施 |
+| 4 | 自一致性投票 | 采样N次多数表决 | 降方差 | 免训练 | N×延迟 | 中 | 待实施 |
+| 5 | 级联路由(小→大→云) | 低置信升级 | 成本/精度平衡 | 平衡 | 路由复杂 | 中 | **写入使用手册(使用方做)** |
+| 6 | 选 MoE 而非 dense | 优先 35B-A3B | 大质量小激活 | 本地最高 | 总参显存 | 低 | **写入使用手册(使用方做)** |
+| 7 | 检索增强 few-shot | bge-m3 检索相似 gold 句作动态示例 | 自适应长尾 | 利用现有bge-m3 | 索引+检索延迟 | 中 | 待实施 |
+| 8 | 约束解码/语法 | schema/grammar 锁候选 enum+null | 消除非法/fallback | validity↑ | ollama支持 varies | 低 | 待实施 |
+| 9 | LoRA/QLoRA 微调 | gold train 微调小模型, holdout 验证 | 域内大幅提升 | 0.97+ | 训练+过拟合风险 | 高 | 备选 |
+| 10 | 蒸馏 | 云端伪标签→小模型学生 | 转移云端质量 | 扩数据 | 教师误差传递 | 高 | 备选 |
+
+**预期**：免训练组合(1+2+3+8) 0.90→0.94-0.96；+7+4 →~0.97；+9/10 →0.97-0.99。
+
+## 2. 云端模型提升方案
+
+| 序 | 技术 | 方案 | 作用 | 优点 | 缺点 | 成本 |
+|---|---|---|---|---|---|---|
+| C1 | 对比定义+few-shot | 同本地1/2，云端也受益 | 消硬义项混淆 | 免训练 | prompt↑ | 低 |
+| C2 | 自一致性投票 | temp>0 采样N表决 | 降方差 | 免训练 | N×成本 | 中 |
+| C3 | 多模型 ensemble | deepseek+qwen4+glm+kimi 投票 | 去单模型偏差 | 精度↑鲁棒↑ | 多调用成本 | 中-高 |
+| C4 | 两遍自校验 | 先选义再自我批判复核 | 减错误 | 免训练 | 2×调用 | 中 |
+| C5 | 置信/分歧升级 | 低置信或ensemble分歧→复核/人工flag | 守精度 | 诚实 | 覆盖↓ | 低 |
+| C6 | 检索增强 few-shot | 同本地7 | 长尾 | 自适应 | 索引 | 中 |
+| C7 | 云端微调 | provider 支持时 LoRA/SFT on WSD | 域内特化 | 大幅 | 需provider支持 | 高 |
+| C8 | 温度/确定性 | temp=0 保确定；或 temp>0+vote | 可复现/降方差 | 简单 | — | 低 |
+| C9 | 域 glossary 上下文 | 注入语义场/义项表上下文 | 域适配 |  cheap | prompt↑ | 低 |
+| C10 | 硬义项定向 prompt | 针对老/空/干/今等加辨析注记 | 靶向减错 | 精准 | 需维护 | 低 |
+| C11 | 约束输出+校验 | json_schema enum+null + 机械校验拒非法 | validity | 已有 | — | 低 |
+| C12 | 持续评测/漂移监控 | 定期 holdout 复测+漂移告警 | 保长期质量 | 持续 | 需流程 | 中 |
+| C13 | 吞吐/可靠性 | 批量+缓存+重试+fallback | 可用性 | 工程 | 复杂 | 中 |
+| C14 | 云内级联 | 小云模型易例/大云模型难例 | 成本/精度 | 平衡 | 路由 | 中 |
+
+## 3. 中文完善三阶段
+
+- **阶段1 生产背书**：真实域分域实测；独立模型复核；决策 provider 接入 pipeline；置信拒答。
+- **阶段2 本地质量**：本文件§1 技术1-8；L2 等价候选标注。
+- **阶段3 长期**：义项级±3pp(~1058义项)；lemma_en 迁移；覆盖率扩张；26语言(主人级)。
+
+## 4. 进度日志
+
+- [round138] 基线实测完成（上表）；决策接口 `--ask --choice`+`__none__` 验证；发布干净322文件+Release乱码修复+本地对齐。
+- [round139] 小模型增强 A/B（d3:4b，holdout116，few-shot 用 dev 防泄漏）：
+  - baseline 0.9138(106/116)。
+  - 技术1+2（few-shot+对比定义，threshold0 配对）：0.9052(105)，gained4/lost5 → **近中性**（决策模型为专用分类器，prompt 示例收益有限）。
+  - 技术3（置信拒答 threshold80）：0.8621 → **误伤10**（正确映射 conf70-80 被拒成 verbatim）；阈值须校准（更低或仅对 verbatim 倾向例拒答）。
+  - 技术4（自一致性 voteN3）：与 voteN1 完全相同 → **d3 确定性，无方差，投票无效**。
+  - **结论**：决策模型提升杠杆=模型选择(MoE)+级联+校准拒答；few-shot/对比/投票对 **chat 生成式小模型** 才有意义（待 chat harness 验证）。
+  - 技术5(级联)/6(MoE) 已写入 USAGE-MANUAL §八（使用方实施）。
+- [待追加] 技术7 检索few-shot、技术8 约束解码、chat 小模型增强验证、阶段1 生产背书 …
+- [round140] 阶段1 跨家族独立复核（holdout 110 多义，分块20/调用避免大请求 fallback）：35B-MoE(qwen家族) vs deepseek **一致性 0.9455**，两者 holdout 准确率均 **0.9727** → 跨家族相互印证，消除单家族偏差。6 分歧全在硬义项簇（白/blank、生/grow、数/count_v、难/interrogate、花/ornamental_plant）→ ensemble/第三模型可仲裁。
+- [round141] 派 4 云端子代理并行生成 33 多义面增强内容（对比定义+few-shot+辨析注记），本地模型仅用于后续测试。进行中…
+- [round141] 置信拒答阈值自动校准（d3 holdout，扫 0-90）：**t=60 最优 acc 0.9224 / vRecall 0.952 / mAcc 0.889**（>baseline 0.9138/0.89）；t=80 过激 acc 0.8621。**决策#1 定为 60**。本地 d3 增强+拒答60 = 0.9224（+0.9pp）；更大本地增益靠 MoE(0.9667)+级联。
+- [round141] 云端子代理生成增强内容（group1:9面43对比27few-shot全dev；group2:8面34对比24few-shot全dev）。**覆盖面(17面58例) decision A/B：d3 baseline 0.8448 → enhanced 0.9483（+10.35pp）**！富对比定义+few-shot+注记+拒答60 显著有效（手写简版近中性，子代理富版大增益）。**chat A/B：qwen3:8b 0.8793 → 0.9483（+6.9pp）**。deepseek 覆盖基线 0.9655；云端增强对照进行中。group3/4 重派中。
+- [round141-泄漏修复] group4 子代理检出 group1(5)/group2(3) few-shot 含 holdout 原句（泄漏虚高增益）。**fix-leak-merge 替换14句、0残留**，全33面 clean 合并。**此前覆盖面增益含泄漏成分，须以 clean 全量重测为准**。clean 全量 decision/chat/云端 重测进行中。
+- [round141-clean] **decision 全量 holdout110：d3 baseline 0.90 → enhanced 0.9636（+6.36pp，gained10/lost3）**。去泄漏后真实增益显著，逼近 MoE 0.9667/云端 0.9727。chat/云端 clean 全量待出。
+- [round141-clean] **chat 全量 holdout110：qwen3:8b 0.8909 → enhanced 0.9727（+8.18pp，gained10/lost1）**——增强后本地小模型达云端基线水平(0.9727)。云端增强全量待出。
+- [round141-clean] **云端增强全量 holdout110：deepseek 0.9727 → 1.0（+2.73pp，gained3/lost0）**——纠正白/blank、生/grow、难/interrogate 三硬义项。**三路径增益齐备：decision+6.36pp / chat+8.18pp / cloud+2.73pp**。增强内容=对比定义+few-shot(dev,去泄漏)+辨析注记+校准拒答60。

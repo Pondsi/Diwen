@@ -429,7 +429,7 @@ export declare function measureCoverage(cases: Array<{ id: string; text: string 
 export declare function formatCoverageReport(result: unknown, meta?: { label?: string }): string;
 export declare function parseMappingResponse(text: string): { ok: boolean; predictions: Record<string, string[]>; error?: string };
 export declare function evaluateModelResponse(cases: MappingCase[], text: string, options?: unknown): { ok: boolean; error?: string; result: MappingResult | null; predictions?: Record<string, string[]> };
-export declare function mapChinese(text: string, opts?: { model?: "auto" | "deterministic" | "off"; providers?: unknown[]; transport?: unknown; maxRetries?: number; maxInvalidRate?: number; votes?: number; lex?: unknown; candidates?: unknown; lang?: string; minRoots?: number; minCoverage?: number; segmentZh?: boolean }): Promise<{ contract: Record<string, unknown>; mechanical: MapTextResult; tokens: unknown[]; selection: Record<string, unknown> | null; modelUsed: boolean; fallbackUsed: boolean; fallbackReason: string | null; validation: ValidationResult; semanticApproval: false }>;
+export declare function mapChinese(text: string, opts?: { model?: "auto" | "deterministic" | "off" | "decision"; enhance?: boolean; decisionModel?: string; threshold?: number; providers?: unknown[]; transport?: unknown; maxRetries?: number; maxInvalidRate?: number; votes?: number; lex?: unknown; candidates?: unknown; lang?: string; minRoots?: number; minCoverage?: number; segmentZh?: boolean }): Promise<{ contract: Record<string, unknown>; mechanical: MapTextResult; tokens: unknown[]; selection: Record<string, unknown> | null; modelUsed: boolean; fallbackUsed: boolean; fallbackReason: string | null; validation: ValidationResult; semanticApproval: false }>;
 export declare function describeConcept(id: number, opts?: { lex?: unknown; candidates?: unknown }): { ok: boolean; id?: number; coord?: string; lemma_zh?: string; field?: string; bfo_type?: string; nsm?: string[]; pinyin?: string | null; definitions?: Array<Record<string, unknown>>; slots?: Array<Record<string, unknown>>; error?: string; semanticApproval: false };
 export declare function fillContractToDoc(contract: { words?: Array<{ slots: Record<string, unknown> }> }, reasoning?: string): { reasoning: string; words: Array<Record<string, unknown>> };
 export declare function loadCandidates(path?: string): { format: string; sourceLanguage: string; entries: Array<{ surface: string; senses: Array<Record<string, unknown>> }> };
@@ -729,3 +729,15 @@ export declare function activeReadings(): string[];
 export declare function verifyConstraints(opts?: Record<string, unknown>): ConstraintReport;
 export declare const S3A_GLYPHS: readonly Matrix[];
 export declare const S3B_MARKERS: readonly Matrix[];
+
+// ---------- WSD 增强层（src/mapping/wsd-enhance.js / decision-provider.js，round141） ----------
+
+export declare function loadEnhance(): Record<string, { contrastive?: Record<string, string>; fewshot?: Array<{ sentence: string; sense_key: string; source?: string }>; notes?: string }>;
+export declare function buildEnhanceAddon(surfaces: string[], enh?: Record<string, unknown>): string;
+export declare function buildDecisionPrompt(sentence: string, surface: string, senses: Array<{ sense_key: string; definitionZh?: string }>, enh?: Record<string, unknown>): { question: string; choices: Array<{ key: string; desc: string }> };
+export declare function abstain(predKey: string | null, conf: number, threshold?: number): string | null;
+export declare const ABSTAIN_THRESHOLD: number;
+export declare function decisionSelect(cases: Array<{ id: string; surface: string; sentence: string }>, candidates: unknown, opts?: { model?: string; threshold?: number; timeout?: number }): { predictions: Record<string, { conceptId: number | null; verbatim: boolean; sense_key: string | null; conf?: number; invalid?: boolean }>; audit: Record<string, unknown>; semanticApproval: false };
+export declare function retrieveFewshot(surface: string, sentence: string, k?: number, model?: string): Array<{ sentence: string; sense_key: string; source: string; score: number }>;
+export declare function escalationFlag(votes: Array<string | null>, conf?: number | null, threshold?: number): { requiresReview: boolean; disagree: boolean; lowConf: boolean };
+export declare function buildCritiquePrompt(sentence: string, surface: string, firstPick: string | null, senses: Array<{ sense_key: string; definitionZh?: string }>): string;
