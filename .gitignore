@@ -1,6 +1,5 @@
 ﻿node_modules/
-*.bak
-*.bak.*
+*.bak*
 *.log
 tmp/
 test-*.svg
