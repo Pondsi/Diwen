@@ -29,7 +29,7 @@
   },
   "author": "Pondsi",
   "scripts": {
-    "test": "node tests/run-all.js",
+    "test": "node tests/run-all.js && node tests/run-standalone.mjs",
     "selftest": "node tests/selftest.js",
     "bench": "node scripts/bench.js",
     "mutation": "node scripts/mutation.js",
@@ -64,5 +64,8 @@
   "bugs": {
     "url": "https://github.com/Pondsi/Diwen/issues"
   },
-  "homepage": "https://github.com/Pondsi/Diwen#readme"
+  "homepage": "https://github.com/Pondsi/Diwen#readme",
+  "dependencies": {
+    "@node-rs/jieba": "^2.0.4"
+  }
 }

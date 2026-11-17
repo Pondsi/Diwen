@@ -1,22 +1,22 @@
 [
   {
     "lang": "ar",
-    "count": 3039,
+    "count": 3103,
     "script": "arabic"
   },
   {
     "lang": "cs",
-    "count": 3039,
+    "count": 3188,
     "script": "latin"
   },
   {
     "lang": "da",
-    "count": 3039,
+    "count": 3084,
     "script": "latin"
   },
   {
     "lang": "de",
-    "count": 3049,
+    "count": 3069,
     "script": "latin"
   },
   {
@@ -26,7 +26,7 @@
   },
   {
     "lang": "eo",
-    "count": 3039,
+    "count": 3060,
     "script": "latin"
   },
   {
@@ -36,102 +36,102 @@
   },
   {
     "lang": "fa",
-    "count": 3113,
+    "count": 3126,
     "script": "arabic"
   },
   {
     "lang": "fr",
-    "count": 3058,
+    "count": 3060,
     "script": "latin"
   },
   {
     "lang": "hi",
-    "count": 3076,
+    "count": 3075,
     "script": "devanagari"
   },
   {
     "lang": "hu",
-    "count": 3084,
+    "count": 3083,
     "script": "latin"
   },
   {
     "lang": "id",
-    "count": 3061,
+    "count": 3060,
     "script": "latin"
   },
   {
     "lang": "it",
-    "count": 3068,
+    "count": 3066,
     "script": "latin"
   },
   {
     "lang": "ja",
-    "count": 3054,
+    "count": 3148,
     "script": "kana"
   },
   {
     "lang": "ko",
-    "count": 3055,
+    "count": 3932,
     "script": "hangul"
   },
   {
     "lang": "nb",
-    "count": 3061,
+    "count": 3141,
     "script": "latin"
   },
   {
     "lang": "nl",
-    "count": 3057,
+    "count": 3056,
     "script": "latin"
   },
   {
     "lang": "pl",
-    "count": 3086,
+    "count": 3130,
     "script": "latin"
   },
   {
     "lang": "pt",
-    "count": 3059,
+    "count": 3062,
     "script": "latin"
   },
   {
     "lang": "ru",
-    "count": 3082,
+    "count": 3097,
     "script": "cyrillic"
   },
   {
     "lang": "sv",
-    "count": 3055,
+    "count": 3084,
     "script": "latin"
   },
   {
     "lang": "th",
-    "count": 3039,
+    "count": 3107,
     "script": "thai"
   },
   {
     "lang": "tr",
-    "count": 3039,
+    "count": 3086,
     "script": "latin"
   },
   {
     "lang": "uk",
-    "count": 3039,
+    "count": 3088,
     "script": "cyrillic"
   },
   {
     "lang": "vi",
-    "count": 3039,
+    "count": 3099,
     "script": "latin"
   },
   {
     "lang": "zh",
-    "count": 3049,
+    "count": 3107,
     "script": "han"
   },
   {
     "lang": "zh-TW",
-    "count": 3039,
+    "count": 3084,
     "script": "han"
   }
 ]

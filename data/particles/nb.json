@@ -91,9 +91,7 @@
   "kan": "AUX",
   "kanskje": "AUX",
   "kl": "PREP",
-  "klokken": "DEG",
   "kunne": "AUX",
-  "lite": "DEG",
   "må": "AUX",
   "mai": "AUX",
   "mange": "DEG",
@@ -147,7 +145,7 @@
   "veldig": "DEG",
   "verken": "DEG",
   "vi": "PRON",
-  "vil": "AUX",
   "ville": "AUX"
- }
+ },
+ "size": 130
 }

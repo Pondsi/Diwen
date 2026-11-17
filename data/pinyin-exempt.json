@@ -1,0 +1,8 @@
+{
+  "meta": {
+    "purpose": "同形同音异义（合法）豁免清单。未登记的同音异义一律由 R2 报错。",
+    "schema_version": 1,
+    "updated_at": "2026-11-16"
+  },
+  "exempt": []
+}

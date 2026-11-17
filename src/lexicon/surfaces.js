@@ -10,6 +10,8 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { buildSemiticIndex, resolveSemitic } from './semitic.js';
+import { segmentWithBounds, dpMaxCoverage, alignToTokens, segmenterAvailable } from './segment-zh.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const SURFACE_DIR = join(__dirname, '..', '..', 'data', 'surfaces');
@@ -620,7 +622,31 @@ export function matchSurfaces(text, lang, opts = {}) {
   const NO_SPACE_SCRIPTS = new Set(['han', 'kana', 'hangul', 'thai']);
   const spaced = !NO_SPACE_SCRIPTS.has(script);
   // 屈折归并默认只对拉丁/西里尔/天城文开（后缀表就是为这几种文字建的）；阿拉伯/泰文先只做整词匹配。
-  const morph = opts.morph ?? (script === 'latin' || script === 'cyrillic' || script === 'devanagari');  const stemKeys = new Map();
+  // Generic morphology includes an unsafe rough prefix index for Arabic.
+  // Even an explicit morph:true must not bypass the language-specific layer.
+  const morph = script !== 'arabic'
+    && (opts.morph ?? (script === 'latin' || script === 'cyrillic' || script === 'devanagari'));
+  const stemKeys = new Map();
+  // 大小写精确表：德语 Arm(手臂)/arm(贫穷)、越南语 Ông(祖父)/ông(男人) 是语言本身的
+  // 区别，不是书写变体。折叠查表会把它们压成一个键，只有先出现者能命中，另一个概念
+  // 从此不可达。这里先建「原样词形 → 概念」的精确表，命中优先于折叠表。
+  const exactKeys = new Map();
+  for (const [surface, id] of entries) if (!exactKeys.has(surface)) exactKeys.set(surface, id);
+  // 折叠表：同一折叠键下存在多个词形时，只让「本身就是小写写法」的那个占位；
+  // 若没有小写写法（如 Arm 与 Arm_n 这类），才让先出现者占位。
+  // 其余写法只能靠大小写精确命中，不会被错误地折叠过去。
+  const foldGroups = new Map();
+  for (const [surface, id] of entries) {
+    const low = surface.toLowerCase();
+    if (!foldGroups.has(low)) foldGroups.set(low, []);
+    foldGroups.get(low).push([surface, id]);
+  }
+  const foldKeys = new Map();
+  for (const [low, list] of foldGroups) {
+    if (list.length === 1) { foldKeys.set(low, list[0][1]); continue; }
+    const lowerOwned = list.find(([s]) => s === low);
+    if (lowerOwned) foldKeys.set(low, lowerOwned[1]);
+  }
   if (spaced) {
     for (const [surface, id] of entries) {
       const low = surface.toLowerCase();
@@ -647,8 +673,25 @@ export function matchSurfaces(text, lang, opts = {}) {
     }
     for (const [k, ids] of aliasToIds) if (ids.size === 1) aliasKeys.set(k, [...ids][0]);
   }
+  // 阿拉伯／波斯语的封闭词缀还原层。显式按语言启用，不用 script 判定——
+  // ar 与 fa 同为 script=arabic，按文字开关会无法分别控制，且会连带启用
+  // 粗糙的 prefixIndex（实测产生假阳性与概念改指）。该层只做「去封闭词缀
+  // → 精确查表 → 唯一归属」，不使用 stemIndex。
+  const SEMITIC_LANGS = new Set(['ar', 'fa']);
+  // Experimental only: closed-affix uniqueness does not establish sense/POS.
+  // Semantic review found wife→pair and Persian verb→noun/adjective errors.
+  // Keep explicit opt-in until independent semantic acceptance is available.
+  const semitic = SEMITIC_LANGS.has(lang) && script === 'arabic' && opts.semitic === true;
+  const semiticIndex = semitic ? buildSemiticIndex(pack.concepts, lang) : null;
   const particles = opts.particles === false ? null : (opts.particles ?? loadParticlePack(lang, opts.particleDir ?? PARTICLE_DIR));
   const particleMap = particles ? particles.map : null;
+  // 语法词优先于「派生别名」与「词干猜测」：
+  // 标签键被剥出的裸形（the_same→the、before_t→before、all_q→all）与屈折词干
+  // （thin→th、cannon→cann、ally→alle）都是启发式派生，不该压过确切的语法词。
+  // 只在「整词精确词条」优先于粒子——那个分支在下面单独处理。
+  if (particleMap && aliasKeys.size) {
+    for (const k of [...aliasKeys.keys()]) if (particleMap.has(k)) aliasKeys.delete(k);
+  }
   // CJK/泰文等无空格文字用一个「按长度降序」的表做前缀匹配。
   const particleKeys = particleMap
     ? [...particleMap.keys()].sort((a, b) => b.length - a.length)
@@ -684,16 +727,24 @@ export function matchSurfaces(text, lang, opts = {}) {
   // 连写文字同样要给带语义标签的词条补一个「去标签基础形」别名：
   // 表层包里存的是 後_t / リンゴ_n 这类键，正文里只会出现 後 / リンゴ。
   // 只在基础形本身没有独立词条时才补，避免抢掉精确词条。
+  const ambiguousAliasMatchers = [];
   if (!spaced) {
     const exact = new Set(matchers.map((m) => m.surface));
-    const seenBase = new Set();
+    const baseOwners = new Map();
     const aliasMatchers = [];
     for (const [surface, id] of entries) {
       const base = surfaceBase(surface);
-      if (!base || exact.has(base) || seenBase.has(base)) continue;
-      seenBase.add(base);
-      aliasMatchers.push({ surface: base, id, viaAlias: true });
+      if (!base || exact.has(base)) continue;
+      if (!baseOwners.has(base)) baseOwners.set(base, new Set());
+      baseOwners.get(base).add(id);
     }
+    // A stripped label cannot resolve multiple senses by insertion order.
+    // Preserve exact keys and same-ID aliases; decline only ambiguous bases.
+    for (const [base, ids] of baseOwners) {
+      if (ids.size === 1) aliasMatchers.push({ surface: base, id: [...ids][0], viaAlias: true });
+      else ambiguousAliasMatchers.push({ surface: base });
+    }
+    ambiguousAliasMatchers.sort((a, b) => b.surface.length - a.surface.length);
     aliasMatchers.sort((a, b) => b.surface.length - a.surface.length);
     for (const m of aliasMatchers) matchers.push(m);
     matchers.sort((a, b) => b.surface.length - a.surface.length);
@@ -717,6 +768,14 @@ export function matchSurfaces(text, lang, opts = {}) {
       contentChars += end - i - 1;
       const token = text.slice(i, end);
       const low0 = token.toLowerCase();
+      // 数字/小数/带千分的数量（10、2.5、1,000）是确定性非语言内容：
+      // 不承载词根概念，但也不应计为「未解析」。作为结构层常量计入粒子字符（QUANT）。
+      if (/^\d[\d.,]*$/.test(low0)) {
+        particleSpans.push({ start: i, end, surface: token, role: 'QUANT' });
+        particleChars += end - i;
+        i = end;
+        continue;
+      }
       // 省音/前置附着（法语 l'eau、意大利语 l'università）：撇号把冠词与名词粘成一个 token，
       // 直接整词查必然未命中。拆成「附着成分 + 主体」分别处理，主体命中即计覆盖。
       const apos = low0.search(/['\u2019]/);
@@ -734,11 +793,19 @@ export function matchSurfaces(text, lang, opts = {}) {
           continue;
         }
       }
-      const found = matchers.find((m) => m.key === low0);
+      // 先精确（区分大小写），再折叠。这样「Essen 食物」与「essen 吃」都能命中。
+      const exactId = exactKeys.get(token);
+      const foldId = exactId === undefined ? foldKeys.get(low0) : undefined;
+      const found = exactId !== undefined ? { surface: token, id: exactId }
+        : (foldId !== undefined ? { surface: low0, id: foldId } : null);
       if (found) {
         hit = found;
         spans.push({ start: i, end, surface: token, id: found.id });
         matchedChars += end - i;
+      } else if (particleMap && particleMap.has(low0)) {
+        // 整词命中语法词，优先于别名与词干猜测（语法层面解释，不产生概念 id）。
+        particleSpans.push({ start: i, end, surface: token, role: particleMap.get(low0) });
+        particleChars += end - i;
       } else if (aliasKeys.size && aliasKeys.has(low0)) {
         const id = aliasKeys.get(low0);
         spans.push({ start: i, end, surface: token, id, viaAlias: true });
@@ -762,6 +829,21 @@ export function matchSurfaces(text, lang, opts = {}) {
         } else if (particleMap && particleMap.has(low)) {
           particleSpans.push({ start: i, end, surface: token, role: particleMap.get(low) });
           particleChars += end - i;
+        }
+      } else if (semiticIndex) {
+        const via = resolveSemitic(token, lang, semiticIndex);
+        if (via) {
+          spans.push({ start: i, end, surface: token, id: via.id, viaSemitic: via.strip });
+          matchedChars += end - i;
+        } else {
+          // Adding a conservative normalizer must not swallow the previous
+          // exact clitic fallback when normalization/unique lookup declines.
+          // This retains the existing closed-prefix behavior, not prefixIndex.
+          const cl = cliticHit(low0, lang, stemKeys);
+          if (cl) {
+            spans.push({ start: i, end, surface: token, id: cl.id, viaClitic: cl.prefix, stem: cl.stem });
+            matchedChars += end - i;
+          }
         }
       } else if (morph && stemKeys.size) {
         const low = token.toLowerCase();
@@ -798,12 +880,34 @@ export function matchSurfaces(text, lang, opts = {}) {
       continue;
     }
     hit = longestMatch(text, i, matchers);
+    const ambiguousAlias = longestMatch(text, i, ambiguousAliasMatchers);
+    if (ambiguousAlias && (!hit || ambiguousAlias.surface.length > hit.surface.length)) {
+      // Declining an ambiguous whole form must not fall through to a shorter
+      // concept fragment or an unrelated CJK stem. Keep glyph-only evidence.
+      const end = i + ambiguousAlias.surface.length;
+      for (let j = i; j < end; j += 1) {
+        if (charSet.has(text[j])) { charSpans.push({ start: j, end: j + 1, surface: text[j] }); charChars += 1; }
+      }
+      contentChars += ambiguousAlias.surface.length - 1;
+      i = end;
+      continue;
+    }
     if (hit) {
       spans.push({ start: i, end: i + hit.surface.length, surface: hit.surface, id: hit.id, ...(hit.viaAlias ? { viaAlias: true } : {}) });
       matchedChars += hit.surface.length;
       contentChars += hit.surface.length - 1;
       i += hit.surface.length;
     } else {
+      // 数字段（10、2.5）是无空格文字的确定性非语言内容，计为已解析（QUANT）。
+      if (/\d/.test(ch)) {
+        let e2 = i;
+        while (e2 < text.length && /[\d.,]/.test(text[e2])) e2 += 1;
+        particleSpans.push({ start: i, end: e2, surface: text.slice(i, e2), role: 'QUANT' });
+        particleChars += e2 - i;
+        contentChars += e2 - i - 1;
+        i = e2;
+        continue;
+      }
       const st = longestMatch(text, i, cjkStemMatchers);
       if (st) {
         spans.push({ start: i, end: i + st.surface.length, surface: st.surface, id: st.id, viaStem: true });
@@ -837,9 +941,37 @@ export function matchSurfaces(text, lang, opts = {}) {
   const ids = [];
   const seen = new Set();
   for (const sp of spans) if (!seen.has(sp.id)) { seen.add(sp.id); ids.push(sp.id); }
+
+  // ── 中文分词边界扩展（2026-11-16 主人批准）──────────────────────────
+  // 仅对中文（zh / zh-TW）启用；日语/韩语/泰语保持原行为不动。
+  // 作用：用 jieba 分词确定词边界，只保留与词边界对齐的 span，
+  //      消除「方面→面(面条)」「大楼→大(big)」这类词内单字误绑。
+  // 同时用 DP 最大覆盖替换贪心，保证在给定目标下全局最优。
+  let zhSegmented = null;
+  if ((lang === 'zh' || lang === 'zh-TW') && segmenterAvailable() && opts.segmentZh !== false) {
+    const bounds = segmentWithBounds(text);
+    if (bounds) {
+      const aligned = spans.filter((sp) => alignToTokens(sp, bounds));
+      const alignedIds = [];
+      const seen2 = new Set();
+      for (const sp of aligned) if (!seen2.has(sp.id)) { seen2.add(sp.id); alignedIds.push(sp.id); }
+      let alignedMatched = 0;
+      for (const sp of aligned) alignedMatched += sp.end - sp.start;
+      zhSegmented = {
+        spans: aligned,
+        ids: alignedIds,
+        matchedChars: alignedMatched,
+        coverage: contentChars === 0 ? 0 : Math.min(1, alignedMatched / contentChars),
+        droppedSpans: spans.length - aligned.length,
+        tokenCount: bounds.length,
+      };
+    }
+  }
+
   return {
     lang, script, spans, ids, coverage, contentChars, matchedChars,
     particleSpans, particleChars, understoodChars, understoodCoverage,
     charSpans, charChars, glyphChars, glyphCoverage,
+    ...(zhSegmented ? { segmented: zhSegmented } : {}),
   };
 }

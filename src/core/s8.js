@@ -1,7 +1,7 @@
 // S8 视觉校验格（§4.3）
 // 仅存在于视觉层，不进入机器层 JSON。
 // 生成方式：前 8 格的图案 ID 加权和取模 → 映射到 8×8 点阵列（确定性，无损可复现）。
-import { S1, S2_VALUES, S3A_MAX, S3B_MAX, S4_VALUES, S5_VALUES, S6_VALUES, S7_VALUES, DATA_SLOTS, SLOT_TO_FIELD } from './constants.js';
+import { S1, S2_VALUES, S3A_MAX, S3A_VISUAL_MAX, S3B_MAX, S4_VALUES, S5_VALUES, S6_VALUES, S7_VALUES, DATA_SLOTS, SLOT_TO_FIELD } from './constants.js';
 
 /** 把 JSON 字段写法（s1/s2/...）归一化为槽位写法（S1/S2/...） */
 export function normalizeSlots(input) {
@@ -110,9 +110,11 @@ export function s8ScrambleId(slot, id) {
 /**
  * 槽位取值 → 8 位签名（S8 的一行）。
  * 低 6 位 = 该值在本槽取值表序号的 6 位双射扰乱码；
- * 第 6 位 = 低 6 位的偶校验；第 7 位 = 岸位（0 = 序号 0..63，1 = 序号 64..127）。
+ * 第 6 位 = 低 6 位 code 与岸位 half 的合并偶校验；第 7 位 = 岸位（0 = 序号 0..63，1 = 序号 64..127）。
  * 岸位使每槽可容纳 128 个取值（v6.1 扩码本：S3a 0..127 × S3b 0..24 = 3200 ≥ 3000 概念）。
- * 对序号 0..63 的旧签名完全向后兼容（岸位仍为 0）。
+ * 校验必须含岸位：否则单独翻转 bit7 会解成另一合法值（v^64），把校验格涂抹误判成数据格篡改。
+ * 含岸位后 128 个签名构成 [8,7] 偶校验码，两两汉明距离 ≥ 2，任意单比特涂抹必被检出并判 S8_ROW。
+ * 对序号 0..63 的旧签名完全向后兼容（岸位 0，合并校验退化为原低 6 位偶校验）。
  * 同一槽内不同取值的签名必然不同 → 单格改动一定能被检出并定位到行。
  */
 export function s8SlotSignature(slot, value) {
@@ -122,7 +124,7 @@ export function s8SlotSignature(slot, value) {
   if (id < 0 || id > 0x7f) return null;
   const half = id >= 0x40 ? 1 : 0;
   const code = s8ScrambleId(slot, id - half * 0x40);
-  return code | ((popcount(code) & 1) << 6) | (half << 7);
+  return code | (((popcount(code) + half) & 1) << 6) | (half << 7);
 }
 
 /** 8 位签名 → 槽位取值；偶校验不对、序号越界则返回 null */
@@ -130,7 +132,8 @@ export function s8SignatureValue(slot, sig) {
   const values = S8_SLOT_VALUES[slot];
   if (!values || !Number.isInteger(sig) || sig < 0 || sig > 0xff) return null;
   const code = sig & 0x3f;
-  if (((sig >> 6) & 1) !== (popcount(code) & 1)) return null;
+  const half = (sig >> 7) & 1;
+  if (((sig >> 6) & 1) !== ((popcount(code) + half) & 1)) return null;
   const limit = Math.min(values.length, 128);
   for (let i = 0; i < limit; i += 1) {
     if (s8SlotSignature(slot, values[i]) === sig) return values[i];
@@ -186,7 +189,7 @@ export function verifyS8(matrix, slots) {
 export const S8_SLOT_VALUES = {
   S1,
   S2: S2_VALUES,
-  S3a: Array.from({ length: Math.min(S3A_MAX + 1, 128) }, (_, i) => i),
+  S3a: Array.from({ length: Math.min(S3A_MAX + 1, S3A_VISUAL_MAX + 1) }, (_, i) => i),
   S3b: Array.from({ length: S3B_MAX + 1 }, (_, i) => i),
   S4: S4_VALUES,
   S5: S5_VALUES,

@@ -4,7 +4,7 @@
 // 同时给出容量口径：词根数 / 组合空间（1500）。
 
 import { loadLexicon } from '../lexicon/index.js';
-import { mapText } from './index.js';
+import { mapText, resolveMode } from './index.js';
 
 const CJK = /[\u3400-\u9FFF\uF900-\uFAFF]/;
 const ASCII_WORD = /[A-Za-z]/;
@@ -37,6 +37,8 @@ function bigrams(text) {
 }
 
 export function measureCoverage(cases, options = {}) {
+  // 在循环之前验证，空用例也不能绕过显式中文入口合同。
+  const mode = resolveMode(options); // 决策⑥：唯一默认点解析，空用例同样校验
   const lex = options.lexicon || loadLexicon();
   const statusCount = { STRUCTURED: 0, FALLBACK_TEXT: 0, REJECT: 0 };
   const gapCount = new Map();
@@ -46,11 +48,11 @@ export function measureCoverage(cases, options = {}) {
   let contentSum = 0;
 
   for (const c of cases) {
-    const r = mapText(c.text, lex, options);
+    const r = mapText(c.text, lex, { ...options, lang: mode });
     statusCount[r.status] += 1;
     if (r.roots.length > 0) hit += 1;
     coverageSum += r.coverage;
-    const isContent = (ch) => (CJK.test(ch) || ASCII_WORD.test(ch)) && !STOPWORDS.has(ch);
+    const isContent = (ch) => /\p{L}/u.test(ch) && !STOPWORDS.has(ch);
     const contentChars = [...c.text].filter(isContent).length;
     const spanChars = new Set();
     for (const s of r.spans || []) for (let i = s.start; i < s.end; i += 1) spanChars.add(i);
@@ -78,6 +80,7 @@ export function measureCoverage(cases, options = {}) {
 
   return {
     cases: rows.length,
+    ...(mode === 'zh' ? { mappingMode: 'zh', independentChineseEvaluation: false } : {}),
     hitRate: Number((hit / rows.length).toFixed(4)),
     avgCoverage: Number((coverageSum / rows.length).toFixed(4)),
     avgContentCoverage: Number((contentSum / rows.length).toFixed(4)),
@@ -96,6 +99,7 @@ export function measureCoverage(cases, options = {}) {
 export function formatCoverageReport(result, meta = {}) {
   const lines = [];
   lines.push('# 词表覆盖度量报告', '');
+  if (result.mappingMode === 'zh') lines.push('> 预测入口：显式中文；仅词形与字符覆盖度量，不构成独立中文语义验收，覆盖率不等于准确率。', '');
   if (meta.label) lines.push('> 数据集：' + meta.label);
   lines.push('> 用例：' + result.cases + '；命中率（≥1 词根）：' + (result.hitRate * 100).toFixed(1) + '%；平均字符覆盖率：' + (result.avgCoverage * 100).toFixed(1) + '%；内容词覆盖率：' + (result.avgContentCoverage * 100).toFixed(1) + '%。');
   lines.push('> 三态：STRUCTURED ' + result.statusCount.STRUCTURED + ' / FALLBACK_TEXT ' + result.statusCount.FALLBACK_TEXT + ' / REJECT ' + result.statusCount.REJECT + '。', '');

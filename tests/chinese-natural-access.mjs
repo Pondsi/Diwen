@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {auditNaturalAccess} from '../scripts/qa/chinese-natural-access.mjs';
+const roots=[{id:1,lemma_zh:'甲',lemma_en:'a'},{id:2,lemma_zh:'乙',lemma_en:'b'},{id:3,lemma_zh:'丙',lemma_en:'c'}];
+const run=c=>auditNaturalAccess({lang:'zh',script:'han',concepts:c},roots);let passed=0;
+const a=run({'甲':1,'甲_n':2,'乙_n':3});
+for(const [name,ok]of [['stored count',a.counts.storedConcepts===3],['literal vs tech',a.counts.naturalLiteralForms===1&&a.counts.technicalForms===2],['not 3 naturally reachable',a.counts.conceptsWithNaturalFullMatch===2],['unreachable target',a.unreachable[0].id===2],['exact owner preserved',a.probes.find(x=>x.text==='甲').fullMatch.id===1],['alias available',a.rows.find(x=>x.id===3).naturalFullMatchForms.includes('乙')],['no accuracy',a.semanticAccuracyClaim===false],['no writes',a.productionWrites===0]]){assert(ok,name);passed++;}
+assert.equal(run({'甲_n':1,'甲_v':2}).counts.conceptsWithNaturalFullMatch,0);passed++;
+assert.equal(run({'甲_n':1,'甲_v':1}).counts.conceptsWithNaturalFullMatch,1);passed++;
+assert.equal(run({'甲_unknown':1}).counts.unclassifiedUnderscoreForms,1);passed++;
+assert.equal(run({'甲_unknown':1}).counts.conceptsWithNaturalFullMatch,0);passed++;
+assert.equal(run({'甲_n':1,'甲_v':2,'甲':3}).rows.find(x=>x.id===3).naturalFullMatchForms[0],'甲');passed++;
+assert.throws(()=>run({'甲':999}),/Unknown/);passed++;
+assert.throws(()=>auditNaturalAccess({lang:'en',script:'latin',concepts:{}},roots),/Chinese/);passed++;
+assert.equal(run({}).counts.storedConcepts,0);passed++;
+assert.equal(run({'甲':1,'乙':1}).counts.conceptsWithNaturalFullMatch,1);passed++;
+assert.deepEqual(run({'甲':1}),run({'甲':1}));passed++;
+assert.equal(a.technical.find(t=>t.id===2).literalBaseOwnerId,1);passed++;
+assert.equal(a.technical.find(t=>t.id===2).conceptNaturallyReachable,false);passed++;
+assert.equal(a.technical.find(t=>t.id===3).conceptNaturallyReachable,true);passed++;
+assert.deepEqual(a.technical.find(t=>t.id===3).allNaturalEntryPoints,['乙']);passed++;
+console.log(JSON.stringify({passed,total:passed,fixtureOnly:true,semanticAccuracyClaim:false},null,2));

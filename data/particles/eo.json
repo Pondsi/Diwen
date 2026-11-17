@@ -141,5 +141,6 @@
   "vin": "PRON",
   "volo": "AUX",
   "volus": "AUX"
- }
+ },
+  "size": 125
 }

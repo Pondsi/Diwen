@@ -1,0 +1,88 @@
+{
+  "format": "diwen-zh-senses/1",
+  "sourceLanguage": "zh",
+  "independentGold": false,
+  "records": [
+    {
+      "localId": "zh:sense:000001",
+      "lemma": "注水",
+      "definitionZh": "",
+      "usageBoundary": "",
+      "status": "draft",
+      "sources": [
+        {
+          "id": "gsdsimp-test-sentence-12",
+          "lang": "zh",
+          "kind": "corpus",
+          "locator": "tmp/research-20261116/round21-corpus-selection/zh_gsdsimp-ud-test.conllu#sentenceIndex=12",
+          "quote": "事实上，团购网站的产品原价和购买数量经常被“注水”，而产品和服务的品质则经常“缩水”。"
+        }
+      ],
+      "examples": [
+        {
+          "text": "事实上，团购网站的产品原价和购买数量经常被“注水”，而产品和服务的品质则经常“缩水”。",
+          "start": 22,
+          "end": 24,
+          "surface": "注水",
+          "sourceId": "gsdsimp-test-sentence-12"
+        }
+      ],
+      "legacyLinks": [],
+      "mergeStatus": "not-proposed"
+    },
+    {
+      "localId": "zh:sense:000002",
+      "lemma": "人口",
+      "definitionZh": "",
+      "usageBoundary": "",
+      "status": "draft",
+      "sources": [
+        {
+          "id": "gsdsimp-test-sentence-25",
+          "lang": "zh",
+          "kind": "corpus",
+          "locator": "tmp/research-20261116/round21-corpus-selection/zh_gsdsimp-ud-test.conllu#sentenceIndex=25",
+          "quote": "该市镇总面积11.61平方公里，2009年时的人口为323人。"
+        }
+      ],
+      "examples": [
+        {
+          "text": "该市镇总面积11.61平方公里，2009年时的人口为323人。",
+          "start": 23,
+          "end": 25,
+          "surface": "人口",
+          "sourceId": "gsdsimp-test-sentence-25"
+        }
+      ],
+      "legacyLinks": [],
+      "mergeStatus": "not-proposed"
+    },
+    {
+      "localId": "zh:sense:000003",
+      "lemma": "面积",
+      "definitionZh": "",
+      "usageBoundary": "",
+      "status": "draft",
+      "sources": [
+        {
+          "id": "gsdsimp-test-sentence-25",
+          "lang": "zh",
+          "kind": "corpus",
+          "locator": "tmp/research-20261116/round21-corpus-selection/zh_gsdsimp-ud-test.conllu#sentenceIndex=25",
+          "quote": "该市镇总面积11.61平方公里，2009年时的人口为323人。"
+        }
+      ],
+      "examples": [
+        {
+          "text": "该市镇总面积11.61平方公里，2009年时的人口为323人。",
+          "start": 4,
+          "end": 6,
+          "surface": "面积",
+          "sourceId": "gsdsimp-test-sentence-25"
+        }
+      ],
+      "legacyLinks": [],
+      "mergeStatus": "not-proposed"
+    }
+  ]
+}

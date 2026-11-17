@@ -1,0 +1,69 @@
+{
+  "format": "diwen-zh-source-manifest/1",
+  "sourceLanguage": "zh",
+  "snapshot": {
+    "path": "tmp/research-20261116/round21-corpus-selection/zh_gsdsimp-ud-test.conllu",
+    "sha256": "3af8046a6f32477b4d5cf3dd06bbf38682a380fe77aade3f68de97e51ab94900",
+    "upstream": "https://github.com/UniversalDependencies/UD_Chinese-GSDSimp",
+    "version": "r2.18",
+    "commit": "7b61ed473f963e911788efdf1f478154bc1053e4",
+    "versionStatus": "继承既有冻结记录，本轮未联网复核远端提交",
+    "retrievedAt": null,
+    "capturedAt": "2026-11-16T10:49:45.220Z",
+    "capturedAtMeaning": "本轮本地快照核验时间，非首次下载时间",
+    "bytePolicy": "SHA256针对本地冻结原始字节计算，不换行归一；不声称与远端提交字节已核对",
+    "derivationStatus": "同源组采用保守归组；GSDSimp与GSD派生关系为审查提示，本轮未联网核证，不据不同仓库/hash拆独立来源"
+  },
+  "bindings": [
+    {
+      "localId": "zh:sense:000001",
+      "sourceId": "gsdsimp-test-sentence-12",
+      "sentenceIndex": 12,
+      "sentId": "test-s13",
+      "sameOriginGroup": "ud-chinese-gsdsimp-r2.18-test",
+      "evidenceRole": "usage-occurrence",
+      "evidenceGaps": [
+        "中文释义未建立",
+        "使用边界未考察",
+        "无独立语义评审",
+        "开发语料，非独立留出金标"
+      ],
+      "selectionRule": "本轮预先列出的中文表面串，选择冻结语料首次原样出现；不转简繁、不改标点，允许更长词内子串出现，仅证明出现，不证明词边界或义项",
+      "evaluationRole": "development-only-not-blind"
+    },
+    {
+      "localId": "zh:sense:000002",
+      "sourceId": "gsdsimp-test-sentence-25",
+      "sentenceIndex": 25,
+      "sentId": "test-s26",
+      "sameOriginGroup": "ud-chinese-gsdsimp-r2.18-test",
+      "evidenceRole": "usage-occurrence",
+      "evidenceGaps": [
+        "中文释义未建立",
+        "使用边界未考察",
+        "无独立语义评审",
+        "开发语料，非独立留出金标"
+      ],
+      "selectionRule": "本轮预先列出的中文表面串，选择冻结语料首次原样出现；不转简繁、不改标点，允许更长词内子串出现，仅证明出现，不证明词边界或义项",
+      "evaluationRole": "development-only-not-blind"
+    },
+    {
+      "localId": "zh:sense:000003",
+      "sourceId": "gsdsimp-test-sentence-25",
+      "sentenceIndex": 25,
+      "sentId": "test-s26",
+      "sameOriginGroup": "ud-chinese-gsdsimp-r2.18-test",
+      "evidenceRole": "usage-occurrence",
+      "evidenceGaps": [
+        "中文释义未建立",
+        "使用边界未考察",
+        "无独立语义评审",
+        "开发语料，非独立留出金标"
+      ],
+      "selectionRule": "本轮预先列出的中文表面串，选择冻结语料首次原样出现；不转简繁、不改标点，允许更长词内子串出现，仅证明出现，不证明词边界或义项",
+      "evaluationRole": "development-only-not-blind"
+    }
+  ],
+  "independentGold": false,
+  "semanticApproval": false
+}

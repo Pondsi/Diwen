@@ -393,21 +393,62 @@ export declare function axiomFor(key: string | number, data?: unknown): unknown 
 export declare function checkInstance(axiom: unknown, facts?: string[]): { ok: boolean; violations: string[]; entailed: string[] };
 export declare function parseAtom(text: string): { pred: string; args: string[] };
 export declare const AXIOMS_PATH: string;
-export declare function mapText(text: string, lex?: unknown): { status: string; roots: string[]; words: DiwenWord[]; coverage: number };
-export declare function matchRoots(text: string, lex?: unknown): { roots: unknown[]; coverage: number; contentChars: number; matchedChars: number };
+/** 匹配区间（2026-11-16 决策④：新增 surface 原文切片，对齐 matchSurfaces 既有约定） */
+export interface MatchSpan {
+  start: number;
+  end: number;
+  lemma: string;
+  /** text.slice(start,end) 逐字相等；不折叠大小写/不归一化 */
+  surface: string;
+  root: unknown;
+}
+export interface MapTextResult {
+  status: string;
+  roots: string[];
+  words: DiwenWord[];
+  coverage: number;
+  spans: MatchSpan[];
+  /** 仅当中文降级态（segmentZh:false 或分词器不可用）时存在且为 true */
+  degraded?: boolean;
+}
+export declare function mapText(text: string, lex?: unknown, opts?: { lang?: "zh"; segmentZh?: boolean; minRoots?: number; minCoverage?: number }): MapTextResult;
+export declare function matchRoots(text: string, lex?: unknown, aliases?: unknown, opts?: { lang?: "zh"; segmentZh?: boolean }): { roots: unknown[]; coverage: number; contentChars: number; matchedChars: number; spans: MatchSpan[] };
 export declare function lemmaIndex(lex?: unknown): Map<string, unknown>;
 export declare function evaluateMapping(cases: MappingCase[], options?: unknown): MappingResult;
 export declare function formatMappingReport(result: unknown): string;
 export declare function evaluatePredicted(cases: MappingCase[], predictions: Record<string, string[]>, options?: unknown): MappingResult;
 export declare function formatModelReport(result: unknown, meta?: { model?: string }): string;
 export declare function buildMappingPrompt(cases: MappingCase[], lemmas: string[]): string;
-export declare function evaluateThresholds(cases: MappingCase[], options?: { lexicon?: unknown; grid?: { minRoots?: number[]; minCoverage?: number[] } }): { cases: number; best: Record<string, unknown>; rows: Array<Record<string, unknown>> };
+export declare function evaluateThresholds(cases: MappingCase[], options?: { lang?: "zh"; segmentZh?: boolean; lexicon?: unknown; grid?: { minRoots?: number[]; minCoverage?: number[] } }): { cases: number; best: Record<string, unknown>; rows: Array<Record<string, unknown>> };
 export declare function formatCalibrationReport(result: unknown): string;
 export declare const DEFAULT_GRID: { minRoots: readonly number[]; minCoverage: readonly number[] };
+/** 已知运行时选项提示；unknown兼容重载仍保留，类型通过不代表选项已获运行时验证。 */
+export declare function measureCoverage(cases: Array<{ id: string; text: string }>, options?: { lang?: "zh"; segmentZh?: boolean; lexicon?: unknown; minRoots?: number; minCoverage?: number }): Record<string, unknown>;
+/** 历史宽类型兼容：运行时仅支持显式lang:zh，其余值会抛错。 */
 export declare function measureCoverage(cases: Array<{ id: string; text: string }>, options?: unknown): Record<string, unknown>;
 export declare function formatCoverageReport(result: unknown, meta?: { label?: string }): string;
 export declare function parseMappingResponse(text: string): { ok: boolean; predictions: Record<string, string[]>; error?: string };
 export declare function evaluateModelResponse(cases: MappingCase[], text: string, options?: unknown): { ok: boolean; error?: string; result: MappingResult | null; predictions?: Record<string, string[]> };
+export declare function mapChinese(text: string, opts?: { model?: "auto" | "deterministic" | "off"; providers?: unknown[]; transport?: unknown; maxRetries?: number; maxInvalidRate?: number; votes?: number; lex?: unknown; candidates?: unknown; lang?: string; minRoots?: number; minCoverage?: number; segmentZh?: boolean }): Promise<{ contract: Record<string, unknown>; mechanical: MapTextResult; tokens: unknown[]; selection: Record<string, unknown> | null; modelUsed: boolean; fallbackUsed: boolean; fallbackReason: string | null; validation: ValidationResult; semanticApproval: false }>;
+export declare function describeConcept(id: number, opts?: { lex?: unknown; candidates?: unknown }): { ok: boolean; id?: number; coord?: string; lemma_zh?: string; field?: string; bfo_type?: string; nsm?: string[]; pinyin?: string | null; definitions?: Array<Record<string, unknown>>; slots?: Array<Record<string, unknown>>; error?: string; semanticApproval: false };
+export declare function fillContractToDoc(contract: { words?: Array<{ slots: Record<string, unknown> }> }, reasoning?: string): { reasoning: string; words: Array<Record<string, unknown>> };
+export declare function loadCandidates(path?: string): { format: string; sourceLanguage: string; entries: Array<{ surface: string; senses: Array<Record<string, unknown>> }> };
+export declare const CANDIDATES_PATH: string;
+export declare function selectSenses(cases: Array<{ id: string; surface: string; sentence: string }>, candidates: unknown, opts?: { providers?: unknown[]; transport?: unknown; maxRetries?: number; maxInvalidRate?: number }): Promise<{ predictions: Record<string, { conceptId: number | null; verbatim: boolean; sense_key: string | null; invalid?: boolean }>; selections: Record<string, string | null>; audit: Record<string, unknown>; semanticApproval: false }>;
+export declare function evaluateAdapter(cases: Array<{ id: string; surface: string; sentence: string }>, candidates: unknown, gold: { entries: Array<Record<string, unknown>> }, opts?: unknown): Promise<Record<string, unknown>>;
+export declare function deterministicSelect(cases: Array<{ id: string; surface: string }>, candidates: unknown): Record<string, string | null>;
+export declare const PROVIDER_PRESETS: Readonly<Record<string, { name: string; baseURL: string; model: string; schemaMode: string; think: boolean; apiKeyEnv: string | null }>>;
+export declare function resolveProvider(spec: string | Record<string, unknown>): { name: string; baseURL: string; model: string; schemaMode: string; think: boolean; apiKeyEnv: string | null; apiKey: string | null; hasKey: boolean };
+export declare function wrapAsFillContract(mapTextResult: MapTextResult, sourceText: string, opts?: { lang?: string }): Record<string, unknown>;
+export declare function validateFillContract(doc: unknown, opts?: { lex?: unknown; byId?: Map<number, unknown>; byCoord?: Map<string, unknown>; candidates?: Map<string, unknown[]> }): ValidationResult;
+export declare function validateCandidateChoice(candidateSenses: Array<{ concept: number | null }>, chosenConcept: number | null): { ok: boolean; errors: string[] };
+export declare function rootIndex(lex?: unknown): { byId: Map<number, unknown>; byCoord: Map<string, unknown> };
+export declare function buildSenseSelectionPrompt(cases: Array<{ id: string; surface: string; sentence: string }>, candidates: unknown): string;
+export declare function parseSenseSelectionResponse(text: string): { ok: boolean; selections: Record<string, string | null>; error?: string };
+export declare function senseSelectionPredictions(cases: Array<{ id: string; surface: string }>, selections: Record<string, string | null>, candidates: unknown): Record<string, { conceptId: number | null; verbatim: boolean; sense_key: string | null; invalid?: boolean }>;
+export declare function candidateIndex(candidates: { entries?: Array<{ surface: string; senses?: Array<Record<string, unknown>> }> }): Map<string, Map<string, Record<string, unknown>>>;
+export declare function evaluateSenseSelection(cases: Array<{ id: string; surface: string; sentence: string }>, text: string, candidates: unknown, gold: { entries: Array<Record<string, unknown>> }): Record<string, unknown>;
+export declare function dualStrategyDivergence(predsA: Record<string, number | null>, predsB: Record<string, number | null>): { total: number; divergent: number; agreementRate: number; divergentCases: Array<{ id: string; a: number | null; b: number | null }>; semanticApproval: false };
 export declare function toStructureSVG(doc: DiwenDocument, opts?: { columns?: number; title?: string }): string;
 export declare function canonicalizeWordOrder(doc: unknown): unknown;
 export declare function loadRootAliases(path?: string): unknown;
@@ -668,6 +709,23 @@ export declare function buildProbeGrid(): ProbeGrid;
 export declare function buildLookupTables(grid?: unknown): LookupTables;
 export declare function slotsForSyllable(syllable: string, grid?: unknown): unknown[];
 export declare function checkPhonS8Consistency(opts?: Record<string, unknown>): ConsistencyReport;
+
+// ---------- 字形读音层（src/phon/form-reading.js）：按造型定音、与义无关、无多音字 ----------
+
+export declare const S3A_GEOMETRY: readonly string[];
+export declare const S3B_GEOMETRY: readonly string[];
+export declare const CONSONANT_BY_GEOMETRY: Readonly<Record<string, string>>;
+export declare const VOWEL_BY_GEOMETRY: Readonly<Record<string, string>>;
+export declare const S3A_SKELETON_COUNT: number;
+export declare const S3B_SKELETON_COUNT: number;
+export declare function s3aGeometry(i: number): string;
+export declare function s3bGeometry(j: number): string;
+export declare function readingOfGlyph(s3a: number, s3b: number): string;
+export declare function readingOf(word: { s3a: number; s3b: number }): string;
+export declare function readingOfSequence(words: Array<{ s3a: number; s3b: number }>, opts?: { separator?: string }): string;
+export declare function isValidReading(s: unknown): boolean;
+export declare function geometryOfReading(syl: string): { consonant: string; vowel: string; s3aGeometries: string[]; s3bGeometries: string[] } | null;
+export declare function activeReadings(): string[];
 export declare function verifyConstraints(opts?: Record<string, unknown>): ConstraintReport;
 export declare const S3A_GLYPHS: readonly Matrix[];
 export declare const S3B_MARKERS: readonly Matrix[];

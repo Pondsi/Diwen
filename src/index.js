@@ -58,8 +58,13 @@ export { buildMappingPrompt, parseMappingResponse, evaluateModelResponse } from 
 export { evaluateThresholds, formatCalibrationReport, DEFAULT_GRID } from './mapping/calibrate.js';
 export { measureCoverage, formatCoverageReport } from './mapping/coverage.js';
 export { evaluatePredicted, formatModelReport } from './mapping/model-eval.js';
+export { mapChinese, describeConcept, fillContractToDoc, loadCandidates, CANDIDATES_PATH } from './mapping/pipeline.js';
+export { selectSenses, evaluateAdapter, deterministicSelect, PROVIDER_PRESETS, resolveProvider } from './mapping/model-adapter.js';
+export { wrapAsFillContract, validateFillContract, validateCandidateChoice, rootIndex } from './mapping/fill-contract.js';
+export { buildSenseSelectionPrompt, parseSenseSelectionResponse, senseSelectionPredictions, candidateIndex, evaluateSenseSelection, dualStrategyDivergence } from './mapping/sense-selection.js';
 
 export { SYLLABLE_SLOTS, SLOT_WEIGHTS, syllableFor, isValidSyllable, parseSyllable, slotsToKey, syllableIndex, toneFor, TONE_CONTOURS } from './phon/syllables.js';
 export { slotDomain, buildProbeGrid, buildLookupTables, slotsForSyllable, checkPhonS8Consistency } from './phon/consistency.js';
+export { readingOfGlyph, readingOf, readingOfSequence, isValidReading, geometryOfReading, activeReadings, s3aGeometry, s3bGeometry, S3A_GEOMETRY, S3B_GEOMETRY, CONSONANT_BY_GEOMETRY, VOWEL_BY_GEOMETRY, S3A_SKELETON_COUNT, S3B_SKELETON_COUNT } from './phon/form-reading.js';
 
 export { verifyConstraints, S3A_GLYPHS, S3B_MARKERS } from './glyph/primitives.js';

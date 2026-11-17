@@ -1,0 +1,207 @@
+# Diwen（迪文）技术集成指南
+
+面向**其他项目/开发者**：如何把迪文作为组件集成、调用其 API、理解其数据与校验模型。
+版本：v6.2（中文完整）。许可：自定义 source-available（见 [LICENSE](../LICENSE)），集成须署名，商业须作者授权。
+
+---
+
+## 1. 迪文是什么 / 不是什么
+
+- **是**：人工可机器校验的**概念坐标系统**。把自然语言词语映射到离散概念 ID，每个概念可确定性渲染为 9 格图案 / JSON / GCF / 发音，并可往返校验。
+- **不是**：翻译器、不是自然语言生成器、不承诺「绝对无歧义」。
+- **用途**：语义索引、概念标注、知识表示、跨语言概念对齐、可验证语义中间表示。
+
+### 五条公理（集成时必须遵守的语义契约）
+
+1. **迪文→自然语言 唯一**：`describeConcept(id)` 确定性返回唯一中文释义。
+2. **自然语言→迪文 非机械**：须模型 WSD 选义；确定性匹配只是候选生成器/下界。
+3. **多义枚举**：一个 surface 可有多个 sense，不强行合并。
+4. **无证不立（verbatim）**：迪文无对应概念时返回 `verbatim/uncovered`，如实保留原文，**不伪造概念**。
+5. **语言独立映射**：每语言以自身语义为锚独立映射；当前仅中文活跃，其余暂停。
+
+---
+
+## 2. 架构分层
+
+| 层 | 内容 | 真相地位 |
+|---|---|---|
+| 本体 | 抽象结构规范（槽位/构建/解读/语义） | 规范 |
+| 机器层 | JSON 文档 + GCD 关键字 | **生成侧唯一真相** |
+| 传输/存储 | GCF（二进制紧凑编码） | 派生 |
+| 视觉层 | 9 格图案 + 外环（SVG/ASCII） | 派生视图，不入机器层 |
+| 校验格 | S8（仅视觉校验/篡改定位） | 视觉派生 |
+| 发音层 | 字形读音（几何→CV 音节，与义无关） | 派生 |
+
+**集成原则**：以机器层 JSON 为交换格式；GCF 用于紧凑传输；SVG 仅展示。不要以 SVG 作为数据真相。
+
+---
+
+## 3. 数据模型
+
+### 3.1 概念根（`data/roots.json`，3046 条）
+
+```jsonc
+{
+  "id": 958,
+  "s3a": 43, "s3b": 9,          // 9 格码本坐标（s3a∈[0,150), s3b∈[0,25)）
+  "field": "bodyNat0_1",        // 语义场（194 场）
+  "lemma_zh": "脸",             // 中文词形（自然语锚）
+  "lemma_en": "face",           // 技术标识键（待审旧实现，非语义锚）
+  "bfo_type": "Object",         // BFO 本体类型
+  "place": [{ "role": "C", "type": "Object" }],  // 槽位角色
+  "nsm": ["SOMETHING"],         // NSM 语义素
+  "pinyin": ["liǎn"],           // 逐字读音
+  "pinyin_source": "unihan@15.1"
+}
+```
+
+### 3.2 表层包（`data/surfaces/<lang>.json`）
+`{ concepts: { "<surface>": <rootId>, ... }, size }`。中文 3110 词形→3046 概念。其他语言暂停。
+
+### 3.3 义项候选（`data/zh-sense-candidates.json`）
+`{ entries: [ { surface, senses: [ { sense_key, pinyin, concept, definitionZh, example, source, verbatim, verbatimNote? } ] } ] }`。
+- `concept=null && verbatim=true` → 该义迪文无概念（公理④）。
+- WSD 模型从 `senses[].sense_key` 中选一（或 null）。
+
+### 3.4 别名（`data/lexicon-aliases.json`）
+`{ entries: { "<surface>": "<target lemma_zh>" } }`，机械匹配的同义扩展。
+
+### 3.5 gold / holdout
+`zh-sense-gold-draft.json`（1096 句）、`zh-sense-gold-holdout.json`（116 句冻结，签名校验）。用于评测，**集成方不需要改动**。
+
+---
+
+## 4. 安装
+
+```bash
+npm install          # 依赖极少（node >= 18，ESM）
+npm test             # 718 项 + standalone 52 项 + tsc --strict
+```
+
+包入口：`import ... from 'diwen'`（`src/index.js`）；CLI：`node src/cli.js`（bin: `diwen`）。
+
+---
+
+## 5. 程序化 API（核心）
+
+```js
+import {
+  loadLexicon, mapText, mapChinese, describeConcept,
+  renderDocument, toSVG, decodeDocument, flattenDocument,
+  encode, decode, GcfSession, validateDocument,
+  readingOf, selectSenses, PROVIDER_PRESETS, resolveProvider,
+  loadCandidates, fillContractToDoc,
+} from 'diwen';
+```
+
+### 5.1 加载词库
+```js
+const lex = loadLexicon();          // { roots, size, getId, byField, byPair, ... }
+lex.getId(958);                     // → 概念根对象
+```
+
+### 5.2 中文 → 迪文（两条路径）
+
+**机械候选（下界，无模型）**：
+```js
+const m = mapText('他的脸上露出了笑容。', lex);
+// m.spans: [{start,end,surface,root}]  m.uncovered: [{surface,reason:'no-concept'}]
+```
+
+**模型 WSD（生产路径，公理②）**：
+```js
+const r = await mapChinese('他的脸上露出了笑容。', { model: 'auto' });
+// r.contract.words: [{surface, root|null, verbatim, senseKey}]
+// r.contract.status: 'ok'|'partial'|'unrepresentable'
+// r.validation.valid, r.modelUsed, r.fallbackReason, r.semanticApproval=false
+```
+- `model:'off'`＝纯机械；`'deterministic'`＝零网络 MFS 保底；`'auto'`＝模型+保底。
+- 自定义 provider：`{ providers:[{name:'local',baseURL:'http://localhost:11434/v1',model:'qwen3:8b',schemaMode:'strict',think:false}], transport }`。
+- **verbatim 触发**：模型选 `null` 或选 `verbatim` 义项 → `root=null, kind='uncovered', reason='no-concept'`（公理④）。
+
+### 5.3 迪文 → 中文（公理①，唯一）
+```js
+const d = describeConcept(958);     // 唯一中文释义 + 结构
+```
+
+### 5.4 渲染 / 解码 / 编码
+```js
+const doc = fillContractToDoc(r.contract, lex);   // 契约→机器层文档
+const cells = renderDocument(doc, { columns: 8 });
+const svg = toSVG(cells);
+const back = decodeDocument(flattenDocument(cells));  // 往返校验 back.ok
+const gcf = encode(doc, new GcfSession());            // JSON→GCF
+const doc2 = decode(gcf, new GcfSession());           // GCF→JSON
+```
+
+### 5.5 校验
+```js
+validateDocument(doc);            // 机器层结构校验
+validateLexicon(roots);           // 词库校验（含 pinyin 护栏）
+```
+
+### 5.6 字形读音（与义无关）
+```js
+readingOf(lex.getId(958));        // → CV 音节（几何决定，无多音字）
+```
+
+### 5.7 决策模型 WSD（ollama decision 接口）
+决策模型（clef/clef-flash/d3/tev1）**不支持 chat/generate**，用：
+```
+ollama run <model> --ask "句中「X」的义项" \
+  --choice <sense_key>="<定义>" ... \
+  --choice __none__="迪文无对应概念，如实保留原文" < sentence.txt
+```
+返回 `<label> <conf>%`。**必须带 `__none__` 选项**以触发 verbatim（公理④）；选 `__none__`→verbatim。
+实测：clef 0.96 / clef-flash 0.947 / d3 0.927（亚秒级）；verbatim recall clef 0.951。
+
+---
+
+## 6. CLI
+
+```bash
+node src/cli.js map "他的脸上露出了笑容。" --model auto [--svg out.svg] [--json]
+node src/cli.js concept 958 [--svg out.svg]
+node src/cli.js render doc.json [-o out.svg] [--ascii] [--columns N]
+node src/cli.js decode cells.json
+node src/cli.js gcf-encode doc.json / gcf-decode file.gcf
+node src/cli.js validate doc.json
+node src/cli.js lexicon
+```
+
+---
+
+## 7. 可用性与模型选型（实测，gold 多义压力集）
+
+| 模型 | 接口 | 概念准确率 | verbatim recall | 速度 |
+|---|---|---|---|---|
+| deepseek（云端） | chat | 0.9933 | 0.9913 | — |
+| qwen4（云端） | chat | 0.9923 | 0.9931 | — |
+| Qwen3.6-35B-A3B | chat | 0.9667 | — | ~2s |
+| clef 27B | decision | 0.96 | 0.951 | 0.45s |
+| clef-flash 9.1B | decision | 0.9467 | 0.902 | 0.16s |
+| d3:4b | decision | 0.9267 | 0.890 | 0.09s |
+| 确定性机械 | 最长匹配 | 0.5173（下界） | 0.722 | 即时 |
+
+**选型建议**：质量优先云端 deepseek；本地实时 clef-flash/d3（decision+`__none__`）；离线保底 qwen3:8b。
+详见 [DIWEN-ZH-USABILITY-PROOF.md](DIWEN-ZH-USABILITY-PROOF.md)。
+
+---
+
+## 8. 集成 checklist
+
+- [ ] 以机器层 JSON 为交换格式，SVG 仅展示。
+- [ ] 中文→迪文用 `mapChinese`（模型 WSD），不要只用 `mapText`（下界）。
+- [ ] 处理 `verbatim/uncovered`：保留原文，不伪造概念（公理④）。
+- [ ] 决策模型 provider 带 `__none__` 选项。
+- [ ] 署名：注明使用 Diwen/迪文 + 作者 Pondsi + 仓库链接（LICENSE 要求）。
+- [ ] 商业使用须作者书面授权（见 LICENSE / 授权书）。
+- [ ] 不改动 gold/holdout（评测冻结）。
+- [ ] `semanticApproval=false`：机器可校验≠人工语义批准；关键域自行复核。
+
+## 9. 限制
+
+- 仅中文活跃；其他语言暂停（公理⑤）。
+- 覆盖率非 100%（公理④设计）；无概念词如实 verbatim。
+- 非翻译器；不做自然语言生成。
+- 自定义许可：不可再分发本项目源码；商业须授权。

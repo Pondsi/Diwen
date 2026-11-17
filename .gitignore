@@ -1,14 +1,12 @@
-﻿*.txt
-!.gitmsg.txt
-!diwen-output.txt
-!s1-enum-v6.txt
-.gitmsg.txt
-
-# 临时测试产物
+﻿node_modules/
+*.bak
+*.bak.*
+*.log
+tmp/
 test-*.svg
 test-*.json
 test*.gcf
-node_modules/
-
-# 多语言翻译中间产物（已合并进 data/surfaces/，可复现）
-tmp/lang/
+data/particles.bak-*/
+data/surfaces.bak-*/
+data/_*backup*/
+!data/_ru-tr-backup-20261115/

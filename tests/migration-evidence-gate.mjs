@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import {evaluateMigrationEvidence,hasExactLexicalSpan} from '../scripts/qa/migration-evidence-gate.mjs';
+// All approvals below are synthetic fixtures, NOT real semantic reviews.
+const expected=[{lang:'da',word:'fejrer',fromId:1632,toId:3040}];
+const roots=[{id:1632}],surfaces={da:{concepts:{fejrer:1632}}};
+const text='Vi fejrer jul.';
+const clean={schema:'diwen-migration-evidence/1',conceptAdmission:{status:'approved',evidenceUrl:'https://example.invalid/test-admission',authority:'synthetic-test-only'},entries:[{...expected[0],mappingPolicy:'context-free-supported',ambiguity:{status:'reviewed',rationale:'synthetic only'},independentReview:{kind:'independent-human',reviewer:'synthetic-fixture-not-a-person',protocol:'synthetic',evidenceUrl:'https://example.invalid/test-review',decision:'accept'},examples:[{id:'fixture-1',lang:'da',text,span:[3,9],url:'https://example.invalid/synthetic-sentence',origin:'external',acquisition:'source-page',snapshot:{path:'synthetic.html',sha256:'a'.repeat(64),url:'https://example.invalid/synthetic-sentence',retrievedAt:'2026-11-15T00:00:00Z'},completeSentence:true,sense:'core'}]}]};
+const run=m=>evaluateMigrationEvidence({manifest:m,expected,roots,surfaces});
+let count=0;
+function check(name,edit,code){const m=structuredClone(clean);edit(m);const r=run(m);assert.equal(r.valid,false,name);assert(r.errors.some(e=>e.code===code),name+': '+code);assert.equal(r.productionApproval,false);count++;}
+assert.equal(run(clean).valid,true);assert.equal(run(clean).productionApproval,false);count++;
+check('missing row',m=>m.entries=[],'MIGRATION_MISSING');
+check('duplicate row',m=>m.entries.push(structuredClone(m.entries[0])),'DUPLICATE_ENTRY');
+check('wrong target',m=>m.entries[0].toId=4000,'UNEXPECTED_MIGRATION');
+check('wrong source',m=>m.entries[0].fromId=1,'SOURCE_ROOT_MISSING');
+check('wrong exact form',m=>m.entries[0].examples[0].text='Vi fejrede jul.','EXACT_FORM_SPAN_MISSING');
+check('substring cannot replace token',m=>m.entries[0].examples[0].text='Vi fejrerne jul.','PARTIAL_WORD_NOT_ALLOWED');
+check('prefixed substring cannot replace token',m=>{m.entries[0].examples[0].text='Vi ufejrer jul.';m.entries[0].examples[0].span=[4,10];},'PARTIAL_WORD_NOT_ALLOWED');
+check('out of range span',m=>m.entries[0].examples[0].span=[-1,5],'EXACT_FORM_SPAN_MISSING');
+check('fractional span',m=>m.entries[0].examples[0].span=[3.1,9],'EXACT_FORM_SPAN_MISSING');
+check('wrong language',m=>m.entries[0].examples[0].lang='sv','EXAMPLE_LANGUAGE_MISMATCH');
+check('local path cannot be source url',m=>m.entries[0].examples[0].url='file:///C:/test','SOURCE_URL_INVALID');
+check('missing full sentence flag',m=>m.entries[0].examples[0].completeSentence=false,'FULL_SENTENCE_UNCONFIRMED');
+check('model example is not external',m=>m.entries[0].examples[0].origin='model-generated','NON_EXTERNAL_EXAMPLE');
+check('other sense not core',m=>m.entries[0].examples[0].sense='other-sense','CORE_EXAMPLE_MISSING');
+check('uncertain not core',m=>m.entries[0].examples[0].sense='uncertain','CORE_EXAMPLE_MISSING');
+check('source-page needs snapshot metadata',m=>delete m.entries[0].examples[0].snapshot,'SOURCE_SNAPSHOT_METADATA_MISSING');
+check('snapshot URL must match',m=>m.entries[0].examples[0].snapshot.url='https://example.invalid/other','SOURCE_SNAPSHOT_METADATA_MISSING');
+check('unknown acquisition',m=>m.entries[0].examples[0].acquisition='model-memory','ACQUISITION_INVALID');
+check('no external sentence',m=>m.entries[0].examples=[],'CORE_EXAMPLE_MISSING');
+check('model review not independent human',m=>m.entries[0].independentReview.kind='model','INDEPENDENT_REVIEW_MISSING');
+check('no review identity',m=>m.entries[0].independentReview.reviewer='','INDEPENDENT_REVIEW_MISSING');
+check('no review protocol',m=>m.entries[0].independentReview.protocol='','INDEPENDENT_REVIEW_MISSING');
+check('no review evidence',m=>m.entries[0].independentReview.evidenceUrl='','INDEPENDENT_REVIEW_MISSING');
+check('review reject',m=>m.entries[0].independentReview.decision='reject','INDEPENDENT_REVIEW_MISSING');
+check('unreviewed ambiguity',m=>m.entries[0].ambiguity.status='unreviewed','AMBIGUITY_REVIEW_MISSING');
+check('missing rationale',m=>m.entries[0].ambiguity.rationale='','AMBIGUITY_REVIEW_MISSING');
+check('contextual evidence cannot justify bare move',m=>m.entries[0].mappingPolicy='contextual-only','UNCONDITIONAL_MOVE_NOT_SUPPORTED');
+check('defer blocks move',m=>m.entries[0].mappingPolicy='defer','UNCONDITIONAL_MOVE_NOT_SUPPORTED');
+check('structure not concept admission',m=>m.conceptAdmission.status='structural-only','CONCEPT_ADMISSION_MISSING');
+check('duplicate example id',m=>m.entries[0].examples.push(structuredClone(m.entries[0].examples[0])),'EXAMPLE_ID_INVALID');
+check('malformed example',m=>m.entries[0].examples=[null],'EXAMPLE_INVALID');
+check('malformed entry',m=>m.entries=[null],'ENTRY_INVALID');
+assert.equal(run(null).errors[0].code,'MANIFEST_SCHEMA');count++;
+const stale=evaluateMigrationEvidence({manifest:clean,expected,roots,surfaces:{da:{concepts:{fejrer:999}}}});assert(stale.errors.some(x=>x.code==='SOURCE_MAPPING_CHANGED'));count++;
+const empty=evaluateMigrationEvidence({manifest:clean,expected:[],roots,surfaces});assert.equal(empty.errors[0].code,'EXPECTED_SET_INVALID');count++;
+// Search-index acquisition can be recorded honestly without pretending page verification.
+const index=structuredClone(clean);index.entries[0].examples[0].acquisition='search-index';assert.equal(run(index).valid,true);count++;
+// Synthetic Thai boundary fixtures: ICU may split a compound internally.
+const thai='ประชาชนร่วมเฉลิมฉลองวันชาติอย่างยิ่งใหญ่',tw='เฉลิมฉลอง',start=thai.indexOf(tw);
+assert.equal(hasExactLexicalSpan(thai,[start,start+tw.length],tw,'th'),true);count++;
+assert.equal(hasExactLexicalSpan(thai,[start+1,start+tw.length],tw.slice(1),'th'),false);count++;
+assert.equal(hasExactLexicalSpan(thai,[start,start+tw.length-1],tw.slice(0,-1),'th'),false);count++;
+assert.equal(hasExactLexicalSpan('Vi fejrerne jul.',[3,9],'fejrer','da'),false);count++;
+assert.equal(hasExactLexicalSpan('x',[0,1],'x','th'),true);count++;
+console.log(JSON.stringify({passed:count,total:count,fixtureOnly:true,semanticApproval:false},null,2));

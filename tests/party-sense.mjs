@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { loadSurfacePack, matchSurfaces } from '../src/lexicon/surfaces.js';
+const de = loadSurfacePack('de');
+const fr = loadSurfacePack('fr');
+assert.equal(de.concepts.Partei, 1637);
+assert.equal(Object.hasOwn(de.concepts, 'Party'), false);
+assert.equal(fr.concepts.parti, 1637);
+assert.equal(Object.hasOwn(fr.concepts, 'fête_n'), false);
+assert.equal(loadSurfacePack('en').concepts.party, 1637, 'English has a real political-party sense');
+assert.ok(matchSurfaces('Partei', 'de', { morph: false }).ids.includes(1637));
+assert.ok(matchSurfaces('parti', 'fr', { morph: false }).ids.includes(1637));
+assert.equal(matchSurfaces('Party', 'de', { morph: false }).ids.includes(1637), false);
+assert.equal(matchSurfaces('fête', 'fr', { morph: false }).ids.includes(1637), false);
+console.log('政党分义门禁通过：de/fr政治义正确、社交旧键不再误挂、en合法双义保留。');

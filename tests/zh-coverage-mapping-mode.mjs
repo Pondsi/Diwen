@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {measureCoverage,formatCoverageReport,mapText} from '../src/index.js';
+const cases=[{id:'mechanical-mode-probe',text:'water'}];
+const legacy=measureCoverage(cases,{lang:'legacy'}),zh=measureCoverage(cases,{lang:'zh'}),def=measureCoverage(cases);
+assert(legacy.rows[0].roots.length>0);assert.equal(zh.rows[0].status,'REJECT');assert.equal(zh.rows[0].roots.length,0);
+assert.equal(zh.mappingMode,'zh');assert.equal(zh.independentChineseEvaluation,false);assert(!Object.hasOwn(legacy,'mappingMode'));assert.equal(def.mappingMode,'zh');assert.equal(def.independentChineseEvaluation,false);
+assert.match(formatCoverageReport(zh),/仅词形与字符覆盖/);assert.match(formatCoverageReport(zh),/不构成独立中文语义验收/);assert(!formatCoverageReport(legacy).includes('显式中文'));assert.match(formatCoverageReport(def),/仅词形与字符覆盖/);
+assert.deepStrictEqual(def,zh);assert.deepStrictEqual(measureCoverage(cases,{}),zh);assert.deepStrictEqual(measureCoverage(cases,{lang:undefined}),zh);assert.notDeepStrictEqual(measureCoverage(cases,{}),legacy);
+for(const input of [[],[{id:'empty',text:''}],cases])for(const lang of ['en','zh-TW','ZH','',null,0])assert.throws(()=>measureCoverage(input,{lang}),RangeError);
+assert.throws(()=>measureCoverage([],null),TypeError);
+const empty=measureCoverage([],{lang:'zh'});assert.equal(empty.mappingMode,'zh');assert.equal(empty.cases,0);
+for(const field of ['hitRate','avgCoverage','avgContentCoverage'])assert(Number.isNaN(empty[field]));assert.match(formatCoverageReport(empty),/NaN%/);
+const fixture={roots:[{lemma_zh:'甲甲',s3a:1,s3b:1,bfo_type:'Object',place:[{role:'C',type:'Object'}]}]};
+const opts={lang:'zh',lexicon:fixture,segmentZh:false,minRoots:2,minCoverage:0};
+const measured=measureCoverage([{id:'synthetic',text:'甲甲'}],opts),direct=mapText('甲甲',fixture,opts);
+assert.equal(measured.rows[0].status,direct.status);assert.equal(direct.status,'FALLBACK_TEXT');assert.deepStrictEqual(measured.rows[0].roots,direct.roots);
+console.log('公开覆盖率入口中文透传、标记、空输入参数验证与阈值/词表选项通过；机械探针不作语义金标');

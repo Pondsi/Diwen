@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { describeCodeAddress, chooseReadableConcepts, CUSTOM_START, CODESPACE_END } from '../src/core/codespace-policy.js';
+let assertions=0;
+const check=(f)=>{f();assertions++;};
+check(()=>assert.equal(CUSTOM_START,524288));
+check(()=>assert.equal(CODESPACE_END,1048576));
+let base=0,custom=0,readable=0;
+for(let id=0;id<CODESPACE_END;id++){
+ const d=describeCodeAddress(id);
+ if(d.owner==='base')base++;else custom++;
+ if(d.readableSlot)readable++;
+}
+check(()=>assert.equal(base,524288));
+check(()=>assert.equal(custom,524288));
+check(()=>assert.equal(readable,10000));
+for(const n of [-1,1048576,1.5,NaN,Infinity])check(()=>assert.throws(()=>describeCodeAddress(n),RangeError));
+check(()=>assert.throws(()=>chooseReadableConcepts([524288]),RangeError));
+const small=chooseReadableConcepts([3,1,3,2]);
+check(()=>assert.deepEqual(small.conceptIds,[1,2,3]));
+check(()=>assert.equal(small.unusedReadableSlots,9997));
+check(()=>assert.equal(small.glyphReadabilityValidated,false));
+check(()=>assert.equal(small.orderBasis,'stable-id-not-frequency'));
+const many=Array.from({length:10001},(_,i)=>i);
+check(()=>assert.throws(()=>chooseReadableConcepts(many),TypeError));
+const freq=new Map(many.map(id=>[id,id]));
+const ranked=chooseReadableConcepts(many,freq);
+check(()=>assert.equal(ranked.conceptIds.length,10000));
+check(()=>assert.equal(ranked.conceptIds[0],10000));
+check(()=>assert.equal(ranked.conceptIds.at(-1),1));
+check(()=>assert.throws(()=>chooseReadableConcepts([1,2],new Map([[1,1]])),RangeError));
+console.log(`编码空间策略独立测试：${assertions} 项通过；全部 ${CODESPACE_END} 地址分类完毕。`);

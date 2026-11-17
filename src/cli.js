@@ -15,6 +15,7 @@ import { DIWEN_VERSION } from './core/constants.js';
 import { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSnapshots, summarizeChanges, isEmptyChanges } from './cli-tools.js';
 import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 import { evaluateMapping, formatMappingReport } from './mapping/index.js';
+import { mapChinese, describeConcept, fillContractToDoc } from './mapping/pipeline.js';
 import { auditSchemaKeywords } from './gcd/index.js';
 import { runPerfSuite, formatPerfReport } from './bench/perf.js';
 import { slotAccuracy, ROBUST_SLOTS } from './glyph/robustness.js';
@@ -42,6 +43,11 @@ function usage() {
   node src/cli.js diff  <a.json> <b.json>      两版文档差异（字段级 + 词级增删改）
   node src/cli.js watch <dir> [--cycles N] [--interval MS]
                                                 目录监视（mtime+size 轮询，变更即重渲染）
+  node src/cli.js mapping-eval <cases.json> [--lang zh|legacy] [--out report.md]
+                                                显式中文预测；历史gold兼容，非独立中文验收
+  node src/cli.js map <text|--file f> [--model auto|deterministic|off] [--provider p] [--svg out.svg] [--json]
+                                                中文文本 → 迪文§5填空契约（模型理解→填空，机械保规范；公理②）
+  node src/cli.js concept <id> [--svg out.svg]  迪文概念 → 中文唯一释义 + 可选渲染（公理①）
   node src/cli.js selftest                     运行核心自检
 `;
 }
@@ -357,15 +363,76 @@ export async function run(argv = process.argv.slice(2)) {
     }
 
     case 'mapping-eval': {
-      if (!rest[0]) throw new Error('缺少用例文件参数');
+      if (!rest[0] || rest[0].startsWith('--')) throw new Error('缺少用例文件参数');
+      const langFlags = rest.filter((x) => x === '--lang' || x.startsWith('--lang='));
+      if (langFlags.length > 1) throw new Error('--lang 不得重复');
+      if (langFlags.some((x) => x !== '--lang')) throw new Error('请使用 --lang <值>（空格分隔，不接受等号形式）');
+      let lang;
+      if (langFlags.length) {
+        lang = argOf(rest, '--lang');
+        if (lang !== 'zh' && lang !== 'legacy') throw new RangeError('--lang 仅支持 zh / legacy，且必须提供值；其他语言暂停');
+      }
       const spec = JSON.parse(readText(rest[0]));
       const cases = Array.isArray(spec) ? spec : spec.cases;
-      const result = evaluateMapping(cases);
+      const result = evaluateMapping(cases, lang === undefined ? {} : { lang });
       const out = argOf(rest, '--out');
       const text = formatMappingReport(result);
       if (out) writeFileSync(out, text, 'utf8');
       console.log(text);
+      console.error('> 解析模式：' + (result.mappingMode || 'legacy') + (lang === undefined ? '（默认）' : '（显式）'));
       return result.f1 >= 0.5 ? 0 : 1;
+    }
+
+    case 'map': {
+      const fileFlag = argOf(rest, '--file');
+      const text = fileFlag ? readText(fileFlag) : (rest[0] && !rest[0].startsWith('--') ? rest[0] : null);
+      if (!text) throw new Error('缺少文本参数：map <text> 或 map --file <path>');
+      const model = argOf(rest, '--model') || 'auto';
+      if (!['auto', 'deterministic', 'off'].includes(model)) throw new Error('--model 仅支持 auto/deterministic/off');
+      const provider = argOf(rest, '--provider');
+      const opts = { model };
+      if (provider) opts.providers = [provider];
+      const r = await mapChinese(text, opts);
+      const svgOut = argOf(rest, '--svg');
+      console.log(`状态: ${r.contract.status}  模型: ${r.modelUsed ? (r.selection.provider + '/' + r.selection.model) : '未用（' + r.fallbackReason + '）'}  规范校验: ${r.validation.valid ? '通过' : '失败'}`);
+      console.log(`概念(${r.contract.words.length}): ` + (r.contract.words.map((w) => `${w.surface}→${w.root.id}:${w.root.lemma_zh}[${w.root.field}]`).join('  ') || '无'));
+      if (r.contract.uncovered.length) console.log(`verbatim缺口(${r.contract.uncovered.length}): ` + r.contract.uncovered.map((u) => u.surface).join('  '));
+      console.log(`覆盖率: ${(r.contract.coverage.ratio * 100).toFixed(1)}%  semanticApproval=false（机械规范通过≠语义批准）`);
+      if (!r.validation.valid) r.validation.errors.forEach((e) => console.log('  - ' + e));
+      if (svgOut) {
+        const doc = fillContractToDoc(r.contract, '迪文填空：' + text);
+        if (doc.words.length === 0) {
+          console.log(`无可渲染概念（status=${r.contract.status}），未写 SVG`);
+        } else {
+          const svg = toSVG(doc);
+          writeFileSync(svgOut, svg, 'utf8');
+          console.log(`已写入 ${svgOut}（${svg.length} 字节，${doc.words.length} 词）`);
+        }
+      }
+      if (rest.includes('--json')) console.log(JSON.stringify(r.contract, null, 2));
+      return r.validation.valid ? 0 : 1;
+    }
+
+    case 'concept': {
+      if (!rest[0]) throw new Error('缺少概念 id 参数');
+      const id = Number(rest[0]);
+      if (!Number.isInteger(id)) throw new Error('概念 id 须为整数');
+      const d = describeConcept(id);
+      if (!d.ok) { console.log(d.error); return 1; }
+      console.log(`迪文概念 ${d.id}（${d.coord}）→ 中文：${d.lemma_zh}`);
+      console.log(`语义场: ${d.field}  本体: ${d.bfo_type}  NSM: ${(d.nsm || []).join(',')}${d.pinyin ? '  读音:' + d.pinyin : ''}`);
+      if (d.definitions.length) {
+        console.log('词典释义:');
+        d.definitions.forEach((x) => console.log(`  - [${x.surface}/${x.sense_key}]${x.pinyin ? '(' + x.pinyin + ')' : ''} ${x.definitionZh || ''}${x.source ? '  来源:' + x.source : ''}`));
+      } else console.log('词典释义: （候选库无该概念释义；lemma_zh 为权威表面词）');
+      const svgOut = argOf(rest, '--svg');
+      if (svgOut) {
+        const svg = toSVG({ reasoning: '迪文概念' + id + '：' + d.lemma_zh, words: d.slots });
+        writeFileSync(svgOut, svg, 'utf8');
+        console.log(`已写入 ${svgOut}（${svg.length} 字节）`);
+      }
+      console.log('semanticApproval=false（迪文→中文唯一释义；机械呈现≠人工批准）');
+      return 0;
     }
 
     case 'gcd': {

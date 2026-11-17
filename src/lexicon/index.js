@@ -1,10 +1,11 @@
 // 词根词典加载、索引与查询
-// 词典文件：data/roots.json（100 条，5 个语义场 × 20，新增 50 条为 25 组互补成对）
-// 每条词根由 (s3a, s3b) 唯一确定；组合空间 60 × 25 = 1500。
+// 词典文件：data/roots.json（现 3042 条概念，194 个语义场）。
+// 每条词根由 (s3a, s3b) 唯一确定；机器组合空间 150 × 25 = 3750，视觉组合空间 128 × 25 = 3200。
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { S3A_MIN, S3A_MAX, S3B_MIN, S3B_MAX, NSM_BY_ID, BFO } from '../core/constants.js';
+import { validatePinyin } from '../validate/pinyin-guard.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOTS_PATH = join(__dirname, '..', '..', 'data', 'roots.json');
@@ -51,7 +52,7 @@ export function buildIndex(roots) {
 }
 
 /** 词典结构校验（不依赖外部库） */
-export function validateLexicon(roots) {
+export function validateLexicon(roots, opts = {}) {
   const errors = [];
   if (!Array.isArray(roots)) return { valid: false, errors: ['roots.json 顶层必须是数组'] };
 
@@ -75,8 +76,23 @@ export function validateLexicon(roots) {
     else seenPairs.add(pair);
 
     if (!r?.lemma_en) errors.push(`${p}.lemma_en 缺失`);
-    if (!r?.lemma_zh) errors.push(`${p}.lemma_zh 缺失`);
+    if (!r?.lemma_zh && !r?.demoted) errors.push(`${p}.lemma_zh 缺失`);
+    if (r?.demoted === true && r?.lemma_zh) errors.push(`${p}.demoted 条目不得保留 lemma_zh`);
     if (!r?.field) errors.push(`${p}.field 缺失`);
+
+    // lemma_zh 内容校验（2026-11-16 第64轮新增）
+    // 起因：概念 289(enforce) 的 lemma_zh 曾被写成 "执行_g"，带内部语义标签。
+    // 这种形态永远不会出现在自然文本里，导致该概念在中文侧长期不可达，
+    // 而原有校验只检查「是否缺失」，内容错误可以一路通过。
+    // 规则：中文名必须是纯文本，不得含下划线等内部标记符号。
+    if (typeof r?.lemma_zh === 'string' && r.lemma_zh) {
+      if (r.lemma_zh.includes('_')) {
+        errors.push(`${p}.lemma_zh 含内部标记下划线: ${r.lemma_zh}`);
+      }
+      if (/[\u0000-\u001f\ufffd]/.test(r.lemma_zh)) {
+        errors.push(`${p}.lemma_zh 含控制字符或替换字符: ${JSON.stringify(r.lemma_zh)}`);
+      }
+    }
 
     if (!r?.bfo_type || !BFO[r.bfo_type]) errors.push(`${p}.bfo_type 不是合法 BFO 节点: ${r?.bfo_type}`);
 
@@ -96,5 +112,14 @@ export function validateLexicon(roots) {
     }
   });
 
-  return { valid: errors.length === 0, errors };
+  // 决策⑦：pinyin 护栏（R1–R7，2026-11-16 第104轮接入）。
+  // 灰度模式 warn：R2/R4 不阻断；P3 完成后可传 opts.pinyinMode='strict'。
+  // R1（缺失）逐条量大，接入层折叠为一条汇总，其余告警逐条透出。
+  const pg = validatePinyin(roots, { mode: opts?.pinyinMode || 'warn' });
+  for (const e of pg.errors) errors.push(`pinyin ${e.rule}: ${e.msg}`);
+  const r1 = pg.warnings.filter((w) => w.rule === 'R1');
+  const warnings = pg.warnings.filter((w) => w.rule !== 'R1');
+  if (r1.length) warnings.push({ rule: 'R1', msg: `pinyin 缺失 ${r1.length} 条（标记 unverified，不阻断）`, count: r1.length });
+
+  return { valid: errors.length === 0, errors, warnings, pinyin: pg.stats };
 }

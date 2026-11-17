@@ -49,5 +49,6 @@
     ,"down": "PREP", "off": "PREP", "up": "PREP", "out": "PREP", "away": "PREP"
     ,"already": "DEG", "still": "DEG", "yet": "DEG", "soon": "DEG", "often": "DEG"
     ,"always": "DEG", "never": "DEG", "sometimes": "DEG", "usually": "DEG"
-  }
+  },
+  "size": 143
 }

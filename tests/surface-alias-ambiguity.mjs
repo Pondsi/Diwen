@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {matchSurfaces} from '../src/lexicon/surfaces.js';
+let passed=0;
+const run=(concepts,text='示例',script='han',lang='zh')=>matchSurfaces(text,lang,{pack:{format:'diwen-surface/1',lang,script,concepts},particles:false});
+const noGuess=run({'示例_n':1,'示例_v':2});assert.equal(noGuess.spans.length,0);passed++;
+assert.equal(run({'示例_v':2,'示例_n':1}).spans.length,0);passed++;
+assert.equal(run({'示例_n':1,'示例_v':1}).spans[0].id,1);passed++;
+assert.equal(run({'示例':3,'示例_n':1,'示例_v':2}).spans[0].id,3);passed++;
+assert.equal(run({'示例_n':1,'示例_v':2},'示例_n').spans[0].id,1);passed++;
+assert.equal(run({'示例_n':1,'示例_v':2},'示例_v').spans[0].id,2);passed++;
+assert.equal(run({'示例_n':1}).spans[0].id,1);passed++;
+assert.equal(run({'短_n':1,'短_v':2,'短词':3},'短词').spans[0].id,3);passed++;
+for(const [script,lang,word]of [['kana','ja','テスト'],['hangul','ko','테스트'],['thai','th','ตัวอย่าง']]){assert.equal(run({[word+'_n']:1,[word+'_v']:2},word,script,lang).spans.length,0);passed++;}
+assert.equal(run({'test_n':1,'test_v':2},'test','latin','en').spans.length,0);passed++;
+assert.equal(run({'示例_n':1,'示例_v':2},'示例').matchedChars,0);passed++;
+assert.equal(run({'示例_n':1,'示例_v':2},'示例').glyphChars,2);passed++;
+assert.equal(run({'示例_n':1,'示例_v':2,'示':3,'例':4}).spans.length,0);passed++;
+assert.equal(run({'示例_n':1,'示例_v':2,'示例长词':3},'示例长词').spans[0].id,3);passed++;
+assert.equal(run({'賞賛_n':1,'賞賛_v':2,'賞賛する':3},'賞賛','kana','ja').spans.length,0);passed++;
+assert.equal(run({'示例_n':1,'示例_v':2,'例':4},'示例').contentChars,2);passed++;
+console.log(JSON.stringify({passed,total:passed,fixtureOnly:true,semanticApproval:false},null,2));

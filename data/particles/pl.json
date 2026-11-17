@@ -60,7 +60,6 @@
   "jego": "PRON",
   "jej": "PRON",
   "jeśli": "SUB",
-  "jest": "AUX",
   "jestem": "AUX",
   "jeszcze": "DEG",
   "już": "DEG",
@@ -112,7 +111,6 @@
   "proszę": "PART",
   "przez": "PREP",
   "przy": "PREP",
-  "razem": "DEG",
   "robi": "AUX",
   "są": "AUX",
   "samo": "DEG",
@@ -151,6 +149,21 @@
   "zrobić": "AUX",
   "zrobił": "AUX",
   "zrobiłbym": "AUX",
-  "zwykle": "DEG"
- }
+  "zwykle": "DEG",
+  "moja": "PRON",
+  "moją": "PRON",
+  "mojej": "PRON",
+  "mojego": "PRON",
+  "moim": "PRON",
+  "moich": "PRON",
+  "moimi": "PRON",
+  "twoja": "PRON",
+  "twoją": "PRON",
+  "twojej": "PRON",
+  "twojego": "PRON",
+  "codziennie": "DEG",
+  "codzienny": "DEG",
+  "codzienna": "DEG"
+ },
+ "size": 148
 }
