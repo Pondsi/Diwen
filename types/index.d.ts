@@ -741,3 +741,5 @@ export declare function decisionSelect(cases: Array<{ id: string; surface: strin
 export declare function retrieveFewshot(surface: string, sentence: string, k?: number, model?: string): Array<{ sentence: string; sense_key: string; source: string; score: number }>;
 export declare function escalationFlag(votes: Array<string | null>, conf?: number | null, threshold?: number): { requiresReview: boolean; disagree: boolean; lowConf: boolean };
 export declare function buildCritiquePrompt(sentence: string, surface: string, firstPick: string | null, senses: Array<{ sense_key: string; definitionZh?: string }>): string;
+export declare function calibrateThreshold(rows: Array<{ gold: string | null; pred: string | null; conf: number; goldVerbatim: boolean; predVerbatim: boolean }>, candidates?: number[]): { threshold: number; acc: number };
+export declare function clearDecisionCache(): void;

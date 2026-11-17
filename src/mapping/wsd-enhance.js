@@ -36,3 +36,19 @@ export function buildDecisionPrompt(sentence, surface, senses, enh = loadEnhance
 export function abstain(predKey, conf, threshold = ABSTAIN_THRESHOLD) {
   return (conf < threshold && predKey !== '__none__') ? '__none__' : predKey;
 }
+// 按域阈值自动校准：给定 [{gold, pred, conf, goldVerbatim, predVerbatim}] 扫阈值选 acc 最优（holdout60/真实域40 差异由此自适应）
+export function calibrateThreshold(rows, candidates = [0, 40, 50, 60, 70, 80]) {
+  let best = { threshold: ABSTAIN_THRESHOLD, acc: -1 };
+  for (const t of candidates) {
+    let ok = 0;
+    for (const r of rows) {
+      const key = abstain(r.pred, r.conf, t);
+      const predV = key === '__none__' || r.predVerbatim;
+      const good = r.goldVerbatim ? predV : (key === r.gold);
+      if (good) ok++;
+    }
+    const acc = ok / rows.length;
+    if (acc > best.acc) best = { threshold: t, acc: +acc.toFixed(4) };
+  }
+  return best;
+}

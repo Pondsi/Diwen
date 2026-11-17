@@ -81,3 +81,6 @@
 - [round141-clean] **decision 全量 holdout110：d3 baseline 0.90 → enhanced 0.9636（+6.36pp，gained10/lost3）**。去泄漏后真实增益显著，逼近 MoE 0.9667/云端 0.9727。chat/云端 clean 全量待出。
 - [round141-clean] **chat 全量 holdout110：qwen3:8b 0.8909 → enhanced 0.9727（+8.18pp，gained10/lost1）**——增强后本地小模型达云端基线水平(0.9727)。云端增强全量待出。
 - [round141-clean] **云端增强全量 holdout110：deepseek 0.9727 → 1.0（+2.73pp，gained3/lost0）**——纠正白/blank、生/grow、难/interrogate 三硬义项。**三路径增益齐备：decision+6.36pp / chat+8.18pp / cloud+2.73pp**。增强内容=对比定义+few-shot(dev,去泄漏)+辨析注记+校准拒答60。
+- [round142] 增强集成进产品：src/mapping/wsd-enhance.js + decision-provider.js（model:'decision'）+ pipeline opts.enhance；云端 C4两遍自校验/C5分歧升级/C6检索few-shot(bge-m3) = cloud-enhance.js。d.ts+TYP297+测试53。718/0+53/53 绿。发布 5a6fe57(328文件)。**C2自一致性投票 pipeline 已内置(votes)**。C3 ensemble/C14云内级联 需多cloud key(主人决策)；C12监控/C13可靠性 待脚本。
+- [待追加] 中文阶段1 真实域泛化实测 …
+- [round143] 真实域泛化（free-text 12例，云端独立标 gold：6null/6匹配）：增强 d3 t60=8/12(0.667)、**t40=10/12(0.833)最优**、t0=9/12。误差=3过度拒答(数据/很好/今晚,t60过激)+1误映射(开会→begin 应null,举行义未收录)。**结论：阈值需按域校准(holdout60/真实域40)；增强泛化部分有效；小样本n=12 CI宽**。决策模型 __none__ 解析已修。

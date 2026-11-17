@@ -1,8 +1,8 @@
 // round141 WSD 增强层单元测试（无模型调用）：增强数据完整性/去泄漏/addon/decision选项/__none__/校准拒答。
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD } from '../src/mapping/wsd-enhance.js';
-import { decisionSelect } from '../src/mapping/decision-provider.js';
+import { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD, calibrateThreshold } from '../src/mapping/wsd-enhance.js';
+import { decisionSelect, clearDecisionCache } from '../src/mapping/decision-provider.js';
 import { escalationFlag, buildCritiquePrompt } from '../src/mapping/cloud-enhance.js';
 import { loadCandidates } from '../src/mapping/pipeline.js';
 const D = new URL('../', import.meta.url);
@@ -51,4 +51,18 @@ ok();
 const cp = buildCritiquePrompt('老规矩不变。', '老', 'old', senses);
 assert(cp.includes('old') && cp.includes('老') && cp.includes('复核'));
 ok();
-console.log(JSON.stringify({ passed, total: passed, role: 'WSD 增强层（round141/142）', semanticApproval: false }));
+// 10 按域阈值校准：构造低conf正确映射行，校准应选低阈值
+const rows = [
+  { gold: 'good', pred: 'good', conf: 50, goldVerbatim: false, predVerbatim: false },
+  { gold: 'good', pred: 'good', conf: 55, goldVerbatim: false, predVerbatim: false },
+  { gold: null, pred: 'old', conf: 30, goldVerbatim: true, predVerbatim: false },
+];
+const cal = calibrateThreshold(rows);
+assert(cal.threshold <= 50, '校准应选低阈值以保留低conf正确映射, got ' + cal.threshold);
+assert(cal.acc >= 2 / 3);
+ok();
+// 11 缓存清理函数
+assert.equal(typeof clearDecisionCache, 'function');
+clearDecisionCache();
+ok();
+console.log(JSON.stringify({ passed, total: passed, role: 'WSD 增强层（round141/142/143）', semanticApproval: false }));
