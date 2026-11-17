@@ -1,0 +1,41 @@
+{
+  "model": "d3:4b",
+  "curated": {
+    "threshold": 40,
+    "n": 110,
+    "cv": {
+      "full": {
+        "threshold": 40,
+        "acc": 0.9818
+      },
+      "cvA": {
+        "t": 0,
+        "accOnB": 0.964
+      },
+      "cvB": {
+        "t": 60,
+        "accOnA": 0.982
+      }
+    }
+  },
+  "real": {
+    "threshold": 50,
+    "n": 36,
+    "cv": {
+      "full": {
+        "threshold": 50,
+        "acc": 0.8056
+      },
+      "cvA": {
+        "t": 50,
+        "accOnB": 0.778
+      },
+      "cvB": {
+        "t": 50,
+        "accOnA": 0.833
+      }
+    }
+  },
+  "note": "按域阈值；交叉验证防过拟合；real 样本偏小CI宽",
+  "semanticApproval": false
+}
