@@ -46,5 +46,19 @@ dsh 是 Cordis"一切皆插件"，无特权内核；瀑布事件（waterfall，�
 - 端到端：deepseek-v4-pro **自主**加载 diwen skill → diwen_map('我吃饭')→我=1363/吃饭 verbatim（公理④）→ diwen_describe(1363)=我/coord 53:2/field corePron1，正确报 semanticApproval=false、不伪造。
 - **修复真 bug**：dsh 工具输出须"无损 JSON"，mapChinese 返回含 undefined 字段 → `value is not lossless JSON`。已在插件 execute 加 `lossless()`（JSON 往返净化，剔 undefined/非有限值）修复，真机复测通过。
 
-## 5. 待实现
-- "迪文强制层"插件（pre-step/post-execute/compaction/projection 组合），作用域化绑定子代理——使迪文在 dsh 关键环节**确定性**使用，而非仅模型自判。
+## 5. 已实现（diwen-dsh@0.2.0，真机验证通过）
+强制层并入 **diwen-dsh**（不再有单独 diwen-dsh-force 壳），依赖已发布 npm `diwen` 核心（去 vendor）：
+- `ctx.systemPrompt.context({name:'diwen-force',required:true,interpolate:false})`：每步硬指令。
+- `agent/pre-step` 瀑布：**透传 next()**（不修改 decision.messages，避免冻结消息处理差异）+ `payload.agent.inject(mkMsg(proj))` 排队迪文坐标投影。
+- `tools/post-execute` 瀑布：`{...decision, additionalContexts:[...mkMsg(proj)]}` 追加迪文坐标。
+- 投影 `diwen.mapChinese(text,{model:'deterministic'})`→`surface→S3a:S3b`，无概念 verbatim；防反馈循环（跳过含迪文标记的文本）。
+
+**关键 bug 与修复（真机调试）**：dsh `MessageBase` 必需 `source` 字段（user=`{kind:'user'}`）。注入消息若缺 source，loop 读 `message.source.kind` 抛 `Cannot read properties of undefined (reading 'kind')`。修复：`mkMsg` 用 `createUserMessage({content,source:{kind:'user'}})`。另：pre-step 直接改 decision.messages 注入冻结消息会触发同类错误，改用文档推荐的 `agent.inject()` 透传方式稳健。
+
+**验证**：selftest 全过（工具/skill/强制层 seam/投影/source.kind）；F:\DeepSeek Harness headless + deepseek-v4-pro 真机：模型自主调 diwen_map('我吃饭')→我1363/吃饭verbatim，强制层注入无错误。
+
+**npm 发布**：diwen@6.2.0（核心）/ diwen-mcp@6.2.0 / diwen-dsh@0.2.0（含强制层）。更新：`dsh plugin --profile <p> update diwen-dsh`。
+
+## 6. 后续可选增强
+- compaction seam 替换（强制摘要走迪文）与 registerMessageProjection（历史投影）：当前用 pre-step inject + post-execute 已构成闭环；compaction/projection 为更深集成，需实现完整 seam 约定（阈值/工具配对平衡/取消转发），按需推进。
+- 作用域化子代理 preset 绑定（当前 profile 级生效）。

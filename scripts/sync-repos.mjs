@@ -21,11 +21,7 @@ const copyDir = (src, dst, skip = new Set(['node_modules', '.git'])) => {
 };
 console.log('[1/7] 重建 npm 制品');
 sh('node scripts/build-npm.mjs');
-console.log('[2/7] 刷新 dsh vendor');
-const V = path.join(ROOT, 'packages', 'diwen-dsh', 'vendor', 'diwen');
-fs.mkdirSync(path.join(V, 'dist'), { recursive: true });
-for (const f of ['index.mjs', 'env.cjs', 'package.json', 'index.d.ts']) fs.copyFileSync(path.join(ROOT, 'packages', 'diwen', f), path.join(V, f));
-for (const f of ['core.mjs', 'data.enc', 'diwen.schema.json']) fs.copyFileSync(path.join(ROOT, 'packages', 'diwen', 'dist', f), path.join(V, 'dist', f));
+console.log('[2/7] 壳包依赖 npm diwen（diwen-dsh/diwen-mcp 已去 vendor，无需刷新 vendor）');
 console.log('[3/7] 组装公开 staging');
 fs.rmSync(STAGE, { recursive: true, force: true });
 copyDir(path.join(ROOT, 'public'), STAGE);   // 公开专属源全量（README/说明.md/SPONSORS.md/sponsors/docs/package.json/.gitignore/LICENSE）
