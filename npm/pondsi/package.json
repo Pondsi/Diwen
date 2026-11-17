@@ -1,0 +1,17 @@
+{
+  "name": "pondsi",
+  "version": "0.0.1",
+  "description": "Placeholder package reserving the name 'pondsi' for Pondsi. Home of Diwen (迪文) — a machine-verifiable concept coordinate system for machine-to-machine communication. See https://github.com/Pondsi/dsh-diwen",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js"
+  },
+  "keywords": ["pondsi", "diwen", "placeholder"],
+  "author": "Pondsi",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pondsi/dsh-diwen.git"
+  },
+  "homepage": "https://github.com/Pondsi/dsh-diwen"
+}
