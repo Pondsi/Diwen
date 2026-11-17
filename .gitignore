@@ -7,5 +7,5 @@ test-*.json
 test*.gcf
 data/particles.bak-*/
 data/surfaces.bak-*/
-data/_*backup*/
+data/_*backup*
 !data/_ru-tr-backup-20261115/
