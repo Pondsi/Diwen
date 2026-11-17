@@ -57,7 +57,17 @@ dsh 是 Cordis"一切皆插件"，无特权内核；瀑布事件（waterfall，�
 
 **验证**：selftest 全过（工具/skill/强制层 seam/投影/source.kind）；F:\DeepSeek Harness headless + deepseek-v4-pro 真机：模型自主调 diwen_map('我吃饭')→我1363/吃饭verbatim，强制层注入无错误。
 
-**npm 发布**：diwen@6.2.0（核心）/ diwen-mcp@6.2.0 / diwen-dsh@0.2.0（含强制层）。更新：`dsh plugin --profile <p> update diwen-dsh`。
+**npm 发布**：diwen@6.2.0（核心）/ diwen-mcp@6.2.0 / diwen-dsh@0.3.0（含强制层+设置开关）。更新：`dsh plugin --profile <p> update diwen-dsh`。
+
+### 设置开关（diwen-dsh@0.3.0，dsh 设置 UI 可见）
+`export const Config = z.object({...})`（@deepseek-ai/schemastery），`apply(ctx, config={})` 读开关，每项 `.description()` 说明用途+举例，默认全开：
+| 开关 | 默认 | 用途 | 举例 |
+|---|---|---|---|
+| forceSystemPrompt | true | 每步注入迪文硬指令（required 抗抑制） | 关：不再每步注入指令段，工具仍可用 |
+| forcePreStep | true | 输入中文经 diwen_map 投影坐标，agent.inject 排队 | 关：输入「我吃饭」不附「我→53:2;吃饭→verbatim」投影 |
+| forcePostExecute | true | 工具结果后追加迪文坐标 additionalContexts | 关：工具结果不附迪文坐标 |
+
+profile 配置示例：`- id: diwen / name: diwen-dsh / config: {forcePreStep: false}`。真机验证：默认开（注入有效）+ 全关（纯工具模式正常）。
 
 ## 6. 后续可选增强
 - compaction seam 替换（强制摘要走迪文）与 registerMessageProjection（历史投影）：当前用 pre-step inject + post-execute 已构成闭环；compaction/projection 为更深集成，需实现完整 seam 约定（阈值/工具配对平衡/取消转发），按需推进。
