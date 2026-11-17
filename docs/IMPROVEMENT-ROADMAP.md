@@ -84,3 +84,7 @@
 - [round142] 增强集成进产品：src/mapping/wsd-enhance.js + decision-provider.js（model:'decision'）+ pipeline opts.enhance；云端 C4两遍自校验/C5分歧升级/C6检索few-shot(bge-m3) = cloud-enhance.js。d.ts+TYP297+测试53。718/0+53/53 绿。发布 5a6fe57(328文件)。**C2自一致性投票 pipeline 已内置(votes)**。C3 ensemble/C14云内级联 需多cloud key(主人决策)；C12监控/C13可靠性 待脚本。
 - [待追加] 中文阶段1 真实域泛化实测 …
 - [round143] 真实域泛化（free-text 12例，云端独立标 gold：6null/6匹配）：增强 d3 t60=8/12(0.667)、**t40=10/12(0.833)最优**、t0=9/12。误差=3过度拒答(数据/很好/今晚,t60过激)+1误映射(开会→begin 应null,举行义未收录)。**结论：阈值需按域校准(holdout60/真实域40)；增强泛化部分有效；小样本n=12 CI宽**。决策模型 __none__ 解析已修。
+- [round143] 集成 calibrateThreshold(按域自动校准)+decision缓存(C13)+clearDecisionCache；C12 监控脚本 scripts/qa/wsd-monitor.mjs（基线0.9545,漂移<3pp ok）。TYP299+测试53。718/0+53/53 绿。发布329文件/本地fa056a6。
+- [待追加] 中文阶段2 L2等价标注/真实域扩样 …
+- [round143-扩样] 真实域扩至36例(12+24，free-text blind-b..f)。扩样24例(11null/13命中)增强d3：t60=0.708/t40=0.708/**校准t70=0.75**。边界义(打开投影仪=turn-on、严重=severe)从严null。**真实域泛化缺口确认：候选库存覆盖限制（大量未收录义公理④null被模型过映射）→ 指向覆盖扩张为关键下一步**。L2标注经分析边际收益小+基线漂移+多义风险→暂不做（用增强层代替）。
+- [round144] C3 ensemble(deepseek-v4-pro+glm-5.3+kimi-k3.1-pro，2-D key，排除cc/ultraspeed) holdout110 运行中；C14 云内级联待做。key 仅内存。

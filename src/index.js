@@ -62,6 +62,7 @@ export { mapChinese, describeConcept, fillContractToDoc, loadCandidates, CANDIDA
 export { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD, calibrateThreshold } from './mapping/wsd-enhance.js';
 export { decisionSelect, clearDecisionCache } from './mapping/decision-provider.js';
 export { retrieveFewshot, escalationFlag, buildCritiquePrompt } from './mapping/cloud-enhance.js';
+export { ensembleSelect } from './mapping/cloud-ensemble.js';
 export { selectSenses, evaluateAdapter, deterministicSelect, PROVIDER_PRESETS, resolveProvider } from './mapping/model-adapter.js';
 export { wrapAsFillContract, validateFillContract, validateCandidateChoice, rootIndex } from './mapping/fill-contract.js';
 export { buildSenseSelectionPrompt, parseSenseSelectionResponse, senseSelectionPredictions, candidateIndex, evaluateSenseSelection, dualStrategyDivergence } from './mapping/sense-selection.js';

@@ -743,3 +743,4 @@ export declare function escalationFlag(votes: Array<string | null>, conf?: numbe
 export declare function buildCritiquePrompt(sentence: string, surface: string, firstPick: string | null, senses: Array<{ sense_key: string; definitionZh?: string }>): string;
 export declare function calibrateThreshold(rows: Array<{ gold: string | null; pred: string | null; conf: number; goldVerbatim: boolean; predVerbatim: boolean }>, candidates?: number[]): { threshold: number; acc: number };
 export declare function clearDecisionCache(): void;
+export declare function ensembleSelect(cases: Array<{ id: string; surface: string; sentence: string }>, candidates: unknown, opts?: { specs?: Array<{ key: string; model: string }> }): Promise<{ predictions: Record<string, { conceptId: number | null; verbatim: boolean; sense_key: string | null; votes: Array<string | null> }>; models: string[]; semanticApproval: false }>;
