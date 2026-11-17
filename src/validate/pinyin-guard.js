@@ -4,6 +4,8 @@
 //  - senseKey = e.sense_key || e.lemma_en   （lemma_en 命名不统一，仅作兜底）
 //  - 同形同音多义：必须在 pinyin-exempt.json 显式登记才能通过 R2
 import fs from 'node:fs';
+import { join } from 'node:path';
+import { dataDir } from '../data-dir.js';
 
 export const SOURCE_ENUM = new Set([
   'unihan@15.1',
@@ -41,7 +43,7 @@ function loadExempt(exemptPath) {
   }
 }
 
-const DEFAULT_EXEMPT = new URL('../../data/pinyin-exempt.json', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const DEFAULT_EXEMPT = join(dataDir(), 'pinyin-exempt.json');
 
 export function validatePinyin(entries, opts = {}) {
   const errors = [];

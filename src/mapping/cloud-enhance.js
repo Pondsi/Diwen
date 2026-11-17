@@ -2,7 +2,9 @@
 // C3 ensemble / C14 云内级联 需多 cloud key（主人决策）；C12 监控 / C13 可靠性 见 scripts/qa。
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
-const DEV_PATH = new URL('../../data/zh-sense-ambiguous-sentences.json', import.meta.url);
+import { join } from 'node:path';
+import { dataDir } from '../data-dir.js';
+const DEV_PATH = join(dataDir(), 'zh-sense-ambiguous-sentences.json');
 let _devEmb = null;
 function embed(texts, model = 'bge-m3:latest') {
   // ollama /api/embed 批量嵌入（本地，仅测试/检索用）

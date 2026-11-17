@@ -1,7 +1,7 @@
 # Diwen（迪文）技术集成指南
 
 面向**其他项目/开发者**：如何把迪文作为组件集成、调用其 API、理解其数据与校验模型。
-版本：v6.2（中文完整）。许可：自定义 source-available（见 [LICENSE](../LICENSE)），集成须署名，商业须作者授权。
+版本：v6.2（中文完整）。许可：自定义 source-available（见 [LICENSE](../LICENSE)），允许商用（无需授权）、不可再分发、集成须署名 Pondsi。
 
 ---
 
@@ -194,7 +194,7 @@ node src/cli.js lexicon
 - [ ] 中文→迪文用 `mapChinese`（模型 WSD），不要只用 `mapText`（下界）。
 - [ ] 处理 `verbatim/uncovered`：保留原文，不伪造概念（公理④）。
 - [ ] 决策模型 provider 带 `__none__` 选项。
-- [ ] 决策模型选项容量：候选义项数(+`__none__`)须在模型硬上限内；超限/未探测模型**不让使用**（`checkModelCapacity` 守卫）。
+- [ ] 决策模型选项容量：`checkModelCapacity` 给建议性提示（不禁止模型）；使用出错时 `classifyModelError` 反馈是否为模型上限问题，由使用者自行调整。
 - [ ] 署名：注明使用 Diwen/迪文 + 作者 Pondsi + 仓库链接（LICENSE 要求）。
 - [ ] 商业使用免费、无需另行授权；不可再分发本项目（见 LICENSE）。
 - [ ] 不改动 gold/holdout（评测冻结）。
@@ -207,20 +207,23 @@ node src/cli.js lexicon
 - 非翻译器；不做自然语言生成。
 - 自定义许可：允许商用（无需授权）、不可再分发、必须署名 Pondsi。
 
-## 10. 决策模型选项容量守卫（round147）
+## 10. 决策模型选项容量：提示 + 错误反馈（round147/148）
 
 决策模型经 `ollama run <model> --ask --choice` 选义，**选项上限按模型各异、非固定**：
 - **硬上限**：接口对超限直接报错 `too many options (N), this model supports at most M`。实测本机 tev1:0.8b / d3:4b / clef-flash / clef 均为 **255**（ollama --choice 接口限制；其他模型/版本可能不同）。
-- **有效判别上限**：选项越多置信度越崩塌（d3 在 N=64  conf≈6%、clef-flash≈4%、clef≈26%），各模型不同；由 `scripts/qa/probe-choice-capacity.mjs` 以「正确义项+N-1干扰项」判别法实测，产出 `data/decision-model-caps.json`。
+- **有效判别上限**（干扰项判别法实测）：tev1:0.8b=32 / d3:4b=128 / clef-flash=255 / clef=128；产出 `data/decision-model-caps.json`。
 
-守卫 API（`src/mapping/model-capacity.js`）：
+**策略（主人指令 round148）：不禁止任何模型，由使用者自行判断选用。** 迪文只做两件事：
+1. **建议性提示**（`checkModelCapacity`，`ok` 恒 true）：
 ```js
-import { requiredChoices, checkModelCapacity, modelAllowed, loadCaps } from 'diwen';
+import { requiredChoices, checkModelCapacity, classifyModelError, loadCaps } from 'diwen';
 const required = requiredChoices(cases, candidates);   // = max义项数 + 1(__none__)
-const cap = checkModelCapacity('d3:4b', required);      // {ok, hardMax, effectiveMax, reason, warn}
-// ok=false → 不让使用（unknown-model-capacity 未探测 / exceeds-hard-cap 超硬上限）
-// warn   → 超有效上限（质量风险，建议升级更大模型/云端）
+const cap = checkModelCapacity('d3:4b', required);      // {ok:true, known, hardMax, effectiveMax, warn}
+// warn: unprobed-model（未探测，使用者自判）/ exceeds-hard-cap（预计报错）/ exceeds-effective-cap（质量风险）
 ```
-- `decisionSelect` 内置守卫：模型未探测或超硬上限 → 抛 `决策模型不可用`，**不调用该模型**。
-- 当前候选库存最大 6 义(+__none__=7)，远小于 255，四模型均可用；覆盖扩张后若某 surface 义项数超某模型硬上限，该模型对该用例**不让使用**，须升级更高上限模型或云端。
-- 换模型/版本须重跑 `probe-choice-capacity.mjs` 刷新能力表（上限非固定）。
+2. **使用时错误反馈**（`classifyModelError`）：`decisionSelect` 调用模型若报错，捕获并分类——
+   - `kind:'choice-capacity'`：选项超模型上限，反馈「这是**模型能力问题**，请换更高上限模型或减少候选义项」，附 `hardMax`。
+   - `kind:'model-error'`：其他模型/接口错误。
+   - 预测标 `invalid:true, errorKind, modelError`；audit.attempts 记 `reason/hardMax/detail`。**使用者据此自行调整**，迪文不替使用者禁用模型。
+- 当前候选库存最大 6 义(+__none__=7)，远小于各模型上限，四模型均可用。
+- 换模型/版本可重跑 `probe-choice-capacity.mjs` 刷新能力表（上限非固定，未探测亦可用，仅提示）。

@@ -3,15 +3,17 @@
 import fs from 'node:fs';
 import { openAICompatibleTransport, resolveProvider } from './model-adapter.js';
 import { buildSenseSelectionPrompt, parseSenseSelectionResponse, senseSelectionPredictions } from './sense-selection.js';
-const KEY_PATH = 'C:/Users/p/.openclaw/workspace/大龙虾互动区/12-D.txt';
+// 密钥文件路径可由 DIWEN_KEYS_FILE 覆盖（接收者用自己的密钥）；默认作者机路径。base 可由 DIWEN_CLOUD_BASE 覆盖。
+const KEY_PATH = process.env.DIWEN_KEYS_FILE || 'C:/Users/p/.openclaw/workspace/大龙虾互动区/12-D.txt';
 function loadKeys() {
+  if (!fs.existsSync(KEY_PATH)) throw new Error('云端密钥文件不存在: ' + KEY_PATH + '。请设环境变量 DIWEN_KEYS_FILE 指向你的密钥文件（格式：标签: 换行 sk-… 换行 http… base），或经 ensembleSelect opts.specs 自带 key/base。');
   const txt = fs.readFileSync(KEY_PATH, 'utf8');
   const keys = {}; let cur = null, base = null;
   for (const l of txt.split('\n')) { const t = l.trim(); if (!t) continue;
     if (/^[^:：]+[:：]\s*$/.test(t)) cur = t.replace(/[:：]\s*$/, '');
     else if (t.startsWith('sk-')) keys[cur] = t;
     else if (t.startsWith('http')) base = t; }
-  return { keys, base: base || 'https://8888ok.cc/v1' };
+  return { keys, base: process.env.DIWEN_CLOUD_BASE || base || 'https://8888ok.cc/v1' };
 }
 // 归一化 sense_key：模型可能附加拼音/括号（如 "former (lǎo)"），剥离后匹配候选键
 function normalizeKey(raw, senses) {

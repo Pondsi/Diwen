@@ -41,17 +41,20 @@ MCP 客户端配置：
 ```
 工具：`diwen_map{text, model?, enhance?}`、`diwen_describe{id}`。自测：`node packages/diwen-mcp/selftest.mjs`。
 
-## 3. dsh 插件（packages/diwen-dsh，开源 Cordis 壳 + 闭源核心）
+## 3. dsh 插件（packages/diwen-dsh，自包含：开源 Cordis 壳 + 内置闭源核心/加密数据）
 
-DeepSeek Harness「一切皆插件」。壳开源（Cordis defineTool + skill），核心/数据闭源（引用 packages/diwen）。
+DeepSeek Harness「一切皆插件」。壳开源（Cordis defineTool + skill）；核心/数据闭源，**已内置于 `vendor/diwen/`**（自包含，无需相邻包），运行时分词依赖 `@node-rs/jieba` 自动安装，peer `@deepseek-ai/dsh-tools` 由宿主提供。
 ```bash
-dsh plugin --profile <p> add <本地路径或 github:Pondsi/Diwen 子路径>
+dsh plugin --profile <p> add github:Pondsi/dsh-diwen#path:packages/diwen-dsh
+# 或本地：dsh plugin --profile <p> add ./packages/diwen-dsh
 ```
-注册工具 `diwen_map`/`diwen_describe` + 运行时 skill `diwen`。自测：`node packages/diwen-dsh/selftest.mjs`。
+注册工具 `diwen_map`/`diwen_describe` + 运行时 skill `diwen`。自测：`node packages/diwen-dsh/selftest.mjs`（含隔离安装验证）。符合官方规范（name/inject/apply、defineTool、output.schema additionalProperties:true、cordis.patch.yml、dsh.bundle.patch）。
+
+> 云端选义（ensembleSelect）密钥：设环境变量 `DIWEN_KEYS_FILE` 指向你的密钥文件（或 `DIWEN_CLOUD_BASE` 覆盖 base）；离线 deterministic/off 与本地 ollama decision 路径无需密钥。
 
 ## 4. 共同约定
 
 - `semanticApproval:false` 恒成立：机器规范通过 ≠ 语义正确 ≠ 人工批准。
 - 公理④：无对应概念→verbatim 如实保留，不就近吞并、不伪造。
 - 阈值按域校准（data/wsd-thresholds.json：curated t40 / real t50）。
-- **决策模型选项容量守卫**：选项上限按模型各异（硬上限实测 255，有效判别上限各模型不同）；候选义项数(+__none__)超硬上限或未探测模型→**不让使用**（`checkModelCapacity`/`decisionSelect` 内置）。换模型重跑 `scripts/qa/probe-choice-capacity.mjs`。详见 docs/INTEGRATION-GUIDE.md §10。
+- **决策模型选项容量（提示+错误反馈，不禁止模型）**：选项上限按模型各异（硬上限实测 255；有效判别上限 tev1=32/d3=128/clef-flash=255/clef=128）。**由使用者自判选用**；`checkModelCapacity` 给建议性提示，`decisionSelect` 出错时 `classifyModelError` 反馈「模型能力问题（如选项超上限），请换模型/减少候选」。详见 docs/INTEGRATION-GUIDE.md §10。

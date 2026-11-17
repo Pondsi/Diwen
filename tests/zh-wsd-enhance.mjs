@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD, calibrateThreshold } from '../src/mapping/wsd-enhance.js';
 import { decisionSelect, clearDecisionCache } from '../src/mapping/decision-provider.js';
-import { checkModelCapacity, requiredChoices, modelAllowed } from '../src/mapping/model-capacity.js';
+import { checkModelCapacity, requiredChoices, modelAllowed, classifyModelError } from '../src/mapping/model-capacity.js';
 import { escalationFlag, buildCritiquePrompt } from '../src/mapping/cloud-enhance.js';
 import { loadCandidates } from '../src/mapping/pipeline.js';
 const D = new URL('../', import.meta.url);
@@ -69,28 +69,34 @@ ok();
 // 12 选项容量：requiredChoices = max义项数+1(__none__)
 assert.equal(requiredChoices([{ surface: '老' }], cand), 7); // 老6义+__none__
 ok();
-// 13 未探测模型 → 不让使用
-assert.equal(checkModelCapacity('unknown-model', 7, {}).ok, false);
-assert.match(checkModelCapacity('unknown-model', 7, {}).reason, /unknown-model-capacity/);
+// 13 未探测模型 → 不禁止（ok:true），仅建议性提示（使用者自判）
+const unprobed = checkModelCapacity('unknown-model', 7, {});
+assert.equal(unprobed.ok, true);
+assert.equal(unprobed.known, false);
+assert.match(unprobed.warn, /unprobed-model/);
 ok();
-// 14 超硬上限 → 不让使用
+// 14 超硬上限 → 不禁止（ok:true），提示预计报错（使用者自行调整）
 const overHard = checkModelCapacity('m', 7, { m: { hardMaxChoices: 5 } });
-assert.equal(overHard.ok, false);
-assert.match(overHard.reason, /exceeds-hard-cap/);
+assert.equal(overHard.ok, true);
+assert.match(overHard.warn, /exceeds-hard-cap/);
 ok();
-// 15 硬上限内但超有效上限 → 允许但警告
+// 15 硬上限内但超有效上限 → 允许但质量警告
 const warnCap = checkModelCapacity('m', 7, { m: { hardMaxChoices: 255, effectiveMaxChoices: 6 } });
 assert.equal(warnCap.ok, true);
 assert.match(warnCap.warn, /exceeds-effective-cap/);
 ok();
-// 16 硬+有效均满足 → 允许无警告
+// 16 硬+有效均满足 → 无警告；modelAllowed 恒 true（不禁止任何模型）
 const okCap = checkModelCapacity('m', 7, { m: { hardMaxChoices: 255, effectiveMaxChoices: 10 } });
 assert.equal(okCap.ok, true);
 assert.equal(okCap.warn, null);
 assert.equal(modelAllowed('m', 7, { m: { hardMaxChoices: 255 } }), true);
-assert.equal(modelAllowed('m', 300, { m: { hardMaxChoices: 255 } }), false);
+assert.equal(modelAllowed('any-unprobed', 999, {}), true);
 ok();
-// 17 decisionSelect 集成守卫：未探测模型直接抛错（不调用 ollama）
-assert.throws(() => decisionSelect([{ id: 'x', surface: '老', sentence: '老规矩' }], cand, { model: 'no-such-model', caps: {} }), /决策模型不可用/);
+// 17 错误反馈分类：选项超上限 → 标明模型能力问题；其他 → model-error
+const capErr = classifyModelError({ stderr: 'Error: questions.q1: too many options (256), this model supports at most 255' });
+assert.equal(capErr.kind, 'choice-capacity');
+assert.equal(capErr.hardMax, 255);
+assert.match(capErr.message, /模型/);
+assert.equal(classifyModelError(new Error('connection refused')).kind, 'model-error');
 ok();
-console.log(JSON.stringify({ passed, total: passed, role: 'WSD 增强层 + 选项容量守卫（round141-147）', semanticApproval: false }));
+console.log(JSON.stringify({ passed, total: passed, role: 'WSD 增强层 + 选项容量提示/错误反馈（round141-148）', semanticApproval: false }));
