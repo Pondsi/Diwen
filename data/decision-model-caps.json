@@ -1,0 +1,58 @@
+{
+  "tev1:0.8b": {
+    "hardMaxChoices": 255,
+    "effectiveMaxChoices": 32,
+    "discrimination": {
+      "7": 1,
+      "16": 1,
+      "32": 1,
+      "64": 0,
+      "128": 0,
+      "255": 0
+    },
+    "allowed": true,
+    "note": "硬上限=接口报错；有效上限=判别准确率100%的最大N（干扰项法）"
+  },
+  "d3:4b": {
+    "hardMaxChoices": 255,
+    "effectiveMaxChoices": 128,
+    "discrimination": {
+      "7": 1,
+      "16": 1,
+      "32": 1,
+      "64": 1,
+      "128": 1,
+      "255": 0
+    },
+    "allowed": true,
+    "note": "硬上限=接口报错；有效上限=判别准确率100%的最大N（干扰项法）"
+  },
+  "clef-flash:latest": {
+    "hardMaxChoices": 255,
+    "effectiveMaxChoices": 255,
+    "discrimination": {
+      "7": 1,
+      "16": 1,
+      "32": 1,
+      "64": 1,
+      "128": 1,
+      "255": 1
+    },
+    "allowed": true,
+    "note": "硬上限=接口报错；有效上限=判别准确率100%的最大N（干扰项法）"
+  },
+  "clef:latest": {
+    "hardMaxChoices": 255,
+    "effectiveMaxChoices": 128,
+    "discrimination": {
+      "7": 1,
+      "16": 1,
+      "32": 1,
+      "64": 1,
+      "128": 1,
+      "255": 0
+    },
+    "allowed": true,
+    "note": "硬上限=接口报错；有效上限=判别准确率100%的最大N（干扰项法）"
+  }
+}

@@ -54,3 +54,4 @@ dsh plugin --profile <p> add <本地路径或 github:Pondsi/Diwen 子路径>
 - `semanticApproval:false` 恒成立：机器规范通过 ≠ 语义正确 ≠ 人工批准。
 - 公理④：无对应概念→verbatim 如实保留，不就近吞并、不伪造。
 - 阈值按域校准（data/wsd-thresholds.json：curated t40 / real t50）。
+- **决策模型选项容量守卫**：选项上限按模型各异（硬上限实测 255，有效判别上限各模型不同）；候选义项数(+__none__)超硬上限或未探测模型→**不让使用**（`checkModelCapacity`/`decisionSelect` 内置）。换模型重跑 `scripts/qa/probe-choice-capacity.mjs`。详见 docs/INTEGRATION-GUIDE.md §10。

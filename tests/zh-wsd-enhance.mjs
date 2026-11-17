@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD, calibrateThreshold } from '../src/mapping/wsd-enhance.js';
 import { decisionSelect, clearDecisionCache } from '../src/mapping/decision-provider.js';
+import { checkModelCapacity, requiredChoices, modelAllowed } from '../src/mapping/model-capacity.js';
 import { escalationFlag, buildCritiquePrompt } from '../src/mapping/cloud-enhance.js';
 import { loadCandidates } from '../src/mapping/pipeline.js';
 const D = new URL('../', import.meta.url);
@@ -65,4 +66,31 @@ ok();
 assert.equal(typeof clearDecisionCache, 'function');
 clearDecisionCache();
 ok();
-console.log(JSON.stringify({ passed, total: passed, role: 'WSD 增强层（round141/142/143）', semanticApproval: false }));
+// 12 选项容量：requiredChoices = max义项数+1(__none__)
+assert.equal(requiredChoices([{ surface: '老' }], cand), 7); // 老6义+__none__
+ok();
+// 13 未探测模型 → 不让使用
+assert.equal(checkModelCapacity('unknown-model', 7, {}).ok, false);
+assert.match(checkModelCapacity('unknown-model', 7, {}).reason, /unknown-model-capacity/);
+ok();
+// 14 超硬上限 → 不让使用
+const overHard = checkModelCapacity('m', 7, { m: { hardMaxChoices: 5 } });
+assert.equal(overHard.ok, false);
+assert.match(overHard.reason, /exceeds-hard-cap/);
+ok();
+// 15 硬上限内但超有效上限 → 允许但警告
+const warnCap = checkModelCapacity('m', 7, { m: { hardMaxChoices: 255, effectiveMaxChoices: 6 } });
+assert.equal(warnCap.ok, true);
+assert.match(warnCap.warn, /exceeds-effective-cap/);
+ok();
+// 16 硬+有效均满足 → 允许无警告
+const okCap = checkModelCapacity('m', 7, { m: { hardMaxChoices: 255, effectiveMaxChoices: 10 } });
+assert.equal(okCap.ok, true);
+assert.equal(okCap.warn, null);
+assert.equal(modelAllowed('m', 7, { m: { hardMaxChoices: 255 } }), true);
+assert.equal(modelAllowed('m', 300, { m: { hardMaxChoices: 255 } }), false);
+ok();
+// 17 decisionSelect 集成守卫：未探测模型直接抛错（不调用 ollama）
+assert.throws(() => decisionSelect([{ id: 'x', surface: '老', sentence: '老规矩' }], cand, { model: 'no-such-model', caps: {} }), /决策模型不可用/);
+ok();
+console.log(JSON.stringify({ passed, total: passed, role: 'WSD 增强层 + 选项容量守卫（round141-147）', semanticApproval: false }));

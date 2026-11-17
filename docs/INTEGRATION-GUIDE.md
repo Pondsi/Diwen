@@ -194,8 +194,9 @@ node src/cli.js lexicon
 - [ ] 中文→迪文用 `mapChinese`（模型 WSD），不要只用 `mapText`（下界）。
 - [ ] 处理 `verbatim/uncovered`：保留原文，不伪造概念（公理④）。
 - [ ] 决策模型 provider 带 `__none__` 选项。
+- [ ] 决策模型选项容量：候选义项数(+`__none__`)须在模型硬上限内；超限/未探测模型**不让使用**（`checkModelCapacity` 守卫）。
 - [ ] 署名：注明使用 Diwen/迪文 + 作者 Pondsi + 仓库链接（LICENSE 要求）。
-- [ ] 商业使用须作者书面授权（见 LICENSE / 授权书）。
+- [ ] 商业使用免费、无需另行授权；不可再分发本项目（见 LICENSE）。
 - [ ] 不改动 gold/holdout（评测冻结）。
 - [ ] `semanticApproval=false`：机器可校验≠人工语义批准；关键域自行复核。
 
@@ -204,4 +205,22 @@ node src/cli.js lexicon
 - 仅中文活跃；其他语言暂停（公理⑤）。
 - 覆盖率非 100%（公理④设计）；无概念词如实 verbatim。
 - 非翻译器；不做自然语言生成。
-- 自定义许可：不可再分发本项目源码；商业须授权。
+- 自定义许可：允许商用（无需授权）、不可再分发、必须署名 Pondsi。
+
+## 10. 决策模型选项容量守卫（round147）
+
+决策模型经 `ollama run <model> --ask --choice` 选义，**选项上限按模型各异、非固定**：
+- **硬上限**：接口对超限直接报错 `too many options (N), this model supports at most M`。实测本机 tev1:0.8b / d3:4b / clef-flash / clef 均为 **255**（ollama --choice 接口限制；其他模型/版本可能不同）。
+- **有效判别上限**：选项越多置信度越崩塌（d3 在 N=64  conf≈6%、clef-flash≈4%、clef≈26%），各模型不同；由 `scripts/qa/probe-choice-capacity.mjs` 以「正确义项+N-1干扰项」判别法实测，产出 `data/decision-model-caps.json`。
+
+守卫 API（`src/mapping/model-capacity.js`）：
+```js
+import { requiredChoices, checkModelCapacity, modelAllowed, loadCaps } from 'diwen';
+const required = requiredChoices(cases, candidates);   // = max义项数 + 1(__none__)
+const cap = checkModelCapacity('d3:4b', required);      // {ok, hardMax, effectiveMax, reason, warn}
+// ok=false → 不让使用（unknown-model-capacity 未探测 / exceeds-hard-cap 超硬上限）
+// warn   → 超有效上限（质量风险，建议升级更大模型/云端）
+```
+- `decisionSelect` 内置守卫：模型未探测或超硬上限 → 抛 `决策模型不可用`，**不调用该模型**。
+- 当前候选库存最大 6 义(+__none__=7)，远小于 255，四模型均可用；覆盖扩张后若某 surface 义项数超某模型硬上限，该模型对该用例**不让使用**，须升级更高上限模型或云端。
+- 换模型/版本须重跑 `probe-choice-capacity.mjs` 刷新能力表（上限非固定）。

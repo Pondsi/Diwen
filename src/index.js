@@ -61,6 +61,7 @@ export { evaluatePredicted, formatModelReport } from './mapping/model-eval.js';
 export { mapChinese, describeConcept, fillContractToDoc, loadCandidates, CANDIDATES_PATH } from './mapping/pipeline.js';
 export { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD, calibrateThreshold } from './mapping/wsd-enhance.js';
 export { decisionSelect, clearDecisionCache } from './mapping/decision-provider.js';
+export { loadCaps, requiredChoices, checkModelCapacity, modelAllowed, CAPS_PATH } from './mapping/model-capacity.js';
 export { retrieveFewshot, escalationFlag, buildCritiquePrompt } from './mapping/cloud-enhance.js';
 export { ensembleSelect } from './mapping/cloud-ensemble.js';
 export { selectSenses, evaluateAdapter, deterministicSelect, PROVIDER_PRESETS, resolveProvider } from './mapping/model-adapter.js';

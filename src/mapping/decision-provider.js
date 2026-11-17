@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD } from './wsd-enhance.js';
+import { checkModelCapacity, requiredChoices } from './model-capacity.js';
 const strip = (s) => s.replace(/\x1b\[[0-9;?]*[a-zA-Z]/g, '').replace(/[⠀-⣿─-╿]/g, ' ');
 const _cache = new Map();   // C13 缓存：同 model+threshold+surface+sentence 不重复调用
 export function clearDecisionCache() { _cache.clear(); }
@@ -12,6 +13,10 @@ export function decisionSelect(cases, candidates, opts = {}) {
   const model = opts.model || 'd3:4b';
   const threshold = opts.threshold ?? ABSTAIN_THRESHOLD;
   const useCache = opts.cache !== false;
+  // 选项容量守卫（round147）：候选义项数(+__none__) 超模型硬上限/未探测 → 不让使用。
+  const required = requiredChoices(cases, candidates);
+  const capacity = checkModelCapacity(model, required, opts.caps);
+  if (!capacity.ok) throw new RangeError('决策模型不可用: ' + capacity.reason);
   const candBySurface = new Map(candidates.entries.map((e) => [e.surface, e.senses]));
   const tmp = path.join(os.tmpdir(), 'diwen-decision-' + process.pid + '.txt');
   const predictions = {};
@@ -37,5 +42,5 @@ export function decisionSelect(cases, candidates, opts = {}) {
     attempts.push({ id: c.id, ok: true, key, conf });
   }
   try { fs.unlinkSync(tmp); } catch {}
-  return { predictions, audit: { provider: 'decision', model, threshold, attempts }, semanticApproval: false };
+  return { predictions, audit: { provider: 'decision', model, threshold, required, capacity, attempts }, semanticApproval: false };
 }
