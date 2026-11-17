@@ -14,9 +14,10 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { S3B_CONSTRUCTIONS } from '../core/constants.js';
+import { dataDir } from '../data-dir.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-export const AXIOMS_PATH = join(__dirname, '..', '..', 'data', 'construction-axioms.json');
+export const AXIOMS_PATH = join(dataDir(), 'construction-axioms.json');
 
 const ATOM_RE = /^([A-Za-z][A-Za-z0-9]*)\(([^()]*)\)$/;
 

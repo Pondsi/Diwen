@@ -67,5 +67,8 @@
   "homepage": "https://github.com/Pondsi/Diwen#readme",
   "dependencies": {
     "@node-rs/jieba": "^2.0.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

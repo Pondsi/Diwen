@@ -5,9 +5,10 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { BFO } from '../core/constants.js';
 import { isKnownType, isSubtype } from '../core/types.js';
+import { dataDir } from '../data-dir.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-export const FRAMES_PATH = join(__dirname, '..', '..', 'data', 'frames.json');
+export const FRAMES_PATH = join(dataDir(), 'frames.json');
 
 let cache = null;
 

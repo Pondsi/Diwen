@@ -6,9 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { S3A_MIN, S3A_MAX, S3B_MIN, S3B_MAX, NSM_BY_ID, BFO } from '../core/constants.js';
 import { validatePinyin } from '../validate/pinyin-guard.js';
+import { dataDir } from '../data-dir.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOTS_PATH = join(__dirname, '..', '..', 'data', 'roots.json');
+const ROOTS_PATH = join(dataDir(), 'roots.json');
 
 let cache = null;
 

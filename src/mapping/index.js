@@ -12,9 +12,10 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { segmentWithBounds, alignToTokens, segmenterAvailable } from '../lexicon/segment-zh.mjs';
 import { splitRuns, contentScripts, buildSegments, hasPausedLanguageIndicator } from './mixed.js';
+import { dataDir } from '../data-dir.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-export const LEXICON_ALIASES_PATH = join(__dirname, '..', '..', 'data', 'lexicon-aliases.json');
+export const LEXICON_ALIASES_PATH = join(dataDir(), 'lexicon-aliases.json');
 
 // 别名加载保留独立快照语义（第81轮修复）。
 // 每次直接读文件并解析，避免返回对象被外部修改后污染下一次调用，

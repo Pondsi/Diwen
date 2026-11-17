@@ -9,9 +9,10 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { dataDir } from '../data-dir.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-export const ALIASES_PATH = join(__dirname, '..', '..', 'data', 'root-aliases.json');
+export const ALIASES_PATH = join(dataDir(), 'root-aliases.json');
 
 export function loadRootAliases(path = ALIASES_PATH) {
   return JSON.parse(readFileSync(path, 'utf8'));

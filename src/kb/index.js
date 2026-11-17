@@ -9,9 +9,10 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { dataDir } from '../data-dir.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-export const KB_PATH = join(__dirname, '..', '..', 'data', 'kb.json');
+export const KB_PATH = join(dataDir(), 'kb.json');
 
 /** 门控三态 */
 export const GUARD_STATES = ['STRUCTURED', 'FALLBACK_TEXT', 'REJECT'];

@@ -1,0 +1,82 @@
+// open-core npm 包构建：开源 loader 壳 + 闭源核心(esbuild minify CJS) + 加密数据(AES-256-GCM)。
+// 运行：node scripts/build-npm.mjs  → 产出 packages/diwen/（可 npm publish）。
+// 诚实说明：客户端加密/混淆只提高提取成本，非不可破；真保密需服务端化（见 docs/IMPROVEMENT-ROADMAP.md §6）。
+import esbuild from 'esbuild';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'packages', 'diwen');
+const DIST = path.join(OUT, 'dist');
+fs.mkdirSync(DIST, { recursive: true });
+
+// 1) 闭源核心：bundle+minify src/index.js → dist/core.cjs（jieba 外部依赖）。
+await esbuild.build({
+  entryPoints: [path.join(ROOT, 'src', 'index.js')],
+  bundle: true, minify: true, format: 'esm', platform: 'node', target: 'node18',
+  external: ['@node-rs/jieba'],
+  outfile: path.join(DIST, 'core.mjs'),
+  logLevel: 'warning',
+});
+// schema 为结构规范（非核心IP），随 bundle 同目录放置（core 以 __dirname 相对读取）。
+fs.copyFileSync(path.join(ROOT, 'src', 'schema', 'diwen.schema.json'), path.join(DIST, 'diwen.schema.json'));
+
+// 2) 加密数据：data/ 下全部 .json → dist/data.enc（relpath→{iv,tag,ct}）。
+const key = crypto.randomBytes(32);
+const DATA = path.join(ROOT, 'data');
+const enc = {};
+const walk = (d, rel = '') => {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const r = rel ? rel + '/' + e.name : e.name;
+    if (e.isDirectory()) walk(path.join(d, e.name), r);
+    else if (e.name.endsWith('.json')) {
+      const iv = crypto.randomBytes(12);
+      const c = crypto.createCipheriv('aes-256-gcm', key, iv);
+      const ct = Buffer.concat([c.update(fs.readFileSync(path.join(d, e.name))), c.final()]);
+      enc[r] = { iv: iv.toString('base64'), tag: c.getAuthTag().toString('base64'), ct: ct.toString('base64') };
+    }
+  }
+};
+walk(DATA);
+fs.writeFileSync(path.join(DIST, 'data.enc'), JSON.stringify(enc));
+
+// 3) 开源 loader 壳：解密数据→临时目录→设 DIWEN_DATA_DIR→require 闭源核心。key 以掩码数组内嵌（混淆级）。
+const mask = crypto.randomBytes(32);
+const masked = Buffer.from(key.map((b, i) => b ^ mask[i]));
+const env = `// 迪文 open-core 环境壳（开源）：解密 data.enc→临时目录→设 DIWEN_DATA_DIR。核心(core.mjs)与数据闭源。
+// 许可：允许商用、不可再分发、必须署名作者 Pondsi（见 LICENSE）。
+const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto');
+const MASK = Buffer.from('${mask.toString('base64')}', 'base64');
+const MASKED = Buffer.from('${masked.toString('base64')}', 'base64');
+const key = Buffer.from(MASKED.map((b, i) => b ^ MASK[i]));
+const enc = JSON.parse(fs.readFileSync(path.join(__dirname, 'dist', 'data.enc'), 'utf8'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'diwen-data-'));
+for (const [rel, o] of Object.entries(enc)) {
+  const d = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(o.iv, 'base64'));
+  d.setAuthTag(Buffer.from(o.tag, 'base64'));
+  const pt = Buffer.concat([d.update(Buffer.from(o.ct, 'base64')), d.final()]);
+  const f = path.join(dir, rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, pt);
+}
+process.env.DIWEN_DATA_DIR = dir;
+`;
+fs.writeFileSync(path.join(OUT, 'env.cjs'), env);
+// index.mjs：先 import env.cjs（ESM 按序求值，先设环境变量）再 re-export 闭源核心。
+fs.writeFileSync(path.join(OUT, 'index.mjs'), `import './env.cjs';\nexport * from './dist/core.mjs';\n`);
+
+// 4) 包元数据：package.json / README / LICENSE / types。
+const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+fs.writeFileSync(path.join(OUT, 'package.json'), JSON.stringify({
+  name: 'diwen', version: pkg.version, description: '迪文（Diwen）概念坐标系统 open-core 包：开源加载壳 + 闭源核心 + 加密概念数据。允许商用、不可再分发、须署名 Pondsi。',
+  type: 'module', main: 'index.mjs', types: 'index.d.ts',
+  files: ['index.mjs', 'env.cjs', 'dist', 'index.d.ts', 'README.md', 'LICENSE'],
+  dependencies: { '@node-rs/jieba': pkg.dependencies['@node-rs/jieba'] },
+  license: 'SEE LICENSE IN LICENSE',
+  author: 'Pondsi',
+}, null, 2));
+fs.copyFileSync(path.join(ROOT, 'types', 'index.d.ts'), path.join(OUT, 'index.d.ts'));
+fs.copyFileSync(path.join(ROOT, 'LICENSE'), path.join(OUT, 'LICENSE'));
+if (!fs.existsSync(path.join(OUT, 'README.md'))) fs.writeFileSync(path.join(OUT, 'README.md'), '# diwen\n\n迪文概念坐标系统 open-core 包。详见仓库 docs/PACKAGE-USAGE.md。允许商用、不可再分发、须署名 Pondsi。\n');
+console.log('npm package built:', OUT, 'data files encrypted:', Object.keys(enc).length);

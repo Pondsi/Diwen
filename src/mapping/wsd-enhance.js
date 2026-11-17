@@ -1,7 +1,9 @@
 // 迪文 WSD 增强层（round141）：对比式义项定义 + few-shot + 辨析注记 + 校准拒答。
 // 数据 data/wsd-enhance.json（云端子代理生成、去 holdout 泄漏）。实测增益：decision+6.36pp / chat+8.18pp / cloud+2.73pp（holdout110）。
 import fs from 'node:fs';
-const ENH_PATH = new URL('../../data/wsd-enhance.json', import.meta.url);
+import { join } from 'node:path';
+import { dataDir } from '../data-dir.js';
+const ENH_PATH = join(dataDir(), 'wsd-enhance.json');
 let _cache = null;
 export function loadEnhance() {
   if (_cache) return _cache;

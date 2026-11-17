@@ -12,11 +12,12 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildSemiticIndex, resolveSemitic } from './semitic.js';
 import { segmentWithBounds, dpMaxCoverage, alignToTokens, segmenterAvailable } from './segment-zh.mjs';
+import { dataDir } from '../data-dir.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-export const SURFACE_DIR = join(__dirname, '..', '..', 'data', 'surfaces');
+export const SURFACE_DIR = join(dataDir(), 'surfaces');
 export const SURFACE_FORMAT = 'diwen-surface/1';
-export const PARTICLE_DIR = join(__dirname, '..', '..', 'data', 'particles');
+export const PARTICLE_DIR = join(dataDir(), 'particles');
 export const PARTICLE_FORMAT = 'diwen-particle/1';
 
 const cache = new Map();

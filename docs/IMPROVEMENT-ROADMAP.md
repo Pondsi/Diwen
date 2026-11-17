@@ -90,6 +90,7 @@
 - [round144] C3 ensemble(deepseek-v4-pro+glm-5.3+kimi-k3.1-pro，2-D key，排除cc/ultraspeed) holdout110 运行中；C14 云内级联待做。key 仅内存。
 - [round144-bug] 首跑 ensemble 0.7182（远低于单ds 0.9727）：**deepseek-v4-pro 返回 sense_key 带拼音后缀「former (lǎo)」→查表失败→null**；glm-5.3 较弱。修复 normalizeKey（剥离拼音/括号后缀再投票）。重跑中。
 - [round144-结果] 归一化后 ensemble(deepseek-v4-pro+glm-5.3+kimi-k3.1-pro)=**0.9636**≈单ds 0.9727(gained2/lost3)。**跨家族集成与单模型相当→佐证无单家族过拟合**；glm-5.3弱拖累。可选加权投票/换强成员(gpt-6-sol)提升。C3 完成。
+- [round146] **open-core 分发落地**（主人指令）：npm 包(packages/diwen：开源 index.mjs/env.cjs 壳 + 闭源 dist/core.mjs esbuild-minify + dist/data.enc AES-256-GCM 加密388文件) + MCP server(packages/diwen-mcp，零依赖 stdio) + dsh 插件(packages/diwen-dsh，开源 Cordis 壳+闭源核心)。src 数据路径改 dataDir()（DIWEN_DATA_DIR 注入解密目录）。build=scripts/build-npm.mjs。npm 包实测300导出/mapChinese/describeConcept(1223=折)正常。**LICENSE 改为允许商用(无需授权)/不可再分发/必须署名 Pondsi**；数据加密与许可兼容（许可禁再分发/提取，加密为作者侧技术保护）。使用说明 docs/PACKAGE-USAGE.md。诚实：客户端加密非不可破，真保密需服务端。**GitHub 为私有仓库（主人确认），核心数据 data/ 随仓库提交**；闭源保护针对分发的 npm/MCP/dsh 制品（加密核心+数据，dist 由 build-npm.mjs 重建，不入仓库）。MCP selftest 42/42、dsh selftest 全过。
 
 ## 5. 主人决策记录（2026-11-18）
 
@@ -98,6 +99,7 @@
 - **LoRA/蒸馏**：暂不做。
 - **key**：12-D.txt（1-D/2-D/gpt 可用，**严禁 cc**）；mimoapi.txt 可用但**严禁 ultraspeed 模型**。key 仅内存。
 - **加壳/闭源/插件**：见§6（待主人选形态）。
+- [round145] 按域校准应用（主人接受）：scripts/qa/wsd-calibrate.mjs 交叉验证产出 data/wsd-thresholds.json：**curated t40 acc0.9818 / real t50 acc0.8056**（cv 防过拟合）。__none__修复后 curated 增强d3 达0.9818（逼近云端0.9933）。发布332文件/本地03585ee。
 
 ## 6. 加壳可执行文件→插件 方案分析
 

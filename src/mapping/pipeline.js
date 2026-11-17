@@ -19,9 +19,10 @@ import { candidateIndex } from './sense-selection.js';
 import { wrapAsFillContract, validateFillContract, rootIndex } from './fill-contract.js';
 import { buildEnhanceAddon } from './wsd-enhance.js';
 import { decisionSelect } from './decision-provider.js';
+import { dataDir } from '../data-dir.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-export const CANDIDATES_PATH = join(__dirname, '..', '..', 'data', 'zh-sense-candidates.json');
+export const CANDIDATES_PATH = join(dataDir(), 'zh-sense-candidates.json');
 
 /** 加载候选义项表（独立快照语义：每次读文件解析，避免外部修改污染下次调用）。 */
 export function loadCandidates(path = CANDIDATES_PATH) {
