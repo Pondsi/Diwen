@@ -28,15 +28,11 @@ for (const f of ['index.mjs', 'env.cjs', 'package.json', 'index.d.ts']) fs.copyF
 for (const f of ['core.mjs', 'data.enc', 'diwen.schema.json']) fs.copyFileSync(path.join(ROOT, 'packages', 'diwen', 'dist', f), path.join(V, 'dist', f));
 console.log('[3/7] 组装公开 staging');
 fs.rmSync(STAGE, { recursive: true, force: true });
-fs.mkdirSync(path.join(STAGE, 'docs'), { recursive: true });
-for (const f of ['README.md', 'package.json', '.gitignore', 'LICENSE']) fs.copyFileSync(path.join(ROOT, 'public', f), path.join(STAGE, f));
-copyDir(path.join(ROOT, 'public', 'docs'), path.join(STAGE, 'docs'));
+copyDir(path.join(ROOT, 'public'), STAGE);   // 公开专属源全量（README/说明.md/SPONSORS.md/sponsors/docs/package.json/.gitignore/LICENSE）
 for (const p of ['diwen', 'diwen-mcp', 'diwen-dsh']) copyDir(path.join(ROOT, 'packages', p), path.join(STAGE, 'packages', p));
 console.log('[4/7] 同步公开本地 + commit');
-for (const f of ['packages', 'docs']) fs.rmSync(path.join(PUBLOCAL, f), { recursive: true, force: true });
-for (const f of ['README.md', 'package.json', '.gitignore', 'LICENSE']) fs.copyFileSync(path.join(STAGE, f), path.join(PUBLOCAL, f));
-copyDir(path.join(STAGE, 'packages'), path.join(PUBLOCAL, 'packages'));
-copyDir(path.join(STAGE, 'docs'), path.join(PUBLOCAL, 'docs'));
+for (const e of fs.readdirSync(STAGE)) fs.rmSync(path.join(PUBLOCAL, e), { recursive: true, force: true });
+copyDir(STAGE, PUBLOCAL);   // 保留 PUBLOCAL/.git
 const gitId = '-c user.name=Pondsi -c user.email=pondsi@users.noreply.github.com';
 sh(`git ${gitId} add -A`, { cwd: PUBLOCAL });
 try { sh(`git ${gitId} commit -q -m "${msg}"`, { cwd: PUBLOCAL }); console.log('  公开本地已提交'); } catch { console.log('  公开本地无变更'); }
