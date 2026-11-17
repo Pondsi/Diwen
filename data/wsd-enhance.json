@@ -6,7 +6,8 @@
       "aspect": "方位或抽象部分(北面/方面/片面)，非具体表面",
       "flour": "粮食磨的粉(白面/玉米面/面粉)，粉末非条状食物",
       "noodle": "面粉做的条状食物(面条/汤面/炸酱面)，非粉末",
-      "measure_word": "量词，用于扁平物(一面旗/一面鼓/一面镜)，非名词"
+      "measure_word": "量词，用于扁平物(一面旗/一面鼓/一面镜)，非名词",
+      "meet": "当面会见(面试/面议/会晤/面谈)，直接接头非脸或面粉"
     },
     "fewshot": [
       {
@@ -23,6 +24,11 @@
         "sentence": "山坡上插着一面红旗。",
         "sense_key": "measure_word",
         "source": "dev"
+      },
+      {
+        "sentence": "他明天去面试。",
+        "sense_key": "meet",
+        "source": "dev"
       }
     ],
     "notes": "脸=face，物表=surface，方位/抽象=aspect；白面/面粉=flour(粉)，汤面/面条=noodle(食物)；数+面+扁平物(一面旗)=量词。"
@@ -34,7 +40,11 @@
       "drive": "驾驶操纵(开车/开船/开飞机)，操纵交通工具",
       "establish": "设立创办(开店/开厂/开设课程)，建立机构非打开",
       "bloom": "花朵绽放(花开/盛开/百花开放)，植物舒放非开启",
-      "boil": "液体沸腾(水开了/开水)，沸腾非打开或开始"
+      "boil": "液体沸腾(水开了/开水)，沸腾非打开或开始",
+      "hold": "举行(开会/开运动会/开典礼)，举办活动非起始或打开",
+      "issue": "开具写出(开单子/开发票/开证明)，出具文书非开启",
+      "turn_on": "启动接通电器(开灯/开投影仪/开电视)，电器启动非驾驶载具",
+      "complement": "动词补语表效果趋向(躲开/离开/走开)，语法成分非独立动作"
     },
     "fewshot": [
       {
@@ -51,6 +61,26 @@
         "sentence": "等水开了再放饺子。",
         "sense_key": "boil",
         "source": "dev"
+      },
+      {
+        "sentence": "学校明天开运动会。",
+        "sense_key": "hold",
+        "source": "dev"
+      },
+      {
+        "sentence": "请给我开一张发票。",
+        "sense_key": "issue",
+        "source": "dev"
+      },
+      {
+        "sentence": "天黑了，把灯打开。",
+        "sense_key": "turn_on",
+        "source": "dev"
+      },
+      {
+        "sentence": "他转身走开了。",
+        "sense_key": "complement",
+        "source": "dev"
       }
     ],
     "notes": "宾语定界:门窗=open，车船=drive，店铺/课程=establish；主语花=bloom，水/汤=boil；开始/开学=begin(起始)。"
@@ -61,7 +91,8 @@
       "aspect": "抽象项/方面(优点/要点/特点)，非具体小点或时刻",
       "oclock": "计时单位(三点/九点/点钟)，表时刻非小点",
       "pastry": "糕饼食物(点心/茶点/糕点)，非动作或时刻",
-      "nod": "一落一起的动作(点头/蜻蜓点水)，动词非名词小点"
+      "nod": "一落一起的动作(点头/蜻蜓点水)，动词非名词小点",
+      "a_bit": "少量量词(一点/两三点雨/几点泪水)，小量非项或部分"
     },
     "fewshot": [
       {
@@ -77,6 +108,11 @@
       {
         "sentence": "蜻蜓在水面上轻轻点了一下。",
         "sense_key": "nod",
+        "source": "dev"
+      },
+      {
+        "sentence": "天上飘着两三点雨。",
+        "sense_key": "a_bit",
         "source": "dev"
       }
     ],
@@ -298,7 +334,8 @@
       "difference": "读chā，不同之处（差别、差距），非数学得数。",
       "poor": "读chà，不好、不达标（成绩差、质量差）。",
       "math_difference": "读chā，减法运算的得数（十减六的差是四）。",
-      "dispatch": "读chāi，派遣人去办事（差遣、差人送信）。"
+      "dispatch": "读chāi，派遣人去办事（差遣、差人送信）。",
+      "lack": "缺欠不足(还差三万/差钱，读chà)，尚有缺欠非质量不好"
     },
     "fewshot": [
       {
@@ -314,6 +351,11 @@
       {
         "sentence": "十减六的差是四。",
         "sense_key": "math_difference",
+        "source": "dev"
+      },
+      {
+        "sentence": "还差三万才够。",
+        "sense_key": "lack",
         "source": "dev"
       }
     ],
@@ -485,7 +527,9 @@
       "alive": "活的有活力(生存/生机/生龙活虎)，性状，与死相对",
       "bear": "生育养育(生孩子/出生/生养)，诞育后代，非长芽",
       "raw": "未煮熟(生肉/生水/夹生)，与熟相对，非鲜活义",
-      "student": "正在学习的人(学生/新生/值日生)，指人名词"
+      "student": "正在学习的人(学生/新生/值日生)，指人名词",
+      "occur": "发出起动(生病/生气/生效/发生)，事件产生非生长或生育",
+      "profession": "有学问专业知识的人(儒生/医生/书生)，指人非学生或生长"
     },
     "fewshot": [
       {
@@ -501,6 +545,16 @@
       {
         "sentence": "这孩子整天生龙活虎的。",
         "sense_key": "alive",
+        "source": "dev"
+      },
+      {
+        "sentence": "他最近生病了。",
+        "sense_key": "occur",
+        "source": "dev"
+      },
+      {
+        "sentence": "这位医生是儒生出身。",
+        "sense_key": "profession",
         "source": "dev"
       }
     ],
@@ -641,7 +695,10 @@
     "contrastive": {
       "walk": "行走走路(前行/步行/日行百里)，读xíng，动词",
       "road": "道路本义(微行/行潦)，读háng，名词路非行走",
-      "row": "行列排(一行字/行伍/数行)，读háng，队列非道路"
+      "row": "行列排(一行字/行伍/数行)，读háng，队列非道路",
+      "carry_out": "实际施行(执行/行礼/行医/行文)，做事情非行走或行列",
+      "firm": "营业所商行(银行/花行/车行，读háng)，经营场所非行走",
+      "travel": "出行前往(旅行/步行/骑车出行，读xíng)，位移出行非行列"
     },
     "fewshot": [
       {
@@ -658,6 +715,21 @@
         "sentence": "田里的秧苗插成整齐的一行。",
         "sense_key": "row",
         "source": "dev"
+      },
+      {
+        "sentence": "医生每天行医救人。",
+        "sense_key": "carry_out",
+        "source": "dev"
+      },
+      {
+        "sentence": "他在银行工作。",
+        "sense_key": "firm",
+        "source": "dev"
+      },
+      {
+        "sentence": "我们骑自行车去地铁站。",
+        "sense_key": "travel",
+        "source": "dev"
       }
     ],
     "notes": "xíng行走=walk；háng:道路=road(遵彼微行，古语)，行列=row(一行字/行伍，今常用)。"
@@ -668,7 +740,8 @@
       "important": "主要、要紧(重要/重点/重任)，指事情地位，非态度",
       "attach_importance": "认为重要而认真对待(重视/尊重/看重)，是态度动词",
       "repeat": "读chóng，再一次(重新/重写/重逢)，非分量大",
-      "layer": "读chóng，层(双重保险/三重岗哨)，表层数非再一次"
+      "layer": "读chóng，层(双重保险/三重岗哨)，表层数非再一次",
+      "severe": "程度深(严重/重病/重创/重望，读zhòng)，程度深非分量重"
     },
     "fewshot": [
       {
@@ -684,6 +757,11 @@
       {
         "sentence": "学校十分重视安全教育。",
         "sense_key": "attach_importance",
+        "source": "dev"
+      },
+      {
+        "sentence": "他的病很严重。",
+        "sense_key": "severe",
         "source": "dev"
       }
     ],
