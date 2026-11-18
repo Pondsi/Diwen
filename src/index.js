@@ -63,7 +63,7 @@ export { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_T
 export { decisionSelect, clearDecisionCache } from './mapping/decision-provider.js';
 export { loadCaps, requiredChoices, checkModelCapacity, modelAllowed, classifyModelError, CAPS_PATH } from './mapping/model-capacity.js';
 export { retrieveFewshot, escalationFlag, buildCritiquePrompt } from './mapping/cloud-enhance.js';
-export { ensembleSelect } from './mapping/cloud-ensemble.js';
+export { ensembleSelect, cascadeSelect } from './mapping/cloud-ensemble.js';
 export { selectSenses, evaluateAdapter, deterministicSelect, PROVIDER_PRESETS, resolveProvider } from './mapping/model-adapter.js';
 export { wrapAsFillContract, validateFillContract, validateCandidateChoice, rootIndex } from './mapping/fill-contract.js';
 export { buildSenseSelectionPrompt, parseSenseSelectionResponse, senseSelectionPredictions, candidateIndex, evaluateSenseSelection, dualStrategyDivergence } from './mapping/sense-selection.js';

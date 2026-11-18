@@ -25,6 +25,32 @@ function normalizeKey(raw, senses) {
   const hit = keys.find((k) => String(raw).startsWith(k + ' ') || String(raw).startsWith(k + '(') || String(raw).startsWith(k + '（'));
   return hit || null;
 }
+// 单模型选义（分块20/调用，归一化 sense_key）；返回 preds{id→{conceptId,verbatim,sense_key}}。
+async function selectWithModel(cases, candidates, sp, keys, base) {
+  if (sp.key === 'cc') return {};                      // 严禁 cc
+  if (/ultraspeed/i.test(sp.model)) return {};         // 严禁 ultraspeed
+  const cfg = resolveProvider({ name: 'ens', baseURL: base, model: sp.model, schemaMode: 'strict', think: false, apiKeyEnv: null });
+  cfg.apiKey = keys[sp.key]; cfg.hasKey = true;
+  const preds = {};
+  for (let i = 0; i < cases.length; i += 20) {
+    const chunk = cases.slice(i, i + 20);
+    const prompt = buildSenseSelectionPrompt(chunk, candidates);
+    const schema = { type: 'object', properties: { results: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, sense_key: { type: ['string', 'null'] } }, required: ['id', 'sense_key'] } } }, required: ['results'] };
+    try {
+      const raw = await openAICompatibleTransport(prompt, schema, cfg);
+      const parsed = parseSenseSelectionResponse(raw);
+      if (parsed.ok) {
+        const norm = {};
+        for (const c of chunk) {
+          const senses = candidates.entries.find((e) => e.surface === c.surface)?.senses || [];
+          norm[c.id] = normalizeKey(parsed.selections[c.id], senses);
+        }
+        Object.assign(preds, senseSelectionPredictions(chunk, norm, candidates));
+      }
+    } catch (e) { /* 单模型失败跳过 */ }
+  }
+  return preds;
+}
 // C3 多家族 ensemble：对每例用多个模型选义，多数表决
 export async function ensembleSelect(cases, candidates, opts = {}) {
   const { keys, base } = loadKeys();
@@ -35,28 +61,7 @@ export async function ensembleSelect(cases, candidates, opts = {}) {
   ];
   const perModel = [];
   for (const sp of specs) {
-    if (sp.key === 'cc') continue;                      // 严禁 cc
-    if (/ultraspeed/i.test(sp.model)) continue;        // 严禁 ultraspeed
-    const cfg = resolveProvider({ name: 'ens', baseURL: base, model: sp.model, schemaMode: 'strict', think: false, apiKeyEnv: null });
-    cfg.apiKey = keys[sp.key]; cfg.hasKey = true;
-    const preds = {};
-    for (let i = 0; i < cases.length; i += 20) {
-      const chunk = cases.slice(i, i + 20);
-      const prompt = buildSenseSelectionPrompt(chunk, candidates);
-      const schema = { type: 'object', properties: { results: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, sense_key: { type: ['string', 'null'] } }, required: ['id', 'sense_key'] } } }, required: ['results'] };
-      try {
-        const raw = await openAICompatibleTransport(prompt, schema, cfg);
-        const parsed = parseSenseSelectionResponse(raw);
-        if (parsed.ok) {
-          const norm = {};
-          for (const c of chunk) {
-            const senses = candidates.entries.find((e) => e.surface === c.surface)?.senses || [];
-            norm[c.id] = normalizeKey(parsed.selections[c.id], senses);
-          }
-          Object.assign(preds, senseSelectionPredictions(chunk, norm, candidates));
-        }
-      } catch (e) { /* 单模型失败跳过 */ }
-    }
+    const preds = await selectWithModel(cases, candidates, sp, keys, base);
     perModel.push({ model: sp.model, preds });
   }
   const predictions = {};
@@ -69,4 +74,21 @@ export async function ensembleSelect(cases, candidates, opts = {}) {
     predictions[c.id] = { conceptId: sense && !sense.verbatim ? sense.concept : null, verbatim: !sense || !!sense.verbatim || best === null, sense_key: best, votes };
   }
   return { predictions, models: perModel.map((m) => m.model), semanticApproval: false };
+}
+// C14 云内级联：小云模型跑全部易例，难例（小云判 verbatim/null 或低置信）升级大云模型复核。
+// 成本/精度平衡：多数易例由便宜小模型处理，仅难例付大模型成本。
+export async function cascadeSelect(cases, candidates, opts = {}) {
+  const { keys, base } = loadKeys();
+  const small = opts.small || { key: '2-D', model: 'deepseek-v4-flash' };
+  const large = opts.large || { key: '2-D', model: 'deepseek-v4-pro' };
+  const tier1 = await selectWithModel(cases, candidates, small, keys, base);
+  // 难例判定：小云判 verbatim/null（潜在未覆盖或拒答）→ 升级大云。
+  const hard = cases.filter((c) => { const p = tier1[c.id]; return !p || p.verbatim || p.sense_key == null; });
+  const tier2 = hard.length ? await selectWithModel(hard, candidates, large, keys, base) : {};
+  const predictions = {}; let escalated = 0;
+  for (const c of cases) {
+    if (tier2[c.id]) { predictions[c.id] = { ...tier2[c.id], escalated: true }; escalated++; }
+    else predictions[c.id] = tier1[c.id] || { conceptId: null, verbatim: true, sense_key: null };
+  }
+  return { predictions, models: [small.model, large.model], escalated, total: cases.length, semanticApproval: false };
 }
