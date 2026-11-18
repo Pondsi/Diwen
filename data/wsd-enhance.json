@@ -4393,5 +4393,4963 @@
       }
     ],
     "notes": "tip梢 vs last最后 vs minor次要 vs powder碎屑 须区分。"
+  },
+  "快": {
+    "contrastive": {
+      "fast": "速度大，与“慢”相对。",
+      "hurry": "赶紧，从速。",
+      "about_to": "将，就要；接近。",
+      "nimble": "灵敏。",
+      "sharp": "锐利，锋利，与“钝”相对。",
+      "frank": "爽利，直截了当。",
+      "happy": "高兴舒服。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这辆跑车加速很快，转眼就冲过了终点。",
+        "sense_key": "fast",
+        "source": "dev"
+      },
+      {
+        "sentence": "高铁的速度很快，从北京到上海只需几个小时。",
+        "sense_key": "fast",
+        "source": "dev"
+      },
+      {
+        "sentence": "你快走吧，再晚就赶不上火车了。",
+        "sense_key": "hurry",
+        "source": "dev"
+      },
+      {
+        "sentence": "大家快动手，把这片活儿干完。",
+        "sense_key": "hurry",
+        "source": "dev"
+      },
+      {
+        "sentence": "天快亮了，我们该出发了。",
+        "sense_key": "about_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "他快三十岁了，还没成家。",
+        "sense_key": "about_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "这孩子脑子快，学什么都一点就通。",
+        "sense_key": "nimble",
+        "source": "dev"
+      },
+      {
+        "sentence": "她眼明手快，一下子就把球接住了。",
+        "sense_key": "nimble",
+        "source": "dev"
+      },
+      {
+        "sentence": "这把刀真快，切肉毫不费力。",
+        "sense_key": "sharp",
+        "source": "dev"
+      },
+      {
+        "sentence": "王麻子的剪刀很快，裁布特别利索。",
+        "sense_key": "sharp",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是个爽快人，说话从不拐弯抹角。",
+        "sense_key": "frank",
+        "source": "dev"
+      },
+      {
+        "sentence": "她心直口快，想到什么就说什么。",
+        "sense_key": "frank",
+        "source": "dev"
+      },
+      {
+        "sentence": "听到这个好消息，大家心里都很痛快。",
+        "sense_key": "happy",
+        "source": "dev"
+      },
+      {
+        "sentence": "孩子们度过了一个快乐的暑假。",
+        "sense_key": "happy",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "慢": {
+    "contrastive": {
+      "slow": "迟缓，速度小，与“快”相对。",
+      "indifferent": "态度冷淡，不殷勤，不礼貌。"
+    },
+    "fewshot": [
+      {
+        "sentence": "老人走得很慢，需要人搀扶。",
+        "sense_key": "slow",
+        "source": "dev"
+      },
+      {
+        "sentence": "这辆车慢腾腾地爬上了山坡。",
+        "sense_key": "slow",
+        "source": "dev"
+      },
+      {
+        "sentence": "他对待客人十分傲慢，毫无礼数。",
+        "sense_key": "indifferent",
+        "source": "dev"
+      },
+      {
+        "sentence": "主人怠慢了远道而来的宾客。",
+        "sense_key": "indifferent",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "急": {
+    "contrastive": {
+      "impatient": "焦燥。",
+      "anger": "气恼，发怒。",
+      "make_anxious": "使着急。",
+      "hurried": "匆促。",
+      "rapid": "迅速，又快又猛。",
+      "urgent": "迫切，要紧。",
+      "severe": "严重。",
+      "help": "对大家的事情或别人的困难尽快帮助。"
+    },
+    "fewshot": [
+      {
+        "sentence": "等不到回信，他心里十分着急。",
+        "sense_key": "impatient",
+        "source": "dev"
+      },
+      {
+        "sentence": "她焦急地在门口来回踱步。",
+        "sense_key": "impatient",
+        "source": "dev"
+      },
+      {
+        "sentence": "被人这么一激，他当场就急了眼。",
+        "sense_key": "anger",
+        "source": "dev"
+      },
+      {
+        "sentence": "他一听这话就急，脸色立刻沉了下来。",
+        "sense_key": "anger",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件事真急人，到现在还没个结果。",
+        "sense_key": "make_anxious",
+        "source": "dev"
+      },
+      {
+        "sentence": "孩子迟迟不归，实在急坏了父母。",
+        "sense_key": "make_anxious",
+        "source": "dev"
+      },
+      {
+        "sentence": "他急匆匆地出门，忘了带钥匙。",
+        "sense_key": "hurried",
+        "source": "dev"
+      },
+      {
+        "sentence": "时间太急，他只好匆匆收尾。",
+        "sense_key": "hurried",
+        "source": "dev"
+      },
+      {
+        "sentence": "他急促地喘着气，一路跑了过来。",
+        "sense_key": "rapid",
+        "source": "dev"
+      },
+      {
+        "sentence": "山间有一股急流，水势汹涌。",
+        "sense_key": "rapid",
+        "source": "dev"
+      },
+      {
+        "sentence": "这是一件急事，必须马上处理。",
+        "sense_key": "urgent",
+        "source": "dev"
+      },
+      {
+        "sentence": "他挂了急诊，医生立刻赶来救治。",
+        "sense_key": "urgent",
+        "source": "dev"
+      },
+      {
+        "sentence": "病情危急，医生立即抢救。",
+        "sense_key": "severe",
+        "source": "dev"
+      },
+      {
+        "sentence": "形势危急，不容丝毫懈怠。",
+        "sense_key": "severe",
+        "source": "dev"
+      },
+      {
+        "sentence": "他向来急人之难，朋友有求必应。",
+        "sense_key": "help",
+        "source": "dev"
+      },
+      {
+        "sentence": "这位义士急公好义，深受乡里敬重。",
+        "sense_key": "help",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "缓": {
+    "contrastive": {
+      "slow": "慢，与“急”相对。",
+      "delay": "延迟。",
+      "relax": "放松，松弛。",
+      "recover": "苏醒，恢复。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他缓步走进会场，神情从容。",
+        "sense_key": "slow",
+        "source": "dev"
+      },
+      {
+        "sentence": "车队在崎岖的山路上缓慢前行。",
+        "sense_key": "slow",
+        "source": "dev"
+      },
+      {
+        "sentence": "法院决定对他缓刑一年。",
+        "sense_key": "delay",
+        "source": "dev"
+      },
+      {
+        "sentence": "这项工程缓办，等资金到位再开工。",
+        "sense_key": "delay",
+        "source": "dev"
+      },
+      {
+        "sentence": "双方经过谈判，紧张局势终于缓和了。",
+        "sense_key": "relax",
+        "source": "dev"
+      },
+      {
+        "sentence": "听了这番解释，他心里的疙瘩缓解了不少。",
+        "sense_key": "relax",
+        "source": "dev"
+      },
+      {
+        "sentence": "昏迷的病人过了好一会儿才缓醒过来。",
+        "sense_key": "recover",
+        "source": "dev"
+      },
+      {
+        "sentence": "他歇了一阵，总算缓过气来了。",
+        "sense_key": "recover",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "松": {
+    "contrastive": {
+      "pine": "种子植物的一属，一般为常绿乔木，脂可提取松香或松节油等。种子可榨油和食用。",
+      "loose": "稀散，不紧密，不靠拢，与“紧”相对。",
+      "lax": "宽，不紧张，不严格。",
+      "release": "放开。",
+      "meat_floss": "用瘦肉做成的茸毛或碎末形的食品。"
+    },
+    "fewshot": [
+      {
+        "sentence": "山上这片松林四季常青。",
+        "sense_key": "pine",
+        "source": "dev"
+      },
+      {
+        "sentence": "松针落在地上，铺了厚厚一层。",
+        "sense_key": "pine",
+        "source": "dev"
+      },
+      {
+        "sentence": "这捆绳子绑得太松，东西散落了一地。",
+        "sense_key": "loose",
+        "source": "dev"
+      },
+      {
+        "sentence": "这里的土质松软，很适合种花生。",
+        "sense_key": "loose",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个班级的纪律太松，学生随意进出。",
+        "sense_key": "lax",
+        "source": "dev"
+      },
+      {
+        "sentence": "管理松懈，导致事故接连发生。",
+        "sense_key": "lax",
+        "source": "dev"
+      },
+      {
+        "sentence": "他松开手，气球便飞上了天。",
+        "sense_key": "release",
+        "source": "dev"
+      },
+      {
+        "sentence": "听到好消息，大家这才松了口气。",
+        "sense_key": "release",
+        "source": "dev"
+      },
+      {
+        "sentence": "早餐他爱吃肉松配白粥。",
+        "sense_key": "meat_floss",
+        "source": "dev"
+      },
+      {
+        "sentence": "这罐鱼松是用新鲜鱼肉炒制的。",
+        "sense_key": "meat_floss",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "紧": {
+    "contrastive": {
+      "tight": "密切合拢，与“松”相对。",
+      "near": "靠得极近。",
+      "tighten": "使紧。",
+      "compact": "事情密切接连着，时间急促没有空隙。",
+      "urgent": "形势严重，关系重要。",
+      "scarce": "不宽裕。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他把瓶盖拧得很紧，谁也打不开。",
+        "sense_key": "tight",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件衣服太紧，穿着勒得慌。",
+        "sense_key": "tight",
+        "source": "dev"
+      },
+      {
+        "sentence": "我家紧邻学校，走路两分钟就到。",
+        "sense_key": "near",
+        "source": "dev"
+      },
+      {
+        "sentence": "两家紧挨着，共用一堵院墙。",
+        "sense_key": "near",
+        "source": "dev"
+      },
+      {
+        "sentence": "他用力紧了一下琴弦，音色才准。",
+        "sense_key": "tighten",
+        "source": "dev"
+      },
+      {
+        "sentence": "请把这条螺丝紧到位，免得松动。",
+        "sense_key": "tighten",
+        "source": "dev"
+      },
+      {
+        "sentence": "这篇文章结构紧凑，毫无赘言。",
+        "sense_key": "compact",
+        "source": "dev"
+      },
+      {
+        "sentence": "日程安排得很紧密，几乎没有空闲。",
+        "sense_key": "compact",
+        "source": "dev"
+      },
+      {
+        "sentence": "情况紧急，必须立刻撤离。",
+        "sense_key": "urgent",
+        "source": "dev"
+      },
+      {
+        "sentence": "时间紧迫，我们得立刻行动。",
+        "sense_key": "urgent",
+        "source": "dev"
+      },
+      {
+        "sentence": "这种药材货源紧俏，价格一路看涨。",
+        "sense_key": "scarce",
+        "source": "dev"
+      },
+      {
+        "sentence": "近来电力紧缺，工厂被迫限产。",
+        "sense_key": "scarce",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "硬": {
+    "contrastive": {
+      "hard": "坚固，与“软”相对。",
+      "strong": "刚强有力。",
+      "stubborn": "固执；勉强。",
+      "capable": "能力强，质量好。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这块木头很硬，钉子都钉不进去。",
+        "sense_key": "hard",
+        "source": "dev"
+      },
+      {
+        "sentence": "冬天湖面结了硬冰，能在上面行走。",
+        "sense_key": "hard",
+        "source": "dev"
+      },
+      {
+        "sentence": "他身子骨硬朗，七十岁还能下地干活。",
+        "sense_key": "strong",
+        "source": "dev"
+      },
+      {
+        "sentence": "这位老人骨头硬，从不向困难低头。",
+        "sense_key": "strong",
+        "source": "dev"
+      },
+      {
+        "sentence": "他生硬地拒绝了所有人的劝告。",
+        "sense_key": "stubborn",
+        "source": "dev"
+      },
+      {
+        "sentence": "明明错了，他还硬撑着不肯认错。",
+        "sense_key": "stubborn",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是厂里的技术硬手，难题都能解决。",
+        "sense_key": "capable",
+        "source": "dev"
+      },
+      {
+        "sentence": "这套设备质量过得硬，用了十年没坏。",
+        "sense_key": "capable",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "软": {
+    "contrastive": {
+      "soft": "柔，与“硬”相对。",
+      "cowardly": "懦弱。",
+      "soft_hearted": "容易被感动或动摇。",
+      "gentle_means": "不用强硬的手段进行。",
+      "weak": "没有气力。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这张床垫很软，躺上去特别舒服。",
+        "sense_key": "soft",
+        "source": "dev"
+      },
+      {
+        "sentence": "她说话软绵绵的，让人如沐春风。",
+        "sense_key": "soft",
+        "source": "dev"
+      },
+      {
+        "sentence": "他性格软弱，遇事总不敢出头。",
+        "sense_key": "cowardly",
+        "source": "dev"
+      },
+      {
+        "sentence": "这人欺软怕硬，专挑老实人欺负。",
+        "sense_key": "cowardly",
+        "source": "dev"
+      },
+      {
+        "sentence": "她心软，见不得别人受苦。",
+        "sense_key": "soft_hearted",
+        "source": "dev"
+      },
+      {
+        "sentence": "他耳根软，别人一劝就改了主意。",
+        "sense_key": "soft_hearted",
+        "source": "dev"
+      },
+      {
+        "sentence": "对方使出一招软刀子，让人防不胜防。",
+        "sense_key": "gentle_means",
+        "source": "dev"
+      },
+      {
+        "sentence": "他被软禁在家，不许与外界联系。",
+        "sense_key": "gentle_means",
+        "source": "dev"
+      },
+      {
+        "sentence": "大病初愈，他两腿发软，走不动路。",
+        "sense_key": "weak",
+        "source": "dev"
+      },
+      {
+        "sentence": "这批货色软，卖不上好价钱。",
+        "sense_key": "weak",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "冷": {
+    "contrastive": {
+      "cold": "温度低，与“热”相对。",
+      "quiet": "寂静，不热闹。",
+      "rare": "生僻，少见的。",
+      "indifferent": "不热情，不温和。",
+      "unpopular": "不受欢迎的，没有人过问的。",
+      "sudden": "突然，意料以外的。"
+    },
+    "fewshot": [
+      {
+        "sentence": "北方的冬天十分寒冷，河水都结了冰。",
+        "sense_key": "cold",
+        "source": "dev"
+      },
+      {
+        "sentence": "剩饭要放进冰箱冷藏，免得变质。",
+        "sense_key": "cold",
+        "source": "dev"
+      },
+      {
+        "sentence": "深夜的街道十分冷清，不见一个人影。",
+        "sense_key": "quiet",
+        "source": "dev"
+      },
+      {
+        "sentence": "他喜欢冷静地思考问题，从不冲动。",
+        "sense_key": "quiet",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个字太冷僻，字典里都难查到。",
+        "sense_key": "rare",
+        "source": "dev"
+      },
+      {
+        "sentence": "文章里用了几个冷字，读者大多不认识。",
+        "sense_key": "rare",
+        "source": "dev"
+      },
+      {
+        "sentence": "他对人态度冷淡，从不主动打招呼。",
+        "sense_key": "indifferent",
+        "source": "dev"
+      },
+      {
+        "sentence": "面对求助，他冷漠地转过身去。",
+        "sense_key": "indifferent",
+        "source": "dev"
+      },
+      {
+        "sentence": "这种商品成了冷货，堆在仓库无人问津。",
+        "sense_key": "unpopular",
+        "source": "dev"
+      },
+      {
+        "sentence": "这门手艺如今是冷门儿，学的人越来越少。",
+        "sense_key": "unpopular",
+        "source": "dev"
+      },
+      {
+        "sentence": "他冷不防从背后拍了一下我的肩膀。",
+        "sense_key": "sudden",
+        "source": "dev"
+      },
+      {
+        "sentence": "敌军冷然发动袭击，我方措手不及。",
+        "sense_key": "sudden",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "热": {
+    "contrastive": {
+      "hot": "温度高，感觉温度高，与“冷”相对。",
+      "fever": "身体发烧。",
+      "heat_v": "使温度升高。",
+      "fervent": "情意深。",
+      "lively": "旺、盛。",
+      "eager": "形容非常羡慕或急切想得到。",
+      "popular": "受很多人普遍欢迎、关注的。",
+      "heat_energy": "物理学上指物体内部分子不规则运动发出的一种能。",
+      "radioactive": "放射性强。"
+    },
+    "fewshot": [
+      {
+        "sentence": "夏天的午后天气炎热，柏油路都晒软了。",
+        "sense_key": "hot",
+        "source": "dev"
+      },
+      {
+        "sentence": "这杯热水太烫，等凉一凉再喝。",
+        "sense_key": "hot",
+        "source": "dev"
+      },
+      {
+        "sentence": "孩子夜里发热，额头烫得吓人。",
+        "sense_key": "fever",
+        "source": "dev"
+      },
+      {
+        "sentence": "他患了热症，浑身滚烫直说胡话。",
+        "sense_key": "fever",
+        "source": "dev"
+      },
+      {
+        "sentence": "医生用毛巾给他热敷，缓解疼痛。",
+        "sense_key": "heat_v",
+        "source": "dev"
+      },
+      {
+        "sentence": "把这碗汤热一下再端上桌。",
+        "sense_key": "heat_v",
+        "source": "dev"
+      },
+      {
+        "sentence": "她是个热心人，邻里有事都爱找她。",
+        "sense_key": "fervent",
+        "source": "dev"
+      },
+      {
+        "sentence": "他对公益事业满怀热情，常年坚持捐助。",
+        "sense_key": "fervent",
+        "source": "dev"
+      },
+      {
+        "sentence": "节日的广场上人山人海，热闹非凡。",
+        "sense_key": "lively",
+        "source": "dev"
+      },
+      {
+        "sentence": "工地上热火朝天，一派繁忙景象。",
+        "sense_key": "lively",
+        "source": "dev"
+      },
+      {
+        "sentence": "他热衷于收藏古玩，四处寻宝。",
+        "sense_key": "eager",
+        "source": "dev"
+      },
+      {
+        "sentence": "年轻人热中于这项新运动，纷纷加入。",
+        "sense_key": "eager",
+        "source": "dev"
+      },
+      {
+        "sentence": "这款手机上市即热销，一度供不应求。",
+        "sense_key": "popular",
+        "source": "dev"
+      },
+      {
+        "sentence": "人工智能成了当下的热门话题。",
+        "sense_key": "popular",
+        "source": "dev"
+      },
+      {
+        "sentence": "太阳向宇宙释放出巨大的热能。",
+        "sense_key": "heat_energy",
+        "source": "dev"
+      },
+      {
+        "sentence": "这门热力学课程难度不小。",
+        "sense_key": "heat_energy",
+        "source": "dev"
+      },
+      {
+        "sentence": "热核武器的威力远超常规炸弹。",
+        "sense_key": "radioactive",
+        "source": "dev"
+      },
+      {
+        "sentence": "该国宣称掌握了热核技术。",
+        "sense_key": "radioactive",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "温": {
+    "contrastive": {
+      "warm": "不冷不热。",
+      "gentle": "性情柔和。",
+      "warm_v": "稍微加热。",
+      "revise": "复习。"
+    },
+    "fewshot": [
+      {
+        "sentence": "云南地处温带，气候宜人。",
+        "sense_key": "warm",
+        "source": "dev"
+      },
+      {
+        "sentence": "这口温泉常年冒着热气。",
+        "sense_key": "warm",
+        "source": "dev"
+      },
+      {
+        "sentence": "她性情温柔，待人和蔼可亲。",
+        "sense_key": "gentle",
+        "source": "dev"
+      },
+      {
+        "sentence": "这位老师温文尔雅，深受学生爱戴。",
+        "sense_key": "gentle",
+        "source": "dev"
+      },
+      {
+        "sentence": "他把酒温了一下，才慢慢斟饮。",
+        "sense_key": "warm_v",
+        "source": "dev"
+      },
+      {
+        "sentence": "请把药温一下再喝。",
+        "sense_key": "warm_v",
+        "source": "dev"
+      },
+      {
+        "sentence": "考前他认真温习了所有功课。",
+        "sense_key": "revise",
+        "source": "dev"
+      },
+      {
+        "sentence": "温故而知新，复习旧知识能有新体会。",
+        "sense_key": "revise",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "凉": {
+    "contrastive": {
+      "cool": "温度低。",
+      "disappointed": "喻灰心，失望。",
+      "dynasty": "中国西晋末年至北魏，各族统治者在西北地区建立的割据政权。",
+      "cool_v": "放一会儿，使温度降低。"
+    },
+    "fewshot": [
+      {
+        "sentence": "秋风吹过，让人感到一阵凉意。",
+        "sense_key": "cool",
+        "source": "dev"
+      },
+      {
+        "sentence": "大树底下十分凉快，是歇脚的好去处。",
+        "sense_key": "cool",
+        "source": "dev"
+      },
+      {
+        "sentence": "听到这个坏消息，他心里凉了半截。",
+        "sense_key": "disappointed",
+        "source": "dev"
+      },
+      {
+        "sentence": "满怀希望却落了空，他顿时凉透了心。",
+        "sense_key": "disappointed",
+        "source": "dev"
+      },
+      {
+        "sentence": "五凉政权曾割据西北地区。",
+        "sense_key": "dynasty",
+        "source": "dev"
+      },
+      {
+        "sentence": "北凉是十六国之一，定都张掖。",
+        "sense_key": "dynasty",
+        "source": "dev"
+      },
+      {
+        "sentence": "把开水凉一下再喝，免得烫嘴。",
+        "sense_key": "cool_v",
+        "source": "dev"
+      },
+      {
+        "sentence": "粥太烫了，先凉一会儿再吃。",
+        "sense_key": "cool_v",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "暖": {
+    "contrastive": {
+      "warm": "温和，不冷。",
+      "warm_v": "使温和。"
+    },
+    "fewshot": [
+      {
+        "sentence": "春天到了，天气渐渐暖和起来。",
+        "sense_key": "warm",
+        "source": "dev"
+      },
+      {
+        "sentence": "阳光照在身上，暖洋洋的十分舒服。",
+        "sense_key": "warm",
+        "source": "dev"
+      },
+      {
+        "sentence": "他暖了一壶酒，招待远来的客人。",
+        "sense_key": "warm_v",
+        "source": "dev"
+      },
+      {
+        "sentence": "把手放在炉边暖一下就不僵了。",
+        "sense_key": "warm_v",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "寒": {
+    "contrastive": {
+      "cold": "冷，与“暑”相对。",
+      "afraid": "害怕。",
+      "poor": "穷困，有时用作谦辞。"
+    },
+    "fewshot": [
+      {
+        "sentence": "寒冬腊月，北风刺骨。",
+        "sense_key": "cold",
+        "source": "dev"
+      },
+      {
+        "sentence": "他冷得直打寒战，牙齿咯咯作响。",
+        "sense_key": "cold",
+        "source": "dev"
+      },
+      {
+        "sentence": "想到那可怕的场景，他不寒而栗。",
+        "sense_key": "afraid",
+        "source": "dev"
+      },
+      {
+        "sentence": "提起那段经历，她至今仍感心寒。",
+        "sense_key": "afraid",
+        "source": "dev"
+      },
+      {
+        "sentence": "他出身寒门，靠苦读改变了命运。",
+        "sense_key": "poor",
+        "source": "dev"
+      },
+      {
+        "sentence": "这位寒士虽穷，却志节高尚。",
+        "sense_key": "poor",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "湿": {
+    "contrastive": {
+      "wet": "沾了水或是含的水分多，与“干”相对。",
+      "tcm_damp": "中医学名词。"
+    },
+    "fewshot": [
+      {
+        "sentence": "雨后地面很湿，走路要小心打滑。",
+        "sense_key": "wet",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件衣服还没干，摸着湿漉漉的。",
+        "sense_key": "wet",
+        "source": "dev"
+      },
+      {
+        "sentence": "中医认为湿气过重会损伤脾胃。",
+        "sense_key": "tcm_damp",
+        "source": "dev"
+      },
+      {
+        "sentence": "他体内湿邪蕴结，需要好好调理。",
+        "sense_key": "tcm_damp",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "燥": {
+    "contrastive": {
+      "dry": "干，缺少水分。"
+    },
+    "fewshot": [
+      {
+        "sentence": "秋天空气干燥，皮肤容易起皮。",
+        "sense_key": "dry",
+        "source": "dev"
+      },
+      {
+        "sentence": "久旱无雨，田地干得燥裂开来。",
+        "sense_key": "dry",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "会": {
+    "contrastive": {
+      "gather": "聚合，合在一起。",
+      "meeting": "多数人的集合或组成的团体。",
+      "capital_city": "城市，通常指行政中心。",
+      "meet": "彼此见面。",
+      "pay": "付钱。",
+      "understand": "理解，领悟，懂。",
+      "be_able_to": "能，善于。",
+      "opportunity": "机会，时机，事情变化的一个时间。",
+      "surely": "一定，应当。",
+      "happen_to": "恰好，正好。",
+      "a_while": "一小段时间。",
+      "accounting": "总计。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "我们在校门口会合。",
+        "sense_key": "gather",
+        "source": "dev"
+      },
+      {
+        "sentence": "代表们会聚一堂共商大事。",
+        "sense_key": "gather",
+        "source": "dev"
+      },
+      {
+        "sentence": "下午的会取消了。",
+        "sense_key": "meeting",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个学会定期举办讲座。",
+        "sense_key": "meeting",
+        "source": "dev"
+      },
+      {
+        "sentence": "成都是四川省的省会。",
+        "sense_key": "capital_city",
+        "source": "dev"
+      },
+      {
+        "sentence": "上海是一座国际大都会。",
+        "sense_key": "capital_city",
+        "source": "dev"
+      },
+      {
+        "sentence": "我明天去会一位老朋友。",
+        "sense_key": "meet",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们约在茶馆会面。",
+        "sense_key": "meet",
+        "source": "dev"
+      },
+      {
+        "sentence": "这顿饭我来会账。",
+        "sense_key": "pay",
+        "source": "dev"
+      },
+      {
+        "sentence": "他已经会过钞了。",
+        "sense_key": "pay",
+        "source": "dev"
+      },
+      {
+        "sentence": "他的用意我心领神会。",
+        "sense_key": "understand",
+        "source": "dev"
+      },
+      {
+        "sentence": "只可意会，不可言传。",
+        "sense_key": "understand",
+        "source": "dev"
+      },
+      {
+        "sentence": "妹妹会游泳了。",
+        "sense_key": "be_able_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "他会英语和法语。",
+        "sense_key": "be_able_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "适逢其会，他正好在场。",
+        "sense_key": "opportunity",
+        "source": "dev"
+      },
+      {
+        "sentence": "机会有时难得，须当珍惜。",
+        "sense_key": "opportunity",
+        "source": "dev"
+      },
+      {
+        "sentence": "长风破浪会有时。",
+        "sense_key": "surely",
+        "source": "dev"
+      },
+      {
+        "sentence": "人间会有真情在。",
+        "sense_key": "surely",
+        "source": "dev"
+      },
+      {
+        "sentence": "会天大雨，道不通。",
+        "sense_key": "happen_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "会宾客大宴。",
+        "sense_key": "happen_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "请你等一会儿。",
+        "sense_key": "a_while",
+        "source": "dev"
+      },
+      {
+        "sentence": "我们聊了一会儿天。",
+        "sense_key": "a_while",
+        "source": "dev"
+      },
+      {
+        "sentence": "她在公司做会计。",
+        "sense_key": "accounting",
+        "source": "dev"
+      },
+      {
+        "sentence": "会计把账目核对了一遍。",
+        "sense_key": "accounting",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓会。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "会氏家族聚居在城南。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "要": {
+    "contrastive": {
+      "coerce": "求，有所倚仗而强求。",
+      "waist": "同“腰”。",
+      "intercept": "同“邀”，中途拦截。",
+      "invite": "同“邀”，约请。",
+      "surname": "姓。",
+      "demand": "索取。",
+      "want": "希望，想。",
+      "request": "请求。",
+      "important": "重大，值得重视的。",
+      "must": "应该，必须。",
+      "about_to": "将（jiāng）。",
+      "if": "如果，倘若。",
+      "either_or": "表选择。"
+    },
+    "fewshot": [
+      {
+        "sentence": "匪徒要挟人质家属。",
+        "sense_key": "coerce",
+        "source": "dev"
+      },
+      {
+        "sentence": "他被人要挟，不得不答应。",
+        "sense_key": "coerce",
+        "source": "dev"
+      },
+      {
+        "sentence": "楚王好细要，宫中多饿死。",
+        "sense_key": "waist",
+        "source": "dev"
+      },
+      {
+        "sentence": "昔者先君灵王好小要。",
+        "sense_key": "waist",
+        "source": "dev"
+      },
+      {
+        "sentence": "官兵在半路要击敌军。",
+        "sense_key": "intercept",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们要截了敌人的粮车。",
+        "sense_key": "intercept",
+        "source": "dev"
+      },
+      {
+        "sentence": "便要还家，设酒杀鸡作食。",
+        "sense_key": "invite",
+        "source": "dev"
+      },
+      {
+        "sentence": "村中人要他到家里做客。",
+        "sense_key": "invite",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓要。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "要氏后人迁居此地。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "他去要账了。",
+        "sense_key": "demand",
+        "source": "dev"
+      },
+      {
+        "sentence": "商家要价太高。",
+        "sense_key": "demand",
+        "source": "dev"
+      },
+      {
+        "sentence": "我要一杯咖啡。",
+        "sense_key": "want",
+        "source": "dev"
+      },
+      {
+        "sentence": "她要好，事事争第一。",
+        "sense_key": "want",
+        "source": "dev"
+      },
+      {
+        "sentence": "她要我给她读报。",
+        "sense_key": "request",
+        "source": "dev"
+      },
+      {
+        "sentence": "老师要我们安静。",
+        "sense_key": "request",
+        "source": "dev"
+      },
+      {
+        "sentence": "这是紧要关头。",
+        "sense_key": "important",
+        "source": "dev"
+      },
+      {
+        "sentence": "抓住要领就好办了。",
+        "sense_key": "important",
+        "source": "dev"
+      },
+      {
+        "sentence": "你须要早点出发。",
+        "sense_key": "must",
+        "source": "dev"
+      },
+      {
+        "sentence": "过马路要小心。",
+        "sense_key": "must",
+        "source": "dev"
+      },
+      {
+        "sentence": "天要下雨了。",
+        "sense_key": "about_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "火车快要进站了。",
+        "sense_key": "about_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "你要是不来，我就走了。",
+        "sense_key": "if",
+        "source": "dev"
+      },
+      {
+        "sentence": "要下雨，比赛就取消。",
+        "sense_key": "if",
+        "source": "dev"
+      },
+      {
+        "sentence": "要不我们改天再去。",
+        "sense_key": "either_or",
+        "source": "dev"
+      },
+      {
+        "sentence": "要不然就坐地铁吧。",
+        "sense_key": "either_or",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "能": {
+    "contrastive": {
+      "ability": "才干，本事。",
+      "capable_person": "有才干的。",
+      "be_competent": "胜任，善于。",
+      "possibility": "会（表示可能性）。",
+      "should": "应该。",
+      "energy": "物理学名词，“能量”的简称。",
+      "harmonious": "和睦。",
+      "mythical_beast": "传说中的一种兽，似熊。",
+      "three_legged_turtle": "古代称一种三足鳖。",
+      "endure": "古同“耐”，受得住。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他的工作能力很强。",
+        "sense_key": "ability",
+        "source": "dev"
+      },
+      {
+        "sentence": "这孩子有绘画才能。",
+        "sense_key": "ability",
+        "source": "dev"
+      },
+      {
+        "sentence": "村里出了个能人。",
+        "sense_key": "capable_person",
+        "source": "dev"
+      },
+      {
+        "sentence": "能工巧匠齐聚一堂。",
+        "sense_key": "capable_person",
+        "source": "dev"
+      },
+      {
+        "sentence": "这活儿他能，别人不行。",
+        "sense_key": "be_competent",
+        "source": "dev"
+      },
+      {
+        "sentence": "力所能及的事就自己做。",
+        "sense_key": "be_competent",
+        "source": "dev"
+      },
+      {
+        "sentence": "小弟弟能走路了。",
+        "sense_key": "possibility",
+        "source": "dev"
+      },
+      {
+        "sentence": "明天可能下雨。",
+        "sense_key": "possibility",
+        "source": "dev"
+      },
+      {
+        "sentence": "你不能这样说他。",
+        "sense_key": "should",
+        "source": "dev"
+      },
+      {
+        "sentence": "做人怎么能忘本。",
+        "sense_key": "should",
+        "source": "dev"
+      },
+      {
+        "sentence": "这种电池储能很多。",
+        "sense_key": "energy",
+        "source": "dev"
+      },
+      {
+        "sentence": "核能发电成本低。",
+        "sense_key": "energy",
+        "source": "dev"
+      },
+      {
+        "sentence": "萧何素不与曹参相能。",
+        "sense_key": "harmonious",
+        "source": "dev"
+      },
+      {
+        "sentence": "两人素不相能。",
+        "sense_key": "harmonious",
+        "source": "dev"
+      },
+      {
+        "sentence": "《山海经》提到一种叫能的兽。",
+        "sense_key": "mythical_beast",
+        "source": "dev"
+      },
+      {
+        "sentence": "能是传说里似熊的野兽。",
+        "sense_key": "mythical_beast",
+        "source": "dev"
+      },
+      {
+        "sentence": "古书说能是三足鳖。",
+        "sense_key": "three_legged_turtle",
+        "source": "dev"
+      },
+      {
+        "sentence": "《尔雅》记载能是一种三足鳖。",
+        "sense_key": "three_legged_turtle",
+        "source": "dev"
+      },
+      {
+        "sentence": "他能苦，从不叫累。",
+        "sense_key": "endure",
+        "source": "dev"
+      },
+      {
+        "sentence": "其人能劳，终日不倦。",
+        "sense_key": "endure",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "想": {
+    "contrastive": {
+      "think": "动脑筋，思索。",
+      "suppose": "推测，认为。",
+      "want_to": "希望，打算。",
+      "miss": "怀念，惦记。",
+      "resemble": "像。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他冥思苦想了一夜。",
+        "sense_key": "think",
+        "source": "dev"
+      },
+      {
+        "sentence": "这道题我想不出来。",
+        "sense_key": "think",
+        "source": "dev"
+      },
+      {
+        "sentence": "我想他明天会来。",
+        "sense_key": "suppose",
+        "source": "dev"
+      },
+      {
+        "sentence": "想来他早已知道了。",
+        "sense_key": "suppose",
+        "source": "dev"
+      },
+      {
+        "sentence": "我想去北京看看。",
+        "sense_key": "want_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "她妄想一夜暴富。",
+        "sense_key": "want_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "我很想家乡的母亲。",
+        "sense_key": "miss",
+        "source": "dev"
+      },
+      {
+        "sentence": "他朝思暮想的那个人回来了。",
+        "sense_key": "miss",
+        "source": "dev"
+      },
+      {
+        "sentence": "云想衣裳花想容。",
+        "sense_key": "resemble",
+        "source": "dev"
+      },
+      {
+        "sentence": "那山峰想一座宝塔。",
+        "sense_key": "resemble",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "知": {
+    "contrastive": {
+      "know": "晓得，明了。",
+      "notify": "使知道。",
+      "knowledge": "学识，学问。",
+      "administer": "主管。",
+      "know_each_other": "彼此了解。",
+      "close_friend": "彼此了解、交好的人。",
+      "wisdom": "同“智”，智慧。"
+    },
+    "fewshot": [
+      {
+        "sentence": "我知道这件事。",
+        "sense_key": "know",
+        "source": "dev"
+      },
+      {
+        "sentence": "他知难而进。",
+        "sense_key": "know",
+        "source": "dev"
+      },
+      {
+        "sentence": "请通知全体员工。",
+        "sense_key": "notify",
+        "source": "dev"
+      },
+      {
+        "sentence": "特此知会，请准时到场。",
+        "sense_key": "notify",
+        "source": "dev"
+      },
+      {
+        "sentence": "知识就是力量。",
+        "sense_key": "knowledge",
+        "source": "dev"
+      },
+      {
+        "sentence": "他求知若渴。",
+        "sense_key": "knowledge",
+        "source": "dev"
+      },
+      {
+        "sentence": "他曾任知县。",
+        "sense_key": "administer",
+        "source": "dev"
+      },
+      {
+        "sentence": "知府大人升堂了。",
+        "sense_key": "administer",
+        "source": "dev"
+      },
+      {
+        "sentence": "两人相知已久。",
+        "sense_key": "know_each_other",
+        "source": "dev"
+      },
+      {
+        "sentence": "你我相知，不必多言。",
+        "sense_key": "know_each_other",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是我的故知。",
+        "sense_key": "close_friend",
+        "source": "dev"
+      },
+      {
+        "sentence": "知音难觅。",
+        "sense_key": "close_friend",
+        "source": "dev"
+      },
+      {
+        "sentence": "知者不惑，仁者不忧。",
+        "sense_key": "wisdom",
+        "source": "dev"
+      },
+      {
+        "sentence": "孰为汝多知乎。",
+        "sense_key": "wisdom",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "道": {
+    "contrastive": {
+      "road": "路，方向，途径。",
+      "principle": "指法则、规律。",
+      "doctrine": "学术或宗教的思想体系。",
+      "method": "方法，办法，技术。",
+      "daoism_school": "指“道家”（中国春秋战国时期的一个学派，主要代表人物是老聃和庄周）。",
+      "daoism_religion": "指“道教”（中国主要宗教之一，创立于东汉）。",
+      "superstitious_sect": "指某些反动迷信组织。",
+      "say": "说，讲。",
+      "express_feelings": "用语言表示情意。",
+      "line": "线条。",
+      "historical_region": "中国历史上行政区域的名称。唐代相当于现在的省，清代和民国初年在省以下设“道”。",
+      "admin_region": "某些国家行政区域的名称。",
+      "measure_word": "量词。",
+      "unit_humi": "计量单位，“忽米”的通称。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这条道通往山顶。",
+        "sense_key": "road",
+        "source": "dev"
+      },
+      {
+        "sentence": "铁道穿山而过。",
+        "sense_key": "road",
+        "source": "dev"
+      },
+      {
+        "sentence": "他说得很有道理。",
+        "sense_key": "principle",
+        "source": "dev"
+      },
+      {
+        "sentence": "盗亦有道。",
+        "sense_key": "principle",
+        "source": "dev"
+      },
+      {
+        "sentence": "他一生传道授业。",
+        "sense_key": "doctrine",
+        "source": "dev"
+      },
+      {
+        "sentence": "他潜心研究道学。",
+        "sense_key": "doctrine",
+        "source": "dev"
+      },
+      {
+        "sentence": "他生财有道。",
+        "sense_key": "method",
+        "source": "dev"
+      },
+      {
+        "sentence": "医道高明。",
+        "sense_key": "method",
+        "source": "dev"
+      },
+      {
+        "sentence": "道家主张无为而治。",
+        "sense_key": "daoism_school",
+        "source": "dev"
+      },
+      {
+        "sentence": "老庄是道家的代表。",
+        "sense_key": "daoism_school",
+        "source": "dev"
+      },
+      {
+        "sentence": "这座道观建于唐代。",
+        "sense_key": "daoism_religion",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是一名道士。",
+        "sense_key": "daoism_religion",
+        "source": "dev"
+      },
+      {
+        "sentence": "一贯道曾被取缔。",
+        "sense_key": "superstitious_sect",
+        "source": "dev"
+      },
+      {
+        "sentence": "会道门组织散布谣言。",
+        "sense_key": "superstitious_sect",
+        "source": "dev"
+      },
+      {
+        "sentence": "常言道，勤能补拙。",
+        "sense_key": "say",
+        "source": "dev"
+      },
+      {
+        "sentence": "他能说会道。",
+        "sense_key": "say",
+        "source": "dev"
+      },
+      {
+        "sentence": "他专程来道谢。",
+        "sense_key": "express_feelings",
+        "source": "dev"
+      },
+      {
+        "sentence": "你应该向人家道歉。",
+        "sense_key": "express_feelings",
+        "source": "dev"
+      },
+      {
+        "sentence": "铅笔道儿留在纸上。",
+        "sense_key": "line",
+        "source": "dev"
+      },
+      {
+        "sentence": "这道儿画得太粗了。",
+        "sense_key": "line",
+        "source": "dev"
+      },
+      {
+        "sentence": "唐代把全国分为十道。",
+        "sense_key": "historical_region",
+        "source": "dev"
+      },
+      {
+        "sentence": "清代在省以下设道。",
+        "sense_key": "historical_region",
+        "source": "dev"
+      },
+      {
+        "sentence": "北海道在日本北部。",
+        "sense_key": "admin_region",
+        "source": "dev"
+      },
+      {
+        "sentence": "韩国的京畿道人口稠密。",
+        "sense_key": "admin_region",
+        "source": "dev"
+      },
+      {
+        "sentence": "一道大河横在眼前。",
+        "sense_key": "measure_word",
+        "source": "dev"
+      },
+      {
+        "sentence": "门上刷了三道漆。",
+        "sense_key": "measure_word",
+        "source": "dev"
+      },
+      {
+        "sentence": "旧制一毫米等于一百道。",
+        "sense_key": "unit_humi",
+        "source": "dev"
+      },
+      {
+        "sentence": "机械加工中曾用道作单位。",
+        "sense_key": "unit_humi",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "理": {
+    "contrastive": {
+      "texture": "物质本身的纹路、层次，客观事物本身的次序。",
+      "reason": "事物的规律，是非得失的标准，根据。",
+      "science": "自然科学，有时特指“物理学”。",
+      "manage": "按事物本身的规律或依据一定的标准对事物进行加工、处置。",
+      "pay_attention_to": "对别人的言行作出反应。",
+      "judge_official": "古代指狱官、法官。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这块木头的肌理很细。",
+        "sense_key": "texture",
+        "source": "dev"
+      },
+      {
+        "sentence": "玉石的纹理清晰可见。",
+        "sense_key": "texture",
+        "source": "dev"
+      },
+      {
+        "sentence": "他理直气壮地反驳。",
+        "sense_key": "reason",
+        "source": "dev"
+      },
+      {
+        "sentence": "你说得在理。",
+        "sense_key": "reason",
+        "source": "dev"
+      },
+      {
+        "sentence": "他读的是理科。",
+        "sense_key": "science",
+        "source": "dev"
+      },
+      {
+        "sentence": "数理化是基础学科。",
+        "sense_key": "science",
+        "source": "dev"
+      },
+      {
+        "sentence": "她善于理财。",
+        "sense_key": "manage",
+        "source": "dev"
+      },
+      {
+        "sentence": "这事由你自理。",
+        "sense_key": "manage",
+        "source": "dev"
+      },
+      {
+        "sentence": "他不理睬别人的劝告。",
+        "sense_key": "pay_attention_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "谁也不答理他。",
+        "sense_key": "pay_attention_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "大理寺是古代最高审判机关。",
+        "sense_key": "judge_official",
+        "source": "dev"
+      },
+      {
+        "sentence": "他曾任大理，执法公正。",
+        "sense_key": "judge_official",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓理。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "理氏族人住在城东。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "意": {
+    "contrastive": {
+      "meaning": "心思。",
+      "wish": "心愿，愿望。",
+      "mood": "人或事物流露的情态。",
+      "expect": "料想，猜想。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这个词的意义很深。",
+        "sense_key": "meaning",
+        "source": "dev"
+      },
+      {
+        "sentence": "他意在言外，不便明说。",
+        "sense_key": "meaning",
+        "source": "dev"
+      },
+      {
+        "sentence": "这份礼物正合我意。",
+        "sense_key": "wish",
+        "source": "dev"
+      },
+      {
+        "sentence": "醉翁之意不在酒。",
+        "sense_key": "wish",
+        "source": "dev"
+      },
+      {
+        "sentence": "这首诗意境深远。",
+        "sense_key": "mood",
+        "source": "dev"
+      },
+      {
+        "sentence": "江南春意正浓。",
+        "sense_key": "mood",
+        "source": "dev"
+      },
+      {
+        "sentence": "出乎意料，他赢了。",
+        "sense_key": "expect",
+        "source": "dev"
+      },
+      {
+        "sentence": "此事在意料之中。",
+        "sense_key": "expect",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "思": {
+    "contrastive": {
+      "think": "想，考虑，动脑筋。",
+      "miss": "想念，挂念。",
+      "idea": "想法。",
+      "surname": "姓。",
+      "bearded": "〔于～〕多胡须的样子，如“自捋颔下，则～～者如故矣”。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他沉思良久。",
+        "sense_key": "think",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件事值得深思。",
+        "sense_key": "think",
+        "source": "dev"
+      },
+      {
+        "sentence": "他思恋故乡。",
+        "sense_key": "miss",
+        "source": "dev"
+      },
+      {
+        "sentence": "相思之苦难以言说。",
+        "sense_key": "miss",
+        "source": "dev"
+      },
+      {
+        "sentence": "他的思绪万千。",
+        "sense_key": "idea",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个构思很巧妙。",
+        "sense_key": "idea",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓思。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "思氏家族世代行医。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "自捋颔下，则于思者如故矣。",
+        "sense_key": "bearded",
+        "source": "dev"
+      },
+      {
+        "sentence": "其人于思，胡须浓密。",
+        "sense_key": "bearded",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "情": {
+    "contrastive": {
+      "emotion": "外界事物所引起的喜、怒、爱、憎、哀、惧等心理状态。",
+      "love": "专指男女相爱的心理状态及有关的事物。",
+      "sexual_desire": "对异性的欲望，性欲。",
+      "personal_favor": "私意。",
+      "situation": "状况。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他情感丰富。",
+        "sense_key": "emotion",
+        "source": "dev"
+      },
+      {
+        "sentence": "这首诗情景交融。",
+        "sense_key": "emotion",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们是一对情人。",
+        "sense_key": "love",
+        "source": "dev"
+      },
+      {
+        "sentence": "她写了一封情书。",
+        "sense_key": "love",
+        "source": "dev"
+      },
+      {
+        "sentence": "动物进入发情期。",
+        "sense_key": "sexual_desire",
+        "source": "dev"
+      },
+      {
+        "sentence": "情欲需要节制。",
+        "sense_key": "sexual_desire",
+        "source": "dev"
+      },
+      {
+        "sentence": "他碍于情面，不好拒绝。",
+        "sense_key": "personal_favor",
+        "source": "dev"
+      },
+      {
+        "sentence": "总有人来为他说情。",
+        "sense_key": "personal_favor",
+        "source": "dev"
+      },
+      {
+        "sentence": "实情并非如此。",
+        "sense_key": "situation",
+        "source": "dev"
+      },
+      {
+        "sentence": "国情决定了政策方向。",
+        "sense_key": "situation",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "感": {
+    "contrastive": {
+      "sense": "觉出。",
+      "feel": "使在意识、情绪上起反应；因受刺激而引起的心理上的变化。",
+      "thank": "对人家的好意表示谢意。",
+      "dissatisfied": "通“撼”。不满足。",
+      "shake": "通“撼”。搖動。"
+    },
+    "fewshot": [
+      {
+        "sentence": "皮肤能感知冷暖。",
+        "sense_key": "sense",
+        "source": "dev"
+      },
+      {
+        "sentence": "感官受到刺激。",
+        "sense_key": "sense",
+        "source": "dev"
+      },
+      {
+        "sentence": "他的话令人感动。",
+        "sense_key": "feel",
+        "source": "dev"
+      },
+      {
+        "sentence": "我百感交集。",
+        "sense_key": "feel",
+        "source": "dev"
+      },
+      {
+        "sentence": "他专程来感谢我。",
+        "sense_key": "thank",
+        "source": "dev"
+      },
+      {
+        "sentence": "感恩之心不可无。",
+        "sense_key": "thank",
+        "source": "dev"
+      },
+      {
+        "sentence": "《说文》以感为憾，不足也。",
+        "sense_key": "dissatisfied",
+        "source": "dev"
+      },
+      {
+        "sentence": "古注云：感，不足也。",
+        "sense_key": "dissatisfied",
+        "source": "dev"
+      },
+      {
+        "sentence": "蚍蜉感大树，可笑不自量。",
+        "sense_key": "shake",
+        "source": "dev"
+      },
+      {
+        "sentence": "狂风感树，枝叶尽落。",
+        "sense_key": "shake",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "觉": {
+    "contrastive": {
+      "perceive": "人或动物的器官受刺激后对事物的感受辨别。",
+      "awaken": "睡醒；醒悟。",
+      "sleep": "睡眠（从睡着到睡醒）。"
+    },
+    "fewshot": [
+      {
+        "sentence": "我觉察到有人跟踪。",
+        "sense_key": "perceive",
+        "source": "dev"
+      },
+      {
+        "sentence": "触觉灵敏。",
+        "sense_key": "perceive",
+        "source": "dev"
+      },
+      {
+        "sentence": "他如梦初觉。",
+        "sense_key": "awaken",
+        "source": "dev"
+      },
+      {
+        "sentence": "觉今是而昨非。",
+        "sense_key": "awaken",
+        "source": "dev"
+      },
+      {
+        "sentence": "他睡了个大觉。",
+        "sense_key": "sleep",
+        "source": "dev"
+      },
+      {
+        "sentence": "午觉醒来精神好。",
+        "sense_key": "sleep",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "念": {
+    "contrastive": {
+      "miss": "惦记，常常想。",
+      "idea": "心中的打算，想法，看法。",
+      "read_aloud": "说，读，诵读。",
+      "twenty": "“廿”的大写。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他常常念及旧友。",
+        "sense_key": "miss",
+        "source": "dev"
+      },
+      {
+        "sentence": "母亲惦念着远行的孩子。",
+        "sense_key": "miss",
+        "source": "dev"
+      },
+      {
+        "sentence": "他打消了这个念头。",
+        "sense_key": "idea",
+        "source": "dev"
+      },
+      {
+        "sentence": "信念支撑着他。",
+        "sense_key": "idea",
+        "source": "dev"
+      },
+      {
+        "sentence": "和尚在念经。",
+        "sense_key": "read_aloud",
+        "source": "dev"
+      },
+      {
+        "sentence": "他念书很用功。",
+        "sense_key": "read_aloud",
+        "source": "dev"
+      },
+      {
+        "sentence": "账上写着念元整。",
+        "sense_key": "twenty",
+        "source": "dev"
+      },
+      {
+        "sentence": "他付了念块钱。",
+        "sense_key": "twenty",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓念。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "念氏人家住在巷口。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "志": {
+    "contrastive": {
+      "aspiration": "意向。",
+      "remember": "记在心里。",
+      "records": "记载的文字。",
+      "mark": "记号。",
+      "measure": "〈方〉称轻重，量长短、多少。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他志在四方。",
+        "sense_key": "aspiration",
+        "source": "dev"
+      },
+      {
+        "sentence": "有志者事竟成。",
+        "sense_key": "aspiration",
+        "source": "dev"
+      },
+      {
+        "sentence": "此恩永志不忘。",
+        "sense_key": "remember",
+        "source": "dev"
+      },
+      {
+        "sentence": "他志哀三日。",
+        "sense_key": "remember",
+        "source": "dev"
+      },
+      {
+        "sentence": "他爱读地方志。",
+        "sense_key": "records",
+        "source": "dev"
+      },
+      {
+        "sentence": "这本杂志按月出版。",
+        "sense_key": "records",
+        "source": "dev"
+      },
+      {
+        "sentence": "路旁设有标志。",
+        "sense_key": "mark",
+        "source": "dev"
+      },
+      {
+        "sentence": "他在地图上标了个志。",
+        "sense_key": "mark",
+        "source": "dev"
+      },
+      {
+        "sentence": "拿秤志一下这袋米。",
+        "sense_key": "measure",
+        "source": "dev"
+      },
+      {
+        "sentence": "这袋米志起来有十斤。",
+        "sense_key": "measure",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓志。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "志氏家族迁自山西。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "忘": {
+    "contrastive": {
+      "forget": "不记得，遗漏。"
+    },
+    "fewshot": [
+      {
+        "sentence": "我忘了带钥匙。",
+        "sense_key": "forget",
+        "source": "dev"
+      },
+      {
+        "sentence": "他忘乎所以地大笑。",
+        "sense_key": "forget",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "记": {
+    "contrastive": {
+      "remember": "把印象保持在脑子里。",
+      "write_down": "把事物写下来。",
+      "written_record": "记载事物的书册或文字。",
+      "mark": "符号，标识（zhì）。",
+      "memorial": "古时的一种公文。",
+      "birthmark": "皮肤上的生下来就有的深色斑。",
+      "measure_word": "量词，指打一下。"
+    },
+    "fewshot": [
+      {
+        "sentence": "我记性不好。",
+        "sense_key": "remember",
+        "source": "dev"
+      },
+      {
+        "sentence": "他博闻强记。",
+        "sense_key": "remember",
+        "source": "dev"
+      },
+      {
+        "sentence": "请把地址记下来。",
+        "sense_key": "write_down",
+        "source": "dev"
+      },
+      {
+        "sentence": "秘书记下了会议内容。",
+        "sense_key": "write_down",
+        "source": "dev"
+      },
+      {
+        "sentence": "他写了一本游记。",
+        "sense_key": "written_record",
+        "source": "dev"
+      },
+      {
+        "sentence": "日记要天天写。",
+        "sense_key": "written_record",
+        "source": "dev"
+      },
+      {
+        "sentence": "他在门上做了个记号。",
+        "sense_key": "mark",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个印记很难洗掉。",
+        "sense_key": "mark",
+        "source": "dev"
+      },
+      {
+        "sentence": "他向朝廷上了一道奏记。",
+        "sense_key": "memorial",
+        "source": "dev"
+      },
+      {
+        "sentence": "笺记是古代的一种公文。",
+        "sense_key": "memorial",
+        "source": "dev"
+      },
+      {
+        "sentence": "他手臂上有块胎记。",
+        "sense_key": "birthmark",
+        "source": "dev"
+      },
+      {
+        "sentence": "他脸上的记从小就有。",
+        "sense_key": "birthmark",
+        "source": "dev"
+      },
+      {
+        "sentence": "给他一记耳光。",
+        "sense_key": "measure_word",
+        "source": "dev"
+      },
+      {
+        "sentence": "他挨了一记重拳。",
+        "sense_key": "measure_word",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "清": {
+    "contrastive": {
+      "clear": "水或其他液体、气体纯净透明，没有混杂的东西，与“浊”相对。",
+      "quiet": "安静，不烦。",
+      "unmixed": "单纯不杂。",
+      "clear_distinct": "明白，明晰。",
+      "eliminate": "一点不留，净尽。",
+      "tidy_up": "整理，清理，使整齐有条理。",
+      "check_count": "查验，清点，核对数目。",
+      "register": "详细登记。",
+      "incorrupt": "公正，廉洁。",
+      "clean": "洁净，纯洁。",
+      "noble": "高洁，高尚的，高明的。",
+      "peaceful": "太平，不乱。",
+      "qing_dynasty": "中国朝代名。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "溪水清澈见底，能看见游鱼。",
+        "sense_key": "clear",
+        "source": "dev"
+      },
+      {
+        "sentence": "山间有一股清泉，终年不涸。",
+        "sense_key": "clear",
+        "source": "dev"
+      },
+      {
+        "sentence": "这里清静幽雅，适合读书。",
+        "sense_key": "quiet",
+        "source": "dev"
+      },
+      {
+        "sentence": "夜深了，四周冷清清的。",
+        "sense_key": "quiet",
+        "source": "dev"
+      },
+      {
+        "sentence": "她清唱了一段京剧，没有伴奏。",
+        "sense_key": "unmixed",
+        "source": "dev"
+      },
+      {
+        "sentence": "爷爷只喝清茶，不加别的。",
+        "sense_key": "unmixed",
+        "source": "dev"
+      },
+      {
+        "sentence": "他把道理讲得很清楚。",
+        "sense_key": "clear_distinct",
+        "source": "dev"
+      },
+      {
+        "sentence": "字迹清晰，一眼就能认出。",
+        "sense_key": "clear_distinct",
+        "source": "dev"
+      },
+      {
+        "sentence": "工人们清除了路障。",
+        "sense_key": "eliminate",
+        "source": "dev"
+      },
+      {
+        "sentence": "这场行动肃清了匪患。",
+        "sense_key": "eliminate",
+        "source": "dev"
+      },
+      {
+        "sentence": "她清理了抽屉里的旧物。",
+        "sense_key": "tidy_up",
+        "source": "dev"
+      },
+      {
+        "sentence": "他把书房清理了一遍，扔掉不少旧书。",
+        "sense_key": "tidy_up",
+        "source": "dev"
+      },
+      {
+        "sentence": "会计正在清点库存。",
+        "sense_key": "check_count",
+        "source": "dev"
+      },
+      {
+        "sentence": "警方清查了现场遗留的物品。",
+        "sense_key": "check_count",
+        "source": "dev"
+      },
+      {
+        "sentence": "官府造了清册，登记人丁。",
+        "sense_key": "register",
+        "source": "dev"
+      },
+      {
+        "sentence": "这份清单详细记录了每笔开支。",
+        "sense_key": "register",
+        "source": "dev"
+      },
+      {
+        "sentence": "他为官清廉，两袖清风。",
+        "sense_key": "incorrupt",
+        "source": "dev"
+      },
+      {
+        "sentence": "百姓都称颂那位清官。",
+        "sense_key": "incorrupt",
+        "source": "dev"
+      },
+      {
+        "sentence": "屋里收拾得清洁整齐。",
+        "sense_key": "clean",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件白衬衫洗得很清洁。",
+        "sense_key": "clean",
+        "source": "dev"
+      },
+      {
+        "sentence": "他性情清高，不屑逢迎。",
+        "sense_key": "noble",
+        "source": "dev"
+      },
+      {
+        "sentence": "这位先生清雅脱俗，令人敬重。",
+        "sense_key": "noble",
+        "source": "dev"
+      },
+      {
+        "sentence": "如今清平世界，百姓安居。",
+        "sense_key": "peaceful",
+        "source": "dev"
+      },
+      {
+        "sentence": "天下清泰，四方无事。",
+        "sense_key": "peaceful",
+        "source": "dev"
+      },
+      {
+        "sentence": "清代留下了许多园林。",
+        "sense_key": "qing_dynasty",
+        "source": "dev"
+      },
+      {
+        "sentence": "这座宫殿建于清朝康熙年间。",
+        "sense_key": "qing_dynasty",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓清，名远。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "清女士是这家公司的律师。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "浊": {
+    "contrastive": {
+      "turbid": "水不清，不干净。",
+      "chaotic": "混乱。",
+      "deep_voice": "声音低沉粗重。"
+    },
+    "fewshot": [
+      {
+        "sentence": "暴雨过后，河水浑浊不堪。",
+        "sense_key": "turbid",
+        "source": "dev"
+      },
+      {
+        "sentence": "污浊的空气让人咳嗽。",
+        "sense_key": "turbid",
+        "source": "dev"
+      },
+      {
+        "sentence": "他生于浊世，不肯随波逐流。",
+        "sense_key": "chaotic",
+        "source": "dev"
+      },
+      {
+        "sentence": "处浊世而能自守，实属不易。",
+        "sense_key": "chaotic",
+        "source": "dev"
+      },
+      {
+        "sentence": "他浊声浊气地吼了一声。",
+        "sense_key": "deep_voice",
+        "source": "dev"
+      },
+      {
+        "sentence": "这嗓子浊音很重，唱不了高音。",
+        "sense_key": "deep_voice",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "纯": {
+    "contrastive": {
+      "pure": "专一不杂。",
+      "silk": "丝：“子曰。",
+      "great": "大。",
+      "virtuous": "人品的美好。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这条项链是纯金的。",
+        "sense_key": "pure",
+        "source": "dev"
+      },
+      {
+        "sentence": "他动机单纯，没有杂念。",
+        "sense_key": "pure",
+        "source": "dev"
+      },
+      {
+        "sentence": "麻冕，礼也；今也纯，俭，吾从众。",
+        "sense_key": "silk",
+        "source": "dev"
+      },
+      {
+        "sentence": "古时冠冕用麻，后来改用纯，更为节俭。",
+        "sense_key": "silk",
+        "source": "dev"
+      },
+      {
+        "sentence": "天锡公纯嘏，眉寿保鲁。",
+        "sense_key": "great",
+        "source": "dev"
+      },
+      {
+        "sentence": "纯嘏就是极大的福分。",
+        "sense_key": "great",
+        "source": "dev"
+      },
+      {
+        "sentence": "她性格纯朴，待人真诚。",
+        "sense_key": "virtuous",
+        "source": "dev"
+      },
+      {
+        "sentence": "她纯真烂漫，毫无心机。",
+        "sense_key": "virtuous",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "杂": {
+    "contrastive": {
+      "miscellaneous": "多种多样的，不单纯的。",
+      "mix": "混合。"
+    },
+    "fewshot": [
+      {
+        "sentence": "货架上摆满了各色杂货。",
+        "sense_key": "miscellaneous",
+        "source": "dev"
+      },
+      {
+        "sentence": "他私心杂念太多，静不下心。",
+        "sense_key": "miscellaneous",
+        "source": "dev"
+      },
+      {
+        "sentence": "两种颜色混杂在一起，分不出界限。",
+        "sense_key": "mix",
+        "source": "dev"
+      },
+      {
+        "sentence": "人群里夹杂着几个外地口音。",
+        "sense_key": "mix",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "精": {
+    "contrastive": {
+      "fine": "细密的，与“粗”相对。",
+      "shrewd": "聪明，思想周密。",
+      "essence": "物质中最纯粹的部分，提炼出来的东西。",
+      "vigor": "人表现出来的活力、生气。",
+      "devoted": "专一，深入。",
+      "semen": "雄性动物体内的生殖物质。",
+      "perfect": "完美，最好。",
+      "sprite": "神话传说中的妖怪。",
+      "very": "很、极。",
+      "polished_rice": "上好的白米。",
+      "bright_sky": "明朗，清明。",
+      "flower": "同“菁”，花。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这件玉雕精雕细镂，费时三年。",
+        "sense_key": "fine",
+        "source": "dev"
+      },
+      {
+        "sentence": "工匠精制了一批瓷器，件件合格。",
+        "sense_key": "fine",
+        "source": "dev"
+      },
+      {
+        "sentence": "他精明强干，很快升了职。",
+        "sense_key": "shrewd",
+        "source": "dev"
+      },
+      {
+        "sentence": "这孩子精敏过人，一点就通。",
+        "sense_key": "shrewd",
+        "source": "dev"
+      },
+      {
+        "sentence": "这本书浓缩了传统文化的精华。",
+        "sense_key": "essence",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们是行业里的精英。",
+        "sense_key": "essence",
+        "source": "dev"
+      },
+      {
+        "sentence": "他今天精神抖擞，干劲十足。",
+        "sense_key": "vigor",
+        "source": "dev"
+      },
+      {
+        "sentence": "熬了夜，他无精打采的。",
+        "sense_key": "vigor",
+        "source": "dev"
+      },
+      {
+        "sentence": "他精忠报国，至死不渝。",
+        "sense_key": "devoted",
+        "source": "dev"
+      },
+      {
+        "sentence": "这位匠人技艺精湛，无人能及。",
+        "sense_key": "devoted",
+        "source": "dev"
+      },
+      {
+        "sentence": "检查显示精子活力不足。",
+        "sense_key": "semen",
+        "source": "dev"
+      },
+      {
+        "sentence": "精子与卵子结合形成受精卵。",
+        "sense_key": "semen",
+        "source": "dev"
+      },
+      {
+        "sentence": "这幅画精美绝伦。",
+        "sense_key": "perfect",
+        "source": "dev"
+      },
+      {
+        "sentence": "他精益求精，反复修改。",
+        "sense_key": "perfect",
+        "source": "dev"
+      },
+      {
+        "sentence": "传说山里有个妖精，会迷人。",
+        "sense_key": "sprite",
+        "source": "dev"
+      },
+      {
+        "sentence": "狐狸精的故事流传很广。",
+        "sense_key": "sprite",
+        "source": "dev"
+      },
+      {
+        "sentence": "衣服淋得精湿，贴在身上。",
+        "sense_key": "very",
+        "source": "dev"
+      },
+      {
+        "sentence": "那孩子精瘦精瘦的，却很结实。",
+        "sense_key": "very",
+        "source": "dev"
+      },
+      {
+        "sentence": "食不厌精，脍不厌细。",
+        "sense_key": "polished_rice",
+        "source": "dev"
+      },
+      {
+        "sentence": "孔子主张食不厌精。",
+        "sense_key": "polished_rice",
+        "source": "dev"
+      },
+      {
+        "sentence": "天精而见景星。",
+        "sense_key": "bright_sky",
+        "source": "dev"
+      },
+      {
+        "sentence": "古人说天精而见景星，指天空明朗。",
+        "sense_key": "bright_sky",
+        "source": "dev"
+      },
+      {
+        "sentence": "《广雅》：精，花也。",
+        "sense_key": "flower",
+        "source": "dev"
+      },
+      {
+        "sentence": "精同菁，古书里指花。",
+        "sense_key": "flower",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "粗": {
+    "contrastive": {
+      "thick_diameter": "长条东西直径大的。",
+      "coarse": "不精致，工料毛糙。",
+      "careless": "疏忽，不周密。",
+      "granular": "颗粒大的。",
+      "low_voice": "声音低而大。",
+      "rude": "鲁莽。",
+      "slightly": "略微。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这根绳子太粗，穿不过针眼。",
+        "sense_key": "thick_diameter",
+        "source": "dev"
+      },
+      {
+        "sentence": "老槐树的树干粗得两人合抱不住。",
+        "sense_key": "thick_diameter",
+        "source": "dev"
+      },
+      {
+        "sentence": "这批陶碗做工粗糙，摸着扎手。",
+        "sense_key": "coarse",
+        "source": "dev"
+      },
+      {
+        "sentence": "他吃惯了粗粮，不讲究精细。",
+        "sense_key": "coarse",
+        "source": "dev"
+      },
+      {
+        "sentence": "他粗心大意，漏做了一道题。",
+        "sense_key": "careless",
+        "source": "dev"
+      },
+      {
+        "sentence": "做事不能粗疏，要逐项核对。",
+        "sense_key": "careless",
+        "source": "dev"
+      },
+      {
+        "sentence": "腌菜要用粗盐，颗粒大，化得慢。",
+        "sense_key": "granular",
+        "source": "dev"
+      },
+      {
+        "sentence": "地上铺了一层粗沙子。",
+        "sense_key": "granular",
+        "source": "dev"
+      },
+      {
+        "sentence": "他嗓音粗哑，听着像砂纸磨过。",
+        "sense_key": "low_voice",
+        "source": "dev"
+      },
+      {
+        "sentence": "那人说话粗声粗气，嗓门极大。",
+        "sense_key": "low_voice",
+        "source": "dev"
+      },
+      {
+        "sentence": "他说话粗鲁，得罪了不少人。",
+        "sense_key": "rude",
+        "source": "dev"
+      },
+      {
+        "sentence": "这人粗手粗脚，打翻了杯子。",
+        "sense_key": "rude",
+        "source": "dev"
+      },
+      {
+        "sentence": "新厂房已粗具规模。",
+        "sense_key": "slightly",
+        "source": "dev"
+      },
+      {
+        "sentence": "这座园林粗具规模，尚未完善。",
+        "sense_key": "slightly",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "细": {
+    "contrastive": {
+      "thin_diameter": "长条东西直径小的。",
+      "fine_grain": "颗粒小的，与“粗”相对。",
+      "exquisite": "精致的。",
+      "soft_voice": "声音小。",
+      "detailed": "周密详尽。",
+      "tiny": "微小的。",
+      "frugal": "俭省。"
+    },
+    "fewshot": [
+      {
+        "sentence": "她用细线缝好了扣子。",
+        "sense_key": "thin_diameter",
+        "source": "dev"
+      },
+      {
+        "sentence": "这根细丝一拉就断。",
+        "sense_key": "thin_diameter",
+        "source": "dev"
+      },
+      {
+        "sentence": "细沙从指缝间漏了下去。",
+        "sense_key": "fine_grain",
+        "source": "dev"
+      },
+      {
+        "sentence": "这袋细面适合做糕点。",
+        "sense_key": "fine_grain",
+        "source": "dev"
+      },
+      {
+        "sentence": "这套细瓷茶具十分讲究。",
+        "sense_key": "exquisite",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件木器是细活儿，得慢慢做。",
+        "sense_key": "exquisite",
+        "source": "dev"
+      },
+      {
+        "sentence": "她嗓音细，说话轻声轻气。",
+        "sense_key": "soft_voice",
+        "source": "dev"
+      },
+      {
+        "sentence": "这孩子细声细气地回答。",
+        "sense_key": "soft_voice",
+        "source": "dev"
+      },
+      {
+        "sentence": "他仔细地核对了每一笔账目。",
+        "sense_key": "detailed",
+        "source": "dev"
+      },
+      {
+        "sentence": "这份报告写得很细致。",
+        "sense_key": "detailed",
+        "source": "dev"
+      },
+      {
+        "sentence": "事无巨细，他都要过问。",
+        "sense_key": "tiny",
+        "source": "dev"
+      },
+      {
+        "sentence": "这是个细微的差别，不易察觉。",
+        "sense_key": "tiny",
+        "source": "dev"
+      },
+      {
+        "sentence": "他过日子很细，从不乱花钱。",
+        "sense_key": "frugal",
+        "source": "dev"
+      },
+      {
+        "sentence": "她细得很，一分钱掰成两半花。",
+        "sense_key": "frugal",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "厚": {
+    "contrastive": {
+      "thick": "扁平物体上下两个面距离较大的，与“薄”相对。",
+      "thickness": "扁平物体上下两个面的距离。",
+      "deep_strong": "深，重（zhòng），浓，多。",
+      "kind": "不刻薄，待人好。",
+      "value": "重视，推崇。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "冬天要穿厚衣服。",
+        "sense_key": "thick",
+        "source": "dev"
+      },
+      {
+        "sentence": "这本词典太厚，携带不便。",
+        "sense_key": "thick",
+        "source": "dev"
+      },
+      {
+        "sentence": "这块钢板的厚度是五毫米。",
+        "sense_key": "thickness",
+        "source": "dev"
+      },
+      {
+        "sentence": "测量一下墙体的厚度。",
+        "sense_key": "thickness",
+        "source": "dev"
+      },
+      {
+        "sentence": "大家对他寄予厚望。",
+        "sense_key": "deep_strong",
+        "source": "dev"
+      },
+      {
+        "sentence": "这份厚意，我记在心里。",
+        "sense_key": "deep_strong",
+        "source": "dev"
+      },
+      {
+        "sentence": "他为人厚道，从不占人便宜。",
+        "sense_key": "kind",
+        "source": "dev"
+      },
+      {
+        "sentence": "老板宽厚待人，员工都敬重他。",
+        "sense_key": "kind",
+        "source": "dev"
+      },
+      {
+        "sentence": "不能厚此薄彼，要一视同仁。",
+        "sense_key": "value",
+        "source": "dev"
+      },
+      {
+        "sentence": "公司厚待老员工，年年加薪。",
+        "sense_key": "value",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓厚，名朴。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "厚先生是本地有名的中医。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "薄": {
+    "contrastive": {
+      "thin": "厚度小的。",
+      "cold_treatment": "冷淡，不热情。",
+      "weak_taste": "味道淡。",
+      "barren_land": "土地不肥沃。",
+      "thin_compound": "义同“薄”（báo），用于合成词或成语。",
+      "slight": "轻微，少。",
+      "mean": "不庄重，不厚道。",
+      "despise": "轻视。",
+      "weak": "不充实，不坚强。",
+      "approach": "迫近。",
+      "foil": "同“箔”，帘子。",
+      "surname": "姓。",
+      "mint": "[薄荷]，多年生草本植物。茎和叶有清凉香味，可入药。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这张纸很薄，一捅就破。",
+        "sense_key": "thin",
+        "source": "dev"
+      },
+      {
+        "sentence": "他烙了几张薄饼。",
+        "sense_key": "thin",
+        "source": "dev"
+      },
+      {
+        "sentence": "主人薄待了远道而来的客人。",
+        "sense_key": "cold_treatment",
+        "source": "dev"
+      },
+      {
+        "sentence": "人家一片诚心，你别薄待了。",
+        "sense_key": "cold_treatment",
+        "source": "dev"
+      },
+      {
+        "sentence": "这酒味很薄，像兑了水。",
+        "sense_key": "weak_taste",
+        "source": "dev"
+      },
+      {
+        "sentence": "汤太薄，没什么味道。",
+        "sense_key": "weak_taste",
+        "source": "dev"
+      },
+      {
+        "sentence": "这几亩薄田，收成有限。",
+        "sense_key": "barren_land",
+        "source": "dev"
+      },
+      {
+        "sentence": "山地薄，种不了水稻。",
+        "sense_key": "barren_land",
+        "source": "dev"
+      },
+      {
+        "sentence": "两本书的厚薄差不多。",
+        "sense_key": "thin_compound",
+        "source": "dev"
+      },
+      {
+        "sentence": "布料的厚薄要均匀。",
+        "sense_key": "thin_compound",
+        "source": "dev"
+      },
+      {
+        "sentence": "区区薄礼，不成敬意。",
+        "sense_key": "slight",
+        "source": "dev"
+      },
+      {
+        "sentence": "这点薄酬，请您收下。",
+        "sense_key": "slight",
+        "source": "dev"
+      },
+      {
+        "sentence": "她说话刻薄，从不留情面。",
+        "sense_key": "mean",
+        "source": "dev"
+      },
+      {
+        "sentence": "他薄情寡义，朋友都疏远了。",
+        "sense_key": "mean",
+        "source": "dev"
+      },
+      {
+        "sentence": "他鄙薄那些趋炎附势之徒。",
+        "sense_key": "despise",
+        "source": "dev"
+      },
+      {
+        "sentence": "厚今薄古，未免偏颇。",
+        "sense_key": "despise",
+        "source": "dev"
+      },
+      {
+        "sentence": "意志薄弱，容易动摇。",
+        "sense_key": "weak",
+        "source": "dev"
+      },
+      {
+        "sentence": "这道防线十分薄弱。",
+        "sense_key": "weak",
+        "source": "dev"
+      },
+      {
+        "sentence": "日薄西山，气息奄奄。",
+        "sense_key": "approach",
+        "source": "dev"
+      },
+      {
+        "sentence": "薄暮时分，行人匆匆赶回家。",
+        "sense_key": "approach",
+        "source": "dev"
+      },
+      {
+        "sentence": "薄，箔也，帘也。",
+        "sense_key": "foil",
+        "source": "dev"
+      },
+      {
+        "sentence": "古书里薄同箔，指帘子。",
+        "sense_key": "foil",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓薄，单名一个铭字。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "薄女士负责这次的接待。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "他在茶里放了几片薄荷。",
+        "sense_key": "mint",
+        "source": "dev"
+      },
+      {
+        "sentence": "薄荷的叶子有清凉的香味。",
+        "sense_key": "mint",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "宽": {
+    "contrastive": {
+      "wide": "横的距离大，范围广，与“窄”相对。",
+      "width_measure": "横的距离大，范围广（度量名词：宽度）。",
+      "relieve": "使松缓。",
+      "lenient": "不严厉，不苛求。",
+      "affluent": "富裕。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这条马路很宽，能并排走四辆车。",
+        "sense_key": "wide",
+        "source": "dev"
+      },
+      {
+        "sentence": "客厅宽敞明亮，住着舒服。",
+        "sense_key": "wide",
+        "source": "dev"
+      },
+      {
+        "sentence": "这条河的宽度约五十米。",
+        "sense_key": "width_measure",
+        "source": "dev"
+      },
+      {
+        "sentence": "量一下桌子的宽度。",
+        "sense_key": "width_measure",
+        "source": "dev"
+      },
+      {
+        "sentence": "你宽宽心，事情会好起来的。",
+        "sense_key": "relieve",
+        "source": "dev"
+      },
+      {
+        "sentence": "听到这个消息，她心里宽了许多。",
+        "sense_key": "relieve",
+        "source": "dev"
+      },
+      {
+        "sentence": "他为人宽容，不计较小过。",
+        "sense_key": "lenient",
+        "source": "dev"
+      },
+      {
+        "sentence": "政策宽松了，小生意好做多了。",
+        "sense_key": "lenient",
+        "source": "dev"
+      },
+      {
+        "sentence": "他家日子过得挺宽裕。",
+        "sense_key": "affluent",
+        "source": "dev"
+      },
+      {
+        "sentence": "手头宽裕了，他就换了辆车。",
+        "sense_key": "affluent",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓宽，名仁。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "宽先生是这家书店的老板。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "窄": {
+    "contrastive": {
+      "narrow": "横的距离小，与“宽”相对。",
+      "narrow_minded": "心胸不开朗，气量小。",
+      "hard_up": "生活不富裕。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这条巷子很窄，两人并肩都难。",
+        "sense_key": "narrow",
+        "source": "dev"
+      },
+      {
+        "sentence": "门太窄，柜子搬不进去。",
+        "sense_key": "narrow",
+        "source": "dev"
+      },
+      {
+        "sentence": "他心窄，听不得半句批评。",
+        "sense_key": "narrow_minded",
+        "source": "dev"
+      },
+      {
+        "sentence": "这人心窄，容不下别人比他强。",
+        "sense_key": "narrow_minded",
+        "source": "dev"
+      },
+      {
+        "sentence": "那几年日子过得挺窄。",
+        "sense_key": "hard_up",
+        "source": "dev"
+      },
+      {
+        "sentence": "他收入少，手头总是窄巴巴的。",
+        "sense_key": "hard_up",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "密": {
+    "contrastive": {
+      "dense": "稠，空隙小，与“稀”、“疏”相对。",
+      "intimate": "关系近，感情好。",
+      "secret": "不公开，不公开的事物。",
+      "fine": "精致，细致。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "树林茂密，阳光透不进来。",
+        "sense_key": "dense",
+        "source": "dev"
+      },
+      {
+        "sentence": "针脚缝得很密，结实耐用。",
+        "sense_key": "dense",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是我的密友，无话不谈。",
+        "sense_key": "intimate",
+        "source": "dev"
+      },
+      {
+        "sentence": "两家往来密切，关系很近。",
+        "sense_key": "intimate",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件事要保密，别外传。",
+        "sense_key": "secret",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们密谋了很久，终于动手。",
+        "sense_key": "secret",
+        "source": "dev"
+      },
+      {
+        "sentence": "这套仪器十分精密，误差极小。",
+        "sense_key": "fine",
+        "source": "dev"
+      },
+      {
+        "sentence": "玉质密实，敲起来声音清越。",
+        "sense_key": "fine",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓密，名安。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "密女士是这家医院的护士长。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "疏": {
+    "contrastive": {
+      "sparse": "事物间距离大，空隙大，与“密”相对。",
+      "dredge": "去掉阻塞使通畅。",
+      "disperse": "分散。",
+      "distant": "不亲密，关系远的。",
+      "neglect": "不细密，忽略。",
+      "empty": "空虚。",
+      "unfamiliar": "不熟悉。",
+      "coarse_food": "粗劣。",
+      "vegetable": "古同“蔬”，蔬菜。",
+      "memorial": "分条说明的文字。",
+      "annotation": "分条说明的文字（对古书的注解和对注解的注释）。",
+      "prayer_text": "僧道拜忏时所焚化的祝告文。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他头发稀疏，额角都露出来了。",
+        "sense_key": "sparse",
+        "source": "dev"
+      },
+      {
+        "sentence": "篱笆疏朗，能望见远处的山。",
+        "sense_key": "sparse",
+        "source": "dev"
+      },
+      {
+        "sentence": "工人疏通了堵塞的下水道。",
+        "sense_key": "dredge",
+        "source": "dev"
+      },
+      {
+        "sentence": "这条河道需要疏浚，才能通航。",
+        "sense_key": "dredge",
+        "source": "dev"
+      },
+      {
+        "sentence": "地震后居民被疏散到空地。",
+        "sense_key": "disperse",
+        "source": "dev"
+      },
+      {
+        "sentence": "人群渐渐疏散开来。",
+        "sense_key": "disperse",
+        "source": "dev"
+      },
+      {
+        "sentence": "多年不联系，两人渐渐疏远了。",
+        "sense_key": "distant",
+        "source": "dev"
+      },
+      {
+        "sentence": "亲戚之间有亲有疏，不必强求。",
+        "sense_key": "distant",
+        "source": "dev"
+      },
+      {
+        "sentence": "一时疏忽，他把钥匙锁在屋里。",
+        "sense_key": "neglect",
+        "source": "dev"
+      },
+      {
+        "sentence": "任何疏忽都可能酿成大错。",
+        "sense_key": "neglect",
+        "source": "dev"
+      },
+      {
+        "sentence": "他志大才疏，难当重任。",
+        "sense_key": "empty",
+        "source": "dev"
+      },
+      {
+        "sentence": "选一个志大才疏的人来负责，实在危险。",
+        "sense_key": "empty",
+        "source": "dev"
+      },
+      {
+        "sentence": "多年不弹，指法都生疏了。",
+        "sense_key": "unfamiliar",
+        "source": "dev"
+      },
+      {
+        "sentence": "刚到这里，人地生疏，请多关照。",
+        "sense_key": "unfamiliar",
+        "source": "dev"
+      },
+      {
+        "sentence": "他常年疏食饮水，安贫乐道。",
+        "sense_key": "coarse_food",
+        "source": "dev"
+      },
+      {
+        "sentence": "疏食粝粮，他也吃得香甜。",
+        "sense_key": "coarse_food",
+        "source": "dev"
+      },
+      {
+        "sentence": "古书里疏同蔬，指的是蔬菜。",
+        "sense_key": "vegetable",
+        "source": "dev"
+      },
+      {
+        "sentence": "疏食菜羹的疏，本作蔬。",
+        "sense_key": "vegetable",
+        "source": "dev"
+      },
+      {
+        "sentence": "大臣上疏，直言进谏。",
+        "sense_key": "memorial",
+        "source": "dev"
+      },
+      {
+        "sentence": "他连夜写了一道奏疏。",
+        "sense_key": "memorial",
+        "source": "dev"
+      },
+      {
+        "sentence": "这部经书注疏繁富，便于研读。",
+        "sense_key": "annotation",
+        "source": "dev"
+      },
+      {
+        "sentence": "他花了十年为古籍作疏。",
+        "sense_key": "annotation",
+        "source": "dev"
+      },
+      {
+        "sentence": "道士焚疏，拜忏祈福。",
+        "sense_key": "prayer_text",
+        "source": "dev"
+      },
+      {
+        "sentence": "法会上宣读疏文，焚化上达。",
+        "sense_key": "prayer_text",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓疏，名桐。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "疏先生是位书画家。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "稀": {
+    "contrastive": {
+      "sparse": "事物中间距离远、空隙大，与“密”相对。",
+      "dilute": "浓度小，含水分多的，与“稠”相对。",
+      "few": "少。",
+      "degree": "用在“烂”、“松”等形容词前面，表明程度深。"
+    },
+    "fewshot": [
+      {
+        "sentence": "树林稀疏，阳光洒了一地。",
+        "sense_key": "sparse",
+        "source": "dev"
+      },
+      {
+        "sentence": "台上观众稀稀落落，没坐满。",
+        "sense_key": "sparse",
+        "source": "dev"
+      },
+      {
+        "sentence": "粥煮得太稀，像米汤。",
+        "sense_key": "dilute",
+        "source": "dev"
+      },
+      {
+        "sentence": "高原空气稀薄，走几步就喘。",
+        "sense_key": "dilute",
+        "source": "dev"
+      },
+      {
+        "sentence": "这种兰花稀奇得很，市面上少见。",
+        "sense_key": "few",
+        "source": "dev"
+      },
+      {
+        "sentence": "人生七十古来稀。",
+        "sense_key": "few",
+        "source": "dev"
+      },
+      {
+        "sentence": "土豆煮得稀烂，一压就成泥。",
+        "sense_key": "degree",
+        "source": "dev"
+      },
+      {
+        "sentence": "玻璃摔得稀碎，捡都捡不起来。",
+        "sense_key": "degree",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "浓": {
+    "contrastive": {
+      "concentrated": "含某种成分多，与“淡”相对。",
+      "deep_feeling": "深厚，不淡薄。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他泡了一壶浓茶，苦得皱眉。",
+        "sense_key": "concentrated",
+        "source": "dev"
+      },
+      {
+        "sentence": "浓雾笼罩着江面，船不敢开。",
+        "sense_key": "concentrated",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们俩感情很浓，几十年没红过脸。",
+        "sense_key": "deep_feeling",
+        "source": "dev"
+      },
+      {
+        "sentence": "情深意浓，难以割舍。",
+        "sense_key": "deep_feeling",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "淡": {
+    "contrastive": {
+      "low_salt": "含盐分少，与“咸”相对。",
+      "light_dilute": "浅，薄，含某种成分少，与“浓”相对。",
+      "indifferent": "不热心。",
+      "slack_business": "营业不旺盛。",
+      "trivial": "无关紧要，无聊。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这汤太淡，再加点盐。",
+        "sense_key": "low_salt",
+        "source": "dev"
+      },
+      {
+        "sentence": "医生让他吃淡些，少吃咸的。",
+        "sense_key": "low_salt",
+        "source": "dev"
+      },
+      {
+        "sentence": "墨色淡了，再蘸一点。",
+        "sense_key": "light_dilute",
+        "source": "dev"
+      },
+      {
+        "sentence": "这颜料太淡，染不出深色。",
+        "sense_key": "light_dilute",
+        "source": "dev"
+      },
+      {
+        "sentence": "他态度冷淡，爱理不理。",
+        "sense_key": "indifferent",
+        "source": "dev"
+      },
+      {
+        "sentence": "她淡泊名利，一心做学问。",
+        "sense_key": "indifferent",
+        "source": "dev"
+      },
+      {
+        "sentence": "现在是旅游淡季，房价便宜。",
+        "sense_key": "slack_business",
+        "source": "dev"
+      },
+      {
+        "sentence": "淡季里客人少，店员闲得慌。",
+        "sense_key": "slack_business",
+        "source": "dev"
+      },
+      {
+        "sentence": "他净说些扯淡的话。",
+        "sense_key": "trivial",
+        "source": "dev"
+      },
+      {
+        "sentence": "别扯淡了，说正事吧。",
+        "sense_key": "trivial",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "动": {
+    "contrastive": {
+      "move": "改变原来位置或脱离静止状态，与“静”相对。",
+      "initiate": "使开始发生。",
+      "use": "使用。",
+      "affect": "使起作用或变化，使感情起变化。",
+      "eat": "吃（多用于否定式）。",
+      "non_static": "非静止的。",
+      "movable": "可变的。",
+      "action": "行为。",
+      "often": "常常。"
+    },
+    "fewshot": [
+      {
+        "sentence": "风吹得树叶不停晃动。",
+        "sense_key": "move",
+        "source": "dev"
+      },
+      {
+        "sentence": "火车缓缓开动，离开了站台。",
+        "sense_key": "move",
+        "source": "dev"
+      },
+      {
+        "sentence": "这项工程昨天正式动工了。",
+        "sense_key": "initiate",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们打算明年动土盖房。",
+        "sense_key": "initiate",
+        "source": "dev"
+      },
+      {
+        "sentence": "这台机器不能随便动用。",
+        "sense_key": "use",
+        "source": "dev"
+      },
+      {
+        "sentence": "两国都不该轻易动武。",
+        "sense_key": "use",
+        "source": "dev"
+      },
+      {
+        "sentence": "他的故事深深感动了在场的人。",
+        "sense_key": "affect",
+        "source": "dev"
+      },
+      {
+        "sentence": "这首曲子动人心弦，令人落泪。",
+        "sense_key": "affect",
+        "source": "dev"
+      },
+      {
+        "sentence": "她信佛多年，从来不动荤腥。",
+        "sense_key": "eat",
+        "source": "dev"
+      },
+      {
+        "sentence": "他最近肠胃不好，一点荤腥都不动。",
+        "sense_key": "eat",
+        "source": "dev"
+      },
+      {
+        "sentence": "孩子们最喜欢看动画片。",
+        "sense_key": "non_static",
+        "source": "dev"
+      },
+      {
+        "sentence": "屏幕上显示的是动态图像。",
+        "sense_key": "non_static",
+        "source": "dev"
+      },
+      {
+        "sentence": "法院查封了他名下的动产。",
+        "sense_key": "movable",
+        "source": "dev"
+      },
+      {
+        "sentence": "这些动产可以依法转让。",
+        "sense_key": "movable",
+        "source": "dev"
+      },
+      {
+        "sentence": "他的一举一动都显得很紧张。",
+        "sense_key": "action",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个举动让大家很意外。",
+        "sense_key": "action",
+        "source": "dev"
+      },
+      {
+        "sentence": "他动辄得咎，做什么都被批评。",
+        "sense_key": "often",
+        "source": "dev"
+      },
+      {
+        "sentence": "这孩子动辄哭闹，父母很头疼。",
+        "sense_key": "often",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "静": {
+    "contrastive": {
+      "still": "停止的，与“动”相对。",
+      "quiet": "没有声音。",
+      "serene": "安详，闲雅。",
+      "clean": "同“净”，清洁。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "静物写生是美术课的基础。",
+        "sense_key": "still",
+        "source": "dev"
+      },
+      {
+        "sentence": "以地面为参照，这座山是静止的。",
+        "sense_key": "still",
+        "source": "dev"
+      },
+      {
+        "sentence": "教室里安静极了。",
+        "sense_key": "quiet",
+        "source": "dev"
+      },
+      {
+        "sentence": "深夜的村子一片寂静。",
+        "sense_key": "quiet",
+        "source": "dev"
+      },
+      {
+        "sentence": "她静下心来看书。",
+        "sense_key": "serene",
+        "source": "dev"
+      },
+      {
+        "sentence": "老人每天静坐半小时。",
+        "sense_key": "serene",
+        "source": "dev"
+      },
+      {
+        "sentence": "古人说「静」就是「净」，指器物清洁。",
+        "sense_key": "clean",
+        "source": "dev"
+      },
+      {
+        "sentence": "这盆水静澈见底，没有半点尘滓。",
+        "sense_key": "clean",
+        "source": "dev"
+      },
+      {
+        "sentence": "她姓静，名小雨。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "静氏家族在当地很有名望。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "安": {
+    "contrastive": {
+      "calm_stable": "平静，稳定。",
+      "soothe": "使平静，使安定（多指心情）。",
+      "content": "对生活工作等感觉满足合适。",
+      "safe": "没有危险，不受威胁。",
+      "install": "装设。",
+      "harbor": "存着，怀着（某种念头，多指不好的）。",
+      "interrogative": "疑问词，哪里。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "听到这个消息，他心里安稳了许多。",
+        "sense_key": "calm_stable",
+        "source": "dev"
+      },
+      {
+        "sentence": "局势安定下来，百姓得以休养生息。",
+        "sense_key": "calm_stable",
+        "source": "dev"
+      },
+      {
+        "sentence": "老师几句话就安抚了受惊的孩子。",
+        "sense_key": "soothe",
+        "source": "dev"
+      },
+      {
+        "sentence": "她轻声安慰着哭泣的朋友。",
+        "sense_key": "soothe",
+        "source": "dev"
+      },
+      {
+        "sentence": "日子虽清苦，他却过得很心安。",
+        "sense_key": "content",
+        "source": "dev"
+      },
+      {
+        "sentence": "对于这样的安排，大家都安之若素。",
+        "sense_key": "content",
+        "source": "dev"
+      },
+      {
+        "sentence": "祝你一路平安。",
+        "sense_key": "safe",
+        "source": "dev"
+      },
+      {
+        "sentence": "经过抢救，病人终于转危为安。",
+        "sense_key": "safe",
+        "source": "dev"
+      },
+      {
+        "sentence": "师傅正在安装空调。",
+        "sense_key": "install",
+        "source": "dev"
+      },
+      {
+        "sentence": "他把书架安置在窗边。",
+        "sense_key": "install",
+        "source": "dev"
+      },
+      {
+        "sentence": "他安的什么心，大家心里都清楚。",
+        "sense_key": "harbor",
+        "source": "dev"
+      },
+      {
+        "sentence": "这人不安好心，你要提防。",
+        "sense_key": "harbor",
+        "source": "dev"
+      },
+      {
+        "sentence": "安能如此？此事断不可行。",
+        "sense_key": "interrogative",
+        "source": "dev"
+      },
+      {
+        "sentence": "燕雀安知鸿鹄之志。",
+        "sense_key": "interrogative",
+        "source": "dev"
+      },
+      {
+        "sentence": "安先生今天来开会了。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "她姓安，是本地人。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "定": {
+    "contrastive": {
+      "fixed": "不动的，不变的。",
+      "decide": "使不变动。",
+      "settled": "平安，平靖（多指局势）。",
+      "composed": "镇静，安稳（多指情绪）。",
+      "certain": "确凿，必然的。",
+      "book": "预先约妥。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "每件商品都有定价。",
+        "sense_key": "fixed",
+        "source": "dev"
+      },
+      {
+        "sentence": "会议室的座位是固定的。",
+        "sense_key": "fixed",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件事就这么定了。",
+        "sense_key": "decide",
+        "source": "dev"
+      },
+      {
+        "sentence": "法院已经定案，不再重审。",
+        "sense_key": "decide",
+        "source": "dev"
+      },
+      {
+        "sentence": "大局已定，不必再担心。",
+        "sense_key": "settled",
+        "source": "dev"
+      },
+      {
+        "sentence": "战乱平息后，地方渐渐安定。",
+        "sense_key": "settled",
+        "source": "dev"
+      },
+      {
+        "sentence": "他心神不定，整夜睡不着。",
+        "sense_key": "composed",
+        "source": "dev"
+      },
+      {
+        "sentence": "她努力让自己镇定下来。",
+        "sense_key": "composed",
+        "source": "dev"
+      },
+      {
+        "sentence": "他必定会来的。",
+        "sense_key": "certain",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件事一定成功。",
+        "sense_key": "certain",
+        "source": "dev"
+      },
+      {
+        "sentence": "我们定了明晚的餐厅。",
+        "sense_key": "book",
+        "source": "dev"
+      },
+      {
+        "sentence": "他定做了一套西装。",
+        "sense_key": "book",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓定，这个姓很少见。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "定氏后人聚居在城南。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "平": {
+    "contrastive": {
+      "flat": "不倾斜，无凹凸，像静止的水面一样。",
+      "equal_fair": "均等。",
+      "same_level": "与别的东西高度相同，不相上下。",
+      "peaceful": "安定、安静。",
+      "pacify": "治理，镇压。",
+      "suppress_anger": "抑止（怒气）。",
+      "reconcile": "和好。",
+      "ordinary": "一般的，普通的。",
+      "usually": "往常，一向。",
+      "level_tone": "汉语四声之一。",
+      "surname": "姓。",
+      "kana": "〔～假（ jiǎ ）名〕日本文所用的草书字母。",
+      "comment": "同“评”，评议。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这条路很平坦。",
+        "sense_key": "flat",
+        "source": "dev"
+      },
+      {
+        "sentence": "桌面平得像镜面。",
+        "sense_key": "flat",
+        "source": "dev"
+      },
+      {
+        "sentence": "大家平分这些水果。",
+        "sense_key": "equal_fair",
+        "source": "dev"
+      },
+      {
+        "sentence": "裁判要公平合理，不能偏袒。",
+        "sense_key": "equal_fair",
+        "source": "dev"
+      },
+      {
+        "sentence": "两队打成平局。",
+        "sense_key": "same_level",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们俩是平辈，不必拘礼。",
+        "sense_key": "same_level",
+        "source": "dev"
+      },
+      {
+        "sentence": "风波过后，一切又平安如常。",
+        "sense_key": "peaceful",
+        "source": "dev"
+      },
+      {
+        "sentence": "吃了药，他的心气平服了些。",
+        "sense_key": "peaceful",
+        "source": "dev"
+      },
+      {
+        "sentence": "将军率军平定了叛乱。",
+        "sense_key": "pacify",
+        "source": "dev"
+      },
+      {
+        "sentence": "朝廷派兵平定边疆。",
+        "sense_key": "pacify",
+        "source": "dev"
+      },
+      {
+        "sentence": "他把气平了下去，不再争执。",
+        "sense_key": "suppress_anger",
+        "source": "dev"
+      },
+      {
+        "sentence": "劝了半天，他的火气才平了。",
+        "sense_key": "suppress_anger",
+        "source": "dev"
+      },
+      {
+        "sentence": "宋人及楚人平，两国罢兵。",
+        "sense_key": "reconcile",
+        "source": "dev"
+      },
+      {
+        "sentence": "双方议和，战事遂平。",
+        "sense_key": "reconcile",
+        "source": "dev"
+      },
+      {
+        "sentence": "他只是一名平民。",
+        "sense_key": "ordinary",
+        "source": "dev"
+      },
+      {
+        "sentence": "这家店卖的都是平价商品。",
+        "sense_key": "ordinary",
+        "source": "dev"
+      },
+      {
+        "sentence": "他平生从不吸烟。",
+        "sense_key": "usually",
+        "source": "dev"
+      },
+      {
+        "sentence": "我平素不爱热闹。",
+        "sense_key": "usually",
+        "source": "dev"
+      },
+      {
+        "sentence": "平声是汉语四声之一。",
+        "sense_key": "level_tone",
+        "source": "dev"
+      },
+      {
+        "sentence": "这首诗讲究平仄相间。",
+        "sense_key": "level_tone",
+        "source": "dev"
+      },
+      {
+        "sentence": "平先生是位老中医。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓平，来自山西。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "日语的平假名源于草书。",
+        "sense_key": "kana",
+        "source": "dev"
+      },
+      {
+        "sentence": "教材先用平假名标注读音。",
+        "sense_key": "kana",
+        "source": "dev"
+      },
+      {
+        "sentence": "古人以「平」通「评」，指评议。",
+        "sense_key": "comment",
+        "source": "dev"
+      },
+      {
+        "sentence": "此处「平」当作「评」，是评议的意思。",
+        "sense_key": "comment",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "正": {
+    "contrastive": {
+      "straight": "不偏斜，与“歪”相对。",
+      "lawful": "合于法则的。",
+      "right": "合于道理的。",
+      "exactly": "恰好。",
+      "progressive": "表示动作在进行中。",
+      "principal": "两者相对，好的、强的或主要的一方，与“反”相对，与“副”相对。",
+      "pure": "纯，不杂。",
+      "rectify": "改去偏差或错误。",
+      "regular_polygon": "图形的各个边的长度和各个角的大小都相等的。",
+      "positive_charge": "指失去电子的，与“负”相对。",
+      "positive_number": "大于零的，与“负”相对。",
+      "surname": "姓。",
+      "first_lunar_month": "〔～月〕农历一年的第一个月。简称“正”，如“新～”。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他把画挂正了。",
+        "sense_key": "straight",
+        "source": "dev"
+      },
+      {
+        "sentence": "正襟危坐的客人显得有些拘谨。",
+        "sense_key": "straight",
+        "source": "dev"
+      },
+      {
+        "sentence": "这是正当收入，照章纳税。",
+        "sense_key": "lawful",
+        "source": "dev"
+      },
+      {
+        "sentence": "做人要正派，不走歪门邪道。",
+        "sense_key": "lawful",
+        "source": "dev"
+      },
+      {
+        "sentence": "你的答案是正确的。",
+        "sense_key": "right",
+        "source": "dev"
+      },
+      {
+        "sentence": "正义终将战胜邪恶。",
+        "sense_key": "right",
+        "source": "dev"
+      },
+      {
+        "sentence": "你来得正好。",
+        "sense_key": "exactly",
+        "source": "dev"
+      },
+      {
+        "sentence": "这话正中下怀。",
+        "sense_key": "exactly",
+        "source": "dev"
+      },
+      {
+        "sentence": "他正在开会。",
+        "sense_key": "progressive",
+        "source": "dev"
+      },
+      {
+        "sentence": "外面正下着雨。",
+        "sense_key": "progressive",
+        "source": "dev"
+      },
+      {
+        "sentence": "请把正本交上来。",
+        "sense_key": "principal",
+        "source": "dev"
+      },
+      {
+        "sentence": "文件的正本和副本要分开存放。",
+        "sense_key": "principal",
+        "source": "dev"
+      },
+      {
+        "sentence": "这幅画用的是正色。",
+        "sense_key": "pure",
+        "source": "dev"
+      },
+      {
+        "sentence": "这家店是正宗的川菜馆。",
+        "sense_key": "pure",
+        "source": "dev"
+      },
+      {
+        "sentence": "医生给他正骨。",
+        "sense_key": "rectify",
+        "source": "dev"
+      },
+      {
+        "sentence": "老师逐字正音，教孩子朗读。",
+        "sense_key": "rectify",
+        "source": "dev"
+      },
+      {
+        "sentence": "正方形的四条边一样长。",
+        "sense_key": "regular_polygon",
+        "source": "dev"
+      },
+      {
+        "sentence": "正六边形可以密铺平面。",
+        "sense_key": "regular_polygon",
+        "source": "dev"
+      },
+      {
+        "sentence": "玻璃棒摩擦后带正电。",
+        "sense_key": "positive_charge",
+        "source": "dev"
+      },
+      {
+        "sentence": "正电与负电相互吸引。",
+        "sense_key": "positive_charge",
+        "source": "dev"
+      },
+      {
+        "sentence": "大于零的数是正数。",
+        "sense_key": "positive_number",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个方程的解都是正数。",
+        "sense_key": "positive_number",
+        "source": "dev"
+      },
+      {
+        "sentence": "正氏是罕见的姓氏。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "同事都尊称他正老。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "正月初一拜年去。",
+        "sense_key": "first_lunar_month",
+        "source": "dev"
+      },
+      {
+        "sentence": "新春正月里，处处张灯结彩。",
+        "sense_key": "first_lunar_month",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "反": {
+    "contrastive": {
+      "flip": "翻转，颠倒。",
+      "opposite": "翻转的，颠倒的，与“正”相对。",
+      "resist": "抵制，背叛，抗拒。",
+      "abnormal": "和原来的不同，和预感的不同。",
+      "refute": "回击；回过头来对付对方。",
+      "reflect": "回过头来（省察自身）。",
+      "infer": "类推。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他反手把门带上。",
+        "sense_key": "flip",
+        "source": "dev"
+      },
+      {
+        "sentence": "把这张纸反折过来。",
+        "sense_key": "flip",
+        "source": "dev"
+      },
+      {
+        "sentence": "正反两方面的经验都要总结。",
+        "sense_key": "opposite",
+        "source": "dev"
+      },
+      {
+        "sentence": "结果适得其反。",
+        "sense_key": "opposite",
+        "source": "dev"
+      },
+      {
+        "sentence": "大家一致反对这个方案。",
+        "sense_key": "resist",
+        "source": "dev"
+      },
+      {
+        "sentence": "各国联合反霸。",
+        "sense_key": "resist",
+        "source": "dev"
+      },
+      {
+        "sentence": "今天他的举动很反常。",
+        "sense_key": "abnormal",
+        "source": "dev"
+      },
+      {
+        "sentence": "天气反常，六月竟下起雪来。",
+        "sense_key": "abnormal",
+        "source": "dev"
+      },
+      {
+        "sentence": "他立刻反驳了对方的说法。",
+        "sense_key": "refute",
+        "source": "dev"
+      },
+      {
+        "sentence": "球队下半场反攻，连进两球。",
+        "sense_key": "refute",
+        "source": "dev"
+      },
+      {
+        "sentence": "事后他认真反思了自己的错误。",
+        "sense_key": "reflect",
+        "source": "dev"
+      },
+      {
+        "sentence": "做人要常反躬自问。",
+        "sense_key": "reflect",
+        "source": "dev"
+      },
+      {
+        "sentence": "举一反三，学得才活。",
+        "sense_key": "infer",
+        "source": "dev"
+      },
+      {
+        "sentence": "老师教我们要举一反三。",
+        "sense_key": "infer",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "合": {
+    "contrastive": {
+      "close": "闭，对拢。",
+      "join": "聚集。",
+      "conform": "不违背，一事物与另一事物相应或相符。",
+      "should": "应该。",
+      "whole": "总共，全。",
+      "amount_to": "计，折算。",
+      "note_symbol": "中国古代乐谱的记音符号，相当于简谱中的低音“5”。",
+      "ge_unit": "中国市制容量单位，一升的十分之一。",
+      "ge_vessel": "旧时量粮食的器具，容量为一合，木或竹制，方形或圆筒形。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他合上书本，起身走了。",
+        "sense_key": "close",
+        "source": "dev"
+      },
+      {
+        "sentence": "两人合抱才围住这棵树。",
+        "sense_key": "close",
+        "source": "dev"
+      },
+      {
+        "sentence": "两家公司合办了一个培训班。",
+        "sense_key": "join",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们合资开了一家餐馆。",
+        "sense_key": "join",
+        "source": "dev"
+      },
+      {
+        "sentence": "这批产品全部合格。",
+        "sense_key": "conform",
+        "source": "dev"
+      },
+      {
+        "sentence": "他这样做不合法。",
+        "sense_key": "conform",
+        "source": "dev"
+      },
+      {
+        "sentence": "文章合为时而著。",
+        "sense_key": "should",
+        "source": "dev"
+      },
+      {
+        "sentence": "这事合当由他负责。",
+        "sense_key": "should",
+        "source": "dev"
+      },
+      {
+        "sentence": "祝合家欢乐。",
+        "sense_key": "whole",
+        "source": "dev"
+      },
+      {
+        "sentence": "合村的人都来帮忙。",
+        "sense_key": "whole",
+        "source": "dev"
+      },
+      {
+        "sentence": "这些加起来合多少钱？",
+        "sense_key": "amount_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "这笔钱折合人民币多少？",
+        "sense_key": "amount_to",
+        "source": "dev"
+      },
+      {
+        "sentence": "工尺谱里的「合」相当于简谱低音5。",
+        "sense_key": "note_symbol",
+        "source": "dev"
+      },
+      {
+        "sentence": "古谱以「合」记低音 sol。",
+        "sense_key": "note_symbol",
+        "source": "dev"
+      },
+      {
+        "sentence": "十合为一升。",
+        "sense_key": "ge_unit",
+        "source": "dev"
+      },
+      {
+        "sentence": "旧制一升等于十合。",
+        "sense_key": "ge_unit",
+        "source": "dev"
+      },
+      {
+        "sentence": "他用木合量米。",
+        "sense_key": "ge_vessel",
+        "source": "dev"
+      },
+      {
+        "sentence": "这只竹合是旧时量粮的器具。",
+        "sense_key": "ge_vessel",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "分": {
+    "contrastive": {
+      "divide": "区划开。",
+      "distribute": "由整体中取出或产生出一部分。",
+      "branch": "由机构内独立出的部分。",
+      "split": "散，离。",
+      "distinguish": "辨别。",
+      "part": "区划而成的部分。",
+      "half": "一半。",
+      "duty": "名位、职责、权利的限度。",
+      "component": "构成事物的不同的物质或因素。",
+      "expect": "料想。",
+      "fen_suffix": "同“份”，属于一定的阶层、集团或具有某种特征的人。"
+    },
+    "fewshot": [
+      {
+        "sentence": "把蛋糕分成八块。",
+        "sense_key": "divide",
+        "source": "dev"
+      },
+      {
+        "sentence": "这条河划分了两省的边界。",
+        "sense_key": "divide",
+        "source": "dev"
+      },
+      {
+        "sentence": "老师把新书分发给学生。",
+        "sense_key": "distribute",
+        "source": "dev"
+      },
+      {
+        "sentence": "救灾物资很快分到了各村。",
+        "sense_key": "distribute",
+        "source": "dev"
+      },
+      {
+        "sentence": "这家银行在城南设了分行。",
+        "sense_key": "branch",
+        "source": "dev"
+      },
+      {
+        "sentence": "学会的分会每年开会一次。",
+        "sense_key": "branch",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们分别多年，终于重逢。",
+        "sense_key": "split",
+        "source": "dev"
+      },
+      {
+        "sentence": "岩石分裂成几块。",
+        "sense_key": "split",
+        "source": "dev"
+      },
+      {
+        "sentence": "你要区分这两个词的意思。",
+        "sense_key": "distinguish",
+        "source": "dev"
+      },
+      {
+        "sentence": "他仔细分析问题的成因。",
+        "sense_key": "distinguish",
+        "source": "dev"
+      },
+      {
+        "sentence": "三分之一的人口住在城市。",
+        "sense_key": "part",
+        "source": "dev"
+      },
+      {
+        "sentence": "十分之一的利润用于研发。",
+        "sense_key": "part",
+        "source": "dev"
+      },
+      {
+        "sentence": "秋分日昼夜等长。",
+        "sense_key": "half",
+        "source": "dev"
+      },
+      {
+        "sentence": "春分是春季的中点。",
+        "sense_key": "half",
+        "source": "dev"
+      },
+      {
+        "sentence": "这是我分内的事。",
+        "sense_key": "duty",
+        "source": "dev"
+      },
+      {
+        "sentence": "他安分守己，从不惹事。",
+        "sense_key": "duty",
+        "source": "dev"
+      },
+      {
+        "sentence": "这种饮料的成分很复杂。",
+        "sense_key": "component",
+        "source": "dev"
+      },
+      {
+        "sentence": "土壤里的养分不足。",
+        "sense_key": "component",
+        "source": "dev"
+      },
+      {
+        "sentence": "他自分必死，仰天长叹。",
+        "sense_key": "expect",
+        "source": "dev"
+      },
+      {
+        "sentence": "「自分已死久矣」中的「分」是料想的意思。",
+        "sense_key": "expect",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是知识分子。",
+        "sense_key": "fen_suffix",
+        "source": "dev"
+      },
+      {
+        "sentence": "这些积极分子带头干活。",
+        "sense_key": "fen_suffix",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "离": {
+    "contrastive": {
+      "distance": "相距，隔开。",
+      "leave": "离开，分开。",
+      "lack": "缺少。",
+      "trigram": "八卦之一，符号是“☲”，代表火。",
+      "suffer": "古同“罹”，遭受。",
+      "veil": "古同“缡”，妇女的佩巾。",
+      "lush": "〔～～〕形容草木茂盛，如“～～原上草，一岁一枯荣”。",
+      "surname": "姓。"
+    },
+    "fewshot": [
+      {
+        "sentence": "学校离我家很近。",
+        "sense_key": "distance",
+        "source": "dev"
+      },
+      {
+        "sentence": "太阳是离地球最近的恒星。",
+        "sense_key": "distance",
+        "source": "dev"
+      },
+      {
+        "sentence": "他离家多年，很少回来。",
+        "sense_key": "leave",
+        "source": "dev"
+      },
+      {
+        "sentence": "两人离别时都哭了。",
+        "sense_key": "leave",
+        "source": "dev"
+      },
+      {
+        "sentence": "办好教育离不开教师。",
+        "sense_key": "lack",
+        "source": "dev"
+      },
+      {
+        "sentence": "鱼离不开水。",
+        "sense_key": "lack",
+        "source": "dev"
+      },
+      {
+        "sentence": "八卦中离卦代表火。",
+        "sense_key": "trigram",
+        "source": "dev"
+      },
+      {
+        "sentence": "离卦在八卦中象征火与光明。",
+        "sense_key": "trigram",
+        "source": "dev"
+      },
+      {
+        "sentence": "《诗经》中「逢此百离」的「离」是遭受的意思。",
+        "sense_key": "suffer",
+        "source": "dev"
+      },
+      {
+        "sentence": "古书里「离」通「罹」，指遭受忧患。",
+        "sense_key": "suffer",
+        "source": "dev"
+      },
+      {
+        "sentence": "古代「离」也指妇女的佩巾，后写作「缡」。",
+        "sense_key": "veil",
+        "source": "dev"
+      },
+      {
+        "sentence": "《诗经》「亲结其离」的「离」通「缡」。",
+        "sense_key": "veil",
+        "source": "dev"
+      },
+      {
+        "sentence": "离离原上草，一岁一枯荣。",
+        "sense_key": "lush",
+        "source": "dev"
+      },
+      {
+        "sentence": "诗中「离离」形容草木茂盛。",
+        "sense_key": "lush",
+        "source": "dev"
+      },
+      {
+        "sentence": "她姓离，名字很特别。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "这位离姓画家风格独特。",
+        "sense_key": "surname",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "聚": {
+    "contrastive": {
+      "gather": "会合，集合。",
+      "settlement": "村落（本义）。人群聚居的地方，今称聚落。",
+      "group": "众；集团；一伙。"
+    },
+    "fewshot": [
+      {
+        "sentence": "同学们聚集在操场上。",
+        "sense_key": "gather",
+        "source": "dev"
+      },
+      {
+        "sentence": "大家欢聚一堂，共度佳节。",
+        "sense_key": "gather",
+        "source": "dev"
+      },
+      {
+        "sentence": "考古学家发现了古代聚落遗址。",
+        "sense_key": "settlement",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个聚落依山傍水。",
+        "sense_key": "settlement",
+        "source": "dev"
+      },
+      {
+        "sentence": "《左传》「辅氏之聚」说的是人群。",
+        "sense_key": "group",
+        "source": "dev"
+      },
+      {
+        "sentence": "古时称村落人群为聚。",
+        "sense_key": "group",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "散": {
+    "contrastive": {
+      "disperse": "分开，由聚集而分离。",
+      "distribute": "分布，分给。",
+      "relieve": "排遣。",
+      "dismiss": "解雇。",
+      "loose": "没有约束，松开。",
+      "scattered": "分开的，分离的。",
+      "fragmentary": "零碎的。",
+      "powder": "中医称药末。"
+    },
+    "fewshot": [
+      {
+        "sentence": "人群渐渐散开了。",
+        "sense_key": "disperse",
+        "source": "dev"
+      },
+      {
+        "sentence": "会议解散后，大家各自回家。",
+        "sense_key": "disperse",
+        "source": "dev"
+      },
+      {
+        "sentence": "志愿者沿街散发传单。",
+        "sense_key": "distribute",
+        "source": "dev"
+      },
+      {
+        "sentence": "天女散花的故事很有名。",
+        "sense_key": "distribute",
+        "source": "dev"
+      },
+      {
+        "sentence": "他到海边散心去了。",
+        "sense_key": "relieve",
+        "source": "dev"
+      },
+      {
+        "sentence": "她逛公园散闷。",
+        "sense_key": "relieve",
+        "source": "dev"
+      },
+      {
+        "sentence": "他干得不好，让饭店给散了。",
+        "sense_key": "dismiss",
+        "source": "dev"
+      },
+      {
+        "sentence": "老板把那几个偷懒的伙计散了。",
+        "sense_key": "dismiss",
+        "source": "dev"
+      },
+      {
+        "sentence": "这捆绳子太松散。",
+        "sense_key": "loose",
+        "source": "dev"
+      },
+      {
+        "sentence": "他作风散漫，常迟到。",
+        "sense_key": "loose",
+        "source": "dev"
+      },
+      {
+        "sentence": "村民们散居在山坡上。",
+        "sense_key": "scattered",
+        "source": "dev"
+      },
+      {
+        "sentence": "地上散乱地堆着杂物。",
+        "sense_key": "scattered",
+        "source": "dev"
+      },
+      {
+        "sentence": "这些散页需要装订成册。",
+        "sense_key": "fragmentary",
+        "source": "dev"
+      },
+      {
+        "sentence": "商店卖散装饼干。",
+        "sense_key": "fragmentary",
+        "source": "dev"
+      },
+      {
+        "sentence": "这副药是散剂，冲水服。",
+        "sense_key": "powder",
+        "source": "dev"
+      },
+      {
+        "sentence": "丸散膏丹各有用法。",
+        "sense_key": "powder",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "进": {
+    "contrastive": {
+      "advance": "向前或向上移动、发展，与“退”相对。",
+      "enter": "入，往里去。",
+      "eat": "吃，喝。",
+      "income": "收入或买入。",
+      "present": "奉上，呈上。",
+      "courtyard": "旧式房院层次，这所宅子是两～院。"
+    },
+    "fewshot": [
+      {
+        "sentence": "部队向前推进。",
+        "sense_key": "advance",
+        "source": "dev"
+      },
+      {
+        "sentence": "他在学习上不断进步。",
+        "sense_key": "advance",
+        "source": "dev"
+      },
+      {
+        "sentence": "请进屋坐。",
+        "sense_key": "enter",
+        "source": "dev"
+      },
+      {
+        "sentence": "他进门就脱了外套。",
+        "sense_key": "enter",
+        "source": "dev"
+      },
+      {
+        "sentence": "病人今天开始进食。",
+        "sense_key": "eat",
+        "source": "dev"
+      },
+      {
+        "sentence": "他滴水未进，虚弱极了。",
+        "sense_key": "eat",
+        "source": "dev"
+      },
+      {
+        "sentence": "小店今天进账不少。",
+        "sense_key": "income",
+        "source": "dev"
+      },
+      {
+        "sentence": "这家铺子日进斗金。",
+        "sense_key": "income",
+        "source": "dev"
+      },
+      {
+        "sentence": "使者向国王进献珍宝。",
+        "sense_key": "present",
+        "source": "dev"
+      },
+      {
+        "sentence": "他大胆进言，指出弊端。",
+        "sense_key": "present",
+        "source": "dev"
+      },
+      {
+        "sentence": "这所宅子是两进院。",
+        "sense_key": "courtyard",
+        "source": "dev"
+      },
+      {
+        "sentence": "老宅有三进院落。",
+        "sense_key": "courtyard",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "退": {
+    "contrastive": {
+      "back_up": "向后移动，与“进”相对。",
+      "quit": "离开，辞去。",
+      "return": "送还，不接受，撤销。",
+      "fade": "脱落。",
+      "gentle": "和柔的样子。",
+      "slow": "迟缓，畏缩。"
+    },
+    "fewshot": [
+      {
+        "sentence": "他往后退了一步。",
+        "sense_key": "back_up",
+        "source": "dev"
+      },
+      {
+        "sentence": "汽车缓缓倒退进车位。",
+        "sense_key": "back_up",
+        "source": "dev"
+      },
+      {
+        "sentence": "老王去年退休了。",
+        "sense_key": "quit",
+        "source": "dev"
+      },
+      {
+        "sentence": "将军引退后闭门谢客。",
+        "sense_key": "quit",
+        "source": "dev"
+      },
+      {
+        "sentence": "请把书退还给图书馆。",
+        "sense_key": "return",
+        "source": "dev"
+      },
+      {
+        "sentence": "不满意可以退货。",
+        "sense_key": "return",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件衣服洗多了会退色。",
+        "sense_key": "fade",
+        "source": "dev"
+      },
+      {
+        "sentence": "他的记忆力明显减退。",
+        "sense_key": "fade",
+        "source": "dev"
+      },
+      {
+        "sentence": "古书用「退然」形容和柔的样子。",
+        "sense_key": "gentle",
+        "source": "dev"
+      },
+      {
+        "sentence": "《礼记》中「退然」指和柔谦逊。",
+        "sense_key": "gentle",
+        "source": "dev"
+      },
+      {
+        "sentence": "《论语》「求也退」说的是迟缓畏缩。",
+        "sense_key": "slow",
+        "source": "dev"
+      },
+      {
+        "sentence": "古人以「退」形容迟缓畏缩。",
+        "sense_key": "slow",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "升": {
+    "contrastive": {
+      "liter": "容量单位。",
+      "vessel": "量粮食的器具。",
+      "rise": "向上，高起。",
+      "promote": "提高（等级、职位、价值）。"
+    },
+    "fewshot": [
+      {
+        "sentence": "这桶装五升油。",
+        "sense_key": "liter",
+        "source": "dev"
+      },
+      {
+        "sentence": "一升等于一千毫升。",
+        "sense_key": "liter",
+        "source": "dev"
+      },
+      {
+        "sentence": "旧时用升量米。",
+        "sense_key": "vessel",
+        "source": "dev"
+      },
+      {
+        "sentence": "这只木升是量粮食的器具。",
+        "sense_key": "vessel",
+        "source": "dev"
+      },
+      {
+        "sentence": "国旗冉冉升起。",
+        "sense_key": "rise",
+        "source": "dev"
+      },
+      {
+        "sentence": "气温升高了。",
+        "sense_key": "rise",
+        "source": "dev"
+      },
+      {
+        "sentence": "他升迁为部门经理。",
+        "sense_key": "promote",
+        "source": "dev"
+      },
+      {
+        "sentence": "她去年升了职称。",
+        "sense_key": "promote",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
+  },
+  "降": {
+    "contrastive": {
+      "descend": "下落，落下。",
+      "lower": "减低，贬抑。",
+      "surname": "姓。",
+      "surrender": "投降，归顺。",
+      "subdue": "降服，使驯服。～龙伏虎。"
+    },
+    "fewshot": [
+      {
+        "sentence": "飞机缓缓降落。",
+        "sense_key": "descend",
+        "source": "dev"
+      },
+      {
+        "sentence": "空降兵落在敌后。",
+        "sense_key": "descend",
+        "source": "dev"
+      },
+      {
+        "sentence": "商店降价促销。",
+        "sense_key": "lower",
+        "source": "dev"
+      },
+      {
+        "sentence": "气温降低了。",
+        "sense_key": "lower",
+        "source": "dev"
+      },
+      {
+        "sentence": "他姓降，读作 jiàng。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "降氏家族住在城北。",
+        "sense_key": "surname",
+        "source": "dev"
+      },
+      {
+        "sentence": "敌人终于投降了。",
+        "sense_key": "surrender",
+        "source": "dev"
+      },
+      {
+        "sentence": "他宁死不降。",
+        "sense_key": "surrender",
+        "source": "dev"
+      },
+      {
+        "sentence": "传说他能降龙伏虎。",
+        "sense_key": "subdue",
+        "source": "dev"
+      },
+      {
+        "sentence": "他终于降服了这匹烈马。",
+        "sense_key": "subdue",
+        "source": "dev"
+      }
+    ],
+    "notes": ""
   }
 }

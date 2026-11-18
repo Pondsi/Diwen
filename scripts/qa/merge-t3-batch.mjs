@@ -37,6 +37,17 @@ const concepts = JSON.parse(fs.readFileSync(path.join(ROOT, `tmp/t3-batch${N}-co
 const senses = JSON.parse(fs.readFileSync(path.join(ROOT, `tmp/t3-batch${N}-senses.json`), 'utf8')).senses;
 const goldT3 = JSON.parse(fs.readFileSync(path.join(ROOT, `tmp/t3-batch${N}-gold.json`), 'utf8')).entries;
 
+// round181 id 压实：批预分配 id 段（防并行冲突）重映射为连续 currentMax+1..，维持 id 1..N 连续不变量；
+// 同步重映射 senses/gold/rulings 的 concept 引用。坐标保留批预分配机器带（坐标无连续性要求）。
+const maxId = roots.reduce((a, r) => Math.max(a, r.id), 0);
+const idMap = new Map();
+concepts.forEach((c, i) => { const nid = maxId + 1 + i; idMap.set(c.id, nid); c.id = nid; });
+const remap = (cid) => (cid != null && idMap.has(cid) ? idMap.get(cid) : cid);
+for (const s of senses) s.concept = remap(s.concept);
+for (const e of goldT3) e.concept = remap(e.concept);
+for (const r of Object.values(RULINGS)) r.concept = remap(r.concept);
+if (idMap.size) console.log('id 压实:', idMap.size, '概念 →', maxId + 1, '..', maxId + idMap.size);
+
 const usedId = new Set(roots.map((r) => r.id));
 const usedPair = new Set(roots.map((r) => r.s3a + ':' + r.s3b));
 for (const c of concepts) {

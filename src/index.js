@@ -3,7 +3,7 @@
 // 视觉层（9 格图案 + 外环）为派生视图，不入机器层；S8 只做视觉校验。
 export {
   DIWEN_VERSION, S1, NSM_COUNT, S3B_CONSTRUCTIONS, SYLLABLES,
-  S3A_MAX, S3B_MAX, GRID_LAYOUT, READING_ORDER, DATA_SLOTS, SLOT_TO_FIELD, MIN_HAMMING,
+  S3A_MAX, S3A_VISUAL_MAX, S3A_MACHINE_BAND_MIN, S3B_MAX, GRID_LAYOUT, READING_ORDER, DATA_SLOTS, SLOT_TO_FIELD, MIN_HAMMING,
 } from './core/constants.js';
 
 export { S8_WEIGHTS, S8_MODULUS, S8_SIZE, S8_SLOT_VALUES, S8_ROW_SLOTS, slotPatternId, s8Code, s8Matrix, s8SlotSignature, s8SignatureValue, s8RowsOf, s8RowsFromMatrix, s8MatrixFromRows, computeS8, verifyS8, localizeS8, hamming, normalizeSlots } from './core/s8.js';
@@ -33,7 +33,7 @@ export { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSn
 export { encode, decode, roundTrip, compareToJson, estimateTokens, GcfSession, MAGIC, VERSION } from './codec/gcf.js';
 export { diffDocument, applyPatch, encodePatch, decodePatch, comparePatchSize, patchRoundTrip, validatePatch, deepEqual, PATCH_VERSION } from './codec/patch.js';
 
-export { renderCells, renderDocument, wordCellsOf, decodeCells, describeS8, SLOT_POSITION, decodeDocument, flattenCells, flattenDocument, roundTripWord, roundTripDocument, toSVG, toAscii, slotsOf, CELL_SIZE, CELL_GAP, OUTER_PAD, CORNER_SIZE, WORD_GAP, MAX_COLUMNS, DOC_FORMAT } from './render/index.js';
+export { renderCells, renderDocument, wordCellsOf, isGlyphRenderable, decodeCells, describeS8, SLOT_POSITION, decodeDocument, flattenCells, flattenDocument, roundTripWord, roundTripDocument, toSVG, toAscii, slotsOf, CELL_SIZE, CELL_GAP, OUTER_PAD, CORNER_SIZE, WORD_GAP, MAX_COLUMNS, DOC_FORMAT } from './render/index.js';
 export { toStructureSVG } from './render/structure.js';
 export {
   encodeOuter, decodeOuter, renderOuterSpec, parseOuterSvg, outerRoundTrip,
@@ -63,7 +63,7 @@ export { evaluateThresholds, formatCalibrationReport, DEFAULT_GRID } from './map
 export { measureCoverage, formatCoverageReport } from './mapping/coverage.js';
 export { evaluatePredicted, formatModelReport } from './mapping/model-eval.js';
 export { mapChinese, describeConcept, fillContractToDoc, loadCandidates, CANDIDATES_PATH } from './mapping/pipeline.js';
-export { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD, calibrateThreshold } from './mapping/wsd-enhance.js';
+export { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD, calibrateThreshold, loadThresholds, domainOfSense, resolveDomainThreshold } from './mapping/wsd-enhance.js';
 export { decisionSelect, clearDecisionCache } from './mapping/decision-provider.js';
 export { loadCaps, requiredChoices, checkModelCapacity, modelAllowed, classifyModelError, CAPS_PATH } from './mapping/model-capacity.js';
 export { retrieveFewshot, escalationFlag, buildCritiquePrompt } from './mapping/cloud-enhance.js';

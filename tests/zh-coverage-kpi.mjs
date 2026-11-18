@@ -12,16 +12,16 @@ const lex = loadLexicon();
 {
   const kpi = buildKPI({ lex });
   assert.equal(kpi.semanticApproval, false);
-  assert.equal(kpi.conceptInventory.totalRoots, 3167); // round180 T3 batch4：3152→3167
+  assert.equal(kpi.conceptInventory.totalRoots, 3257); // round181 T3 batch5-8：3167→3257
   assert.equal(kpi.conceptInventory.machineCodespace, 3750);
   assert.equal(kpi.conceptInventory.visualCodespace, 3200);
   assert.equal(kpi.slotCoverage.placeCoverage, 1);
   // 计数随第111轮义项库扩容迁移（24→34词形/90→144义项/210→318句）；非放宽，仍为精确等值。
   // T16（第115轮）：confront 立项 + 面临/今 入库 → 34→36词形/144→148义项/318→326句。
   // T17（第117轮）：行/得/还/间 入库 → 36→40词形/148→156义项/326→342句（映射63→69/verbatim85→87）。
-  assert.equal(kpi.senseLibrary.senses, 614); // round180 T3 batch4 +35义项：579→614（≥600目标达成）
-  assert.equal(kpi.senseLibrary.surfaces, 98); // round180 T3 batch4 +6词形：92→98
-  assert.equal(kpi.senseLibrary.mappedToExisting + kpi.senseLibrary.verbatim + kpi.senseLibrary.approximate, 614); // round180：579→614（mapped415+verbatim199）
+  assert.equal(kpi.senseLibrary.senses, 1024); // round181 T3 batch5-8 +410义项：614→1024（基线±3pp达成）
+  assert.equal(kpi.senseLibrary.surfaces, 162); // round181 T3 batch5-8 +64词形：98→162
+  assert.equal(kpi.senseLibrary.mappedToExisting + kpi.senseLibrary.verbatim + kpi.senseLibrary.approximate, 1024); // round181：614→1024（mapped751+verbatim273）
   // D1 迁移：accuracy 0.5566→0.5472（实测 174/318）。净 -3 全来自 3 个单字 aspect 句
   // （面「北面」/点「这一点」/点「优点」）gold 由 verbatim 拒答(null)改判映射(3041)，
   // 而确定性基线无法在复合词内表层匹配单字 aspect 义 → 漏映射。gold 变严非能力回退；
@@ -37,9 +37,9 @@ const lex = loadLexicon();
   // round129（满量 gold，Task #32）：344→1096句（qwen4 起草+跨代理盲验证+752）。匹配器零改动、既有句零改动。
   //   micro 0.5378→0.5128（562/1096）：单字多义补句基线漏配（underMap 90→298，公理②）+ verbatim 补句过度映射（overMap 46→166），扩容暴露基线局限非回退（非刷分）。
   //   朴素CI半宽≈±3.0pp（Wilson≈±2.95pp）；义项cluster CI半宽±6.55pp（权威，ρ≈0.62）。详见 round129-fullgold REPORT/DECISION⑮。仍精确等值，非放宽。
-  assert.equal(kpi.senseLevelBaseline.accuracy, 0.4068); // round180 T3 batch4：0.413→0.4068（840/2065，覆盖扩张暴露机械下界，非回退）
-  assert.equal(kpi.senseLevelBaseline.total, 2065); // round180 T3 batch4：1995→2065
-  assert.equal(kpi.roundtrip.total, 3167); // round180 T3 batch4：3152→3167
+  assert.equal(kpi.senseLevelBaseline.accuracy, 0.3638); // round181 T3 batch5-8：0.4068→0.3638（1051/2889，覆盖扩张暴露机械下界，非回退）
+  assert.equal(kpi.senseLevelBaseline.total, 2889); // round181 T3 batch5-8：2065→2889
+  assert.equal(kpi.roundtrip.total, 3257); // round181 T3 batch5-8：3167→3257
   assert.equal(kpi.roundtrip.identityFailures, 0);
   assert.equal(kpi.roundtrip.determinismFailures, 0);
   // D4 推进（第118轮）：单字 roots 读音 18→538（Unihan kHanyuPinyin/kMandarin；349单读机械确定+躺冲突解决+165多音字sense→reading+5override；抹/嚼歧义留待审）。数据扩容非放宽，仍精确等值。
@@ -51,7 +51,7 @@ const lex = loadLexicon();
   // T30（第125轮）：抹/wipe→mǒ、嚼/chew→jiáo 单字多音按义取音 curated（zdic+Unihan kTGHZ2013 证据；嚼 kMandarin 主音 jué 为咀嚼文读陷阱）2177→2179。单字活跃层 535/535 全覆盖；余 864 全为多字词。数据扩容非放宽，仍精确等值。
   // T34（第131轮，决策①b）：863 kTGHZ2013 多读词逐词按义取音（5 qwen4 子代理生成→主线机械校验音节∈kTGHZ2013/长度=字数/不覆盖→全量独立盲验证一致率 99.54%（859/863）→4 分歧主线权威裁定（拖把 bǎ 修正/抹刀 mǒ/播种 zhòng/眩晕 yùn 维持）→串行合并）2180→3043。余 1 数字词 id3037「144个」豁免。semanticApproval=false（代批可用）。数据扩容非放宽，仍精确等值。
   // T36（第132轮，⑩注水媒体级义项）：虚增(3045) 立项 pinyin[xū,zēng]（kTGHZ2013 单读机械合成）3043→3044；余 1 数字豁免 id3037 不变。数据扩容非放宽，仍精确等值。
-  assert.equal(kpi.pinyinCoverage.withPinyin, 3166); // round180 T3 batch4：3151→3166；余1数字豁免id3037
+  assert.equal(kpi.pinyinCoverage.withPinyin, 3256); // round181 T3 batch5-8：3166→3256；余1数字豁免id3037
   ok();
 }
 
@@ -80,7 +80,7 @@ const lex = loadLexicon();
 {
   const q = buildReviewQueue({ lex });
   assert.equal(q.semanticApproval, false);
-  assert.equal(q.byKind['concept-gap-verbatim'], 199); // round180 T3 batch4 +8 verbatim义项：191→199
+  assert.equal(q.byKind['concept-gap-verbatim'], 273); // round181 T3 batch5-8 +74 verbatim义项：199→273
   // D1：全面/comprehensive 近似挂靠(→2032)已立精确概念 3040，approximate 1→0；
   // byKind 由 items 构建，0 项时键缺席，故用 (||0) 归一后精确断言为 0（非放宽）。
   assert.equal(q.byKind['concept-gap-approximate'] || 0, 0);

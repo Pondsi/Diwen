@@ -158,7 +158,7 @@ export async function mapChinese(text, opts = {}) {
 
     if (modelMode === 'decision') {
       // 决策模型（ollama --ask --choice + __none__ + 校准拒答），本地实时路径。
-      const sel = decisionSelect(baseCases, candidates, { model: opts.decisionModel, threshold: opts.threshold });
+      const sel = decisionSelect(baseCases, candidates, { model: opts.decisionModel, threshold: opts.threshold, perDomain: opts.perDomain !== false });
       selection = sel.audit; modelUsed = true; fallbackReason = null;
       predsByToken = candidateTokens.map((t, i) => sel.predictions[baseCases[i].id]);
     } else if (modelMode === 'deterministic') {

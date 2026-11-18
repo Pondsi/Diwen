@@ -36,6 +36,270 @@
       }
     }
   },
-  "note": "按域阈值；交叉验证防过拟合；real 样本偏小CI宽",
+  "globalReal": {
+    "threshold": 0,
+    "acc": 0.9067,
+    "abstainRate": 0,
+    "n": 3516
+  },
+  "minNForPerDomain": 30,
+  "perDomain": {
+    "verbatim": {
+      "recommendedThreshold": 80,
+      "n": 337,
+      "smallSample": false,
+      "accAtRecommended": 0.8249
+    },
+    "corePron2": {
+      "recommendedThreshold": 0,
+      "n": 132,
+      "smallSample": false,
+      "accAtRecommended": 0.947
+    },
+    "time3": {
+      "recommendedThreshold": 50,
+      "n": 132,
+      "smallSample": false,
+      "accAtRecommended": 0.9924
+    },
+    "freq5c": {
+      "recommendedThreshold": 0,
+      "n": 131,
+      "smallSample": false,
+      "accAtRecommended": 0.8779
+    },
+    "perception": {
+      "recommendedThreshold": 40,
+      "n": 130,
+      "smallSample": false,
+      "accAtRecommended": 0.7615
+    },
+    "bodyNat0_2": {
+      "recommendedThreshold": 0,
+      "n": 130,
+      "smallSample": false,
+      "accAtRecommended": 0.9462
+    },
+    "teaching1": {
+      "recommendedThreshold": 0,
+      "n": 130,
+      "smallSample": false,
+      "accAtRecommended": 1
+    },
+    "math1": {
+      "recommendedThreshold": 40,
+      "n": 130,
+      "smallSample": false,
+      "accAtRecommended": 0.9923
+    },
+    "sensation1": {
+      "recommendedThreshold": 40,
+      "n": 130,
+      "smallSample": false,
+      "accAtRecommended": 0.9846
+    },
+    "perception2": {
+      "recommendedThreshold": 0,
+      "n": 130,
+      "smallSample": false,
+      "accAtRecommended": 1
+    },
+    "religion1": {
+      "recommendedThreshold": 0,
+      "n": 129,
+      "smallSample": false,
+      "accAtRecommended": 0.9845
+    },
+    "qualAdj1_0": {
+      "recommendedThreshold": 40,
+      "n": 127,
+      "smallSample": false,
+      "accAtRecommended": 0.874
+    },
+    "existence": {
+      "recommendedThreshold": 0,
+      "n": 126,
+      "smallSample": false,
+      "accAtRecommended": 0.881
+    },
+    "emotion4": {
+      "recommendedThreshold": 0,
+      "n": 126,
+      "smallSample": false,
+      "accAtRecommended": 0.9762
+    },
+    "coreSingle4": {
+      "recommendedThreshold": 70,
+      "n": 114,
+      "smallSample": false,
+      "accAtRecommended": 0.9912
+    },
+    "coreSingle1": {
+      "recommendedThreshold": 0,
+      "n": 110,
+      "smallSample": false,
+      "accAtRecommended": 0.9545
+    },
+    "tool1": {
+      "recommendedThreshold": 50,
+      "n": 110,
+      "smallSample": false,
+      "accAtRecommended": 0.9727
+    },
+    "food2": {
+      "recommendedThreshold": 0,
+      "n": 108,
+      "smallSample": false,
+      "accAtRecommended": 1
+    },
+    "space2": {
+      "recommendedThreshold": 40,
+      "n": 104,
+      "smallSample": false,
+      "accAtRecommended": 0.8269
+    },
+    "everyday3e": {
+      "recommendedThreshold": 0,
+      "n": 103,
+      "smallSample": false,
+      "accAtRecommended": 0.9903
+    },
+    "everyday3c": {
+      "recommendedThreshold": 0,
+      "n": 97,
+      "smallSample": false,
+      "accAtRecommended": 0.8866
+    },
+    "freq5e": {
+      "recommendedThreshold": 0,
+      "n": 83,
+      "smallSample": false,
+      "accAtRecommended": 0.6988
+    },
+    "economy1": {
+      "recommendedThreshold": 0,
+      "n": 83,
+      "smallSample": false,
+      "accAtRecommended": 0.9157
+    },
+    "evaluation1": {
+      "recommendedThreshold": 0,
+      "n": 79,
+      "smallSample": false,
+      "accAtRecommended": 0.9747
+    },
+    "actVerb2": {
+      "recommendedThreshold": 0,
+      "n": 77,
+      "smallSample": false,
+      "accAtRecommended": 0.9091
+    },
+    "evaluation": {
+      "recommendedThreshold": 0,
+      "n": 70,
+      "smallSample": false,
+      "accAtRecommended": 0.8143
+    },
+    "universal6": {
+      "recommendedThreshold": 0,
+      "n": 60,
+      "smallSample": false,
+      "accAtRecommended": 0.9167
+    },
+    "social": {
+      "recommendedThreshold": 0,
+      "n": 56,
+      "smallSample": false,
+      "accAtRecommended": 0.9286
+    },
+    "causation": {
+      "recommendedThreshold": 50,
+      "n": 41,
+      "smallSample": false,
+      "accAtRecommended": 0.9268
+    },
+    "nature2": {
+      "recommendedThreshold": 80,
+      "n": 35,
+      "smallSample": false,
+      "accAtRecommended": 0.9714
+    },
+    "measure2": {
+      "recommendedThreshold": 0,
+      "n": 32,
+      "smallSample": false,
+      "accAtRecommended": 1
+    },
+    "qualAdj2": {
+      "recommendedThreshold": 0,
+      "n": 30,
+      "smallSample": false,
+      "accAtRecommended": 1
+    },
+    "time": {
+      "recommendedThreshold": 0,
+      "n": 21,
+      "smallSample": true,
+      "accAtRecommended": 0.5714
+    },
+    "agent": {
+      "recommendedThreshold": 0,
+      "n": 15,
+      "smallSample": true,
+      "accAtRecommended": 1
+    },
+    "education": {
+      "recommendedThreshold": 0,
+      "n": 14,
+      "smallSample": true,
+      "accAtRecommended": 1
+    },
+    "verbDaily2": {
+      "recommendedThreshold": 0,
+      "n": 13,
+      "smallSample": true,
+      "accAtRecommended": 1
+    },
+    "speech": {
+      "recommendedThreshold": 0,
+      "n": 13,
+      "smallSample": true,
+      "accAtRecommended": 1
+    },
+    "commerce": {
+      "recommendedThreshold": 0,
+      "n": 13,
+      "smallSample": true,
+      "accAtRecommended": 0.9231
+    },
+    "freq5f": {
+      "recommendedThreshold": 0,
+      "n": 11,
+      "smallSample": true,
+      "accAtRecommended": 0.7273
+    },
+    "quantity": {
+      "recommendedThreshold": 0,
+      "n": 3,
+      "smallSample": true,
+      "accAtRecommended": 0.3333
+    },
+    "universal1": {
+      "recommendedThreshold": 0,
+      "n": 1,
+      "smallSample": true,
+      "accAtRecommended": 0
+    }
+  },
+  "perDomainProvenance": {
+    "model": "d3:4b",
+    "source": "#59 realdomain-47/gold.json（3516行/41域，20域n≥100）",
+    "method": "calibrateThreshold 扫[0,40,50,60,70,80]+半-split交叉验证；小样本(<30)收缩全局",
+    "domainRule": "推理按预测义项所属概念 field 取域（预测正确时与 gold 域一致）；未知域回退调用者全局阈值",
+    "validation": "holdout 110多义例：按域 acc 0.9636 ≥ 全局t60 0.9545（+0.91pp），漂移<3pp，safeToMerge=true（tmp/perdomain-validation.json，round181）",
+    "round": 181,
+    "date": "2026-11-18"
+  },
+  "note": "curated/real 全局阈值（历史）+ perDomain 41域（#59 真实域校准，round181 并入生产，holdout 验证漂移<3pp）。decisionSelect opts.perDomain=true 启用；pipeline decision 模式默认启用。",
   "semanticApproval": false
 }

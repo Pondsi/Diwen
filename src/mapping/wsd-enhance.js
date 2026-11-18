@@ -10,6 +10,28 @@ export function loadEnhance() {
   try { _cache = JSON.parse(fs.readFileSync(ENH_PATH, 'utf8')); } catch { _cache = {}; }
   return _cache;
 }
+// 按域阈值表（data/wsd-thresholds.json：curated/real 全局 + perDomain 41 域，#59 真实域校准）。
+const THRESH_PATH = join(dataDir(), 'wsd-thresholds.json');
+let _threshCache = null;
+export function loadThresholds() {
+  if (_threshCache) return _threshCache;
+  try { _threshCache = JSON.parse(fs.readFileSync(THRESH_PATH, 'utf8')); } catch { _threshCache = {}; }
+  return _threshCache;
+}
+// 义项→语义域（所属概念的 field）；null/__none__/无概念/查无→'verbatim'。与 realdomain-47 domainOf 同口径。
+// 推理时按**预测义项**取域：预测正确时与 gold 域一致（校准按 gold 域分组）；预测错误时 abstain 仅可能救 verbatim 边界。
+export function domainOfSense(surface, senseKey, candBySurface, rootById) {
+  if (senseKey == null || senseKey === '__none__') return 'verbatim';
+  const s = (candBySurface.get(surface) || []).find((x) => x.sense_key === senseKey);
+  if (!s || s.concept == null) return 'verbatim';
+  const r = rootById.get(s.concept);
+  return r ? r.field : 'verbatim';
+}
+// 按域取阈值：perDomain[domain].recommendedThreshold 优先；未知域（新扩样面）回退 fallback（调用者全局阈值，保守）。
+export function resolveDomainThreshold(domain, thresholds, fallback) {
+  const d = thresholds?.perDomain?.[domain];
+  return d && typeof d.recommendedThreshold === 'number' ? d.recommendedThreshold : fallback;
+}
 export const ABSTAIN_THRESHOLD = 60;   // 自动校准最优（holdout）
 // chat prompt 附加辨析参考（C1/C9/C10）
 export function buildEnhanceAddon(surfaces, enh = loadEnhance()) {

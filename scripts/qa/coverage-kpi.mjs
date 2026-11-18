@@ -70,10 +70,12 @@ export function buildKPI(opts = {}) {
     semanticApproval: false,
     conceptInventory: {
       totalRoots: lex.roots.length,
+      visualBandRoots: lex.roots.filter((r) => r.s3a <= 127).length,
+      machineBandRoots: lex.roots.filter((r) => r.s3a > 127).length,
       machineCodespace: 150 * 25,
       visualCodespace: 128 * 25,
       machineUtilization: +(lex.roots.length / (150 * 25)).toFixed(4),
-      visualUtilization: +(lex.roots.length / (128 * 25)).toFixed(4),
+      visualUtilization: +(lex.roots.filter((r) => r.s3a <= 127).length / (128 * 25)).toFixed(4),
     },
     slotCoverage: slot,
     senseLibrary: { surfaces: candidates.entries.length, senses: senseTotal, mappedToExisting: mapped, verbatim, approximate },
