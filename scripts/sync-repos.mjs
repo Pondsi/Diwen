@@ -19,6 +19,8 @@ const copyDir = (src, dst, skip = new Set(['node_modules', '.git'])) => {
     if (e.isDirectory()) copyDir(s, d, skip); else fs.copyFileSync(s, d);
   }
 };
+console.log('[0/7] 版本一致性门禁（文档版本表 == package.json + 共享文档同文，失败即中止）');
+sh('node scripts/qa/check-version-consistency.mjs');
 console.log('[1/7] 重建 npm 制品');
 sh('node scripts/build-npm.mjs');
 console.log('[2/7] 壳包依赖 npm diwen（diwen-dsh/diwen-mcp 已去 vendor，无需刷新 vendor）');

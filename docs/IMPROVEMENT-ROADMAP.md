@@ -18,7 +18,7 @@
 | 本地决策 tev1:0.8b | 0.74 | 0.573 | 0.08s |
 | 本地 qwen3:8b / 27b-dense | 0.90 | — | 1-2s |
 | 本地 27b-iq4 | 0.7417(schema fallback 拖累) | — | 3.7s |
-| 确定性机械(下界) | 0.5173(单义0.857/多义0.221) | 0.722 | 即时 |
+| 确定性机械(下界) | 0.5072(单义0.857/多义有概念0.192，round175 复算) | 0.739 | 即时 |
 
 **硬义项簇**（错误集中）：老(former/very/elderly)、空(unused/empty)、干(offend/involve)、深(depth/deep)、今(if/now 文言)、白(blank/white)、光(used_up/light)、数(frequently/several)、真(clear/indeed)、面子(favor/prestige)。
 
@@ -32,7 +32,7 @@
 | 云端 deepseek 增强 | 1.0 | holdout110（round141-clean） |
 | 跨家族 ensemble（C3 加权投票） | 0.9636 | holdout110（round144） |
 
-**数据计数现况（单一真相，node 直读 data/*.json，round164）**：概念 **3050**（194 场）；候选 **41 词形 / 170 义项条目**（163 唯一 sense_key，mapped 85 / verbatim 85 / 近似 1）；gold **1096 句 / 151 唯一义项**；holdout **116** 冻结；读音 **3049/3050**（id3037 豁免）；lemma_en **3050** / lemma_zh **3048**（缺 id1001/1142）；单面最大 **10** 义（开）；中文表层 zh.json **3110→3046** 唯一概念（4 新概念 3047-3050 未入表层包）；回归 run-all **718** + standalone **54**。版本 **diwen@6.3.0 / diwen-mcp@6.3.0（3 工具 / 45 断言）/ diwen-dsh@0.3.0**。其余文档只引用本表，不另行抄写计数。
+**数据计数现况（单一真相，node 直读 data/*.json，round175 机械复算）**：概念 **3055**（194 场）；候选 **42 词形 / 211 义项条目**（211 唯一 sense_key，mapped 102 / verbatim 109 / 近似 0）；gold **1258 句 / 211 唯一义项**；holdout **116** 冻结（sig `449b948a…`）；读音 **3054/3055**（id3037 豁免）；字形读音层 3055 全覆盖 / 24 活跃音节；lemma_en **3055**（唯一）/ lemma_zh **3053**（2 条 demoted）；单面最大 **12** 义（老）；中文表层 zh.json **3119→3055** 唯一概念（**全部 3055 已入表层包**，含 T2 3051-3055）；增强层 **34** 面；回归 run-all **718** + standalone **54**。确定性基线 **A_D=0.5072（638/1258）**，cluster CI **±5.89pp**（211 义项，ρ_anova≈0.62，n_eff≈279；单义 0.857 / 多义有概念 0.192 / verbatim 拒答 0.739）。版本 **diwen@6.3.3 / diwen-mcp@6.3.0（3 工具 / 45 断言）/ diwen-dsh@0.3.0**。其余文档只引用本表，不另行抄写计数。
 
 ## 1. 本地小模型提升（按实施顺序）
 
@@ -162,3 +162,4 @@
 - [round172] **T2 5新概念立项（T2完全完成）**：scripts/qa/create-t2-concepts.mjs 立光景物scenery3051(55:11perception)/真楷书regular_script3052(126:4education)/面朝向face_toward3053(126:5space)/面几何面geometry_surface3054(126:6quantity)/子颗粒pellet3055(126:7quantity)。稠密场s3a满→空闲区126:4-7(视觉≤127)+perception区55:11；场标签承载语义形读与义无关。候选5义verbatim→mapped+表层包zh/zh-TW补词(景物/楷書/朝向/幾何面/顆粒)+gold T2句conceptId对齐+holdout标签/切分不变重签名。roots3050→3055/withPinyin3054/baseline correct638/overMap171/underMap379/acc0.5072(verbatim→mapped暴露基线下界局限公理②非回退)/vCount656/concept-gap-verbatim109。重生yaml/owl导出。**全套全绿718/0+54/54+17/17+25/25**。**T2 211义项全部精确映射完成**。
 - [round173] **lemma_en 迁移（公理⑤语言独立架构完成）**：①drs.js predNameOf 谓词命名优先 lemma_zh（中文锚）→lemma_en 仅兼容 fallback→坐标→W{i}（原 lemma_en 优先）；②l3.js 注释同步；③validateLexicon lemma_en 由必需降级为**可选技术标识**（lemma_zh 为必需语义锚）。DRS/L3 测试全用显式 pred 不受影响，**718/0+54/54 全绿**。中文生产路径+验证层谓词均语言独立，lemma_en 非语义锚。多语言就绪（其余语言待定）。
 - [round174] **LICENSE统一公开+增强增量合并+数据质量**：①LICENSE署名/Contact链接私有Diwen→公开dsh-diwen（主人确认，五份副本统一，署名义务公众可履行）；②增强扩面增量合并（子代理16面精修contrastive+59 dev句增量，0泄漏，17/17+718/0）；③审子代理遗留修数|fate/rank拼音shǔ→shù（命运/天数读shù，数据质量）；老.old对比定义澄清（经验归experienced/陈旧归stale/原先归former）。npm diwen@6.3.3重发+四仓库同步。子代理并行：T3义项扩张批(15-20新字)+真实域everyday/food≥100句。
+- [round175] **文档当前态机械刷新+版本一致性门禁（独立主线，审计 S-1~S-6 收尾）**：子代理并行期间主线完成文档诚实性刷新——①证明文档 [DIWEN-ZH-USABILITY-PROOF.md](DIWEN-ZH-USABILITY-PROOF.md) §1 表/§2 分解/§4-6 全部刷新到当前态（机械复算 `tmp/proof-decomposition.mjs`+`pm3pp-cluster-ci.mjs`：A_D 0.5175→**0.5072**(638/1258，T2 概念立后 verbatim→mapped 暴露下界，round172 已记)，cluster ±5.84→**±5.89pp**[0.449,0.5668]，分解 mono56·0.857 / poly1202·0.491 / polyMapped546·**0.192** / mapped602·0.254 / verbatim656·0.739，C_gold 0.479）；§3 模型测量标注 round136 历史子集出处（非当前 1258 全量保证，产品 ±3pp 以冻结 holdout 为准）。②roadmap §0.2 单一真相指标表刷新（3055/42-211(mapped102/verbatim109/近似0)/1258-211/3054-3055/3119→3055 全入包/lemma_en3055·lemma_zh3053(2demoted)/单面最大 12 义老/6.3.3）。③README(私+公英文)/说明.md/INTEGRATION-GUIDE/PACKAGE-USAGE/DSH-FORCE/包 README 计数+版本刷新。④**#58 遗留署名链接**私有 Diwen→公开 dsh-diwen 全局统一（PACKAGE-USAGE×2 / USAGE-MANUAL×2 / AUTHORIZATION-WArmy / diwen-mcp README×3 / server.mjs 注释 / SKILL.md；OWL 命名空间 IRI 属技术标识不动）。⑤PACKAGE-USAGE 删除主人令删的客户端加密自贬句（与 README 一致）。⑥设计文档(SEGMENTATION-*/SINGLE-CHAR/chinese-natural-access)陈旧 3039 计数加历史快照横幅指 roadmap §0；PROJECT-HANDOVER 横幅去内联陈旧计数改纯指针。⑦**版本一致性门禁 `scripts/qa/check-version-consistency.mjs`**（文档版本表==package.json + 共享文档同文，只读 fail-fast）接入 sync-repos [0/7] 防复发（根因：手工抄计数无门禁→漂移）。全套绿 **718/0+54/54**。空口无凭候选分派属 zdic 源 faithful borderline，留待多模型交叉验证不臆改；模型路径当前 1258 全量重测待 #59/#60。

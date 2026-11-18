@@ -38,7 +38,7 @@
 
 ## 3. 数据模型
 
-### 3.1 概念根（`data/roots.json`，3050 条）
+### 3.1 概念根（`data/roots.json`，3055 条）
 
 ```jsonc
 {
@@ -56,8 +56,8 @@
 ```
 
 ### 3.2 表层包（`data/surfaces/<lang>.json`）
-`{ concepts: { "<surface>": <rootId>, ... }, size }`。中文 3110 词形→3046 唯一概念（roots 已 **3050**；4 个新概念 举行3047/严重3048/营业所3049/开具3050 尚未入表层包，仅经义项候选+WSD 可达）。其他语言暂停。
-> 计数口径：以 `data/surfaces/zh.json`（size=3110）为准；`data/surface-counts.json` 的 zh=3107 为旧汇总快照，与 zh.json 不一致，引用时注明以 zh.json 为准。
+`{ concepts: { "<surface>": <rootId>, ... }, size }`。中文 3119 词形→3055 唯一概念（**全部 3055 概念已入表层包**，表层 id 集与 roots 完全相等；含 T2 新概念 3051-3055）。其他语言暂停。
+> 计数口径：以 `data/surfaces/zh.json`（size=3119）为准；`data/surface-counts.json` 的 zh=3107 为旧汇总快照，与 zh.json 不一致，引用时注明以 zh.json 为准。
 
 ### 3.3 义项候选（`data/zh-sense-candidates.json`）
 `{ entries: [ { surface, senses: [ { sense_key, pinyin, concept, definitionZh, example, source, verbatim, verbatimNote? } ] } ] }`。
@@ -68,7 +68,7 @@
 `{ entries: { "<surface>": "<target lemma_zh>" } }`，机械匹配的同义扩展。
 
 ### 3.5 gold / holdout
-`zh-sense-gold-draft.json`（1096 句）、`zh-sense-gold-holdout.json`（116 句冻结，签名校验）。用于评测，**集成方不需要改动**。
+`zh-sense-gold-draft.json`（1258 句 / 211 义项）、`zh-sense-gold-holdout.json`（116 句冻结，签名校验）。用于评测，**集成方不需要改动**。
 
 ---
 
@@ -92,6 +92,7 @@ import {
   encode, decode, GcfSession, validateDocument,
   readingOf, selectSenses, PROVIDER_PRESETS, resolveProvider,
   loadCandidates, fillContractToDoc,
+  ensembleSelect, cascadeSelect, checkModelCapacity, classifyModelError,
 } from 'diwen';
 ```
 
@@ -196,6 +197,8 @@ node src/cli.js lexicon
 
 ## 7. 可用性与模型选型（实测，gold 多义压力集）
 
+> 口径：模型行为 round136 在 gold-1096 时代多义子集上的历史实测（盲选、零泄漏）；确定性机械行为 round175 当前 1258 全量复算。gold 已扩至 1258/211，模型路径全量重测待 #59/#60。详见 [DIWEN-ZH-USABILITY-PROOF.md](DIWEN-ZH-USABILITY-PROOF.md) §3 出处标注。
+
 | 模型 | 接口 | 概念准确率 | verbatim recall | 速度 |
 |---|---|---|---|---|
 | deepseek（云端） | chat | 0.9933 | 0.9913 | — |
@@ -204,7 +207,7 @@ node src/cli.js lexicon
 | clef 27B | decision | 0.96 | 0.951 | 0.45s |
 | clef-flash 9.1B | decision | 0.9467 | 0.902 | 0.16s |
 | d3:4b | decision | 0.9267 | 0.890 | 0.09s |
-| 确定性机械 | 最长匹配 | 0.5173（下界） | 0.722 | 即时 |
+| 确定性机械 | 最长匹配 | 0.5072（下界，round175 全量复算） | 0.739 | 即时 |
 
 **增强层 / 级联 / 集成实测**（holdout / 真实域口径，勿与上表 gold 压力集基线混用）：
 

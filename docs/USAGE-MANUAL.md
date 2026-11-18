@@ -176,4 +176,4 @@ node src/cli.js render 目录/ --columns 8
 - **由你自行判断选用哪些模型**，迪文不替你禁用。迪文会：① 给出建议性提示（上限未知/可能超限/质量风险）；② 使用出错时给出**错误反馈**，标明「这是模型能力问题（如选项超上限），请换模型或减少候选」，你据此自行调整。
 - 换模型后可重新探测上限（工具 `scripts/qa/probe-choice-capacity.mjs`，作者侧）。
 
-仓库：https://github.com/Pondsi/Diwen
+仓库：https://github.com/Pondsi/dsh-diwen

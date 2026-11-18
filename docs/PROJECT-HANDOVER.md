@@ -5,7 +5,7 @@
 > **第106轮更新（2026-11-17）**：S8 岸位缺陷已修复（bit6 含岸位，距离≥2，岸0逐字节兼容）+ A1 视觉可编码性门禁 + 共享上限常量 S3A_VISUAL_MAX；基线升至 **run-all 745/745 + standalone 33/33**。详见文末「第106轮」节与 `tmp/research-20261117/`。
 > **第125轮更新（2026-11-17，最新状态见 §14）**：roots **3043**（194 语义场）；读音层 pinyin **2179/3043（71.6%）**（T29 多字词 +1446 机械合成 + 4 缺陷修复 + T29b kTGHZ2013 现行规范单读判据再解 193 字典分歧词 + T30 抹/嚼单字多音按义取音 curated，**单字活跃层 535/535 全覆盖**）；义项库 **40 词形/156 义项/71 映射/85 verbatim/0 近似**（T27 折/fold→1223 定向校正）；独立中文 gold **342 句**（基线 accuracy 0.5351，冻结 holdout 116 签名 c88d1aef…）；回归基线 **run-all 745/745 + SELFTEST OK + TYP tsc --strict + standalone 51/51**，收尾 N=3 连续干净轮全绿。⚠️ 下方 §四「当前进度与待办」/§六「诚实边界」为**第105轮历史快照**，§12/§13 亦为历史，新会话以 **§14** 为准。control.json 仍 `paused:true`（未恢复自动续做）。
 
-> **⚠️ 本文档为历史交接（快照止于 round128，2026-11-17）。** §12/§13/§14 各自称「当前权威」均属**历史快照，不再代表现状**；round136-164 的权威状态、指标与版本见 **[docs/IMPROVEMENT-ROADMAP.md](IMPROVEMENT-ROADMAP.md) §0/§4**（概念 3050 / 候选 41-170 / gold 1096-151 / 读音 3049-3050 / 回归 718+54 / curated 0.9828 / diwen@6.3.0·diwen-mcp@6.3.0·diwen-dsh@0.3.0 / MCP 3 工具 45 断言 / open-core npm 三包 / LICENSE 商用版 / dsh 强制层+开关 / C3·C14 / 公开仓 Pondsi/dsh-diwen）。
+> **⚠️ 本文档为历史交接（快照止于 round128，2026-11-17）。** §12/§13/§14 各自称「当前权威」均属**历史快照，不再代表现状**；当前权威状态、指标与版本见 **[docs/IMPROVEMENT-ROADMAP.md](IMPROVEMENT-ROADMAP.md) §0/§4**（概念/候选/gold/读音/回归/版本等具体计数以路线图 §0 权威指标表为准，本文档不复制以免过时；公开仓 Pondsi/dsh-diwen）。
 > **引用更正**：`docs/AUTO-CONTINUE-PLAN.md` 已删除（仅历史引用，克隆者不可达）；裸 `control.json` 实为 `tmp/auto-continue/control.json`（tmp/ 已 gitignore，不入库）。**typescript 当前不在 devDeps**（仅 esbuild）→ `npm test` 的 `tsc --strict` 检查走「不可用则跳过并判通过」分支（tests/run-all.js），故下文历史「tsc --strict 编译通过」为当时工具链可用时的记录，非当前环境实测。
 
 ---

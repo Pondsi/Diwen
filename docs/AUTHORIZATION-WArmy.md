@@ -4,7 +4,7 @@
 签发日期：2026-11-17
 授权方（作者）：**Pondsi**（迪文 Diwen 之作者与著作权人）
 被授权方：**WArmy 项目**（https://github.com/Pondsi/WArmy ，及其作者、维护者与发行主体）
-授权标的：迪文 Diwen（https://github.com/Pondsi/Diwen ，v6.2 及后续版本）之软件与文档
+授权标的：迪文 Diwen（https://github.com/Pondsi/dsh-diwen ，v6.2 及后续版本）之软件与文档
 
 ---
 
@@ -18,7 +18,7 @@
 
 ## 二、附加条件（与 LICENSE 一致）
 
-1. **署名**：WArmy 须在文档、关于页或随附说明中注明使用了迪文（Diwen / 迪文）、写明作者 **Pondsi**、并附仓库链接 https://github.com/Pondsi/Diwen 。
+1. **署名**：WArmy 须在文档、关于页或随附说明中注明使用了迪文（Diwen / 迪文）、写明作者 **Pondsi**、并附仓库链接 https://github.com/Pondsi/dsh-diwen 。
 2. **不可单独再分发迪文**：WArmy 可整体分发/销售，但其中迪文部分须以依赖/引用形式存在；**不得**将迪文源码或整体作为独立项目单独再分发、转售、公开镜像或上传至其他仓库/市场，亦不得使接收者能直接提取迪文源码作为独立项目。
 3. **其余条款**：除本授权书明确授予/豁免者外，其余一切权利义务按迪文《LICENSE》执行（无担保、权利保留等）。
 

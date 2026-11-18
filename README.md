@@ -18,19 +18,19 @@
 
 | 指标 | 值 |
 |---|---|
-| 概念数 | **3050**（194 语义场） |
+| 概念数 | **3055**（194 语义场） |
 | 码本空间 | machine 3750 / visual 3200（最小汉明距离 ≥6） |
-| 中文表层词形 | 3110 → 3046 唯一概念（3050 概念中 4 个新概念 举行3047/严重3048/营业所3049/开具3050 尚未入中文表层包，仅经义项候选+WSD 可达） |
-| 读音层覆盖 | 3049/3050（99.97%，余 1 数字词 id3037 豁免） |
-| 字形读音层 | 3050 全覆盖，24 活跃音节，与义无关、无多音字 |
-| 义项候选库 | 41 词形 / 170 义项条目（163 唯一 sense_key；映射 85 / verbatim 85 / 近似 1：生 profession→248，待迁 professional_person） |
-| 满量 gold | 1096 句 / 覆盖 151 唯一义项；D6 holdout 116 句冻结 |
+| 中文表层词形 | 3119 → 3055 唯一概念（**全部 3055 概念已入中文表层包**，含 T2 新概念 3051-3055；表层 id 集与 roots 完全相等） |
+| 读音层覆盖 | 3054/3055（99.97%，余 1 数字词 id3037 豁免） |
+| 字形读音层 | 3055 全覆盖，24 活跃音节，与义无关、无多音字 |
+| 义项候选库 | 42 词形 / 211 义项条目（211 唯一 sense_key；映射 102 / verbatim 109 / 近似 0） |
+| 满量 gold | 1258 句 / 覆盖 211 唯一义项；D6 holdout 116 句冻结 |
 | 活跃语言 | **中文**（zh/zh-TW）；共 27 个语言包，其余暂停（见公理⑤） |
 
 ## 两条映射路径与可用性（实测）
 
-- **迪文 → 中文（公理①）**：确定性渲染唯一，3050 概念往返 `identityFailures=0 / determinismFailures=0`。**生产可用。**
-- **中文 → 迪文（公理②）**：须模型 WSD。实测概念准确率（gold 多义压力集，盲选，基线）：
+- **迪文 → 中文（公理①）**：确定性渲染唯一，3055 概念往返 `identityFailures=0 / determinismFailures=0`。**生产可用。**
+- **中文 → 迪文（公理②）**：须模型 WSD。实测概念准确率（模型行为 round136 gold 多义压力子集历史实测，盲选；确定性行为 round175 当前 1258 全量复算）：
 
 | 模型 | 接口 | 准确率 | 95% CI | 速度 |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@
 | clef（27B 本地决策） | `--ask --choice` | 0.96 | [0.9155, 0.9815] | 0.45s/例 |
 | clef-flash（9.1B 决策） | `--ask --choice` | 0.9467 | [0.8983, 0.9727] | 0.16s/例 |
 | d3:4b（决策） | `--ask --choice` | 0.9267 | [0.8735, 0.9586] | 0.09s/例 |
-| 确定性机械（下界，无 WSD） | 最长匹配 | 0.5173 | [0.4877, 0.5468] | 即时 |
+| 确定性机械（下界，无 WSD） | 最长匹配 | 0.5072 | [0.449, 0.5668]（cluster） | 即时 |
 
 **增强层 / 级联 / 集成实测**（round141-clean 之后；holdout / 真实域口径，勿与上表 gold 压力集基线混用）：
 
@@ -52,7 +52,7 @@
 | 跨家族 ensemble（C3 加权投票） | 0.9636 | holdout110（round144） |
 | d3:4b 增强 真实域 real t50 | 0.8056 | 真实域 36 例（round145，样本小 CI 宽） |
 
-> 决策模型（`ollama run <model> --ask --choice label="定义"`）与迪文「选义=决策」本质高度契合，是**本地实时最优路径**（亚秒级、0.93–0.96）。确定性机械 alone 多义仅 0.221，是下界而非生产路径。
+> 决策模型（`ollama run <model> --ask --choice label="定义"`）与迪文「选义=决策」本质高度契合，是**本地实时最优路径**（亚秒级、0.93–0.96）。确定性机械 alone 多义有概念仅 0.192，是下界而非生产路径。
 >
 > 完整数学证明与模型对比见 [docs/DIWEN-ZH-USABILITY-PROOF.md](docs/DIWEN-ZH-USABILITY-PROOF.md)；进度与现状权威见 [docs/IMPROVEMENT-ROADMAP.md](docs/IMPROVEMENT-ROADMAP.md) §0/§4。
 
@@ -68,7 +68,7 @@
 
 | 包 | 版本 | 形态 |
 |---|---|---|
-| [diwen](https://www.npmjs.com/package/diwen) | **6.3.0** | 核心：开源加载壳 + 闭源核心 + 加密概念数据 |
+| [diwen](https://www.npmjs.com/package/diwen) | **6.3.3** | 核心：开源加载壳 + 闭源核心 + 加密概念数据 |
 | [diwen-mcp](https://www.npmjs.com/package/diwen-mcp) | **6.3.0** | MCP server（3 工具 diwen_map/diwen_describe/diwen_select），依赖 npm diwen |
 | [diwen-dsh](https://www.npmjs.com/package/diwen-dsh) | **0.3.0** | DeepSeek Harness 插件（开源 Cordis 壳 + 确定性强制层 + 设置开关），依赖 npm diwen |
 
