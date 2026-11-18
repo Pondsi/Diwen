@@ -384,6 +384,8 @@ function quantifierOf(s1) {
 
 function predNameOf(w, i) {
   if (typeof w.pred === 'string' && w.pred.length > 0) return w.pred;
+  // 语言独立映射（公理⑤）：谓词名优先 lemma_zh（中文锚），lemma_en 仅作兼容 fallback，非语义锚。
+  if (typeof w.lemma_zh === 'string' && w.lemma_zh.length > 0) return w.lemma_zh;
   if (typeof w.lemma_en === 'string' && w.lemma_en.length > 0) return w.lemma_en;
   if (Number.isInteger(w.s3a) && Number.isInteger(w.s3b)) return `R${w.s3a}_${w.s3b}`;
   return `W${i}`;

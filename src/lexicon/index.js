@@ -76,7 +76,7 @@ export function validateLexicon(roots, opts = {}) {
     if (seenPairs.has(pair)) errors.push(`${p} (s3a,s3b) 组合重复: ${pair}`);
     else seenPairs.add(pair);
 
-    if (!r?.lemma_en) errors.push(`${p}.lemma_en 缺失`);
+    // 语言独立映射（公理⑤）：lemma_zh 为必需语义锚；lemma_en 降级为可选技术标识（非语义锚，可缺省）。
     if (!r?.lemma_zh && !r?.demoted) errors.push(`${p}.lemma_zh 缺失`);
     if (r?.demoted === true && r?.lemma_zh) errors.push(`${p}.demoted 条目不得保留 lemma_zh`);
     if (!r?.field) errors.push(`${p}.field 缺失`);

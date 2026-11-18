@@ -202,7 +202,7 @@ export function checkSatisfiability(words) {
 /**
  * 完整 DRS 判定：词项数组 → DRS（嵌套量词 / 否定 / 时态作用域）→ 有界模型穷举。
  *
- * 语义：每词一个谓词（pred ?? lemma_en ?? R{s3a}_{s3b} ?? W{i}，同名共用谓词）；
+ * 语义：每词一个谓词（pred ?? lemma_zh ?? lemma_en ?? R{s3a}_{s3b} ?? W{i}，同名共用谓词；语言独立公理⑤优先 lemma_zh）；
  *   量词 A → ∀x、E → ¬∃x、O/I/U → ∃x；tense 进入该词辖域（否定可罩住时态）；
  *   scope 字段使某词嵌套进另一词辖域（嵌套量词）。
  * 只有「已证明不可满足」（sat=false 且 complete=true）才算违例；
