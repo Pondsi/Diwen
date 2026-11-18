@@ -7,25 +7,37 @@ import { dirname, join } from 'node:path';
 import { S3A_MIN, S3A_MAX, S3B_MIN, S3B_MAX, NSM_BY_ID, BFO } from '../core/constants.js';
 import { validatePinyin } from '../validate/pinyin-guard.js';
 import { dataDir } from '../data-dir.js';
+import { privateLexiconPath, loadPrivateRoots } from './private.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOTS_PATH = join(dataDir(), 'roots.json');
 
 let cache = null;
+let cacheKey = null;
 
-/** 读取并校验词典；首次调用后缓存 */
-export function loadLexicon(path = ROOTS_PATH) {
-  if (cache && path === ROOTS_PATH) return cache;
+/** 读取并校验词典；首次调用后缓存。私有迪文（DIWEN_PRIVATE_LEXICON）存在时合并基础+私有概念。 */
+export function loadLexicon(path = ROOTS_PATH, opts = {}) {
+  const privPath = opts.privatePath !== undefined ? opts.privatePath : privateLexiconPath();
+  const key = path + '|' + (privPath || '');
+  if (cache && cacheKey === key && !opts.noCache) return cache;
   if (!existsSync(path)) throw new Error(`词典文件不存在: ${path}`);
-  const roots = JSON.parse(readFileSync(path, 'utf8'));
-  const { valid, errors } = validateLexicon(roots);
+  const baseRoots = JSON.parse(readFileSync(path, 'utf8'));
+  const { valid, errors } = validateLexicon(baseRoots);
   if (!valid) {
     const err = new Error(`词典校验失败（${errors.length} 项）:\n${errors.map((e) => `  - ${e}`).join('\n')}`);
     err.errors = errors;
     throw err;
   }
+  let roots = baseRoots;
+  let privateCount = 0;
+  if (privPath) {
+    const priv = loadPrivateRoots(privPath, baseRoots);
+    roots = [...baseRoots, ...priv];
+    privateCount = priv.length;
+  }
   const lex = buildIndex(roots);
-  if (path === ROOTS_PATH) cache = lex;
+  lex.privateCount = privateCount;
+  if (path === ROOTS_PATH && !opts.noCache) { cache = lex; cacheKey = key; }
   return lex;
 }
 

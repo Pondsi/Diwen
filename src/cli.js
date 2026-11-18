@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { validateDocument } from './schema/index.js';
 import { loadLexicon } from './lexicon/index.js';
+import { PRIVATE_ID_MIN, privateLexiconPath, loadPrivateRoots, freeCoordinates, privateTemplate } from './lexicon/private.js';
 import { checkTypes, resolveFrame } from './validate/l2.js';
 import { S3A_GLYPHS, S3B_MARKERS, glyphToAscii, verifyConstraints } from './glyph/primitives.js';
 import { renderCells, renderDocument, decodeCells, decodeDocument, flattenDocument, toSVG, toAscii } from './render/index.js';
@@ -48,6 +49,10 @@ function usage() {
   node src/cli.js map <text|--file f> [--model auto|deterministic|off] [--provider p] [--svg out.svg] [--json]
                                                 中文文本 → 迪文§5填空契约（模型理解→填空，机械保规范；公理②）
   node src/cli.js concept <id> [--svg out.svg]  迪文概念 → 中文唯一释义 + 可选渲染（公理①）
+  node src/cli.js private template [-o f]      生成私有迪文模板（用户自定义概念，id≥524288）
+  node src/cli.js private free-coords [N]      列出空闲字形坐标（供私有概念挑选 s3a,s3b）
+  node src/cli.js private validate [path]      校验私有迪文文件（id 分区/坐标碰撞/ schema）
+  node src/cli.js private list                 列出已加载私有概念（需设 DIWEN_PRIVATE_LEXICON）
   node src/cli.js selftest                     运行核心自检
 `;
 }
@@ -467,6 +472,41 @@ export async function run(argv = process.argv.slice(2)) {
       const back = decodeCells(cells);
       console.log(`往返: ${back.ok ? 'OK' : 'FAIL'}`);
       return v.ok && back.ok ? 0 : 1;
+    }
+
+    case 'private': {
+      const sub = rest[0];
+      const baseLex = loadLexicon(undefined, { privatePath: null, noCache: true });
+      if (sub === 'template') {
+        const out = argOf(rest, '-o');
+        const json = JSON.stringify(privateTemplate(baseLex.roots), null, 2);
+        if (out) { writeFileSync(out, json, 'utf8'); console.log(`私有迪文模板已写入 ${out}`); }
+        else console.log(json);
+        console.log(`# 私有概念 id 须 ≥ ${PRIVATE_ID_MIN}；(s3a,s3b) 须避开基础概念（diwen private free-coords 查空闲坐标）`);
+        return 0;
+      }
+      if (sub === 'free-coords') {
+        const n = Number(rest[1] || 20);
+        console.log(JSON.stringify(freeCoordinates(baseLex.roots, Number.isFinite(n) && n > 0 ? n : 20), null, 2));
+        return 0;
+      }
+      if (sub === 'validate') {
+        const path = rest[1] || privateLexiconPath();
+        if (!path) throw new Error('用法: diwen private validate <path>（或设 DIWEN_PRIVATE_LEXICON）');
+        const roots = loadPrivateRoots(path, baseLex.roots);
+        console.log(`私有迪文校验通过: ${roots.length} 个私有概念（id ≥ ${PRIVATE_ID_MIN}，字形坐标无冲突）`);
+        return 0;
+      }
+      if (sub === 'list') {
+        const p = privateLexiconPath();
+        if (!p) { console.log('未设 DIWEN_PRIVATE_LEXICON（当前未加载私有概念）'); return 0; }
+        const llex = loadLexicon(undefined, { noCache: true });
+        const priv = llex.roots.filter((r) => r.private);
+        console.log(`私有迪文 ${p}: ${priv.length} 个概念（已合并入词库，全链路可用）`);
+        priv.forEach((r) => console.log(`  ${r.id} (${r.s3a}:${r.s3b}) ${r.lemma_zh} [${r.field}]`));
+        return 0;
+      }
+      throw new Error('用法: diwen private <template|free-coords|validate|list>');
     }
 
     case '--help':

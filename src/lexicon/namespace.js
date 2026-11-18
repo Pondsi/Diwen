@@ -27,17 +27,17 @@ export function validateNamespacePack(pack, baseLex, baseFrames = []) {
   if (roots.length > MAX_CUSTOM_ROOTS) errors.push('扩展词根超过上限 ' + MAX_CUSTOM_ROOTS + '（实为 ' + roots.length + '）');
   if (baseLex && baseLex.size + roots.length > CODEC_SPACE) errors.push('总词根超过编码空间 ' + CODEC_SPACE);
 
-  const baseEn = new Set((baseLex ? baseLex.roots : []).map((r) => r.lemma_en));
+  const baseEn = new Set((baseLex ? baseLex.roots : []).map((r) => r.lemma_en).filter(Boolean));
   const baseZh = new Set((baseLex ? baseLex.roots : []).map((r) => r.lemma_zh));
   const seenEn = new Set();
   const seenZh = new Set();
   for (const r of roots) {
     if (!r || typeof r !== 'object') { errors.push('词根项必须是对象'); continue; }
-    if (baseEn.has(r.lemma_en)) errors.push('与基础词根重名（en）：' + r.lemma_en);
+    if (r.lemma_en && baseEn.has(r.lemma_en)) errors.push('与基础词根重名（en）：' + r.lemma_en);
     if (baseZh.has(r.lemma_zh)) errors.push('与基础词根重名（zh）：' + r.lemma_zh);
-    if (seenEn.has(r.lemma_en)) errors.push('扩展包内重名（en）：' + r.lemma_en);
+    if (r.lemma_en && seenEn.has(r.lemma_en)) errors.push('扩展包内重名（en）：' + r.lemma_en);
     if (seenZh.has(r.lemma_zh)) errors.push('扩展包内重名（zh）：' + r.lemma_zh);
-    seenEn.add(r.lemma_en); seenZh.add(r.lemma_zh);
+    if (r.lemma_en) seenEn.add(r.lemma_en); seenZh.add(r.lemma_zh);
   }
 
   const merged = [...(baseLex ? baseLex.roots : []), ...roots];

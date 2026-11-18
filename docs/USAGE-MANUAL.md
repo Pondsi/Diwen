@@ -176,4 +176,24 @@ node src/cli.js render 目录/ --columns 8
 - **由你自行判断选用哪些模型**，迪文不替你禁用。迪文会：① 给出建议性提示（上限未知/可能超限/质量风险）；② 使用出错时给出**错误反馈**，标明「这是模型能力问题（如选项超上限），请换模型或减少候选」，你据此自行调整。
 - 换模型后可重新探测上限（工具 `scripts/qa/probe-choice-capacity.mjs`，作者侧）。
 
+## 十一、增加你自己的私有迪文（私有概念）
+
+迪文支持你**自行增加私有概念**，把你自己领域的术语/专有词纳入迪文，无需改动公开核心。私有概念和基础概念一起工作：能被匹配、能选义、能查释义、能渲染。
+
+**怎么做（四步）**
+1. 生成模板：`diwen private template -o my-private.json`
+2. 编辑该 JSON，填写你的概念：
+   - `id`：必须 ≥ **524288**（私有专用号段，不会和基础概念撞号）。
+   - `lemma_zh`：你的中文词（如某行业术语）。
+   - `s3a`/`s3b`：字形坐标，用 `diwen private free-coords` 查空闲位挑选（不能和基础概念重复）。
+   - `field`（语义场名）、`bfo_type`（本体类型，如 Object）、`place`（槽位）、`nsm`（语义素）、`pinyin`（读音）。
+3. 校验：`diwen private validate my-private.json`（检查号段/坐标/结构）。
+4. 启用：设环境变量 `DIWEN_PRIVATE_LEXICON=my-private.json`，之后 `diwen map`/`diwen concept` 等命令自动包含你的私有概念。`diwen private list` 可查看。
+
+**要点**
+- 私有文件是你自己的数据（明文 JSON），不上传、不再分发；无需解密迪文核心。
+- 修改私有文件后重启程序生效（或程序内用 `loadLexicon(undefined,{noCache:true})` 重读）。
+- 需要多义消歧时，另设 `DIWEN_PRIVATE_CANDIDATES` 指向私有候选义项文件。
+- 程序化接口与完整字段说明见 [PACKAGE-USAGE.md](PACKAGE-USAGE.md) §5「私有迪文」。
+
 仓库：https://github.com/Pondsi/dsh-diwen

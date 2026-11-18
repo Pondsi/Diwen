@@ -9,7 +9,7 @@
 // 分工：本模块只做**编排与机械规范**（候选列举/回填/契约重建/校验），不声称语义正确。
 //   模型选义复用 selectSenses（本地 Ollama 优先 + 确定性离线保底）；sense_key→conceptId 经候选库查表，不编造。
 //   semanticApproval=false：机械规范通过 ≠ 语义正确 ≠ 人工批准。
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { loadLexicon } from '../lexicon/index.js';
@@ -24,9 +24,31 @@ import { dataDir } from '../data-dir.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const CANDIDATES_PATH = join(dataDir(), 'zh-sense-candidates.json');
 
-/** 加载候选义项表（独立快照语义：每次读文件解析，避免外部修改污染下次调用）。 */
+/** 加载候选义项表（独立快照语义：每次读文件解析，避免外部修改污染下次调用）。
+ *  私有候选（DIWEN_PRIVATE_CANDIDATES）存在时按 surface 合并私有义项（标 private:true，sense_key 去重）。 */
 export function loadCandidates(path = CANDIDATES_PATH) {
-  return JSON.parse(readFileSync(path, 'utf8'));
+  const base = JSON.parse(readFileSync(path, 'utf8'));
+  const privPath = process.env.DIWEN_PRIVATE_CANDIDATES;
+  if (privPath && existsSync(privPath)) {
+    const priv = JSON.parse(readFileSync(privPath, 'utf8'));
+    const privEntries = Array.isArray(priv) ? priv : (priv.entries || []);
+    if (!Array.isArray(base.entries)) base.entries = [];
+    const bySurface = new Map(base.entries.map((e) => [e.surface, e]));
+    for (const pe of privEntries) {
+      if (!pe || !pe.surface || !Array.isArray(pe.senses)) continue;
+      const senses = pe.senses.map((s) => ({ ...s, private: true }));
+      const existing = bySurface.get(pe.surface);
+      if (existing) {
+        const keys = new Set((existing.senses || []).map((s) => s.sense_key));
+        for (const s of senses) if (!keys.has(s.sense_key)) { existing.senses.push(s); keys.add(s.sense_key); }
+      } else {
+        const entry = { ...pe, senses, private: true };
+        base.entries.push(entry);
+        bySurface.set(pe.surface, entry);
+      }
+    }
+  }
+  return base;
 }
 
 const isContentChar = (ch) => /\p{L}/u.test(ch);

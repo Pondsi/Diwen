@@ -76,7 +76,7 @@
 
 ```bash
 npm install          # 依赖极少（node >= 18，ESM）
-npm test             # run-all 718 项 + standalone 54 项；tsc --strict 在 typescript 可用时执行（当前 devDeps 未含 typescript，自动跳过）
+npm test             # run-all 718 项 + standalone 55 项；tsc --strict 在 typescript 可用时执行（当前 devDeps 未含 typescript，自动跳过）
 ```
 
 包入口：`import ... from 'diwen'`（`src/index.js`）；CLI：`node src/cli.js`（bin: `diwen`）。
@@ -179,6 +179,28 @@ const c = await cascadeSelect(cases, candidates);
 - `semanticApproval` 恒 `false`；公理④无概念→verbatim。
 - 实测：C3 ensemble holdout110=0.9636（round144）；C14 云端验证覆盖扩张 5/5（round158）；详见 [IMPROVEMENT-ROADMAP.md](IMPROVEMENT-ROADMAP.md) §4。
 
+### 5.9 私有迪文（用户自定义概念）
+
+使用者可自行增加私有概念（id ≥ `PRIVATE_ID_MIN`=524288，地址上半区），与基础词库合并后全链路可用（map/WSD/describe/render）。
+
+```js
+import { loadLexicon, mapChinese, describeConcept, freeCoordinates, privateTemplate,
+         validatePrivateRoots, loadPrivateRoots, PRIVATE_ID_MIN } from 'diwen';
+
+// 方式一：环境变量 DIWEN_PRIVATE_LEXICON 指向私有 JSON，loadLexicon() 自动合并
+const lex = loadLexicon();                       // lex.privateCount = 私有概念数
+// 方式二：显式指定（覆盖环境变量；noCache 强制重读）
+const lex2 = loadLexicon(undefined, { privatePath: 'my-private.json', noCache: true });
+
+const r = await mapChinese('含私有词的句子', { model: 'auto' });
+describeConcept(524288);                          // 私有概念 → 中文释义
+```
+- 私有候选（WSD 选义）：`DIWEN_PRIVATE_CANDIDATES` → `loadCandidates()` 按 surface 合并私有义项（标 private:true）。
+- 校验/工具：`validatePrivateRoots(roots, baseRoots)`（id 分区/坐标碰撞/schema）、`freeCoordinates(baseRoots, count)` 查空闲坐标、`privateTemplate(baseRoots)` 生成模板。
+- CLI：`diwen private template | free-coords | validate | list`。
+- 命名空间扩展包（程序化）：`mergeLexicon(baseLex, pack)` / `validateNamespacePack(pack, baseLex)`。
+- 私有数据使用者自备（明文 JSON，不入库/不再分发/无需解密核心）；详见 [PACKAGE-USAGE.md](PACKAGE-USAGE.md) §5。
+
 ---
 
 ## 6. CLI
@@ -269,7 +291,7 @@ const cap = checkModelCapacity('d3:4b', required);      // {ok:true, known, hard
 
 ## 11. 分发形态集成（npm / MCP / dsh）
 
-迪文以 **open-core** 三形态分发（同一核心）：npm `diwen`（核心）/ `diwen-mcp`（MCP server，3 工具）/ `diwen-dsh`（dsh 插件，强制层+设置开关）。当前版本 diwen@6.3.0 / diwen-mcp@6.3.0 / diwen-dsh@0.3.0。
+迪文以 **open-core** 三形态分发（同一核心）：npm `diwen`（核心）/ `diwen-mcp`（MCP server，3 工具）/ `diwen-dsh`（dsh 插件，强制层+设置开关）。当前版本 diwen@6.4.0 / diwen-mcp@6.3.1 / diwen-dsh@0.3.1。
 
 - `import ... from 'diwen'` 的解析：**私有开发仓**＝`src/index.js`（明文）；**npm 制品**＝开源加载壳 `index.mjs`/`env.cjs` + 闭源核心 `dist/core.mjs` + 加密数据 `dist/data.enc`（运行时解密）。两者导出同一 API。
 - MCP/dsh 壳均**依赖 npm `diwen`**（非 vendor、非相邻相对路径）；`npm install diwen-mcp` / `dsh plugin add diwen-dsh` 自动拉取核心。

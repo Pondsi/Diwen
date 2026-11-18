@@ -68,9 +68,9 @@
 
 | 包 | 版本 | 形态 |
 |---|---|---|
-| [diwen](https://www.npmjs.com/package/diwen) | **6.3.3** | 核心：开源加载壳 + 闭源核心 + 加密概念数据 |
-| [diwen-mcp](https://www.npmjs.com/package/diwen-mcp) | **6.3.0** | MCP server（3 工具 diwen_map/diwen_describe/diwen_select），依赖 npm diwen |
-| [diwen-dsh](https://www.npmjs.com/package/diwen-dsh) | **0.3.0** | DeepSeek Harness 插件（开源 Cordis 壳 + 确定性强制层 + 设置开关），依赖 npm diwen |
+| [diwen](https://www.npmjs.com/package/diwen) | **6.4.0** | 核心：开源加载壳 + 闭源核心 + 加密概念数据 + 私有迪文扩展 |
+| [diwen-mcp](https://www.npmjs.com/package/diwen-mcp) | **6.3.1** | MCP server（3 工具 diwen_map/diwen_describe/diwen_select），依赖 npm diwen |
+| [diwen-dsh](https://www.npmjs.com/package/diwen-dsh) | **0.3.1** | DeepSeek Harness 插件（开源 Cordis 壳 + 确定性强制层 + 设置开关），依赖 npm diwen |
 
 - 公开分发仓：[Pondsi/dsh-diwen](https://github.com/Pondsi/dsh-diwen)（clone + `npm install` 离线即用）。
 - 集成说明见 [docs/PACKAGE-USAGE.md](docs/PACKAGE-USAGE.md)；dsh 强制层见 [docs/DSH-FORCE-USAGE.md](docs/DSH-FORCE-USAGE.md)。
@@ -80,7 +80,7 @@
 
 ```bash
 npm install
-npm test          # run-all 718 项 + standalone 54 项；tsc --strict 在 typescript 可用时执行（当前 devDeps 未含 typescript，自动跳过）
+npm test          # run-all 718 项 + standalone 55 项；tsc --strict 在 typescript 可用时执行（当前 devDeps 未含 typescript，自动跳过）
 node src/cli.js map "他的脸上露出了笑容。" --model auto   # 中文→迪文（模型WSD）
 node src/cli.js concept 958                            # 迪文→中文释义 + 渲染
 ```
