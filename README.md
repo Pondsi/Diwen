@@ -101,7 +101,8 @@ node src/cli.js concept 958                            # 迪文→中文释义 +
 - [义项库清单](docs/SENSE-INVENTORY.md)
 - [表层规范](docs/surface-spec.md)
 - [**完善路线图与进度台账（当前权威，§0/§4）**](docs/IMPROVEMENT-ROADMAP.md)
-- [项目状态与交接（历史快照，止于 round128；权威见路线图）](docs/PROJECT-HANDOVER.md)
+- [**当前交接文档（新会话入口，round180）**](docs/HANDOVER-CURRENT.md)
+- [项目状态与交接（历史快照，止于 round128；权威见当前交接/路线图）](docs/PROJECT-HANDOVER.md)
 - [义项审定记录](docs/zh-sense-approvals.md)
 
 ## 许可
