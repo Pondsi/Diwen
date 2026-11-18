@@ -154,4 +154,4 @@
 - 离线分发：**native/SEA + VMProtect/Themida 加壳 + 数据加密**，显著提高破解成本（但非不可破）；插件壳经 CLI/IPC 调 exe。
 - 真 IP 保护：**服务端核心 + 薄客户端插件**（数据+逻辑不出服务器）。
 - **数据是核心 IP**：无论 exe 怎么加壳，若数据随附即可被提取；须加密或服务端化。
-- 诚实告知：任何客户端方案都可被足够投入逆向；"不可破解"仅服务端化近似成立。
+- 诚实告知：任何客户端方案都可被足够投入逆向；"不可破解"仅服务端化近似成立。- [round167] **T2 扩样合并（170→211 独立义项）**：主线接管(stalled子代理停)scripts/qa/merge-t2-gold.mjs：41义项入候选(mapped13复用既有concept/verbatim28含approximate3归零+new_concept_needed5暂verbatim待立)，T2 gold 123句入dev→draft1135→1258/coveredSenses211/surfaces42；holdout116标签/切分不变+polysemyDegree重签名(metaChanged38)；增强层对比定义覆盖新义项。计数pin适配(gold1258/senses211/surfaces42/baseline correct651/overMap173/underMap366/acc0.5175/vCount671/老12义requiredChoices13/concept-gap-verbatim114)。**全套全绿54/54+718/0+17/17+25/25**。5新概念(光scenery/真regular_script/面face_toward/面geometry_surface/子pellet)暂verbatim待门禁立项。±3pp认证需holdout-v2新冻结集(决策项,holdout现96义项±3.88pp;产品口径~200-300义项达±3pp)。

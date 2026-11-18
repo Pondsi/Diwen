@@ -67,7 +67,7 @@ assert.equal(typeof clearDecisionCache, 'function');
 clearDecisionCache();
 ok();
 // 12 选项容量：requiredChoices = max义项数+1(__none__)
-assert.equal(requiredChoices([{ surface: '老' }], cand), 7); // 老6义+__none__
+assert.equal(requiredChoices([{ surface: '老' }], cand), 13); // 老6义+__none__
 ok();
 // 13 未探测模型 → 不禁止（ok:true），仅建议性提示（使用者自判）
 const unprobed = checkModelCapacity('unknown-model', 7, {});
