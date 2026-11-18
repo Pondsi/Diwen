@@ -105,6 +105,7 @@
 - [round157] **dev gold 审查（主人授权，holdout冻结）**：复核提案疑点 少/减少。结论：少/lack gold（holdout g0059「少了点盐」+dev g0060/g0906-0910）均 verbatim→null，**holdout/dev 一致，非错误**——少/lack 候选若改挂2033会冲突冻结 holdout g0059，故保持 verbatim（holdout 约束）。差/lack→2033 有效（差无 holdout lack gold，不冲突）。减少(f-04)为复合词边界（减少=reduce整词 vs 少字义lack），非单字 gold 错误，留整词立项观察。**无明确 gold 错误需纠**（不臆造修正）；审查留痕。
 - [round158] **C14 云内级联实现+云端验证覆盖扩张**：cloud-ensemble.js 抽取 selectWithModel 助手 + cascadeSelect（小云deepseek-v4-flash跑全部易例，难例verbatim/null升级大云deepseek-v4-pro；返回escalated计数）。导出cascadeSelect(TYP307)+d.ts。**云端真机验证覆盖扩张端到端成功**：开运动会→hold/convene3047、银行→firm3049、面试→meet570、严重→severe3048、生病→occur43（5/5正确，0升级；round143头条误映射开会→begin已治）。718/0绿。真实域扩样子代理(#47)运行中。
 - [round159] **#48 云端/本地增强完成**：C3 加权投票（ensembleSelect opts.weights 按模型赋权，默认等权；实测 deepseek-v4-pro×2/glm×0.5/kimi×1，白→white/白跑→in_vain 正确）。**技术8约束解码确认已实现**（buildSenseSchema 锁 sense_key∈候选enum+null，openAICompatibleTransport schemaMode strict→json_schema strict:true，兼容OpenAI strict/llama.cpp GBNF；C8 temp0；C11机械校验拒非法）。C9域glossary/C10硬义项定向注记由增强层(wsd-enhance contrastive+fewshot+notes，buildEnhanceAddon注入)覆盖。718/0绿。#48完成。
+- [round160] **覆盖扩张跨路径验证（本地决策）**：decision d3:4b 增强 t40 对8个真实域缺口句 **8/8全对，conf94-99%**：开运动会→hold/举行3047(98)、银行→firm3049(94)、面试→meet570(96)、严重→severe3048(98)、生病→occur43(95)、差三万→lack2033(98)、打开灯→turn_on2970(98)、行医→carry_out103(99)。结合round158云端级联5/5，**覆盖扩张在云端+本地决策两路径均验证生效**，本地增强决策路径置信度高。中文真实域缺口实质修复（多路径取证）。
 
 ## 5. 主人决策记录（2026-11-18）
 
