@@ -3,7 +3,10 @@ import { ROOT_SPACE } from './rootcode.js';
 
 export const READABLE_CAPACITY = 10_000;
 export const BASE_START = 0;
-export const CUSTOM_START = ROOT_SPACE / 2;
+// 分区（主人 2026-11-18 指令）：用户自定义占总量 1/3，基础占 2/3。
+// 基础 [0, 699051) = 699051（可读基础包 [0,10000)=10000 + 保留基础包 [10000,699051)=689051）；
+// 用户自定义 [699051, 1048576) = 349525（≈总量 1/3）。空出的 174763 位归保留基础包。
+export const CUSTOM_START = Math.ceil((ROOT_SPACE * 2) / 3); // 699051
 export const CODESPACE_END = ROOT_SPACE;
 
 function validateAddress(address) {

@@ -1923,5 +1923,1495 @@
     },
     "fewshot": [],
     "notes": ""
+  },
+  "头": {
+    "contrastive": {
+      "head": "人或动物身体的最上部/最前部(头颅/摇头/抬头/头部)，读tóu，身体部位，非头发(hair)非物体顶端(top)",
+      "hair": "头发或所留发型(光头/平头/寸头/烫头/剃头)，读tóu，毛发与样式，非头颅本体(head)",
+      "top": "物体的顶端或末端(山头/笔头/绳头/火柴头/两头尖)，读tóu，物的端点，非人身之首(head)非事之起点(beginning)",
+      "beginning": "事情的起点或端绪(开头/头绪/从头说起)，读tóu，抽象起始，非物体端点(top)",
+      "previous": "时间上在前的那一段(头三天/头年/头两页/头些年)，读tóu，指前面那批时段，非序数第一(first)",
+      "first": "次序第一(头名/头等/头一回/头一号)，读tóu，序数\"第1\"，非\"前面那几天\"(previous)",
+      "leader": "首领、领头人(头儿/头子/头目/工头)，读tóu，指人，非方面(side)",
+      "side": "方面、同侧(一头/两头/他们是一头的)，读tóu，抽象立场或方面，非领头人(leader)非端点(top)",
+      "measure_livestock": "量词，多指牲畜(一头牛/三头猪/五头驴)，读tóu，数+头+牲畜，非名词（verbatim 无精确概念）",
+      "suffix_noun": "名词后缀，接名词/动词/形容词词根(石头/木头/砖头/馒头/念头/甜头/苦头)，读轻声tou，无实在词汇义，非头颅(head)（verbatim 无精确概念）",
+      "suffix_locative": "方位词后缀(上头/下头/里头/后头/前头)，读轻声tou，附于方位词根后，非名词后缀(suffix_noun)非实义名词（verbatim 无精确概念）"
+    },
+    "fewshot": [
+      {
+        "sentence": "他摇了摇头，什么也没说。",
+        "sense_key": "head",
+        "source": "dev"
+      },
+      {
+        "sentence": "骆驼昂起头，朝沙丘那边叫了一声。",
+        "sense_key": "head",
+        "source": "dev"
+      },
+      {
+        "sentence": "医生检查了他的头和颈部。",
+        "sense_key": "head",
+        "source": "dev"
+      },
+      {
+        "sentence": "他剃了个光头，凉快多了。",
+        "sense_key": "hair",
+        "source": "dev"
+      },
+      {
+        "sentence": "她新烫的头卷卷的，很时髦。",
+        "sense_key": "hair",
+        "source": "dev"
+      },
+      {
+        "sentence": "他昨天去理了个寸头。",
+        "sense_key": "hair",
+        "source": "dev"
+      },
+      {
+        "sentence": "绳子的头打了个结。",
+        "sense_key": "top",
+        "source": "dev"
+      },
+      {
+        "sentence": "火柴的头一擦就着。",
+        "sense_key": "top",
+        "source": "dev"
+      },
+      {
+        "sentence": "铅笔两头都削尖了。",
+        "sense_key": "top",
+        "source": "dev"
+      },
+      {
+        "sentence": "万事开头难，坚持就好。",
+        "sense_key": "beginning",
+        "source": "dev"
+      },
+      {
+        "sentence": "他讲了半天，也没讲出个头绪。",
+        "sense_key": "beginning",
+        "source": "dev"
+      },
+      {
+        "sentence": "头两页是序言，正文从第三页开始。",
+        "sense_key": "previous",
+        "source": "dev"
+      },
+      {
+        "sentence": "头些年这儿还是一片荒地。",
+        "sense_key": "previous",
+        "source": "dev"
+      },
+      {
+        "sentence": "他这回考试拿了头名。",
+        "sense_key": "first",
+        "source": "dev"
+      },
+      {
+        "sentence": "这是头一回坐飞机，他有点紧张。",
+        "sense_key": "first",
+        "source": "dev"
+      },
+      {
+        "sentence": "这群人里谁是头儿？",
+        "sense_key": "leader",
+        "source": "dev"
+      },
+      {
+        "sentence": "土匪的头子被抓住了。",
+        "sense_key": "leader",
+        "source": "dev"
+      },
+      {
+        "sentence": "好处不能只落在一头。",
+        "sense_key": "side",
+        "source": "dev"
+      },
+      {
+        "sentence": "他夹在中间，两头为难。",
+        "sense_key": "side",
+        "source": "dev"
+      },
+      {
+        "sentence": "栏里养着五头奶牛。",
+        "sense_key": "measure_livestock",
+        "source": "dev"
+      },
+      {
+        "sentence": "他家喂了两头驴，用来拉磨。",
+        "sense_key": "measure_livestock",
+        "source": "dev"
+      },
+      {
+        "sentence": "院子里堆着一堆砖头。",
+        "sense_key": "suffix_noun",
+        "source": "dev"
+      },
+      {
+        "sentence": "尝到甜头以后，他更起劲了。",
+        "sense_key": "suffix_noun",
+        "source": "dev"
+      },
+      {
+        "sentence": "这点苦头算不了什么。",
+        "sense_key": "suffix_noun",
+        "source": "dev"
+      },
+      {
+        "sentence": "钥匙在抽屉里头。",
+        "sense_key": "suffix_locative",
+        "source": "dev"
+      },
+      {
+        "sentence": "队伍后头跟着一条狗。",
+        "sense_key": "suffix_locative",
+        "source": "dev"
+      }
+    ],
+    "notes": "身体部位=head，毛发发型=hair，物的端点=top；开头/头绪=beginning抽象起点；头三天/头两页=previous前段，头名/头一回=first第一；头儿/头子=leader人，一头/两头=side方面；数+头+牛猪驴=measure_livestock量词；石头/甜头/苦头=suffix_noun，上头/里头/后头=suffix_locative，二者均读轻声tou。suffix_noun与suffix_locative按词根性质分：名/动/形词根→suffix_noun，方位词根→suffix_locative。以上为常见定界线索,非穷尽规则,须结合搭配与句义。"
+  },
+  "手": {
+    "contrastive": {
+      "hand": "人体上肢前端(双手/手掌/握手/手冻红了)，名词身体部位，非拿着(hold)非技能(skill)",
+      "hold": "拿着，人手一份(人手一册/人手一面旗/人手一张图)，动词性\"每人手持\"，非身体部位(hand)",
+      "personally": "亲自、亲手所出(手稿/手迹/手令/手书)，强调本人亲为，非技能(skill)非便携(portable)",
+      "skill": "技能、本领(手艺/手法/手段/绝活/留一手)，能力本身，非擅长该能力的人(person)",
+      "person": "做某种事或擅长某种技能的人(国手/扒手/能手/选手/老手)，指人，非能力(skill)（verbatim 无精确概念）",
+      "portable": "小巧易拿的、便于携带的(手册/手枪/手电/手机)，形容器物便携，非亲自(personally)非身体部位(hand)"
+    },
+    "fewshot": [
+      {
+        "sentence": "他伸出双手接过了礼物。",
+        "sense_key": "hand",
+        "source": "dev"
+      },
+      {
+        "sentence": "孩子的手冻得通红。",
+        "sense_key": "hand",
+        "source": "dev"
+      },
+      {
+        "sentence": "参观者人手一张导览图。",
+        "sense_key": "hold",
+        "source": "dev"
+      },
+      {
+        "sentence": "观众人手一面小旗，挥得整齐。",
+        "sense_key": "hold",
+        "source": "dev"
+      },
+      {
+        "sentence": "将军的手令传到了前线。",
+        "sense_key": "personally",
+        "source": "dev"
+      },
+      {
+        "sentence": "信封上有他的手书署名。",
+        "sense_key": "personally",
+        "source": "dev"
+      },
+      {
+        "sentence": "这位厨师的手艺远近闻名。",
+        "sense_key": "skill",
+        "source": "dev"
+      },
+      {
+        "sentence": "他推拿的手法很专业。",
+        "sense_key": "skill",
+        "source": "dev"
+      },
+      {
+        "sentence": "老师傅还有一手绝活没露。",
+        "sense_key": "skill",
+        "source": "dev"
+      },
+      {
+        "sentence": "队里新来了几位年轻选手。",
+        "sense_key": "person",
+        "source": "dev"
+      },
+      {
+        "sentence": "车站人多，小心扒手。",
+        "sense_key": "person",
+        "source": "dev"
+      },
+      {
+        "sentence": "这本手册薄得能装进口袋。",
+        "sense_key": "portable",
+        "source": "dev"
+      },
+      {
+        "sentence": "他把手电筒塞进背包。",
+        "sense_key": "portable",
+        "source": "dev"
+      },
+      {
+        "sentence": "刑警佩着一把小手枪。",
+        "sense_key": "portable",
+        "source": "dev"
+      }
+    ],
+    "notes": "双手/握手/手冻红=hand身体部位；人手一册/人手一面旗=hold拿着；手稿/手令/手书=personally亲为；手艺/手法/绝活=skill能力，国手/能手/选手/扒手=person人（能力≠人，须分）；手册/手枪/手电=portable便携。skill与person定界：指本领→skill，指具备本领的人→person。"
+  },
+  "口": {
+    "contrastive": {
+      "mouth": "人和动物进食发声的器官，即嘴(口里/口腔/漱口/口才/口渴)，非器物开口(container_opening)",
+      "container_opening": "容器通外面的地方(瓶口/坛子口/壶口/碗口)，器物本有的开口，非通道(passage)非破口(rupture)",
+      "passage": "出入通过的地方(门口/路口/渡口/港口/出口)，供通行的关口，非容器口(container_opening)",
+      "greatwall_pass": "特指中国长城的某些关口，多用作地名(古北口/喜峰口/张家口)，专名，非一般通道(passage)（verbatim 无精确概念）",
+      "rupture": "破裂的地方(口子/伤口/裂口/撕了个口子)，破损所致缺口，非容器本有开口(container_opening)"
+    },
+    "fewshot": [
+      {
+        "sentence": "孩子口里含着一块糖。",
+        "sense_key": "mouth",
+        "source": "dev"
+      },
+      {
+        "sentence": "他口才极好，讲得满堂喝彩。",
+        "sense_key": "mouth",
+        "source": "dev"
+      },
+      {
+        "sentence": "坛子口用泥封住了。",
+        "sense_key": "container_opening",
+        "source": "dev"
+      },
+      {
+        "sentence": "壶口冒着热气，水快开了。",
+        "sense_key": "container_opening",
+        "source": "dev"
+      },
+      {
+        "sentence": "他在路口等了半小时。",
+        "sense_key": "passage",
+        "source": "dev"
+      },
+      {
+        "sentence": "渡口的船刚开走。",
+        "sense_key": "passage",
+        "source": "dev"
+      },
+      {
+        "sentence": "请把自行车停在门口以外。",
+        "sense_key": "passage",
+        "source": "dev"
+      },
+      {
+        "sentence": "部队在喜峰口一带驻防。",
+        "sense_key": "greatwall_pass",
+        "source": "dev"
+      },
+      {
+        "sentence": "地图上标着古北口的位置。",
+        "sense_key": "greatwall_pass",
+        "source": "dev"
+      },
+      {
+        "sentence": "麻袋上有个口子，米漏了一地。",
+        "sense_key": "rupture",
+        "source": "dev"
+      },
+      {
+        "sentence": "护士给他包扎了手上的伤口。",
+        "sense_key": "rupture",
+        "source": "dev"
+      }
+    ],
+    "notes": "口含糖/漱口/口才=mouth嘴；瓶口/坛口/壶口=container_opening容器开口；门口/路口/渡口=passage通行处；古北口/喜峰口=专名长城关口；口子/伤口=rupture破裂处。container_opening与rupture之分：前者器物本有开口，后者破损所致；passage与greatwall_pass：普通通道→passage，长城关口专名→greatwall_pass。"
+  },
+  "心": {
+    "contrastive": {
+      "heart": "主管血液循环的器官，通称心脏(心脏/心律/心衰/心电图)，生理器官，非中央(center)非思想感情(mind)",
+      "center": "中央、枢纽、主要的部分(中心/湖心/圆心/核心)，位置居中，非器官(heart)非心理(mind)",
+      "mind": "习惯上指思想的器官和思想情况、感情等(心里/心情/开心/衷心/心思)，心理活动，非器官(heart)非位置(center)"
+    },
+    "fewshot": [
+      {
+        "sentence": "他最近心律不齐，需要复查。",
+        "sense_key": "heart",
+        "source": "dev"
+      },
+      {
+        "sentence": "医生用心电图监测他的病情。",
+        "sense_key": "heart",
+        "source": "dev"
+      },
+      {
+        "sentence": "广场中心立着一座雕像。",
+        "sense_key": "center",
+        "source": "dev"
+      },
+      {
+        "sentence": "圆心的位置要先定好。",
+        "sense_key": "center",
+        "source": "dev"
+      },
+      {
+        "sentence": "她心里惦记着远方的女儿。",
+        "sense_key": "mind",
+        "source": "dev"
+      },
+      {
+        "sentence": "听到这个消息，他开心得跳起来。",
+        "sense_key": "mind",
+        "source": "dev"
+      },
+      {
+        "sentence": "这番话出自衷心，毫无虚饰。",
+        "sense_key": "mind",
+        "source": "dev"
+      }
+    ],
+    "notes": "心律/心衰/心电图=heart器官；市中心/湖心/圆心/核心=center位置；心里/心情/开心/衷心=mind心理。heart与mind之分：涉及生理搏动或病变→heart，涉及情绪念头→mind；\"心\"单用表情绪时归mind。center与mind：表空间中央→center，表内心→mind。"
+  },
+  "目": {
+    "contrastive": {
+      "eye": "眼睛(目中含泪/眉清目秀/目光/双目)，器官本体，非看的动作(look)",
+      "look": "看、视(目送/目睹/目不暇接/一目了然)，动作，非眼睛本体(eye)",
+      "purpose": "想要达到的地点、境地或想要得到的结果(目的/目的在于)，意图，非小项(item)非名称(name)",
+      "item": "大项中再分的小项(条目/项目/纲举目张)，清单细项，非名称(name)非标题(title)",
+      "name": "名称、名目(巧立名目/名目繁多/支出名目)，收费或支出的名义，非细项(item)",
+      "title": "标题(目录/题目/书目/剧目)，篇章名目，非细项(item)非名义(name)",
+      "leader": "指为首的人(头目/匪帮头目)，与\"头/leader\"同概念203，非眼睛(eye)"
+    },
+    "fewshot": [
+      {
+        "sentence": "她目中含泪，说不出话。",
+        "sense_key": "eye",
+        "source": "dev"
+      },
+      {
+        "sentence": "孩子生得眉清目秀。",
+        "sense_key": "eye",
+        "source": "dev"
+      },
+      {
+        "sentence": "这场面令人目不暇接。",
+        "sense_key": "look",
+        "source": "dev"
+      },
+      {
+        "sentence": "我们目睹了全过程。",
+        "sense_key": "look",
+        "source": "dev"
+      },
+      {
+        "sentence": "他此行目的在于考察水源。",
+        "sense_key": "purpose",
+        "source": "dev"
+      },
+      {
+        "sentence": "他的目的很简单，只想学门手艺。",
+        "sense_key": "purpose",
+        "source": "dev"
+      },
+      {
+        "sentence": "账本上的条目要逐一核对。",
+        "sense_key": "item",
+        "source": "dev"
+      },
+      {
+        "sentence": "这份清单列了二十个项目。",
+        "sense_key": "item",
+        "source": "dev"
+      },
+      {
+        "sentence": "这笔支出的名目写得不清楚。",
+        "sense_key": "name",
+        "source": "dev"
+      },
+      {
+        "sentence": "账上列的名目与实际不符。",
+        "sense_key": "name",
+        "source": "dev"
+      },
+      {
+        "sentence": "书末附有参考书目。",
+        "sense_key": "title",
+        "source": "dev"
+      },
+      {
+        "sentence": "这篇论文的题目还没定。",
+        "sense_key": "title",
+        "source": "dev"
+      },
+      {
+        "sentence": "匪帮的头目被押上了法庭。",
+        "sense_key": "leader",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是这伙人的头目。",
+        "sense_key": "leader",
+        "source": "dev"
+      }
+    ],
+    "notes": "目中含泪/眉清目秀=eye器官；目送/目睹/目不暇接=look动作；目的=purpose意图；条目/项目=item细项；名目=name名义；目录/题目/书目=title标题；头目=leader人。item/name/title三者须分：清单细项→item，收费或支出名义→name，篇章标题→title。"
+  },
+  "水": {
+    "contrastive": {
+      "water": "无色无臭透明的液体(喝水/浇水/水开了/水滴)，液体本身，非河流(river)非水域通称(waters)",
+      "river": "河流，多用于水名专称(汉水/湘水/渭水/赤水)，某一条河，非泛称水域(waters)",
+      "waters": "江河湖海的通称(水库/水利/水灾/跋山涉水/依山傍水)，水域总称或与水有关的事业，非单条河流(river)非液体(water)",
+      "juice": "液汁(墨水/血水/汁水/水笔)，非饮用水的汁液，非液体通称(water)",
+      "extra_fee": "附加的费用或额外的收入(贴水/外水/肥水/汇水)，钱款，与液体无关",
+      "wash_count": "指洗的次数(洗过两水/洗了一水)，数+水且语境为洗涤，量词性，非液体(water)（verbatim 无精确概念）"
+    },
+    "fewshot": [
+      {
+        "sentence": "壶里的水烧开了。",
+        "sense_key": "water",
+        "source": "dev"
+      },
+      {
+        "sentence": "他往花盆里浇了些水。",
+        "sense_key": "water",
+        "source": "dev"
+      },
+      {
+        "sentence": "渭水两岸种满了柳树。",
+        "sense_key": "river",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们沿着赤水走了三天。",
+        "sense_key": "river",
+        "source": "dev"
+      },
+      {
+        "sentence": "山脚下修了一座水库。",
+        "sense_key": "waters",
+        "source": "dev"
+      },
+      {
+        "sentence": "今年南方水灾严重。",
+        "sense_key": "waters",
+        "source": "dev"
+      },
+      {
+        "sentence": "这一带水利设施齐全。",
+        "sense_key": "waters",
+        "source": "dev"
+      },
+      {
+        "sentence": "他往砚台里添了点墨水。",
+        "sense_key": "juice",
+        "source": "dev"
+      },
+      {
+        "sentence": "伤口渗出了血水。",
+        "sense_key": "juice",
+        "source": "dev"
+      },
+      {
+        "sentence": "兑换外币要收一点汇水。",
+        "sense_key": "extra_fee",
+        "source": "dev"
+      },
+      {
+        "sentence": "他跑运输挣了些外水。",
+        "sense_key": "extra_fee",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件毛衣只洗过一水，还很新。",
+        "sense_key": "wash_count",
+        "source": "dev"
+      },
+      {
+        "sentence": "被罩洗了三水，颜色淡了。",
+        "sense_key": "wash_count",
+        "source": "dev"
+      }
+    ],
+    "notes": "喝/浇/烧开=water液体；汉水/渭水/赤水=river专名河流；水库/水利/水灾=waters水域通称；墨水/血水=juice液汁；外水/汇水/肥水=extra_fee钱款；洗过两水=wash_count次数。river与waters：专指某河→river，泛指水域或水利事业→waters；water与juice：饮用洗涤之液体→water，笔墨汁血等液汁→juice。"
+  },
+  "火": {
+    "contrastive": {
+      "fire": "燃烧时发出的光和焰(炉火/火苗/篝火/火源/烟火)，物理火焰，非怒气(anger)非弹药(ammunition)",
+      "urgent": "紧急(火速/火急/十万火急)，情势紧迫，多作状语修饰动作，非火焰(fire)",
+      "ammunition": "指枪炮弹药等(军火/火药/火炮/火力)，武器弹药，非火焰(fire)",
+      "anger": "发怒、怒气(发火/火性/火冒三丈/怒火)，情绪，非火焰(fire)非中医病因(tcm_fire)",
+      "tcm_fire": "中医指发炎、红肿、烦躁等的病因(肝火/上火/败火/毒火攻心)，病症概念，非情绪怒气(anger)（verbatim 无精确概念）",
+      "red": "形容红色的(火红/火红的枫叶/火狐)，颜色，非火焰(fire)",
+      "prosperous": "〈口〉兴旺、兴隆(生意很火/买卖火/生意火爆)，主语为生意/买卖/店铺，非作品或人受欢迎(popular)",
+      "popular": "〈口〉出名、受欢迎(歌很火/剧火了/主播火了)，主语为人或作品，非生意兴旺(prosperous)"
+    },
+    "fewshot": [
+      {
+        "sentence": "炉子里的火快灭了。",
+        "sense_key": "fire",
+        "source": "dev"
+      },
+      {
+        "sentence": "火堆旁围坐着几个人。",
+        "sense_key": "fire",
+        "source": "dev"
+      },
+      {
+        "sentence": "请火速把药送到医院。",
+        "sense_key": "urgent",
+        "source": "dev"
+      },
+      {
+        "sentence": "这事火急，不能拖到明天。",
+        "sense_key": "urgent",
+        "source": "dev"
+      },
+      {
+        "sentence": "仓库里存放着一批军火。",
+        "sense_key": "ammunition",
+        "source": "dev"
+      },
+      {
+        "sentence": "敌人的火炮封锁了山口。",
+        "sense_key": "ammunition",
+        "source": "dev"
+      },
+      {
+        "sentence": "他一听这话就火冒三丈。",
+        "sense_key": "anger",
+        "source": "dev"
+      },
+      {
+        "sentence": "她压住心头的怒火，没有作声。",
+        "sense_key": "anger",
+        "source": "dev"
+      },
+      {
+        "sentence": "他嘴角起泡，说是上火了。",
+        "sense_key": "tcm_fire",
+        "source": "dev"
+      },
+      {
+        "sentence": "喝点凉茶败败火。",
+        "sense_key": "tcm_fire",
+        "source": "dev"
+      },
+      {
+        "sentence": "火红的太阳从海上升起。",
+        "sense_key": "red",
+        "source": "dev"
+      },
+      {
+        "sentence": "她穿了一条火红的裙子。",
+        "sense_key": "red",
+        "source": "dev"
+      },
+      {
+        "sentence": "这家小馆子生意很火。",
+        "sense_key": "prosperous",
+        "source": "dev"
+      },
+      {
+        "sentence": "过年前的集市生意火得很。",
+        "sense_key": "prosperous",
+        "source": "dev"
+      },
+      {
+        "sentence": "这首曲子在年轻人中间很火。",
+        "sense_key": "popular",
+        "source": "dev"
+      },
+      {
+        "sentence": "那位主播一夜之间火了。",
+        "sense_key": "popular",
+        "source": "dev"
+      }
+    ],
+    "notes": "炉火/火苗/火堆=fire焰；火速/火急=urgent紧急；军火/火药/火炮=ammunition弹药；发火/火冒三丈/怒火=anger情绪；肝火/上火/败火=tcm_fire病因；火红=red颜色；生意火=prosperous，歌/剧/人火=popular。prosperous与popular靠主语定界：买卖店铺→prosperous，作品人物→popular。anger与tcm_fire：情绪发怒→anger，中医病症→tcm_fire。"
+  },
+  "风": {
+    "contrastive": {
+      "wind": "空气流动的现象(刮风/海风/风向/风速/风级)，自然气流，非习俗(custom)非消息(news)",
+      "swift": "像风那样迅速、普遍的(风行/风潮/风靡一时/风驰电掣)，喻快速普及，非自然气流(wind)（verbatim 无精确概念）",
+      "custom": "社会上长期形成的礼节、习俗(风俗/风气/风尚/移风易俗)，群体习惯，非个人举止(demeanor)",
+      "news": "消息、传闻(风声/风传/闻风而动/通风报信)，信息，非自然风(wind)非习俗(custom)",
+      "demeanor": "表现在外的景象、态度、举止(风度/风格/风骨/风采/风致)，个人或作品的外在气质，非群体习俗(custom)",
+      "folk_song": "指民歌、歌谣(国风/采风)，民间诗歌音乐，非风俗(custom)",
+      "tcm_wind": "中医学指某些疾病(风湿/风瘫/中风/伤风)，病症，非自然风(wind)（verbatim 无精确概念）"
+    },
+    "fewshot": [
+      {
+        "sentence": "海风带着咸味吹进来。",
+        "sense_key": "wind",
+        "source": "dev"
+      },
+      {
+        "sentence": "山顶的风大得站不住人。",
+        "sense_key": "wind",
+        "source": "dev"
+      },
+      {
+        "sentence": "这种玩法一度风行全国。",
+        "sense_key": "swift",
+        "source": "dev"
+      },
+      {
+        "sentence": "共享单车的风潮很快传到了小城。",
+        "sense_key": "swift",
+        "source": "dev"
+      },
+      {
+        "sentence": "村里还保留着祭祖的风俗。",
+        "sense_key": "custom",
+        "source": "dev"
+      },
+      {
+        "sentence": "节俭的风气值得提倡。",
+        "sense_key": "custom",
+        "source": "dev"
+      },
+      {
+        "sentence": "他听到风声，连夜搬了家。",
+        "sense_key": "news",
+        "source": "dev"
+      },
+      {
+        "sentence": "有人通风报信，嫌疑人才跑了。",
+        "sense_key": "news",
+        "source": "dev"
+      },
+      {
+        "sentence": "这位老人风度翩翩，举止儒雅。",
+        "sense_key": "demeanor",
+        "source": "dev"
+      },
+      {
+        "sentence": "他的演奏风格独树一帜。",
+        "sense_key": "demeanor",
+        "source": "dev"
+      },
+      {
+        "sentence": "这幅画笔力遒劲，风骨不俗。",
+        "sense_key": "demeanor",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们到山里采风，记录民歌。",
+        "sense_key": "folk_song",
+        "source": "dev"
+      },
+      {
+        "sentence": "《诗经》里的国风多是民间歌谣。",
+        "sense_key": "folk_song",
+        "source": "dev"
+      },
+      {
+        "sentence": "他中了风，半身不能动。",
+        "sense_key": "tcm_wind",
+        "source": "dev"
+      },
+      {
+        "sentence": "孩子伤风咳嗽，别去上学了。",
+        "sense_key": "tcm_wind",
+        "source": "dev"
+      }
+    ],
+    "notes": "刮风/海风/风速=wind气流；风行/风潮/风靡=swift迅速普遍；风俗/风气/风尚=custom群体习俗；风声/风传/通风报信=news消息；风度/风格/风骨/风采=demeanor外在气质；国风/采风=folk_song民歌；风湿/中风/伤风=tcm_wind病症。custom与demeanor：社会群体习惯→custom，个人举止或作品格调→demeanor；wind与swift：实在气流→wind，喻迅速普及→swift。"
+  },
+  "天": {
+    "contrastive": {
+      "sky": "在地面以上的高空(天空/天际/天上/雄鹰在天间盘旋)，仰视所见空间，非气候(weather)非神界(heaven)",
+      "above": "在上面的(天头/天花板)，位置在上，非高空(sky)",
+      "weather": "气候、天气状况(天气/天冷/阴天/天晴)，气象状态，非季节(season)非一昼夜(day)",
+      "season": "季节、时节(冬天/三伏天/黄梅天)，时令段，非天气(weather)非日子(day)",
+      "day": "日，一昼夜，或专指昼间(今天/后天/三天/白天)，计时日，非气候(weather)",
+      "heaven": "迷信的人指神佛仙人所住的地方(天堂/天宫/天上神仙/升天)，神界，非实在高空(sky)",
+      "nature": "自然界(天堑/天籁/天灾/天时/天险)，天然界域或其力量，非高空(sky)非自然性状(natural)",
+      "heavenly_stem": "天干，古代记日或年的字，甲乙丙丁戊己庚辛壬癸十字(天干地支)，历法符号，非天空(sky)（verbatim 无精确概念）",
+      "natural": "自然的、生成的(天然/天性/天资/天才/天职/天伦)，与人工相对的属性，非自然界实体(nature)"
+    },
+    "fewshot": [
+      {
+        "sentence": "雄鹰在天间盘旋。",
+        "sense_key": "sky",
+        "source": "dev"
+      },
+      {
+        "sentence": "天上有几颗稀疏的星。",
+        "sense_key": "sky",
+        "source": "dev"
+      },
+      {
+        "sentence": "这一页的天头太窄，写不下字。",
+        "sense_key": "above",
+        "source": "dev"
+      },
+      {
+        "sentence": "天花板上的吊灯擦得发亮。",
+        "sense_key": "above",
+        "source": "dev"
+      },
+      {
+        "sentence": "天气闷热，恐怕要下雷雨。",
+        "sense_key": "weather",
+        "source": "dev"
+      },
+      {
+        "sentence": "连日阴天，被子都潮了。",
+        "sense_key": "weather",
+        "source": "dev"
+      },
+      {
+        "sentence": "三伏天里，干活要趁早。",
+        "sense_key": "season",
+        "source": "dev"
+      },
+      {
+        "sentence": "黄梅天东西容易发霉。",
+        "sense_key": "season",
+        "source": "dev"
+      },
+      {
+        "sentence": "我们打算后天出发。",
+        "sense_key": "day",
+        "source": "dev"
+      },
+      {
+        "sentence": "这条路走了三天才走完。",
+        "sense_key": "day",
+        "source": "dev"
+      },
+      {
+        "sentence": "他白天上班，晚上读书。",
+        "sense_key": "day",
+        "source": "dev"
+      },
+      {
+        "sentence": "老人们说，好人死后能上天堂。",
+        "sense_key": "heaven",
+        "source": "dev"
+      },
+      {
+        "sentence": "庙里的塑像描绘了天宫景象。",
+        "sense_key": "heaven",
+        "source": "dev"
+      },
+      {
+        "sentence": "长江自古被称为天堑。",
+        "sense_key": "nature",
+        "source": "dev"
+      },
+      {
+        "sentence": "天灾过后，村民重建家园。",
+        "sense_key": "nature",
+        "source": "dev"
+      },
+      {
+        "sentence": "天干有十个字，地支有十二个。",
+        "sense_key": "heavenly_stem",
+        "source": "dev"
+      },
+      {
+        "sentence": "古人用天干地支搭配来纪年。",
+        "sense_key": "heavenly_stem",
+        "source": "dev"
+      },
+      {
+        "sentence": "这片林子是天然形成的。",
+        "sense_key": "natural",
+        "source": "dev"
+      },
+      {
+        "sentence": "他天资聪颖，学什么都快。",
+        "sense_key": "natural",
+        "source": "dev"
+      }
+    ],
+    "notes": "天空/天际=sky高空；天头/天花板=above在上；天气/天冷/阴天=weather气象；冬天/三伏天/黄梅天=season时令；今天/三天/白天=day计时日；天堂/天宫=heaven神界；天堑/天灾/天籁=nature自然界；天干=heavenly_stem历法；天然/天资/天性=natural属性。nature(名词界域)与natural(形容词属性)须分；sky与heaven：实在高空→sky，神仙居所→heaven；weather与season：阴晴冷暖→weather，春夏秋冬时令→season。"
+  },
+  "地": {
+    "contrastive": {
+      "earth": "人类生长活动的所在，地球整体(地球/地壳/地心说/天地)，行星或大地整体，非陆地(land)非土壤(soil)",
+      "land": "地球表面除去海洋、江河、湖泊的部分(陆地/地峡/旱地)，与水域相对的陆面，非土壤(soil)",
+      "soil": "地球表面的土壤(田地/翻地/地力/土质/沙地)，可耕作之土，非陆面(land)非区域(region)",
+      "region": "地球上的一个区域(地区/内地/沿海地区/此地)，行政或地理区域，非土壤(soil)非位置点(place)",
+      "floor": "建筑材料铺成的平面(地板/地毯/地砖)，室内铺面，非土地(soil)",
+      "place": "所在空间或区域的部位(地点/目的地/阵地/所在地)，具体位置点，非抽象领域(domain)",
+      "domain": "表示思想或行动的某种活动领域(见地/境地/地步/余地/心地)，抽象范围，非具体位置(place)",
+      "base": "底子(质地/底色)，材料的内在底质，非土地(soil)非铺面(floor)",
+      "particle_de": "结构助词，读轻声de，用在词或词组之后表示修饰后面的谓语(慢慢地走/轻轻地关/不停地下)，无实在词汇义，非任何名词义（verbatim 无精确概念）"
+    },
+    "fewshot": [
+      {
+        "sentence": "地球是我们共同的家园。",
+        "sense_key": "earth",
+        "source": "dev"
+      },
+      {
+        "sentence": "地壳运动造就了山脉。",
+        "sense_key": "earth",
+        "source": "dev"
+      },
+      {
+        "sentence": "船靠岸后，他们踏上了陆地。",
+        "sense_key": "land",
+        "source": "dev"
+      },
+      {
+        "sentence": "这条地峡连接着两片大陆。",
+        "sense_key": "land",
+        "source": "dev"
+      },
+      {
+        "sentence": "农民正在翻地，准备春播。",
+        "sense_key": "soil",
+        "source": "dev"
+      },
+      {
+        "sentence": "这块地的土质偏酸。",
+        "sense_key": "soil",
+        "source": "dev"
+      },
+      {
+        "sentence": "沿海地区台风频繁。",
+        "sense_key": "region",
+        "source": "dev"
+      },
+      {
+        "sentence": "内地的气候与沿海差别很大。",
+        "sense_key": "region",
+        "source": "dev"
+      },
+      {
+        "sentence": "屋里铺着木地板，走上去很暖。",
+        "sense_key": "floor",
+        "source": "dev"
+      },
+      {
+        "sentence": "卫生间的地砖有些滑。",
+        "sense_key": "floor",
+        "source": "dev"
+      },
+      {
+        "sentence": "约定的地点改在车站广场。",
+        "sense_key": "place",
+        "source": "dev"
+      },
+      {
+        "sentence": "部队守住了阵地。",
+        "sense_key": "place",
+        "source": "dev"
+      },
+      {
+        "sentence": "这番见地令人耳目一新。",
+        "sense_key": "domain",
+        "source": "dev"
+      },
+      {
+        "sentence": "事情到了这地步，只能重来。",
+        "sense_key": "domain",
+        "source": "dev"
+      },
+      {
+        "sentence": "给自己留点余地。",
+        "sense_key": "domain",
+        "source": "dev"
+      },
+      {
+        "sentence": "这块料子质地紧密，很耐穿。",
+        "sense_key": "base",
+        "source": "dev"
+      },
+      {
+        "sentence": "这种纸质地坚韧，不易破。",
+        "sense_key": "base",
+        "source": "dev"
+      },
+      {
+        "sentence": "他轻轻地关上了门。",
+        "sense_key": "particle_de",
+        "source": "dev"
+      },
+      {
+        "sentence": "雨不停地下着。",
+        "sense_key": "particle_de",
+        "source": "dev"
+      },
+      {
+        "sentence": "大家认真地讨论起来。",
+        "sense_key": "particle_de",
+        "source": "dev"
+      }
+    ],
+    "notes": "地球/地壳=earth整体；陆地/地峡=land陆面；翻地/地力/土质=soil土壤；地区/内地=region区域；地板/地砖=floor铺面；地点/阵地=place位置点；见地/境地/地步/余地=domain抽象领域；质地=base底子；读de且修饰谓语=particle_de助词。place与domain：可指认的处所→place，抽象范围→domain；soil与land：可耕之土→soil，与海相对之陆→land；读dì为名词诸义，读de为助词。"
+  },
+  "日": {
+    "contrastive": {
+      "sun": "离地球最近的恒星，亦称太阳(日头/烈日/日出/日光/日晷)，天体，非白天(daytime)非日子(day)",
+      "daytime": "白天，与\"夜\"相对(日班/日夜/日间)，昼间时段，非太阳本体(sun)非一昼夜(day)",
+      "day": "天，一昼夜(三日/今日/日程/多日不见)，计时单位，非白天(daytime)非有标记的某日(specific_day)",
+      "specific_day": "某一天，有标记的日子(纪念日/生日/节日/忌日)，特定日期，非计时天数(day)",
+      "time": "时候(春日/往日/来日/昔日)，泛指某段时光，非具体日期(specific_day)",
+      "daily": "每天、一天一天地(日报/日记/日益/日积月累)，逐日频率或渐进，非日子(day)"
+    },
+    "fewshot": [
+      {
+        "sentence": "日头落山了，气温降下来。",
+        "sense_key": "sun",
+        "source": "dev"
+      },
+      {
+        "sentence": "烈日下干活，容易中暑。",
+        "sense_key": "sun",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个车间只开日班。",
+        "sense_key": "daytime",
+        "source": "dev"
+      },
+      {
+        "sentence": "工地日夜施工，进度很快。",
+        "sense_key": "daytime",
+        "source": "dev"
+      },
+      {
+        "sentence": "他隔了三日才回来。",
+        "sense_key": "day",
+        "source": "dev"
+      },
+      {
+        "sentence": "请把日程表发给我。",
+        "sense_key": "day",
+        "source": "dev"
+      },
+      {
+        "sentence": "明天是母亲的生日。",
+        "sense_key": "specific_day",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个节日大家都放假。",
+        "sense_key": "specific_day",
+        "source": "dev"
+      },
+      {
+        "sentence": "往日的老朋友如今各奔东西。",
+        "sense_key": "time",
+        "source": "dev"
+      },
+      {
+        "sentence": "来日方长，不必急于一时。",
+        "sense_key": "time",
+        "source": "dev"
+      },
+      {
+        "sentence": "他订了一份日报，天天看。",
+        "sense_key": "daily",
+        "source": "dev"
+      },
+      {
+        "sentence": "本事是日积月累练出来的。",
+        "sense_key": "daily",
+        "source": "dev"
+      }
+    ],
+    "notes": "日头/烈日/日出=sun天体；日班/日夜=daytime白天；三日/今日/日程=day一昼夜；纪念日/生日/节日=specific_day特定日；春日/往日/来日=time时光；日报/日记/日益/日积月累=daily逐日。day与specific_day：计数量或泛指今天→day，带纪念庆祝标记的某日→specific_day；daytime只指昼间，与夜相对。"
+  },
+  "月": {
+    "contrastive": {
+      "moon": "月亮、月球，地球的卫星(月光/月色/望月/月蚀)，天体，非计时单位(month)非形状(moonshaped)",
+      "month": "计时单位，公历一年分十二个月(月份/正月/腊月/两个月)，历法月，非按月出现的(monthly)",
+      "monthly": "按月出现的、每月的(月刊/月薪/月票/月报)，周期性属性，非历法月本身(month)",
+      "moonshaped": "形状像月亮的、圆的(月饼/月琴/月门)，形貌比喻，非天体(moon)",
+      "postpartum": "妇女产后一个月以内的时间(月子/坐月子/出月子)，产褥期，非历法月(month)（verbatim 无精确概念）"
+    },
+    "fewshot": [
+      {
+        "sentence": "月升起来了，院里一片银白。",
+        "sense_key": "moon",
+        "source": "dev"
+      },
+      {
+        "sentence": "他抬头望月，想起故乡。",
+        "sense_key": "moon",
+        "source": "dev"
+      },
+      {
+        "sentence": "工程还要两个月才能完工。",
+        "sense_key": "month",
+        "source": "dev"
+      },
+      {
+        "sentence": "腊月里家家忙着备年货。",
+        "sense_key": "month",
+        "source": "dev"
+      },
+      {
+        "sentence": "他买了张月票，坐车方便。",
+        "sense_key": "monthly",
+        "source": "dev"
+      },
+      {
+        "sentence": "杂志社寄来了最新一期月刊。",
+        "sense_key": "monthly",
+        "source": "dev"
+      },
+      {
+        "sentence": "奶奶烤了一炉月饼。",
+        "sense_key": "moonshaped",
+        "source": "dev"
+      },
+      {
+        "sentence": "园墙上开着一道月门。",
+        "sense_key": "moonshaped",
+        "source": "dev"
+      },
+      {
+        "sentence": "月子里的饮食要清淡。",
+        "sense_key": "postpartum",
+        "source": "dev"
+      },
+      {
+        "sentence": "她刚出月子，就下地干活了。",
+        "sense_key": "postpartum",
+        "source": "dev"
+      }
+    ],
+    "notes": "月光/月色/望月=moon天体；两个月/腊月/正月=month计时；月薪/月票/月刊=monthly按月；月饼/月琴/月门=moonshaped圆形；月子/坐月子=postpartum产褥期。month与monthly：数+月或月份名→month，月+名词表按月发放出版→monthly；moon与moonshaped：指天体→moon，喻圆形→moonshaped。"
+  },
+  "明": {
+    "contrastive": {
+      "bright": "亮，与\"暗\"相对(明亮/明灯/明珠/天明)，光线充足，非清楚(clear)非公开(public)",
+      "clear": "清楚、明晰(明白/明显/明晰/明确/分明)，事理或形象易辨，非懂得(understand)非光亮(bright)",
+      "understand": "懂得、了解(明知/明理/深明大义/不明事理)，主体的认知，非客体清楚(clear)",
+      "public": "公开、不隐蔽(明说/明讲/明处/明码标价/明文)，不背人，非明亮(bright)非清楚(clear)",
+      "wise": "睿智(英明/贤明/明智/高明/明君)，判断力强，非清楚(clear)",
+      "vision": "视觉、眼力(失明/复明/明目)，看的生理能力，非环境明亮(bright)",
+      "mingqi": "神灵，泛指祭神供神之物，特指殉葬器物(明器，亦作冥器)，随葬品，非明亮(bright)（verbatim 无精确概念）",
+      "next": "次，专指日或年(明日/明年/明春/明晚)，下一个时日，非明亮(bright)非清楚(clear)"
+    },
+    "fewshot": [
+      {
+        "sentence": "屋里点着一盏明灯。",
+        "sense_key": "bright",
+        "source": "dev"
+      },
+      {
+        "sentence": "天明了，队伍继续赶路。",
+        "sense_key": "bright",
+        "source": "dev"
+      },
+      {
+        "sentence": "字迹模糊，看不分明。",
+        "sense_key": "clear",
+        "source": "dev"
+      },
+      {
+        "sentence": "两者的差别很明显。",
+        "sense_key": "clear",
+        "source": "dev"
+      },
+      {
+        "sentence": "他明知有风险，还是去了。",
+        "sense_key": "understand",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是个明理的人，不会计较。",
+        "sense_key": "understand",
+        "source": "dev"
+      },
+      {
+        "sentence": "有事摆在明处谈，别私下嘀咕。",
+        "sense_key": "public",
+        "source": "dev"
+      },
+      {
+        "sentence": "价格明码标示，童叟无欺。",
+        "sense_key": "public",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个决定十分明智。",
+        "sense_key": "wise",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是个高明的大夫，药到病除。",
+        "sense_key": "wise",
+        "source": "dev"
+      },
+      {
+        "sentence": "手术后，他的左眼复明了。",
+        "sense_key": "vision",
+        "source": "dev"
+      },
+      {
+        "sentence": "这药有明目的功效。",
+        "sense_key": "vision",
+        "source": "dev"
+      },
+      {
+        "sentence": "考古队清理出若干明器。",
+        "sense_key": "mingqi",
+        "source": "dev"
+      },
+      {
+        "sentence": "明器多做成陶仓陶灶的模样。",
+        "sense_key": "mingqi",
+        "source": "dev"
+      },
+      {
+        "sentence": "明晚的演出取消了吗？",
+        "sense_key": "next",
+        "source": "dev"
+      },
+      {
+        "sentence": "明春我们再来看这片花海。",
+        "sense_key": "next",
+        "source": "dev"
+      }
+    ],
+    "notes": "明灯/天明=bright光亮；明显/分明/明确=clear清楚；明知/明理/深明大义=understand懂得；明说/明处/明码=public公开；明智/英明/高明=wise睿智；失明/复明/明目=vision眼力；明器=mingqi随葬；明日/明年/明春/明晚=next次一。clear与understand：客体清楚→clear，主体懂得→understand；bright与vision：环境亮→bright，眼能看→vision；next只限于日/年/春/晚等时日词。"
+  },
+  "高": {
+    "contrastive": {
+      "tall": "由下到上距离大，与\"低\"相对(高山/高楼/高空/高原/塔很高)，空间高度性状，非高度数值(height)非等级(rank_high)",
+      "height": "高度，度量值(身高/一米八高/高度/两米高)，名词性量度，非性状(tall)",
+      "rank_high": "等级在上的(高级/高年级/高考/高官)，级别位次，非超出平均水准(above_average)",
+      "above_average": "在一般标准或平均程度之上(高质量/高消费/高价/高档/高温/高手)，水准超出均值，非等级位次(rank_high)非空间高度(tall)",
+      "loud": "声音响亮(高声/高歌/高音/嗓门高/音量调高)，音量，非空间高(tall)",
+      "honorific": "敬辞，称别人的事物(高见/高就/高论/高寿/高堂/高徒)，礼貌称谓，非实义性状（verbatim 无精确概念）",
+      "fervent": "热烈、盛大(高昂/高涨/兴高采烈/高潮)，情绪或场面热烈，非等级高(rank_high)",
+      "noble": "显贵、道德水平高(崇高/清高/高尚/高雅/高洁/高风亮节)，品格格调，非水准超均(above_average)",
+      "senior_kin": "宗族中最在上之称(高祖)，辈分称谓，非敬辞(honorific)非性状(tall)（verbatim 无精确概念）"
+    },
+    "fewshot": [
+      {
+        "sentence": "这座塔很高，抬头看不见顶。",
+        "sense_key": "tall",
+        "source": "dev"
+      },
+      {
+        "sentence": "高原上空气稀薄。",
+        "sense_key": "tall",
+        "source": "dev"
+      },
+      {
+        "sentence": "他量身高，比去年长了两厘米。",
+        "sense_key": "height",
+        "source": "dev"
+      },
+      {
+        "sentence": "崖壁的高度难以测量。",
+        "sense_key": "height",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是高年级的学生了。",
+        "sense_key": "rank_high",
+        "source": "dev"
+      },
+      {
+        "sentence": "这是一家高级宾馆。",
+        "sense_key": "rank_high",
+        "source": "dev"
+      },
+      {
+        "sentence": "这里消费水平高，得省着花。",
+        "sense_key": "above_average",
+        "source": "dev"
+      },
+      {
+        "sentence": "他出价高，把画买走了。",
+        "sense_key": "above_average",
+        "source": "dev"
+      },
+      {
+        "sentence": "今年夏天温度特别高。",
+        "sense_key": "above_average",
+        "source": "dev"
+      },
+      {
+        "sentence": "他嗓门高，隔条街都听得见。",
+        "sense_key": "loud",
+        "source": "dev"
+      },
+      {
+        "sentence": "请把音量调高一点。",
+        "sense_key": "loud",
+        "source": "dev"
+      },
+      {
+        "sentence": "请问老先生高寿？",
+        "sense_key": "honorific",
+        "source": "dev"
+      },
+      {
+        "sentence": "不知您如今在哪里高就？",
+        "sense_key": "honorific",
+        "source": "dev"
+      },
+      {
+        "sentence": "群众的热情空前高涨。",
+        "sense_key": "fervent",
+        "source": "dev"
+      },
+      {
+        "sentence": "晚会进入了高潮。",
+        "sense_key": "fervent",
+        "source": "dev"
+      },
+      {
+        "sentence": "他品格高洁，从不趋炎附势。",
+        "sense_key": "noble",
+        "source": "dev"
+      },
+      {
+        "sentence": "这部作品格调高雅。",
+        "sense_key": "noble",
+        "source": "dev"
+      },
+      {
+        "sentence": "祠堂里供着高祖的牌位。",
+        "sense_key": "senior_kin",
+        "source": "dev"
+      },
+      {
+        "sentence": "高祖以上的辈分，谱上已记不全。",
+        "sense_key": "senior_kin",
+        "source": "dev"
+      }
+    ],
+    "notes": "高山/塔高/高原=tall空间；身高/高度=height量度；高级/高年级/高考=rank_high等级；高价/高质量/高温=above_average超均；嗓门高/音量高/高歌=loud音量；高见/高寿/高就=honorific敬辞；高涨/高潮/高昂=fervent热烈；高尚/高雅/清高/高洁=noble品格；高祖=senior_kin辈分。rank_high与above_average：制度性级别→rank_high，与均值比较的水准→above_average；tall与height：性状→tall，数值→height。"
+  },
+  "大": {
+    "contrastive": {
+      "big": "面积、体积、容量、数量、强度、力量超过一般或超过所比较对象，与\"小\"相对(大厅/大树/大雨/箱子太大)，实体量度，非规模重要(scale)",
+      "scale": "规模广、程度深、性质重要(大局/大工程/大赛/大众/大战)，宏观规模或重要性，非具体体积(big)",
+      "not_very": "用于\"不\"后，表示程度浅或次数少(不大舒服/不大好吃/不大去)，读dà，\"不+大\"弱化程度，非\"很大\"（verbatim 无精确概念）",
+      "eldest": "年长、排行第一(老大/大哥/大姐/大儿子)，读dà，出生顺序，非体积(big)",
+      "honorific": "敬辞(大作/大名/大手笔/大驾/尊姓大名)，读dà，称对方事物，非实义大小（verbatim 无精确概念）",
+      "time_far": "时间更远(大前年/大前天/大后天)，读dà，比前年/前天再推一层，非体积(big)（verbatim 无精确概念）",
+      "approximate": "超过事物一半，不很详细、不很准确(大概/大凡/大致/大体/大纲)，读dà，约略不精确，非规模(scale)",
+      "doctor": "大夫，医生，读dài fu(\"夫\"读轻声)，专指医师，非大小(big)非敬辞(honorific)"
+    },
+    "fewshot": [
+      {
+        "sentence": "这箱子太大，塞不进后备箱。",
+        "sense_key": "big",
+        "source": "dev"
+      },
+      {
+        "sentence": "夜里下了一场大雨。",
+        "sense_key": "big",
+        "source": "dev"
+      },
+      {
+        "sentence": "个人得失要服从大局。",
+        "sense_key": "scale",
+        "source": "dev"
+      },
+      {
+        "sentence": "这是一项大工程，得干三年。",
+        "sense_key": "scale",
+        "source": "dev"
+      },
+      {
+        "sentence": "他这几天不大舒服。",
+        "sense_key": "not_very",
+        "source": "dev"
+      },
+      {
+        "sentence": "我不大去那家馆子。",
+        "sense_key": "not_very",
+        "source": "dev"
+      },
+      {
+        "sentence": "大哥在外地工作，很少回来。",
+        "sense_key": "eldest",
+        "source": "dev"
+      },
+      {
+        "sentence": "她是大姐，从小照顾弟妹。",
+        "sense_key": "eldest",
+        "source": "dev"
+      },
+      {
+        "sentence": "请问尊姓大名？",
+        "sense_key": "honorific",
+        "source": "dev"
+      },
+      {
+        "sentence": "这部大作洋洋百万言。",
+        "sense_key": "honorific",
+        "source": "dev"
+      },
+      {
+        "sentence": "大前天我们才见过面。",
+        "sense_key": "time_far",
+        "source": "dev"
+      },
+      {
+        "sentence": "大后天他要出差去南方。",
+        "sense_key": "time_far",
+        "source": "dev"
+      },
+      {
+        "sentence": "我只知道个大概。",
+        "sense_key": "approximate",
+        "source": "dev"
+      },
+      {
+        "sentence": "大体方向定了，细节再议。",
+        "sense_key": "approximate",
+        "source": "dev"
+      },
+      {
+        "sentence": "大夫叮嘱他按时服药。",
+        "sense_key": "doctor",
+        "source": "dev"
+      },
+      {
+        "sentence": "村里人都找这位老大夫看病。",
+        "sense_key": "doctor",
+        "source": "dev"
+      }
+    ],
+    "notes": "箱子大/大雨/大树=big实体量度；大局/大工程/大赛=scale规模重要；不大+形/动=not_very程度浅（必在\"不\"后）；大哥/大姐/老大=eldest排行；大作/大名/大手笔=honorific敬辞；大前天/大前年/大后天=time_far更远时间；大概/大体/大致=approximate约略；读dài且\"大夫\"=doctor医生。big与scale：可比体积数量强度→big，宏观规模与重要性→scale；eldest/honorific/time_far/doctor均须靠搭配与读音定界。"
+  },
+  "出": {
+    "contrastive": {
+      "go_out": "从里面到外面(出门/出院/出国/出笼)，主体位移向外，非离开某处所(leave)非支付(pay)",
+      "pay": "往外拿、支付(出钱/出力/出资/入不敷出)，付出钱财劳力，非位移(go_out)",
+      "leave": "离开(出发/出轨/出嫁/出走)，脱离原处所或原状态，非由内到外(go_out)",
+      "produce": "产生、生长(出产/出品/出油/出苗/出人才/出新产品)，生出产物，非显露(appear)",
+      "happen": "发生(出事/出事故/出毛病/出乱子)，事件出现，非产生实物(produce)",
+      "appear": "显露(出现/出名/出面/露头)，由隐到显，非产生(produce)非超出(exceed)",
+      "exceed": "超过(出色/出众/出类拔萃/超出)，高于同类，非显露(appear)",
+      "attend": "来到(出席/出勤/出场/出庭)，到场参与，非由内到外(go_out)",
+      "source": "引文、典故来源于某处(出处/语出《孟子》/出自《论语》)，文献来源，非出现(appear)",
+      "complement": "放在动词后，表示趋向或效果(提出/拿出/想出/看出/认出)，语法补语，非独立动词（verbatim 无精确概念）",
+      "opera": "传奇中的一回，戏曲的一个独立剧目(一出戏/全本四十出)，剧目单位，量词性，非动作（verbatim 无精确概念）"
+    },
+    "fewshot": [
+      {
+        "sentence": "他昨天出了院，回家静养。",
+        "sense_key": "go_out",
+        "source": "dev"
+      },
+      {
+        "sentence": "他出国深造去了。",
+        "sense_key": "go_out",
+        "source": "dev"
+      },
+      {
+        "sentence": "修桥的钱是大家出的。",
+        "sense_key": "pay",
+        "source": "dev"
+      },
+      {
+        "sentence": "他出力最多，却从不表功。",
+        "sense_key": "pay",
+        "source": "dev"
+      },
+      {
+        "sentence": "车队六点准时出发。",
+        "sense_key": "leave",
+        "source": "dev"
+      },
+      {
+        "sentence": "她去年出嫁，家里冷清了不少。",
+        "sense_key": "leave",
+        "source": "dev"
+      },
+      {
+        "sentence": "这口井出油了。",
+        "sense_key": "produce",
+        "source": "dev"
+      },
+      {
+        "sentence": "他们厂新出了一款节能灯。",
+        "sense_key": "produce",
+        "source": "dev"
+      },
+      {
+        "sentence": "工地出了事故，已经停工。",
+        "sense_key": "happen",
+        "source": "dev"
+      },
+      {
+        "sentence": "机器出了毛病，得找人修。",
+        "sense_key": "happen",
+        "source": "dev"
+      },
+      {
+        "sentence": "雾散后，山峰出现了。",
+        "sense_key": "appear",
+        "source": "dev"
+      },
+      {
+        "sentence": "这家老店早就出了名。",
+        "sense_key": "appear",
+        "source": "dev"
+      },
+      {
+        "sentence": "这件事得由他出面协调。",
+        "sense_key": "appear",
+        "source": "dev"
+      },
+      {
+        "sentence": "这批活儿干得出色，甲方很满意。",
+        "sense_key": "exceed",
+        "source": "dev"
+      },
+      {
+        "sentence": "她的才华在同辈中很出众。",
+        "sense_key": "exceed",
+        "source": "dev"
+      },
+      {
+        "sentence": "三位代表出席了开幕式。",
+        "sense_key": "attend",
+        "source": "dev"
+      },
+      {
+        "sentence": "他天天出勤，从不请假。",
+        "sense_key": "attend",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个典故出自《庄子》。",
+        "sense_key": "source",
+        "source": "dev"
+      },
+      {
+        "sentence": "请注明引文的出处。",
+        "sense_key": "source",
+        "source": "dev"
+      },
+      {
+        "sentence": "他想出了一个好办法。",
+        "sense_key": "complement",
+        "source": "dev"
+      },
+      {
+        "sentence": "我一眼就认出了他。",
+        "sense_key": "complement",
+        "source": "dev"
+      },
+      {
+        "sentence": "你看得出这两幅画的差别吗？",
+        "sense_key": "complement",
+        "source": "dev"
+      },
+      {
+        "sentence": "台上正唱着一出武戏。",
+        "sense_key": "opera",
+        "source": "dev"
+      },
+      {
+        "sentence": "全本传奇共四十出。",
+        "sense_key": "opera",
+        "source": "dev"
+      }
+    ],
+    "notes": "出院/出国/出门=go_out由内向外；出钱/出力=pay支付；出发/出嫁/出轨=leave离开；出油/出产/出人才=produce产生；出事/出毛病=happen发生；出现/出名/出面=appear显露；出色/出众/出类拔萃=exceed超过；出席/出勤=attend到场；语出/出处/出自=source文献来源；动词+出(提出/认出/看出)=complement补语；数+出+戏=opera剧目。go_out与leave：强调由内到外→go_out，强调脱离原处→leave；produce与appear：生出产物→produce，由隐到显→appear；happen主语多为事件(事/事故/毛病)；complement必附于他动词之后,自身不独立作谓语。"
   }
 }

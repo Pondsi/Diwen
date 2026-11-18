@@ -10,9 +10,9 @@
 import { validateLexicon } from './index.js';
 import { S3A_MAX, S3B_MAX } from '../core/constants.js';
 
-export const BASE_ROOTS = 300;
+export const BASE_ROOTS = 3055; // 当前基础概念数（字形坐标占用快照；随扩张更新，校验下方按 baseLex.size 动态计算）
 export const CODEC_SPACE = (S3A_MAX + 1) * (S3B_MAX + 1);
-export const MAX_CUSTOM_ROOTS = CODEC_SPACE - BASE_ROOTS;
+export const MAX_CUSTOM_ROOTS = CODEC_SPACE - BASE_ROOTS; // 字形坐标空闲位快照（3750-3055=695）
 export const BASE_FRAMES = 30;
 
 export function validateNamespacePack(pack, baseLex, baseFrames = []) {
@@ -24,7 +24,8 @@ export function validateNamespacePack(pack, baseLex, baseFrames = []) {
   if (p.frames !== undefined && !Array.isArray(p.frames)) errors.push('扩展包 frames 必须是数组');
 
   const roots = Array.isArray(p.roots) ? p.roots : [];
-  if (roots.length > MAX_CUSTOM_ROOTS) errors.push('扩展词根超过上限 ' + MAX_CUSTOM_ROOTS + '（实为 ' + roots.length + '）');
+  const freeSlots = CODEC_SPACE - (baseLex ? baseLex.size : BASE_ROOTS); // 动态空闲字形坐标
+  if (roots.length > freeSlots) errors.push('扩展词根超过字形空闲坐标 ' + freeSlots + '（实为 ' + roots.length + '）');
   if (baseLex && baseLex.size + roots.length > CODEC_SPACE) errors.push('总词根超过编码空间 ' + CODEC_SPACE);
 
   const baseEn = new Set((baseLex ? baseLex.roots : []).map((r) => r.lemma_en).filter(Boolean));

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describeCodeAddress, chooseReadableConcepts, CUSTOM_START, CODESPACE_END } from '../src/core/codespace-policy.js';
 let assertions=0;
 const check=(f)=>{f();assertions++;};
-check(()=>assert.equal(CUSTOM_START,524288));
+check(()=>assert.equal(CUSTOM_START,699051));
 check(()=>assert.equal(CODESPACE_END,1048576));
 let base=0,custom=0,readable=0;
 for(let id=0;id<CODESPACE_END;id++){
@@ -10,11 +10,11 @@ for(let id=0;id<CODESPACE_END;id++){
  if(d.owner==='base')base++;else custom++;
  if(d.readableSlot)readable++;
 }
-check(()=>assert.equal(base,524288));
-check(()=>assert.equal(custom,524288));
+check(()=>assert.equal(base,699051));
+check(()=>assert.equal(custom,349525));
 check(()=>assert.equal(readable,10000));
 for(const n of [-1,1048576,1.5,NaN,Infinity])check(()=>assert.throws(()=>describeCodeAddress(n),RangeError));
-check(()=>assert.throws(()=>chooseReadableConcepts([524288]),RangeError));
+check(()=>assert.throws(()=>chooseReadableConcepts([699051]),RangeError));
 const small=chooseReadableConcepts([3,1,3,2]);
 check(()=>assert.deepEqual(small.conceptIds,[1,2,3]));
 check(()=>assert.equal(small.unusedReadableSlots,9997));

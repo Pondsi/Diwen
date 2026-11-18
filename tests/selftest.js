@@ -15,7 +15,7 @@ const gc = verifyConstraints();
 results.push(['图案库约束', gc.ok && gc.minS3A >= 6 && gc.minS3B >= 6, `S3a=${gc.minS3A} S3b=${gc.minS3B}`]);
 
 const lex = loadLexicon();
-results.push(['词根词典', lex.size === 3055 && lex.fields().length === 194, `${lex.size} 条 / ${lex.fields().length} 场`]); // round132 虚增(3045)：3044→3045（T36）
+results.push(['词根词典', lex.size === 3092 && lex.fields().length === 194, `${lex.size} 条 / ${lex.fields().length} 场`]); // round178 T3 batch1：3055→3092
 
 const rt = roundTripWord(word);
 results.push(['9 格往返', rt.ok && JSON.stringify(rt.word) === JSON.stringify(word), rt.errors.join('; ')]);

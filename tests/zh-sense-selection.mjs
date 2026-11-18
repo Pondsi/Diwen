@@ -71,12 +71,12 @@ const goldById = new Map(gold.entries.map((e) => [e.id, e]));
   const text = JSON.stringify({ results });
   const ev = evaluateSenseSelection(cases, text, candidates, gold);
   assert.equal(ev.ok, true);
-  assert.equal(ev.senseKeyTotal, 1258); // 第111轮扩容 210→318；T16（第115轮）面临/今 +8 → 326；T17（第117轮）行/得/还/间 +16 → 342；round128 建筑面积 +2 → 344；round129 满量 gold +752 → 1096
-  assert.equal(ev.senseKeyCorrect, 1258); // round129：344→1096（完美选择器）
+  assert.equal(ev.senseKeyTotal, 1495); // round178 T3 batch1：1258→1495
+  assert.equal(ev.senseKeyCorrect, 1495); // round178：1258→1495（完美选择器）
   assert.equal(ev.senseKeyAccuracy, 1);
   assert.equal(ev.invalidSelections, 0);
   assert.equal(ev.conceptScore.accuracy, 1);
-  assert.equal(ev.conceptScore.correct, 1258); // round129：344→1096（完美选择器概念级）
+  assert.equal(ev.conceptScore.correct, 1495); // round178：1258→1495（完美选择器概念级）
   assert.equal(ev.semanticApproval, false);
   ok();
 }
@@ -87,7 +87,7 @@ const goldById = new Map(gold.entries.map((e) => [e.id, e]));
   const ev = evaluateSenseSelection(cases, text, candidates, gold);
   const vCount = gold.entries.filter((e) => e.verbatim).length;
   assert.equal(ev.conceptScore.correct, vCount);
-  assert.equal(ev.conceptScore.underMapMissed, 1258 - vCount); // round129：344→1096（vCount 动态；round129=592→T36 round132 注水×7 relabel 后=585→T37 round133 人口×7 relabel 后=578）
+  assert.equal(ev.conceptScore.underMapMissed, 1495 - vCount); // round178：1258→1495（vCount 动态）
   assert.equal(ev.conceptScore.overMapVerbatim, 0);
   // sense_key 命中率 = gold 中 sense_key 为 null 的比例（verbatim 义项仍带 sense_key，故通常 0）
   assert.equal(ev.senseKeyCorrect, gold.entries.filter((e) => e.sense_key === null).length);
@@ -135,7 +135,7 @@ const goldById = new Map(gold.entries.map((e) => [e.id, e]));
 // 9) candidateIndex 与候选库自洽
 {
   const idx = candidateIndex(candidates);
-  assert.equal(idx.size, 42); // 第111轮扩容 24→34 词形；T16（第115轮）面临/今 +2 → 36；T17（第117轮）行/得/还/间 +4 → 40；round128 建筑面积 +1 → 41
+  assert.equal(idx.size, 58); // round178 T3 batch1 +16词形：42→58
   assert.equal(idx.get('面').get('face').concept, 958);
   // D1（第113轮）：面/aspect 已立概念 aspect(3041)，由 verbatim 转为精确映射（更强：断言具体概念）。
   assert.equal(idx.get('面').get('aspect').verbatim, false);
