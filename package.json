@@ -42,7 +42,8 @@
     "gcf:dedup": "node scripts/gcf-dedup-report.mjs",
     "ontology": "node scripts/export-ontology.mjs",
     "mapping:holdout": "node scripts/mapping-holdout.mjs",
-    "perf": "node scripts/perf-report.mjs"
+    "perf": "node scripts/perf-report.mjs",
+    "benefits": "node scripts/qa/benefits-measure.mjs"
   },
   "engines": {
     "node": ">=18"
@@ -69,6 +70,7 @@
     "@node-rs/jieba": "^2.0.4"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "gpt-tokenizer": "^4.1.2"
   }
 }
