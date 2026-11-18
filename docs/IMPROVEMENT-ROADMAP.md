@@ -108,6 +108,7 @@
 - [round160] **覆盖扩张跨路径验证（本地决策）**：decision d3:4b 增强 t40 对8个真实域缺口句 **8/8全对，conf94-99%**：开运动会→hold/举行3047(98)、银行→firm3049(94)、面试→meet570(96)、严重→severe3048(98)、生病→occur43(95)、差三万→lack2033(98)、打开灯→turn_on2970(98)、行医→carry_out103(99)。结合round158云端级联5/5，**覆盖扩张在云端+本地决策两路径均验证生效**，本地增强决策路径置信度高。中文真实域缺口实质修复（多路径取证）。
 - [round161] **lemma_en 迁移代码层取证（#49  groundwork，独立分析）**：mappingMode lang='zh'→mode'zh'（CJK匹配，**不用lemma_en**）；lang='legacy'→英文lemma_en匹配（显式opt-in，暂停）。**中文生产路径已语言独立**（公理⑤已尊重）。lemma_en 实际角色：①legacy英文匹配(暂停)②谓词命名fallback(drs.js:387/l3.js:205)③命名空间扩展去重(namespace.js)④yaml/owl导出标签(export.js)⑤validateLexicon必需字段(index.js:79)⑥compose组合命名(engine.js:94)⑦pinyin-guard senseKey fallback。**迁移范围**（风险低于预期，中文路径已隔离）：lemma_en改可选标签(非必需锚)、legacy英文模式弃用、谓词命名改用lemma_zh/坐标、namespace去重改lemma_zh。待#49子代理评估汇总后主线串行实施。MCP/dsh selftest当前diwen复验全过。
 - [round162] **聊天路径验证+三路径矩阵完成**：mapChinese auto+enhance(qwen3:8b)「学校明天开运动会」→开→举行3047(modelUsed true)、「他的病很严重」→严重→3048。**覆盖扩张三路径全验证**：本地决策d3(8/8 conf94-99%)+云端级联(5/5)+聊天qwen3:8b(开→举行/严重→severe)。中文真实域缺口修复证据闭环。
+- [round163] **覆盖扩张后 curated holdout 基线（独立复测）**：d3:4b 增强 t40 对 holdout 候选覆盖面116例 **acc 0.9828(114/116)，verbatim recall 0.9839(61/62)**——较扩张前 round145 的 0.9818 **略升+0.1pp，无回归**。覆盖扩张同时改善真实域缺口（三路径验证）与 curated holdout 精度。5子代理并行(#47扩样/#49±3pp+#53测试/#54增强扩面/#55文档审计)。
 
 ## 5. 主人决策记录（2026-11-18）
 
