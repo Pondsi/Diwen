@@ -3,7 +3,9 @@
 > 持久记录：所有完善方向、技术方案、优缺点、成本、实测结果与进度。**每完成一项即追加进度日志**，防遗忘、供持续推进。
 > 口径：semanticApproval=false；提升须在 **holdout/真实域** 验证（防过拟合 gold）；保留 `__none__`/null verbatim 通道（公理④）。
 
-## 0. 现状基线（实测，round136-138）
+## 0. 基线与现状（实测）
+
+### 0.1 基线（round136-138，历史快照）
 
 | 路径 | 概念准确率 | verbatim recall | 速度 |
 |---|---|---|---|
@@ -20,18 +22,30 @@
 
 **硬义项簇**（错误集中）：老(former/very/elderly)、空(unused/empty)、干(offend/involve)、深(depth/deep)、今(if/now 文言)、白(blank/white)、光(used_up/light)、数(frequently/several)、真(clear/indeed)、面子(favor/prestige)。
 
+### 0.2 现状（round163，增强层/集成/级联；holdout/真实域口径，勿与基线 gold 压力集混用）
+
+| 路径 | 概念准确率 | 口径 |
+|---|---|---|
+| d3:4b 增强+按域校准 curated t40 | **0.9828**（114/116） | curated holdout（round163，verbatim recall 0.9839） |
+| d3:4b 增强 真实域 real t50 | 0.8056 | 真实域 36 例（round145，样本小 CI 宽） |
+| qwen3:8b chat 增强 | 0.9727 | holdout110（round141-clean） |
+| 云端 deepseek 增强 | 1.0 | holdout110（round141-clean） |
+| 跨家族 ensemble（C3 加权投票） | 0.9636 | holdout110（round144） |
+
+**数据计数现况（单一真相，node 直读 data/*.json，round164）**：概念 **3050**（194 场）；候选 **41 词形 / 170 义项条目**（163 唯一 sense_key，mapped 85 / verbatim 85 / 近似 1）；gold **1096 句 / 151 唯一义项**；holdout **116** 冻结；读音 **3049/3050**（id3037 豁免）；lemma_en **3050** / lemma_zh **3048**（缺 id1001/1142）；单面最大 **10** 义（开）；中文表层 zh.json **3110→3046** 唯一概念（4 新概念 3047-3050 未入表层包）；回归 run-all **718** + standalone **54**。版本 **diwen@6.3.0 / diwen-mcp@6.3.0（3 工具 / 45 断言）/ diwen-dsh@0.3.0**。其余文档只引用本表，不另行抄写计数。
+
 ## 1. 本地小模型提升（按实施顺序）
 
 | 序 | 技术 | 方案 | 作用 | 优点 | 缺点 | 成本 | 状态 |
 |---|---|---|---|---|---|---|---|
-| 1 | Few-shot 示例注入 | prompt/choice 描述加 2-3 个「句→正确义」示例 | 小模型靠模仿提升 | 免训练即时 | prompt↑延迟↑ | 低 | 待实施 |
-| 2 | 对比式义项定义 | 候选定义写对比（unused=未被使用 vs empty=内部无内容） | 消近义混淆 | 直击病因 | 需撰写 | 低 | 待实施 |
-| 3 | 置信阈值拒答 | 决策 conf<阈值→`__none__`(verbatim)或升级 | 错映射→诚实拒答 | precision↑overMap↓ | coverage↓ | 低 | 待实施 |
-| 4 | 自一致性投票 | 采样N次多数表决 | 降方差 | 免训练 | N×延迟 | 中 | 待实施 |
-| 5 | 级联路由(小→大→云) | 低置信升级 | 成本/精度平衡 | 平衡 | 路由复杂 | 中 | **写入使用手册(使用方做)** |
+| 1 | Few-shot 示例注入 | prompt/choice 描述加 2-3 个「句→正确义」示例 | 小模型靠模仿提升 | 免训练即时 | prompt↑延迟↑ | 低 | **已实现**（round141/142 wsd-enhance；chat 大增益，决策模型近中性 round139） |
+| 2 | 对比式义项定义 | 候选定义写对比（unused=未被使用 vs empty=内部无内容） | 消近义混淆 | 直击病因 | 需撰写 | 低 | **已实现**（round141/142 wsd-enhance contrastive） |
+| 3 | 置信阈值拒答 | 决策 conf<阈值→`__none__`(verbatim)或升级 | 错映射→诚实拒答 | precision↑overMap↓ | coverage↓ | 低 | **已实现**（round141/143 calibrateThreshold 按域校准） |
+| 4 | 自一致性投票 | 采样N次多数表决 | 降方差 | 免训练 | N×延迟 | 中 | **已实现**（round142 C2 votes pipeline；d3 确定性无方差、投票无效 round139） |
+| 5 | 级联路由(小→大→云) | 低置信升级 | 成本/精度平衡 | 平衡 | 路由复杂 | 中 | **写入使用手册(使用方做)**；云内级联已内置 `cascadeSelect`（C14，round158） |
 | 6 | 选 MoE 而非 dense | 优先 35B-A3B | 大质量小激活 | 本地最高 | 总参显存 | 低 | **写入使用手册(使用方做)** |
-| 7 | 检索增强 few-shot | bge-m3 检索相似 gold 句作动态示例 | 自适应长尾 | 利用现有bge-m3 | 索引+检索延迟 | 中 | 待实施 |
-| 8 | 约束解码/语法 | schema/grammar 锁候选 enum+null | 消除非法/fallback | validity↑ | ollama支持 varies | 低 | 待实施 |
+| 7 | 检索增强 few-shot | bge-m3 检索相似 gold 句作动态示例 | 自适应长尾 | 利用现有bge-m3 | 索引+检索延迟 | 中 | **已实现**（round142 C6 cloud-enhance `retrieveFewshot`） |
+| 8 | 约束解码/语法 | schema/grammar 锁候选 enum+null | 消除非法/fallback | validity↑ | ollama支持 varies | 低 | **已实现**（round159 buildSenseSchema strict，json_schema/GBNF） |
 | 9 | LoRA/QLoRA 微调 | gold train 微调小模型, holdout 验证 | 域内大幅提升 | 0.97+ | 训练+过拟合风险 | 高 | 备选 |
 | 10 | 蒸馏 | 云端伪标签→小模型学生 | 转移云端质量 | 扩数据 | 教师误差传递 | 高 | 备选 |
 
@@ -60,7 +74,7 @@
 
 - **阶段1 生产背书**：真实域分域实测；独立模型复核；决策 provider 接入 pipeline；置信拒答。
 - **阶段2 本地质量**：本文件§1 技术1-8；L2 等价候选标注。
-- **阶段3 长期**：义项级±3pp(~1058义项)；lemma_en 迁移；覆盖率扩张；26语言(主人级)。
+- **阶段3 长期**：义项级±3pp(~1058义项)；lemma_en 迁移；覆盖率扩张；其余语言（27 语言包，zh/zh-TW 活跃；主人级）。
 
 ## 4. 进度日志
 
@@ -101,7 +115,7 @@
 - [round153] **概念合并方向决定**（主人授权自决，云端子代理调研+数学+4模型×8对交叉验证）：**默认不合并；合并单位=义项非词；后置派生层(overlay非枢轴)；四判据 M1基数对等∧M2坐标双射恒等∧M3无文化特有义∧M4构式兼容 同时成立才共享坐标（定理1充要）；词级合并须全双射(罕见)；部分重叠→类型化链接不共享ID；不设合并率目标；可逆保留来源**。三层政策 T0禁止(emic/不对称多义/假朋友/习语/证据不足)、T1可合并(自然kind核心/科技人工物/焦点颜色核心/核心亲属父母/数学物理原语/NSM)、T2链接不合并(大多数)。禁阈值相似(非传递链式漂移)，用结构验证(±6.55pp cluster CI阈值不可认证)；信息论损失下界≥log₂(kA/kB)。交叉验证二分类一致93.75%(κ0.632)，面子/关系/孝/青/红/哥哥/水全票不可词级合并，仅计算机/computer科技义可合并。**当前不执行合并**(公理⑤前置未满足，仅中文)。详见 docs/CONCEPT-MERGE-DECISION.md + CONCEPT-MERGE-RESEARCH.md。与公理⑤协调：共享层派生可逆无枢轴；"消除分区"=机器互操作不经自然语中转非删语言多样性。
 - [round154] **dsh 强制层实现+壳包依赖diwen+npm发布**（主人指令：不要单独dsh壳，强制层用diwen-dsh，依赖已发布diwen，diwen-mcp也发npm）：diwen-dsh/diwen-mcp **去vendor改依赖npm diwen**（import 'diwen'，核心可独立更新）。**强制层并入diwen-dsh**（删diwen-dsh-force残留）：systemPrompt.context(required)+agent/pre-step透传+agent.inject迪文坐标投影+tools/post-execute additionalContexts。**真机调试修真bug**：dsh MessageBase必需source(user={kind:'user'})，注入消息缺source致loop读source.kind报"Cannot read properties of undefined(reading 'kind')"；mkMsg补source修复；pre-step改decision.messages注入冻结消息亦触发同类错→改用agent.inject透传稳健。**selftest全过+真机通过**(F盘headless+deepseek-v4-pro，diwen_map我1363/吃饭verbatim，强制层注入无错)。**npm发布**：diwen-mcp@6.2.0、diwen-dsh@0.2.0（核心diwen@6.2.0已在）。docs/DSH-FORCE-USAGE.md更新已实现+bug修复。覆盖扩张子代理提案13义项(tmp/coverage-proposals.md，待主线合并)。
 - [round155] **主人决策落地+强制层设置开关**：决策①先补中文真实域缺口其余语言待定②zh-TW与zh类似义共享核心坐标(27语含简繁)③机器扩展概念/高密度演化很久以后待定④授权审纠dev gold(holdout冻结)⑤±3pp先到~600看CI收敛再自决全量。**diwen-dsh@0.3.0 强制层每seam设置开关**：export Config=z.object(schemastery)，forceSystemPrompt/forcePreStep/forcePostExecute 各.boolean().default(true).description(用途+举例)，apply(ctx,config)读开关gate各seam。selftest全过(全关/部分关)+真机验证(默认开注入有效/全关纯工具正常)。npm发diwen-dsh@0.3.0。docs/DSH-FORCE-USAGE.md+README开关表。计划文件 stoic-fjord-egret.md。下一步：覆盖扩张合并(#46)→dev gold纠错→真实域扩样(#47)→±3pp600(#49)→增强(#48)。
-- [round156] **覆盖扩张落地（#46，中文真实域缺口优先）**：Phase1 合并13候选义项(7面：开hold/issue/turn_on/complement、生occur/profession、行carry_out/firm/travel、面meet、差lack、重severe、点a_bit；reuse→既有id 43/103/570/2033/831/2970/244/248，verbatim→null，approximate带migrateTo)+13对比定义+dev few-shot(0 holdout泄漏)。Phase2 立4新概念 **convene举行3047(55:10,Process)/severe严重3048(126:0,Quality)/firm营业所3049(127:0,Site)/issue_document开具3050(56:0,Process)**，迁移hold/severe/firm/issue到精确概念。坐标按场分配(causation区55/56+空闲区126/127；稠密场agent/evaluation/commerce/office已满s3b0-24)。validateLexicon通过；测试适配3046→3050(lemma_en3050/lemma_zh3049)；重生成roots.yaml/owl。**holdout漂移监控OK**(d3 t60 acc0.9545 vs基线0.9636，-0.91pp<3pp)。718/0+17/17绿。脚本scripts/qa/merge-coverage.mjs+merge-coverage-concepts.mjs。争议自决：issue采Kimi新立issue_document(开具窄于write)；turn_on电器启动对齐2970与drive1539分流；profession approximate→248。
+- [round156] **覆盖扩张落地（#46，中文真实域缺口优先）**：Phase1 合并13候选义项(7面：开hold/issue/turn_on/complement、生occur/profession、行carry_out/firm/travel、面meet、差lack、重severe、点a_bit；reuse→既有id 43/103/570/2033/831/2970/244/248，verbatim→null，approximate带migrateTo)+13对比定义+dev few-shot(0 holdout泄漏)。Phase2 立4新概念 **convene举行3047(55:10,Process)/severe严重3048(126:0,Quality)/firm营业所3049(127:0,Site)/issue_document开具3050(56:0,Process)**，迁移hold/severe/firm/issue到精确概念。坐标按场分配(causation区55/56+空闲区126/127；稠密场agent/evaluation/commerce/office已满s3b0-24)。validateLexicon通过；测试适配3046→3050(lemma_en3050/lemma_zh3048〔更正：原记3049，实测非空3048，缺id1001/1142〕)；重生成roots.yaml/owl。**holdout漂移监控OK**(d3 t60 acc0.9545 vs基线0.9636，-0.91pp<3pp)。718/0+17/17绿。脚本scripts/qa/merge-coverage.mjs+merge-coverage-concepts.mjs。争议自决：issue采Kimi新立issue_document(开具窄于write)；turn_on电器启动对齐2970与drive1539分流；profession approximate→248。
 - [round157] **dev gold 审查（主人授权，holdout冻结）**：复核提案疑点 少/减少。结论：少/lack gold（holdout g0059「少了点盐」+dev g0060/g0906-0910）均 verbatim→null，**holdout/dev 一致，非错误**——少/lack 候选若改挂2033会冲突冻结 holdout g0059，故保持 verbatim（holdout 约束）。差/lack→2033 有效（差无 holdout lack gold，不冲突）。减少(f-04)为复合词边界（减少=reduce整词 vs 少字义lack），非单字 gold 错误，留整词立项观察。**无明确 gold 错误需纠**（不臆造修正）；审查留痕。
 - [round158] **C14 云内级联实现+云端验证覆盖扩张**：cloud-ensemble.js 抽取 selectWithModel 助手 + cascadeSelect（小云deepseek-v4-flash跑全部易例，难例verbatim/null升级大云deepseek-v4-pro；返回escalated计数）。导出cascadeSelect(TYP307)+d.ts。**云端真机验证覆盖扩张端到端成功**：开运动会→hold/convene3047、银行→firm3049、面试→meet570、严重→severe3048、生病→occur43（5/5正确，0升级；round143头条误映射开会→begin已治）。718/0绿。真实域扩样子代理(#47)运行中。
 - [round159] **#48 云端/本地增强完成**：C3 加权投票（ensembleSelect opts.weights 按模型赋权，默认等权；实测 deepseek-v4-pro×2/glm×0.5/kimi×1，白→white/白跑→in_vain 正确）。**技术8约束解码确认已实现**（buildSenseSchema 锁 sense_key∈候选enum+null，openAICompatibleTransport schemaMode strict→json_schema strict:true，兼容OpenAI strict/llama.cpp GBNF；C8 temp0；C11机械校验拒非法）。C9域glossary/C10硬义项定向注记由增强层(wsd-enhance contrastive+fewshot+notes，buildEnhanceAddon注入)覆盖。718/0绿。#48完成。
@@ -110,6 +124,9 @@
 - [round162] **聊天路径验证+三路径矩阵完成**：mapChinese auto+enhance(qwen3:8b)「学校明天开运动会」→开→举行3047(modelUsed true)、「他的病很严重」→严重→3048。**覆盖扩张三路径全验证**：本地决策d3(8/8 conf94-99%)+云端级联(5/5)+聊天qwen3:8b(开→举行/严重→severe)。中文真实域缺口修复证据闭环。
 - [round163] **覆盖扩张后 curated holdout 基线（独立复测）**：d3:4b 增强 t40 对 holdout 候选覆盖面116例 **acc 0.9828(114/116)，verbatim recall 0.9839(61/62)**——较扩张前 round145 的 0.9818 **略升+0.1pp，无回归**。覆盖扩张同时改善真实域缺口（三路径验证）与 curated holdout 精度。5子代理并行(#47扩样/#49±3pp+#53测试/#54增强扩面/#55文档审计)。
 - [round164] **MCP diwen_select 工具+npm 升版**：diwen-mcp 新增 diwen_select（云端级联cascade/集成ensemble选义，需DIWEN_KEYS_FILE密钥，无密钥isError提示）；selftest 45/45+真机验证(开运动会→hold3047/严重→severe3048，models flash/pro)。**发现并修npm滞后**：diwen@6.2.1发布于cascadeSelect之前缺该函数→升 **diwen@6.3.0**(含cascadeSelect+加权ensemble)重发；**diwen-mcp@6.3.0**(diwen_select+依赖diwen^6.3.0)重发。npm镜像传播lag需--prefer-online。**#53子代理完成**：tests/zh-cloud-capacity.mjs 25项~110断言(cascade/加权/容量/normalizeKey，零网络mock+fetch守卫0触网)。**#56子代理派**：根因修9个standalone失败(计数pin3046→3050+holdout polysemyDegree动态重算漂移；铁律保holdout标签/切分不变仅更新派生元数据+重签名)。
+- [round165] **主线质量修复+增强扩面**：①增强层扩面合并(#54完成，16硬义项面老空干深今白光数真面子打花生开长重 精准对比+126 dev few-shot，0泄漏，覆盖不变式保持，17/17+718/0)。②P0许可修复 package.json license MIT→SEE LICENSE IN LICENSE。③**修自引bug**：Phase2误把verbatimNote改名note(未知字段)→删3个stale note，zh-pinyin-gate 7/7过。④**turn_on/drive分流修复**（#49试点抓出开车误标）：原两义定义/例句全同(发动或操纵/～动～车)致歧义→drive=驾驶载具(～车～船～飞机)/turn_on=启动电器(～灯～电视～投影仪～机器)，云端实测4/4(开车开船→drive1539/开灯开电视→turn_on2970)。⑤#49方案：产品口径±3pp仅需~200-300义项(holdout现±3.88pp@96)，600义项±1-1.5pp无需全量1058；基线口径600仍±3.3-3.6pp。⑥#56 stalled已停→派新代理带精确诊断修8standalone(表层包缺口3047-3050未入zh.json/计数pin/混淆矩阵缺新义项/gold polysemyDegree)。子代理并行:#56standalone/#49T1T2gold生成/#55文档修复/#47真实域扩样。
+- [round166] **standalone 全绿54/54 + T1 gold 合并 + 文档P0/P1修复**：①主线接管#56(stalled子代理停)：zh/zh-TW表层包补4新概念词(举行/舉行3047等)cross-pack11/11；生/profession→verbatim(approximate归零不变式)；候选stale note删除；turn_on/drive分流(云端4/4)；计数pin适配(roots3050/candSenses170/withPinyin3049/gold1135/baseline correct577/overMap163/underMap332/accuracy0.5084/vCount587/concept-gap-verbatim86)。②**T1 gold合并**(scripts/qa/merge-t1-gold.mjs)：tmp/pm3pp-gold-t1t2.json T1(13新义项39句,κ0.975,0泄漏)入ambiguous-sentences→draft1096→1135/dev1019，holdout116标签/切分id不变仅polysemyDegree元数据更新+重签名(8ab0d1d4)。③**全套全绿**:standalone54/54+run-all718/0+enhance17/17+cloud-capacity25/25。④#55文档子代理完成P0×9(许可商用版/公开DSH-FORCE同步/USAGE-MANUAL/npm README照做会失败修/署名链接)+P1(概念3050/候选170/版本6.3.0/MCP3工具45断言/C3C14进集成指南§5.8/958坐标35:18/curated0.9828)。残留:LICENSE三(c)链接指私有仓需主人裁定;gold1135在飞值待文档回灌;dsh diwen^6.2.0与mcp^6.3.0下限待统一。
+- [round165-抽查] **真实域多域抽查15/15=1.000**（云端级联）：开运动会hold/开车drive/开灯turn_on/开发票issue/银行firm/行医carry_out/骑车travel/面试meet/面上face/严重severe/箱子重heavy/生病occur/儒生profession/差三万lack/两三点雨a_bit 全对。覆盖扩张+turn_on/drive分流实证修真实域缺口（小样本n=15，CI宽，#47扩样≥100/域认证中）。
 
 ## 5. 主人决策记录（2026-11-18）
 
@@ -117,7 +134,7 @@
 - **真实域扩样+按域阈值自动校准**：✅ 接受建议 **执行**（扩样≥100/域、交叉验证防过拟合、或置信度加权+升级C5替代硬拒答）。
 - **LoRA/蒸馏**：暂不做。
 - **key**：12-D.txt（1-D/2-D/gpt 可用，**严禁 cc**）；mimoapi.txt 可用但**严禁 ultraspeed 模型**。key 仅内存。
-- **加壳/闭源/插件**：见§6（待主人选形态）。
+- **加壳/闭源/插件**：**已落地** open-core npm/MCP/dsh（round146/147/154），见 §4；§6 为方案分析存档（非待选形态）。
 - [round145] 按域校准应用（主人接受）：scripts/qa/wsd-calibrate.mjs 交叉验证产出 data/wsd-thresholds.json：**curated t40 acc0.9818 / real t50 acc0.8056**（cv 防过拟合）。__none__修复后 curated 增强d3 达0.9818（逼近云端0.9933）。发布332文件/本地03585ee。
 
 ## 6. 加壳可执行文件→插件 方案分析

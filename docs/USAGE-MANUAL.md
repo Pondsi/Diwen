@@ -1,5 +1,7 @@
 # 迪文（Diwen）使用手册
 
+> 本手册面向**私有开发仓的 CLI 用法**（`node src/cli.js …`，明文 src/data）。npm / MCP / dsh 插件用户请见 [docs/PACKAGE-USAGE.md](PACKAGE-USAGE.md) 与公开仓 [Pondsi/dsh-diwen](https://github.com/Pondsi/dsh-diwen) 的 `docs/USAGE-MANUAL.md`（面向使用者的非技术手册，内容与本 CLI 手册不同）。
+
 本手册教你**如何使用迪文**，不涉及任何开发或内部技术细节。读完你就能把一段中文变成迪文概念、把概念变回中文、并生成可保存的图案。
 
 ---
@@ -107,7 +109,7 @@ node src/cli.js map "今天天气很好，我们去公园散步。" --json
 
 **场景 2：查某个概念是什么意思**
 ```
-node src/cli.js concept 3046
+node src/cli.js concept 3050
 ```
 
 **场景 3：把登记结果存成图片分享**
@@ -137,7 +139,7 @@ node src/cli.js render 目录/ --columns 8
 答：概念→中文是确定唯一的；中文→概念依赖选义模型，绝大多数正确但非绝对。关键用途请自行复核。
 
 **问：可以商用吗？**
-答：非商业免费；商业须作者授权。详见 LICENSE。集成须注明使用迪文与作者。
+答：可以。个人与商用均**免费、无需另行授权**；但**不可再分发**迪文本身（源码/闭源核心/加密数据），且**必须署名**（注明使用 Diwen/迪文 + 作者 Pondsi + 仓库链接）。详见 §九 / LICENSE。
 
 ---
 
@@ -154,6 +156,8 @@ node src/cli.js render 目录/ --columns 8
    - 仍拿不准，再升级到云端模型（精度最高）；
    - 若所有模型都认为「没有对应概念」，就如实保留原文（verbatim），不要硬选。
    这样大部分简单词走小模型（快、省），只有难词才花大模型/云端的成本。
+
+> 迪文已**内置云内级联** `cascadeSelect`（C14：小云模型跑易例、难例升级大云模型，返回 `escalated` 计数）与**跨家族加权投票** `ensembleSelect`（C3），可直接调用，无需使用方手工拼装；MCP 侧经 `diwen_select`（mode=cascade/ensemble）暴露。云端路径需设 `DIWEN_KEYS_FILE`。详见 [技术集成指南](INTEGRATION-GUIDE.md) §5.8 与 [集成使用说明](PACKAGE-USAGE.md)。
 
 > 决策类模型（clef / clef-flash / d3 / tev1）请用 `--ask --choice` 方式调用，并**务必加一个「无对应概念」选项**，以便正确触发「保留原文」。详见集成指南。
 

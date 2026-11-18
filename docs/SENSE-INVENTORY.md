@@ -15,7 +15,7 @@
 | 层 | 文件 | 内容 | 现状 |
 |---|---|---|---|
 | 义项证据层 | `data/zh-senses-shadow.json` | 定义/例句/来源/引证（schema 已有，independentGold=false 常态） | 3 条（人口/面积/注水） |
-| 语义承载层 | `data/roots.json` | 同一 lemma_zh 可多条目，`sense_key` 区分（P3 机制，read音/sense_key 已就绪） | 18 字有 pinyin+sense_key |
+| 语义承载层 | `data/roots.json` | 同一 lemma_zh 可多条目，`sense_key` 区分（P3 机制，read音/sense_key 已就绪） | 19 字有 pinyin+sense_key |
 | **候选索引层（新增）** | `data/zh-sense-candidates.json` | 表面形 → 候选义项列表，供模型选择 | **本规格新建** |
 
 ### zh-sense-candidates.json 条目契约
@@ -25,11 +25,14 @@
   "surface": "面",
   "senses": [
     { "sense_key": "noodle",  "concept": 359,   "definitionZh": "面条，用面粉做的条状食品", "example": "他早上吃面。", "source": "《现代汉语词典》第7版", "verbatim": false },
-    { "sense_key": "aspect",  "concept": null,  "definitionZh": "方面；事物的一部分或一个维度", "example": "全面考虑。", "source": "《现代汉语词典》第7版", "verbatim": true, "verbatimNote": "迪文暂无对应概念（comprehensive/aspect 概念批次待立）" },
-    { "sense_key": "face_n",  "concept": 958,   "definitionZh": "脸，头的前部", "example": "面带微笑。", "source": "《现代汉语词典》第7版", "verbatim": false }
+    { "sense_key": "aspect",  "concept": 3041,  "definitionZh": "方面；事物的一部分或一个维度", "example": "全面考虑。", "source": "《现代汉语词典》第7版", "verbatim": false },
+    { "sense_key": "face",    "concept": 958,   "definitionZh": "脸，头的前部", "example": "面带微笑。", "source": "《现代汉语词典》第7版", "verbatim": false },
+    { "sense_key": "measure_word", "concept": null, "definitionZh": "量词，用于扁平物", "example": "一面镜子。", "source": "《现代汉语词典》第7版", "verbatim": true, "verbatimNote": "量词义迪文暂无对应概念，如实指向原文" }
   ]
 }
 ```
+
+> 上为说明用简化示例。**真实当前条目以 `data/zh-sense-candidates.json` 为唯一真相**：面 7 义 = face→958 / surface→2366 / aspect→3041 / flour→1498 / noodle→359 / measure_word→null(verbatim) / meet→570。aspect 概念批次**已立**（3041 方面，round113 D1），不再 verbatim；sense_key 为 `face`（非旧示例 `face_n`）。
 
 - `concept` 为 roots id；`null` + `verbatim:true` = 迪文无此概念，如实指向原文。
 - `sense_key` 全局稳定，不随 lemma_en 改名变（P3 设计原则）。
@@ -47,7 +50,7 @@
 
 - **P0 多义字**（第93-94轮审计实证）：面、白、长、重、开、少、生、累、点、差、背、好、教、折、数、藏、恶、难（后12字已有 pinyin+sense_key 基础）。
 - **高歧义词**：面子、方面、全面、注水、人口、面积（含既有 shadow 义项）。
-- 目标产出：≥18 字 × 平均 3 义项 ≈ 55+ 条 candidates 条目 + 歧义句集。
+- 目标产出：≥18 字 × 平均 3 义项 ≈ 55+ 条 candidates 条目 + 歧义句集。**已达成并远超**：现 **41 词形 / 170 义项条目**（163 唯一 sense_key；mapped 85 / verbatim 85 / 近似 1：生 profession→248 待迁 professional_person），单面最大 **10** 义（开）、生 8、面 7。现况以 `data/zh-sense-candidates.json` 为唯一真相。
 
 ## 五、与新架构对接
 

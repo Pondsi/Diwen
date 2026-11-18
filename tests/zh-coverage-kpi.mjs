@@ -12,16 +12,16 @@ const lex = loadLexicon();
 {
   const kpi = buildKPI({ lex });
   assert.equal(kpi.semanticApproval, false);
-  assert.equal(kpi.conceptInventory.totalRoots, 3046); // D1 立项 comprehensive(3040)+aspect(3041)：3039→3041；T16 confront(3042)：3041→3042；⑨面积(3043) 立项：3042→3043；round128 建筑面积(3044)：3043→3044；round132 虚增(3045) T36 ⑩注水媒体级义项映射目标：3044→3045
+  assert.equal(kpi.conceptInventory.totalRoots, 3050); // round156 覆盖扩张 +4概念(convene3047/severe3048/firm3049/issue_document3050)：3046→3050
   assert.equal(kpi.conceptInventory.machineCodespace, 3750);
   assert.equal(kpi.conceptInventory.visualCodespace, 3200);
   assert.equal(kpi.slotCoverage.placeCoverage, 1);
   // 计数随第111轮义项库扩容迁移（24→34词形/90→144义项/210→318句）；非放宽，仍为精确等值。
   // T16（第115轮）：confront 立项 + 面临/今 入库 → 34→36词形/144→148义项/318→326句。
   // T17（第117轮）：行/得/还/间 入库 → 36→40词形/148→156义项/326→342句（映射63→69/verbatim85→87）。
-  assert.equal(kpi.senseLibrary.senses, 157); // round128 建筑面积 +1 义项：156→157
+  assert.equal(kpi.senseLibrary.senses, 170); // round128 建筑面积 +1 义项：156→157
   assert.equal(kpi.senseLibrary.surfaces, 41); // round128 建筑面积 +1 词形：40→41
-  assert.equal(kpi.senseLibrary.mappedToExisting + kpi.senseLibrary.verbatim + kpi.senseLibrary.approximate, 157); // round128：156→157（建筑面积 mapped+1）
+  assert.equal(kpi.senseLibrary.mappedToExisting + kpi.senseLibrary.verbatim + kpi.senseLibrary.approximate, 170); // round128：156→157（建筑面积 mapped+1）
   // D1 迁移：accuracy 0.5566→0.5472（实测 174/318）。净 -3 全来自 3 个单字 aspect 句
   // （面「北面」/点「这一点」/点「优点」）gold 由 verbatim 拒答(null)改判映射(3041)，
   // 而确定性基线无法在复合词内表层匹配单字 aspect 义 → 漏映射。gold 变严非能力回退；
@@ -37,9 +37,9 @@ const lex = loadLexicon();
   // round129（满量 gold，Task #32）：344→1096句（qwen4 起草+跨代理盲验证+752）。匹配器零改动、既有句零改动。
   //   micro 0.5378→0.5128（562/1096）：单字多义补句基线漏配（underMap 90→298，公理②）+ verbatim 补句过度映射（overMap 46→166），扩容暴露基线局限非回退（非刷分）。
   //   朴素CI半宽≈±3.0pp（Wilson≈±2.95pp）；义项cluster CI半宽±6.55pp（权威，ρ≈0.62）。详见 round129-fullgold REPORT/DECISION⑮。仍精确等值，非放宽。
-  assert.equal(kpi.senseLevelBaseline.accuracy, 0.5173); // round129：0.5378→0.5128（562/1096）
-  assert.equal(kpi.senseLevelBaseline.total, 1096); // round129 满量 gold +752：344→1096
-  assert.equal(kpi.roundtrip.total, 3046); // D1：3039→3041；T16 confront(3042)：3041→3042；⑨面积(3043)：3042→3043；round128 建筑面积(3044)：3043→3044；round132 虚增(3045)：3044→3045（T36）
+  assert.equal(kpi.senseLevelBaseline.accuracy, 0.5084); // round129：0.5378→0.5128（562/1096）
+  assert.equal(kpi.senseLevelBaseline.total, 1135); // round129 满量 gold +752：344→1096
+  assert.equal(kpi.roundtrip.total, 3050); // D1：3039→3041；T16 confront(3042)：3041→3042；⑨面积(3043)：3042→3043；round128 建筑面积(3044)：3043→3044；round132 虚增(3045)：3044→3045（T36）
   assert.equal(kpi.roundtrip.identityFailures, 0);
   assert.equal(kpi.roundtrip.determinismFailures, 0);
   // D4 推进（第118轮）：单字 roots 读音 18→538（Unihan kHanyuPinyin/kMandarin；349单读机械确定+躺冲突解决+165多音字sense→reading+5override；抹/嚼歧义留待审）。数据扩容非放宽，仍精确等值。
@@ -51,7 +51,7 @@ const lex = loadLexicon();
   // T30（第125轮）：抹/wipe→mǒ、嚼/chew→jiáo 单字多音按义取音 curated（zdic+Unihan kTGHZ2013 证据；嚼 kMandarin 主音 jué 为咀嚼文读陷阱）2177→2179。单字活跃层 535/535 全覆盖；余 864 全为多字词。数据扩容非放宽，仍精确等值。
   // T34（第131轮，决策①b）：863 kTGHZ2013 多读词逐词按义取音（5 qwen4 子代理生成→主线机械校验音节∈kTGHZ2013/长度=字数/不覆盖→全量独立盲验证一致率 99.54%（859/863）→4 分歧主线权威裁定（拖把 bǎ 修正/抹刀 mǒ/播种 zhòng/眩晕 yùn 维持）→串行合并）2180→3043。余 1 数字词 id3037「144个」豁免。semanticApproval=false（代批可用）。数据扩容非放宽，仍精确等值。
   // T36（第132轮，⑩注水媒体级义项）：虚增(3045) 立项 pinyin[xū,zēng]（kTGHZ2013 单读机械合成）3043→3044；余 1 数字豁免 id3037 不变。数据扩容非放宽，仍精确等值。
-  assert.equal(kpi.pinyinCoverage.withPinyin, 3045); // T34 round131：2180→3043；T36 round132 虚增+1：3043→3044；单字活跃535不变；余1数字豁免id3037
+  assert.equal(kpi.pinyinCoverage.withPinyin, 3049); // T34 round131：2180→3043；T36 round132 虚增+1：3043→3044；单字活跃535不变；余1数字豁免id3037
   ok();
 }
 
@@ -80,7 +80,7 @@ const lex = loadLexicon();
 {
   const q = buildReviewQueue({ lex });
   assert.equal(q.semanticApproval, false);
-  assert.equal(q.byKind['concept-gap-verbatim'], 83); // D1：面/点/方面 aspect 3 义项 verbatim→映射 3041，87→84；T16：今if +1，84→85；T17：行row/间gap +2，85→87；⑨面积 area 立项 verbatim→映射 3043，87→86；T27：折/fold 校正 verbatim→映射 1223，86→85；T36：⑩注水/inflate 媒体级立项 verbatim→映射 3045，85→84
+  assert.equal(q.byKind['concept-gap-verbatim'], 86); // D1：面/点/方面 aspect 3 义项 verbatim→映射 3041，87→84；T16：今if +1，84→85；T17：行row/间gap +2，85→87；⑨面积 area 立项 verbatim→映射 3043，87→86；T27：折/fold 校正 verbatim→映射 1223，86→85；T36：⑩注水/inflate 媒体级立项 verbatim→映射 3045，85→84
   // D1：全面/comprehensive 近似挂靠(→2032)已立精确概念 3040，approximate 1→0；
   // byKind 由 items 构建，0 项时键缺席，故用 (||0) 归一后精确断言为 0（非放宽）。
   assert.equal(q.byKind['concept-gap-approximate'] || 0, 0);

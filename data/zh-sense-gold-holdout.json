@@ -11,7 +11,7 @@
   "holdoutSize": 116,
   "devSize": 210,
   "goldSize": 326,
-  "signature": "f187bc35020decfda28cfd1b790eb9b60e81cc1f471f389a0306922877af1a89",
+  "signature": "8ab0d1d4d7d2b37689a884c5a8a6fc2b947a44cc4bb2fd9a43070ffe4c529d41",
   "entries": [
     {
       "id": "g0001",
@@ -25,7 +25,7 @@
       "conceptId": 958,
       "verbatim": false,
       "domain": "coreSingle1",
-      "polysemyDegree": 6
+      "polysemyDegree": 7
     },
     {
       "id": "g0008",
@@ -39,7 +39,7 @@
       "conceptId": 1498,
       "verbatim": false,
       "domain": "tool1",
-      "polysemyDegree": 6
+      "polysemyDegree": 7
     },
     {
       "id": "g0010",
@@ -53,7 +53,7 @@
       "conceptId": 359,
       "verbatim": false,
       "domain": "food2",
-      "polysemyDegree": 6
+      "polysemyDegree": 7
     },
     {
       "id": "g0012",
@@ -67,7 +67,7 @@
       "conceptId": null,
       "verbatim": true,
       "domain": "verbatim",
-      "polysemyDegree": 6
+      "polysemyDegree": 7
     },
     {
       "id": "g0014",
@@ -193,7 +193,7 @@
       "conceptId": 165,
       "verbatim": false,
       "domain": "quantity",
-      "polysemyDegree": 5
+      "polysemyDegree": 6
     },
     {
       "id": "g0036",
@@ -207,7 +207,7 @@
       "conceptId": 165,
       "verbatim": false,
       "domain": "quantity",
-      "polysemyDegree": 5
+      "polysemyDegree": 6
     },
     {
       "id": "g0040",
@@ -221,7 +221,7 @@
       "conceptId": null,
       "verbatim": true,
       "domain": "verbatim",
-      "polysemyDegree": 5
+      "polysemyDegree": 6
     },
     {
       "id": "g0041",
@@ -235,7 +235,7 @@
       "conceptId": null,
       "verbatim": true,
       "domain": "verbatim",
-      "polysemyDegree": 5
+      "polysemyDegree": 6
     },
     {
       "id": "g0047",
@@ -249,7 +249,7 @@
       "conceptId": 45,
       "verbatim": false,
       "domain": "causation",
-      "polysemyDegree": 6
+      "polysemyDegree": 10
     },
     {
       "id": "g0048",
@@ -263,7 +263,7 @@
       "conceptId": 45,
       "verbatim": false,
       "domain": "causation",
-      "polysemyDegree": 6
+      "polysemyDegree": 10
     },
     {
       "id": "g0050",
@@ -277,7 +277,7 @@
       "conceptId": 1539,
       "verbatim": false,
       "domain": "motion1",
-      "polysemyDegree": 6
+      "polysemyDegree": 10
     },
     {
       "id": "g0055",
@@ -291,7 +291,7 @@
       "conceptId": null,
       "verbatim": true,
       "domain": "verbatim",
-      "polysemyDegree": 6
+      "polysemyDegree": 10
     },
     {
       "id": "g0057",
@@ -347,7 +347,7 @@
       "conceptId": 1603,
       "verbatim": false,
       "domain": "nature2",
-      "polysemyDegree": 6
+      "polysemyDegree": 8
     },
     {
       "id": "g0072",
@@ -361,7 +361,7 @@
       "conceptId": 815,
       "verbatim": false,
       "domain": "freq5e",
-      "polysemyDegree": 6
+      "polysemyDegree": 8
     },
     {
       "id": "g0074",
@@ -375,7 +375,7 @@
       "conceptId": 341,
       "verbatim": false,
       "domain": "food2",
-      "polysemyDegree": 6
+      "polysemyDegree": 8
     },
     {
       "id": "g0076",
@@ -389,7 +389,7 @@
       "conceptId": 208,
       "verbatim": false,
       "domain": "social",
-      "polysemyDegree": 6
+      "polysemyDegree": 8
     },
     {
       "id": "g0077",
@@ -431,7 +431,7 @@
       "conceptId": 1855,
       "verbatim": false,
       "domain": "math1",
-      "polysemyDegree": 5
+      "polysemyDegree": 6
     },
     {
       "id": "g0085",
@@ -445,7 +445,7 @@
       "conceptId": 3041,
       "verbatim": false,
       "domain": "existence",
-      "polysemyDegree": 5
+      "polysemyDegree": 6
     },
     {
       "id": "g0086",
@@ -459,7 +459,7 @@
       "conceptId": 3041,
       "verbatim": false,
       "domain": "existence",
-      "polysemyDegree": 5
+      "polysemyDegree": 6
     },
     {
       "id": "g0091",
@@ -473,7 +473,7 @@
       "conceptId": null,
       "verbatim": true,
       "domain": "verbatim",
-      "polysemyDegree": 5
+      "polysemyDegree": 6
     },
     {
       "id": "g0094",
@@ -487,7 +487,7 @@
       "conceptId": 1840,
       "verbatim": false,
       "domain": "math1",
-      "polysemyDegree": 4
+      "polysemyDegree": 5
     },
     {
       "id": "g0096",
@@ -501,7 +501,7 @@
       "conceptId": null,
       "verbatim": true,
       "domain": "verbatim",
-      "polysemyDegree": 4
+      "polysemyDegree": 5
     },
     {
       "id": "g0099",
@@ -515,7 +515,7 @@
       "conceptId": null,
       "verbatim": true,
       "domain": "verbatim",
-      "polysemyDegree": 4
+      "polysemyDegree": 5
     },
     {
       "id": "g0104",

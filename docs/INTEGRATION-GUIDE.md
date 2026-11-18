@@ -1,7 +1,7 @@
 # Diwen（迪文）技术集成指南
 
 面向**其他项目/开发者**：如何把迪文作为组件集成、调用其 API、理解其数据与校验模型。
-版本：v6.2（中文完整）。许可：自定义 source-available（见 [LICENSE](../LICENSE)），允许商用（无需授权）、不可再分发、集成须署名 Pondsi。
+版本：v6.3（中文完整）。许可：自定义 source-available（见 [LICENSE](../LICENSE)），允许商用（无需授权）、不可再分发、集成须署名 Pondsi。
 
 ---
 
@@ -38,13 +38,13 @@
 
 ## 3. 数据模型
 
-### 3.1 概念根（`data/roots.json`，3046 条）
+### 3.1 概念根（`data/roots.json`，3050 条）
 
 ```jsonc
 {
   "id": 958,
-  "s3a": 43, "s3b": 9,          // 9 格码本坐标（s3a∈[0,150), s3b∈[0,25)）
-  "field": "bodyNat0_1",        // 语义场（194 场）
+  "s3a": 35, "s3b": 18,         // 9 格码本坐标（s3a∈[0,150), s3b∈[0,25)；实测上界 127/24）
+  "field": "coreSingle1",       // 语义场（194 场）
   "lemma_zh": "脸",             // 中文词形（自然语锚）
   "lemma_en": "face",           // 技术标识键（待审旧实现，非语义锚）
   "bfo_type": "Object",         // BFO 本体类型
@@ -56,7 +56,8 @@
 ```
 
 ### 3.2 表层包（`data/surfaces/<lang>.json`）
-`{ concepts: { "<surface>": <rootId>, ... }, size }`。中文 3110 词形→3046 概念。其他语言暂停。
+`{ concepts: { "<surface>": <rootId>, ... }, size }`。中文 3110 词形→3046 唯一概念（roots 已 **3050**；4 个新概念 举行3047/严重3048/营业所3049/开具3050 尚未入表层包，仅经义项候选+WSD 可达）。其他语言暂停。
+> 计数口径：以 `data/surfaces/zh.json`（size=3110）为准；`data/surface-counts.json` 的 zh=3107 为旧汇总快照，与 zh.json 不一致，引用时注明以 zh.json 为准。
 
 ### 3.3 义项候选（`data/zh-sense-candidates.json`）
 `{ entries: [ { surface, senses: [ { sense_key, pinyin, concept, definitionZh, example, source, verbatim, verbatimNote? } ] } ] }`。
@@ -75,7 +76,7 @@
 
 ```bash
 npm install          # 依赖极少（node >= 18，ESM）
-npm test             # 718 项 + standalone 52 项 + tsc --strict
+npm test             # run-all 718 项 + standalone 54 项；tsc --strict 在 typescript 可用时执行（当前 devDeps 未含 typescript，自动跳过）
 ```
 
 包入口：`import ... from 'diwen'`（`src/index.js`）；CLI：`node src/cli.js`（bin: `diwen`）。
@@ -155,6 +156,28 @@ ollama run <model> --ask "句中「X」的义项" \
 返回 `<label> <conf>%`。**必须带 `__none__` 选项**以触发 verbatim（公理④）；选 `__none__`→verbatim。
 实测：clef 0.96 / clef-flash 0.947 / d3 0.927（亚秒级）；verbatim recall clef 0.951。
 
+### 5.8 云端集成 / 级联选义（C3 ensemble / C14 cascade）
+
+`ensembleSelect` / `cascadeSelect`（`src/mapping/cloud-ensemble.js`，已从包入口导出，d.ts 已声明）对批量用例做云端选义；MCP 侧经 `diwen_select`（mode=cascade/ensemble）暴露。
+
+```js
+import { ensembleSelect, cascadeSelect, loadCandidates } from 'diwen';
+const candidates = loadCandidates();
+const cases = [{ id: 'c1', surface: '开', sentence: '学校明天开运动会。' }];
+
+// C3 多家族加权投票（去单模型偏差）；opts.weights 按模型赋权，默认等权；opts.specs 指定成员模型
+const e = await ensembleSelect(cases, candidates, { weights: { 'deepseek-v4-pro': 2 } });
+// e.predictions: { c1 → {conceptId, verbatim, sense_key, votes[]} }, e.models, e.weights, e.semanticApproval=false
+
+// C14 云内级联（小云跑易例、难例 verbatim/null 升级大云，省成本）；opts.small/large 指定模型
+const c = await cascadeSelect(cases, candidates);
+// c.predictions: { c1 → {conceptId, verbatim, sense_key, escalated?} }, c.models, c.escalated(升级计数), c.total, c.semanticApproval=false
+```
+
+- **密钥**：环境变量 `DIWEN_KEYS_FILE` 指向密钥文件（或 `DIWEN_CLOUD_BASE` 覆盖 base）；无密钥时抛错（MCP `diwen_select` 返回 `isError:true` 并提示设 `DIWEN_KEYS_FILE`）。离线 deterministic/off 与本地 ollama decision 路径无需密钥。
+- `semanticApproval` 恒 `false`；公理④无概念→verbatim。
+- 实测：C3 ensemble holdout110=0.9636（round144）；C14 云端验证覆盖扩张 5/5（round158）；详见 [IMPROVEMENT-ROADMAP.md](IMPROVEMENT-ROADMAP.md) §4。
+
 ---
 
 ## 6. CLI
@@ -182,6 +205,19 @@ node src/cli.js lexicon
 | clef-flash 9.1B | decision | 0.9467 | 0.902 | 0.16s |
 | d3:4b | decision | 0.9267 | 0.890 | 0.09s |
 | 确定性机械 | 最长匹配 | 0.5173（下界） | 0.722 | 即时 |
+
+**增强层 / 级联 / 集成实测**（holdout / 真实域口径，勿与上表 gold 压力集基线混用）：
+
+| 路径 | 概念准确率 | 口径 |
+|---|---|---|
+| d3:4b 增强（decision+enhance） | 0.9636 | holdout110（round141-clean） |
+| d3:4b 增强+按域校准 curated t40 | **0.9828**（114/116） | curated holdout（round163，verbatim recall 0.9839） |
+| qwen3:8b chat 增强 | 0.9727 | holdout110（round141-clean） |
+| 云端 deepseek 增强 | 1.0 | holdout110（round141-clean） |
+| 跨家族 ensemble（C3 加权投票） | 0.9636 | holdout110（round144） |
+| d3:4b 增强 真实域 real t50 | 0.8056 | 真实域 36 例（round145，样本小 CI 宽） |
+
+> 三种口径不可混用：gold 多义压力集（基线表）/ holdout（增强表）/ 真实域（real t50）。
 
 **选型建议**：质量优先云端 deepseek；本地实时 clef-flash/d3（decision+`__none__`）；离线保底 qwen3:8b。
 详见 [DIWEN-ZH-USABILITY-PROOF.md](DIWEN-ZH-USABILITY-PROOF.md)。
@@ -225,5 +261,13 @@ const cap = checkModelCapacity('d3:4b', required);      // {ok:true, known, hard
    - `kind:'choice-capacity'`：选项超模型上限，反馈「这是**模型能力问题**，请换更高上限模型或减少候选义项」，附 `hardMax`。
    - `kind:'model-error'`：其他模型/接口错误。
    - 预测标 `invalid:true, errorKind, modelError`；audit.attempts 记 `reason/hardMax/detail`。**使用者据此自行调整**，迪文不替使用者禁用模型。
-- 当前候选库存最大 6 义(+__none__=7)，远小于各模型上限，四模型均可用。
+- 当前候选库存单面最大 **10** 义（开）(+__none__=**11**)；生 8、面 7、长/重/点 6。仍远小于各模型有效上限（d3=128 等），四模型均可用。
 - 换模型/版本可重跑 `probe-choice-capacity.mjs` 刷新能力表（上限非固定，未探测亦可用，仅提示）。
+
+## 11. 分发形态集成（npm / MCP / dsh）
+
+迪文以 **open-core** 三形态分发（同一核心）：npm `diwen`（核心）/ `diwen-mcp`（MCP server，3 工具）/ `diwen-dsh`（dsh 插件，强制层+设置开关）。当前版本 diwen@6.3.0 / diwen-mcp@6.3.0 / diwen-dsh@0.3.0。
+
+- `import ... from 'diwen'` 的解析：**私有开发仓**＝`src/index.js`（明文）；**npm 制品**＝开源加载壳 `index.mjs`/`env.cjs` + 闭源核心 `dist/core.mjs` + 加密数据 `dist/data.enc`（运行时解密）。两者导出同一 API。
+- MCP/dsh 壳均**依赖 npm `diwen`**（非 vendor、非相邻相对路径）；`npm install diwen-mcp` / `dsh plugin add diwen-dsh` 自动拉取核心。
+- 集成步骤、工具清单、强制层开关与密钥前提见 [PACKAGE-USAGE.md](PACKAGE-USAGE.md) 与 [DSH-FORCE-USAGE.md](DSH-FORCE-USAGE.md)。

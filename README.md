@@ -4,6 +4,8 @@
 
 严谨性不来自「绝对无歧义」（哲学上不可达），而来自**分层可验证**：每一层只承诺它实际能保证的东西，任何失败都可定位到具体层与位置。
 
+> 本仓库为**私有开发仓**（明文 src/data/docs，dev 视角）。面向使用者的公开分发见 [Pondsi/dsh-diwen](https://github.com/Pondsi/dsh-diwen)（open-core：开源壳 + 闭源核心 + 加密数据）与 npm 三包（见下「分发形态」）。
+
 ## 五条公理
 
 1. **迪文 → 自然语言：唯一。** 确定性渲染，机器可校验（往返零失败）。
@@ -12,23 +14,23 @@
 4. **无证不立。** 迪文无对应概念时如实 `verbatim` 指向原文，不伪造概念。
 5. **语言独立映射。** 每种语言以自身语义为锚点独立映射，禁枢轴 / 禁英文中介；不强行统一义项或共享 ID。
 
-## 当前状态（v6.2，中文完整）
+## 当前状态（v6.3，中文完整）
 
 | 指标 | 值 |
 |---|---|
-| 概念数 | **3046**（194 语义场） |
+| 概念数 | **3050**（194 语义场） |
 | 码本空间 | machine 3750 / visual 3200（最小汉明距离 ≥6） |
-| 中文表层词形 | 3110 → 3046 唯一概念 |
-| 读音层覆盖 | 3045/3046（99.97%，余 1 数字词豁免） |
-| 字形读音层 | 3046 全覆盖，24 活跃音节，与义无关、无多音字 |
-| 义项候选库 | 41 词形 / 157 义项（映射 74 / verbatim 83） |
-| 满量 gold | 1096 句 / 157 义项；D6 holdout 116 句冻结 |
-| 活跃语言 | **中文**（其他 26 语言暂停，见公理⑤） |
+| 中文表层词形 | 3110 → 3046 唯一概念（3050 概念中 4 个新概念 举行3047/严重3048/营业所3049/开具3050 尚未入中文表层包，仅经义项候选+WSD 可达） |
+| 读音层覆盖 | 3049/3050（99.97%，余 1 数字词 id3037 豁免） |
+| 字形读音层 | 3050 全覆盖，24 活跃音节，与义无关、无多音字 |
+| 义项候选库 | 41 词形 / 170 义项条目（163 唯一 sense_key；映射 85 / verbatim 85 / 近似 1：生 profession→248，待迁 professional_person） |
+| 满量 gold | 1096 句 / 覆盖 151 唯一义项；D6 holdout 116 句冻结 |
+| 活跃语言 | **中文**（zh/zh-TW）；共 27 个语言包，其余暂停（见公理⑤） |
 
 ## 两条映射路径与可用性（实测）
 
-- **迪文 → 中文（公理①）**：确定性渲染唯一，3046 概念往返 `identityFailures=0 / determinismFailures=0`。**生产可用。**
-- **中文 → 迪文（公理②）**：须模型 WSD。实测概念准确率（gold 多义压力集，盲选）：
+- **迪文 → 中文（公理①）**：确定性渲染唯一，3050 概念往返 `identityFailures=0 / determinismFailures=0`。**生产可用。**
+- **中文 → 迪文（公理②）**：须模型 WSD。实测概念准确率（gold 多义压力集，盲选，基线）：
 
 | 模型 | 接口 | 准确率 | 95% CI | 速度 |
 |---|---|---|---|---|
@@ -39,9 +41,20 @@
 | d3:4b（决策） | `--ask --choice` | 0.9267 | [0.8735, 0.9586] | 0.09s/例 |
 | 确定性机械（下界，无 WSD） | 最长匹配 | 0.5173 | [0.4877, 0.5468] | 即时 |
 
+**增强层 / 级联 / 集成实测**（round141-clean 之后；holdout / 真实域口径，勿与上表 gold 压力集基线混用）：
+
+| 路径 | 准确率 | 口径 |
+|---|---|---|
+| d3:4b 增强（decision+enhance） | 0.9636 | holdout110（round141-clean） |
+| d3:4b 增强+按域校准 curated t40 | **0.9828**（114/116） | curated holdout（round163 独立复测，verbatim recall 0.9839） |
+| qwen3:8b chat 增强 | 0.9727 | holdout110（round141-clean） |
+| 云端 deepseek 增强 | 1.0 | holdout110（round141-clean） |
+| 跨家族 ensemble（C3 加权投票） | 0.9636 | holdout110（round144） |
+| d3:4b 增强 真实域 real t50 | 0.8056 | 真实域 36 例（round145，样本小 CI 宽） |
+
 > 决策模型（`ollama run <model> --ask --choice label="定义"`）与迪文「选义=决策」本质高度契合，是**本地实时最优路径**（亚秒级、0.93–0.96）。确定性机械 alone 多义仅 0.221，是下界而非生产路径。
 >
-> 完整数学证明与模型对比见 [docs/DIWEN-ZH-USABILITY-PROOF.md](docs/DIWEN-ZH-USABILITY-PROOF.md)。
+> 完整数学证明与模型对比见 [docs/DIWEN-ZH-USABILITY-PROOF.md](docs/DIWEN-ZH-USABILITY-PROOF.md)；进度与现状权威见 [docs/IMPROVEMENT-ROADMAP.md](docs/IMPROVEMENT-ROADMAP.md) §0/§4。
 
 **生产定位**：概念标注 / 索引 / 语义坐标组件，架构 = 机械候选 + 模型 WSD + verbatim 诚实保底 + 规范校验。**不是端到端翻译器**。`semanticApproval=false`（机器可校验 + 多模型背书，非人工语义唯一性批准）；覆盖率非 100% 属公理④设计。
 
@@ -51,11 +64,23 @@
 - **9 格图像 / JSON / GCF / 发音 = 可替换的表现形式**（同一本体的不同渲染）。
 - 字形读音：每概念由 (s3a,s3b) 几何决定一个 CV 音节（7×4=28 候选，24 活跃），与意义无关、无多音字。
 
+## 分发形态（open-core，npm 三包）
+
+| 包 | 版本 | 形态 |
+|---|---|---|
+| [diwen](https://www.npmjs.com/package/diwen) | **6.3.0** | 核心：开源加载壳 + 闭源核心 + 加密概念数据 |
+| [diwen-mcp](https://www.npmjs.com/package/diwen-mcp) | **6.3.0** | MCP server（3 工具 diwen_map/diwen_describe/diwen_select），依赖 npm diwen |
+| [diwen-dsh](https://www.npmjs.com/package/diwen-dsh) | **0.3.0** | DeepSeek Harness 插件（开源 Cordis 壳 + 确定性强制层 + 设置开关），依赖 npm diwen |
+
+- 公开分发仓：[Pondsi/dsh-diwen](https://github.com/Pondsi/dsh-diwen)（clone + `npm install` 离线即用）。
+- 集成说明见 [docs/PACKAGE-USAGE.md](docs/PACKAGE-USAGE.md)；dsh 强制层见 [docs/DSH-FORCE-USAGE.md](docs/DSH-FORCE-USAGE.md)。
+- 本私有仓含明文 src/data/docs，仅供开发；发布走 `scripts/build-npm.mjs` → packages/*（根 manifest `private:true`，不直接 publish）。
+
 ## 快速开始
 
 ```bash
 npm install
-npm test          # run-all 745 项 + standalone 52 项 + tsc --strict
+npm test          # run-all 718 项 + standalone 54 项；tsc --strict 在 typescript 可用时执行（当前 devDeps 未含 typescript，自动跳过）
 node src/cli.js map "他的脸上露出了笑容。" --model auto   # 中文→迪文（模型WSD）
 node src/cli.js concept 958                            # 迪文→中文释义 + 渲染
 ```
@@ -64,20 +89,25 @@ node src/cli.js concept 958                            # 迪文→中文释义 +
 
 ## 文档
 
-- [**使用手册**（非技术，教你怎么用）](docs/USAGE-MANUAL.md)
+- [**使用手册**（私有开发仓 CLI 取向）](docs/USAGE-MANUAL.md)
 - [**技术集成指南**（给其他项目/开发者）](docs/INTEGRATION-GUIDE.md)
+- [**集成使用说明**（npm / MCP / dsh 插件）](docs/PACKAGE-USAGE.md)
+- [**dsh 强制层与设置开关**](docs/DSH-FORCE-USAGE.md)
 - [中文可用性数学证明与模型对比](docs/DIWEN-ZH-USABILITY-PROOF.md)
 - [语言独立映射规范](docs/LANGUAGE-INDEPENDENT-MAPPING.md)
+- [跨语言概念合并决定（默认不合并 / 义项级 / 后置）](docs/CONCEPT-MERGE-DECISION.md)
 - [字形读音层](docs/DIWEN-FORM-READING.md)
 - [渲染规范](docs/RENDER-SPEC.md)
 - [义项库清单](docs/SENSE-INVENTORY.md)
 - [表层规范](docs/surface-spec.md)
-- [项目状态与交接（§14 当前权威）](docs/PROJECT-HANDOVER.md)
+- [**完善路线图与进度台账（当前权威，§0/§4）**](docs/IMPROVEMENT-ROADMAP.md)
+- [项目状态与交接（历史快照，止于 round128；权威见路线图）](docs/PROJECT-HANDOVER.md)
 - [义项审定记录](docs/zh-sense-approvals.md)
 
 ## 许可
 
 自定义许可（见 [LICENSE](LICENSE)），作者 **Pondsi**：
-- **非商业**：免费，可集成进自有程序；**不可再分发**本项目；须注明使用 Diwen/迪文 + 作者 Pondsi + 仓库链接。
-- **商业**：须作者事先书面授权（免费或收费由作者决定）。
+- **允许商用**：个人与商业目的均**免费、无需另行授权**；可集成进你自己的程序（组件/依赖/插件/MCP 服务）并销售你的程序。
+- **不可再分发**：不得把本项目本身（源码/闭源核心/加密数据）单独或随程序再分发/转售/镜像/上传他库；你的程序只能以依赖/引用形式包含它，且接收者不能提取为独立项目。
+- **必须署名**：注明使用 Diwen/迪文 + 作者 **Pondsi** + 仓库链接。
 - 无担保，其余权利保留。

@@ -81,6 +81,71 @@
         "sentence": "他转身走开了。",
         "sense_key": "complement",
         "source": "dev"
+      },
+      {
+        "sentence": "早上起床后先开窗通风。",
+        "sense_key": "open",
+        "source": "dev"
+      },
+      {
+        "sentence": "他拆开包裹，里面是一本书。",
+        "sense_key": "open",
+        "source": "dev"
+      },
+      {
+        "sentence": "比赛开始了，观众安静下来。",
+        "sense_key": "begin",
+        "source": "dev"
+      },
+      {
+        "sentence": "开学第一天，孩子们格外兴奋。",
+        "sense_key": "begin",
+        "source": "dev"
+      },
+      {
+        "sentence": "爸爸开车送我去学校。",
+        "sense_key": "drive",
+        "source": "dev"
+      },
+      {
+        "sentence": "他会开拖拉机，也会开收割机。",
+        "sense_key": "drive",
+        "source": "dev"
+      },
+      {
+        "sentence": "村里新开了一家诊所。",
+        "sense_key": "establish",
+        "source": "dev"
+      },
+      {
+        "sentence": "山坡上的杜鹃花开了。",
+        "sense_key": "bloom",
+        "source": "dev"
+      },
+      {
+        "sentence": "汤开了，可以下面条了。",
+        "sense_key": "boil",
+        "source": "dev"
+      },
+      {
+        "sentence": "学校下周开家长会。",
+        "sense_key": "hold",
+        "source": "dev"
+      },
+      {
+        "sentence": "医生给他开了病假条。",
+        "sense_key": "issue",
+        "source": "dev"
+      },
+      {
+        "sentence": "进屋请先开灯。",
+        "sense_key": "turn_on",
+        "source": "dev"
+      },
+      {
+        "sentence": "孩子们躲开了飞来的球。",
+        "sense_key": "complement",
+        "source": "dev"
       }
     ],
     "notes": "宾语定界:门窗=open，车船=drive，店铺/课程=establish；主语花=bloom，水/汤=boil；开始/开学=begin(起始)。"
@@ -171,11 +236,11 @@
   },
   "空": {
     "contrastive": {
-      "empty": "内部无内容(空箱/空话/空洞)，读kōng，非闲置",
-      "in_vain": "白白地无结果(空跑/空等/空欢喜)，读kōng，副词",
-      "sky": "天空空中(天空/空军/空气/高空)，读kōng，地面之上",
-      "vacate": "腾出使空(空出一间房/腾空)，读kòng，动词非状态",
-      "unused": "未被使用(空地/空白/空缺/空房)，读kòng，闲置非无内容"
+      "empty": "内部无东西无内容(空箱/空洞/空话/空泛)，读kōng，状态形容词，问\"里面有没有\"，非\"是否被利用\"",
+      "in_vain": "白白地、没有结果(空跑一趟/空等/空欢喜/空口无凭)，读kōng，副词修饰动词，付出无收获",
+      "sky": "天空、离开地面的空间(天空/空军/空气/空降/高空)，读kōng，处所名词，非\"无内容\"",
+      "vacate": "腾出来使变空(空出一间房/把格子空出来)，读kòng，动作动词，非闲置状态",
+      "unused": "闲着、未被利用(空地/空房/空白/空缺/空额)，读kòng，闲置状态；地方/位置/资源没被占用，非内部无物"
     },
     "fewshot": [
       {
@@ -192,9 +257,44 @@
         "sentence": "空口无凭。",
         "sense_key": "in_vain",
         "source": "dev"
+      },
+      {
+        "sentence": "他说的全是空话，一句实在的也没有。",
+        "sense_key": "empty",
+        "source": "dev"
+      },
+      {
+        "sentence": "我们在车站空等了一个小时，车也没来。",
+        "sense_key": "in_vain",
+        "source": "dev"
+      },
+      {
+        "sentence": "雨后的天空出现了一道彩虹。",
+        "sense_key": "sky",
+        "source": "dev"
+      },
+      {
+        "sentence": "空军运输机把物资投到了灾区。",
+        "sense_key": "sky",
+        "source": "dev"
+      },
+      {
+        "sentence": "请把书架最上层空出来放新书。",
+        "sense_key": "vacate",
+        "source": "dev"
+      },
+      {
+        "sentence": "他把杂物搬走，空出了一间房。",
+        "sense_key": "vacate",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个职位空缺半年了，还没招到人。",
+        "sense_key": "unused",
+        "source": "dev"
       }
     ],
-    "notes": "kōng:空箱/空话=empty，空跑/空等=in_vain，天空=sky；kòng:空地/空白=unused(闲置)，空出/腾空=vacate(动词)。"
+    "notes": "kōng:空箱/空话=empty内部无物，空跑/空等=in_vain徒劳，天空/空军=sky；kòng:空地/空房/空缺=unused闲置未利用，空出/腾出=vacate动作。空房kòng(没人住)≠空箱kōng(没装东西)。"
   },
   "花": {
     "contrastive": {
@@ -220,18 +320,63 @@
         "sentence": "奶奶年纪大了，看报纸眼睛发花。",
         "sense_key": "blurred",
         "source": "dev"
+      },
+      {
+        "sentence": "这朵花的颜色真鲜艳。",
+        "sense_key": "flower",
+        "source": "dev"
+      },
+      {
+        "sentence": "爷爷退休后专心种花。",
+        "sense_key": "ornamental_plant",
+        "source": "dev"
+      },
+      {
+        "sentence": "公园里的花木被修剪成各种形状。",
+        "sense_key": "ornamental_plant",
+        "source": "dev"
+      },
+      {
+        "sentence": "除夕夜，烟花在天空绽放。",
+        "sense_key": "flower_shaped",
+        "source": "dev"
+      },
+      {
+        "sentence": "钢花四溅，车间里一片繁忙。",
+        "sense_key": "flower_shaped",
+        "source": "dev"
+      },
+      {
+        "sentence": "她穿了一件花裙子，十分醒目。",
+        "sense_key": "patterned",
+        "source": "dev"
+      },
+      {
+        "sentence": "这只花猫趴在窗台上晒太阳。",
+        "sense_key": "patterned",
+        "source": "dev"
+      },
+      {
+        "sentence": "盯着屏幕太久，我的眼睛都花了。",
+        "sense_key": "blurred",
+        "source": "dev"
+      },
+      {
+        "sentence": "这趟旅行花了不少钱。",
+        "sense_key": "spend",
+        "source": "dev"
       }
     ],
     "notes": "花=flower，种花=ornamental_plant；雪花=flower_shaped；花布=patterned；眼花=blurred；花钱=spend。"
   },
   "干": {
     "contrastive": {
-      "dry": "没有水分(干燥/干柴/衣服干了)，读gān，与湿相对",
-      "involve": "关联涉及(相干/干系/互不相干)，读gān，关系非冒犯",
-      "offend": "触犯冒犯(干涉/干扰/干犯)，读gān，冲犯非关联",
-      "do": "做(干活/干事/说干就干)，读gàn，动词非干燥或关联",
-      "trunk": "主体重要部分(树干/躯干/干流/干线)，读gàn，名词",
-      "capable": "有才能善办事(干练/干才/精明强干)，读gàn，形容词"
+      "dry": "没有水分或水分少(干燥/干柴/衣服干了)，读gān，与湿相对的性状",
+      "involve": "关连、涉及(相干/干系/互不相干)，读gān，中性关系\"牵涉到\"，非主动冲犯",
+      "offend": "触犯、冒犯、强行介入(干涉/干扰/干犯/干政)，读gān，主动冲犯他人界限，非一般关联",
+      "do": "做、从事(干活/干事/说干就干)，读gàn，一般动作动词",
+      "trunk": "事物的主体或重要部分(树干/躯干/干线/干流/骨干)，读gàn，名词，非动作",
+      "capable": "有才能、善于办事(干练/干才/干员/精明强干)，读gàn，形容词赞人能力"
     },
     "fewshot": [
       {
@@ -248,9 +393,54 @@
         "sentence": "别光说不干，动手试试。",
         "sense_key": "do",
         "source": "dev"
+      },
+      {
+        "sentence": "连着晴了几天，衣服早就干了。",
+        "sense_key": "dry",
+        "source": "dev"
+      },
+      {
+        "sentence": "这些干柴一点就着。",
+        "sense_key": "dry",
+        "source": "dev"
+      },
+      {
+        "sentence": "这两件事互不相干，别扯到一起。",
+        "sense_key": "involve",
+        "source": "dev"
+      },
+      {
+        "sentence": "施工噪音干扰了居民休息。",
+        "sense_key": "offend",
+        "source": "dev"
+      },
+      {
+        "sentence": "大家撸起袖子一起干，很快就能完工。",
+        "sense_key": "do",
+        "source": "dev"
+      },
+      {
+        "sentence": "这棵树的树干要两个人才能合抱。",
+        "sense_key": "trunk",
+        "source": "dev"
+      },
+      {
+        "sentence": "京广铁路是南北交通的干线。",
+        "sense_key": "trunk",
+        "source": "dev"
+      },
+      {
+        "sentence": "她办事干练，深受领导信任。",
+        "sense_key": "capable",
+        "source": "dev"
+      },
+      {
+        "sentence": "他精明强干，很快打开了局面。",
+        "sense_key": "capable",
+        "source": "dev"
       }
     ],
-    "notes": "gān:干燥=dry，相干/干系=involve(关联)，干涉/干犯=offend(冒犯)；gàn:干活=do，树干/干流=trunk，干练=capable。"
+    "notes": "gān:干燥=dry，相干/干系=involve中性关联，干涉/干扰=offend主动冒犯(贬义介入)；gàn:干活=do，树干/干线=trunk主体，干练/强干=capable才能。相干=有关联，干涉=强行介入，勿混。"
   },
   "间": {
     "contrastive": {
@@ -278,11 +468,11 @@
   },
   "白": {
     "contrastive": {
-      "white": "像雪或乳汁的颜色，指颜色本身（白雪、白裙）。",
-      "understand": "清楚、明白，指事理被弄清（真相大白、明白）。",
-      "blank": "空白无字无内容，非指颜色（白纸、白卷）。",
-      "in_vain": "徒然、白白地，付出无效果（白跑、白忙）。",
-      "vernacular": "口语的，与文言相对（白话、文白对照）。"
+      "white": "像雪或乳汁的颜色(白雪/白裙/白漆)，颜色本身，非\"无内容\"",
+      "understand": "清楚、明白(真相大白/明白/不白之冤)，事理被弄清，非颜色非空白",
+      "blank": "空的、没加上别的东西(白纸/白卷/白开水)，无字无内容无添加，非颜色白",
+      "in_vain": "徒然、没有效果(白跑/白忙/白费/白说)，付出无收获，副词，非空白",
+      "vernacular": "口语的、与文言相对(白话/白话文/文白对照)，语体属性，非颜色非空白"
     },
     "fewshot": [
       {
@@ -299,9 +489,44 @@
         "sentence": "这件事总算真相大白了。",
         "sense_key": "understand",
         "source": "dev"
+      },
+      {
+        "sentence": "妹妹画了一只白色的小兔子。",
+        "sense_key": "white",
+        "source": "dev"
+      },
+      {
+        "sentence": "不白之冤终得昭雪。",
+        "sense_key": "understand",
+        "source": "dev"
+      },
+      {
+        "sentence": "给我倒杯白开水就行。",
+        "sense_key": "blank",
+        "source": "dev"
+      },
+      {
+        "sentence": "忙了一整天，结果全白忙了。",
+        "sense_key": "in_vain",
+        "source": "dev"
+      },
+      {
+        "sentence": "跟他说了半天也是白说，他根本不听。",
+        "sense_key": "in_vain",
+        "source": "dev"
+      },
+      {
+        "sentence": "白话文运动推动了文学普及。",
+        "sense_key": "vernacular",
+        "source": "dev"
+      },
+      {
+        "sentence": "他把论语译成了白话。",
+        "sense_key": "vernacular",
+        "source": "dev"
       }
     ],
-    "notes": "blank空白无字(白纸/白卷)≠white颜色(白雪)；understand明白(真相大白)；in_vain徒然(白跑)；vernacular白话。"
+    "notes": "white颜色(白裙/白雪)≠blank无字无添加(白纸/白卷/白开水)；understand弄清(真相大白/不白之冤)；in_vain徒劳(白跑/白忙)；vernacular白话对文言。白卷是空白不是颜色。"
   },
   "少": {
     "contrastive": {
@@ -414,11 +639,11 @@
   },
   "真": {
     "contrastive": {
-      "true": "与客观事实相符，与假相对（真话、真相）。",
-      "indeed": "确实、的确，程度副词（真好吃、真快）。",
-      "clear": "清楚、显明，感知清晰（看得真、字迹真切）。",
-      "nature": "本性、本原（天真、返璞归真）。",
-      "portrait": "人的肖像（写真、留真）。"
+      "true": "与客观事实相符(真话/真相/真迹/真心)，与假相对，形容词",
+      "indeed": "确实、的确(真好吃/真快/真好)，程度副词修饰形容词加强语气，非\"与假相对\"",
+      "clear": "清楚、显明(看得真/听不真/咬字很真)，感知清晰可辨，非真实义",
+      "nature": "本性、本原(天真/纯真/返璞归真)，指天然本性的语素",
+      "portrait": "人的肖像(写真/留真)，名词，指画像照片"
     },
     "fewshot": [
       {
@@ -435,18 +660,58 @@
         "sentence": "这份手稿字迹真切可辨。",
         "sense_key": "clear",
         "source": "dev"
+      },
+      {
+        "sentence": "这幅画是真迹，不是赝品。",
+        "sense_key": "true",
+        "source": "dev"
+      },
+      {
+        "sentence": "时间过得真快，转眼就毕业了。",
+        "sense_key": "indeed",
+        "source": "dev"
+      },
+      {
+        "sentence": "雾太大，对面的招牌看不真。",
+        "sense_key": "clear",
+        "source": "dev"
+      },
+      {
+        "sentence": "他咬字很真，句句都听得清。",
+        "sense_key": "clear",
+        "source": "dev"
+      },
+      {
+        "sentence": "这孩子天真烂漫，十分可爱。",
+        "sense_key": "nature",
+        "source": "dev"
+      },
+      {
+        "sentence": "他晚年返璞归真，过起了田园生活。",
+        "sense_key": "nature",
+        "source": "dev"
+      },
+      {
+        "sentence": "她拍了一套古装写真。",
+        "sense_key": "portrait",
+        "source": "dev"
+      },
+      {
+        "sentence": "这本影集是他年轻时的写真。",
+        "sense_key": "portrait",
+        "source": "dev"
       }
     ],
-    "notes": "true真实对假(真话)≠indeed确实(真好吃)≠clear清楚(看得真/字迹真切)；nature本性(归真)；portrait肖像(写真)。"
+    "notes": "true对假(真话/真迹)≠indeed程度副词(真好吃/真快)≠clear感知清楚(看得真/咬字真)；nature本性(天真/返璞归真)；portrait肖像(写真/留真)。真+形容词多为indeed。"
   },
   "光": {
     "contrastive": {
-      "light": "使人看见物体的光线（阳光、灯光）。",
-      "honor": "荣誉、光彩（光临、争光、光宗耀祖）。",
-      "smooth": "光滑、平滑（光滑、抛光）。",
-      "used_up": "一点不剩，动词后补语（吃光、花光）。",
-      "bare": "露着、无遮盖（光脚、光膀子）。",
-      "only": "仅仅、只，动词前限定（光说不做）。"
+      "light": "使人看见物体的光线(阳光/灯光/月光)，物理光亮，名词",
+      "honor": "荣誉、光彩(光临/光顾/争光/光宗耀祖)，抽象荣耀或敬辞，非光线",
+      "smooth": "光滑、平滑(光滑/光洁/抛光/磨光)，表面性状，非光线",
+      "used_up": "一点不剩(吃光/花光/用光/喝光)，动词后结果补语表耗尽，非\"只\"",
+      "bare": "露着、无遮盖(光脚/光膀子/光头)，身体部位裸露，非耗尽",
+      "only": "仅仅、只(光说不做/光剩一口气/光靠运气)，动词前限定副词，非动词后补语"
     },
     "fewshot": [
       {
@@ -463,15 +728,60 @@
         "sentence": "光靠运气是走不了多远的。",
         "sense_key": "only",
         "source": "dev"
+      },
+      {
+        "sentence": "月光洒在湖面上，十分柔和。",
+        "sense_key": "light",
+        "source": "dev"
+      },
+      {
+        "sentence": "欢迎光临本店。",
+        "sense_key": "honor",
+        "source": "dev"
+      },
+      {
+        "sentence": "他夺得冠军，为家乡争了光。",
+        "sense_key": "honor",
+        "source": "dev"
+      },
+      {
+        "sentence": "这块玉石打磨后十分光滑。",
+        "sense_key": "smooth",
+        "source": "dev"
+      },
+      {
+        "sentence": "地板抛过光，亮得能照出人影。",
+        "sense_key": "smooth",
+        "source": "dev"
+      },
+      {
+        "sentence": "瓶里的水被喝光了。",
+        "sense_key": "used_up",
+        "source": "dev"
+      },
+      {
+        "sentence": "他光着膀子在院子里乘凉。",
+        "sense_key": "bare",
+        "source": "dev"
+      },
+      {
+        "sentence": "小男孩光着脚在沙滩上跑。",
+        "sense_key": "bare",
+        "source": "dev"
+      },
+      {
+        "sentence": "他光说不做，计划永远停在纸上。",
+        "sense_key": "only",
+        "source": "dev"
       }
     ],
-    "notes": "used_up在动词后表耗尽(吃光)；only在动词前表仅仅(光说)；light光线；honor荣誉(光临)；smooth光滑；bare裸露(光脚)。"
+    "notes": "位置定界:动词+光=used_up耗尽(喝光/花光)；光+动词=only仅仅(光说)；光+身体部位=bare裸露(光脚/光膀子)。light光线；honor荣誉敬辞(光临/争光)；smooth光滑(抛光)。"
   },
   "今": {
     "contrastive": {
-      "now": "现在、当今，时间点（如今、今早）。",
-      "modern": "现代、当代，与古相对（古为今用、今体诗）。",
-      "if": "文言连词，假使、如果（今王鼓乐于此）。"
+      "now": "现在、当今(今天/如今/今后/今早)，时间词，指说话时的当前，非\"与古相对\"的时代属性",
+      "modern": "现代、当代(今人/今体诗/古为今用/厚今薄古)，与古对举的时代属性，非具体时间点",
+      "if": "文言连词，假使、如果(今王鼓乐于此/今诚以吾众诈自称公子扶苏)，句首假设可换\"若\"，非时间词"
     },
     "fewshot": [
       {
@@ -488,9 +798,24 @@
         "sentence": "今王鼓乐于此。",
         "sense_key": "if",
         "source": "dev"
+      },
+      {
+        "sentence": "今天的会议改到下午三点。",
+        "sense_key": "now",
+        "source": "dev"
+      },
+      {
+        "sentence": "今体诗在唐代成熟定型。",
+        "sense_key": "modern",
+        "source": "dev"
+      },
+      {
+        "sentence": "今诚以吾众诈自称公子扶苏，天下必响应。",
+        "sense_key": "if",
+        "source": "dev"
       }
     ],
-    "notes": "now现在(如今)≠modern现代对古(古为今用)；if文言如果(今王鼓乐于此)，句首假设语境勿误作时间词。"
+    "notes": "now当前时间(今天/如今)；modern与古相对(今人/今体诗/古为今用)；if文言假设(今王鼓乐于此/今诚以吾众诈自称公子扶苏)，句首接假设情境勿误作时间词。"
   },
   "长": {
     "contrastive": {
@@ -516,6 +841,51 @@
         "sentence": "她从小就擅长演奏钢琴。",
         "sense_key": "strong_point",
         "source": "dev"
+      },
+      {
+        "sentence": "这条绳子的长度不够。",
+        "sense_key": "length",
+        "source": "dev"
+      },
+      {
+        "sentence": "这条路很长，要走两个小时。",
+        "sense_key": "long",
+        "source": "dev"
+      },
+      {
+        "sentence": "夏天的白昼长，夜晚短。",
+        "sense_key": "long",
+        "source": "dev"
+      },
+      {
+        "sentence": "取长补短，才能不断进步。",
+        "sense_key": "strong_point",
+        "source": "dev"
+      },
+      {
+        "sentence": "小树一年就长了一米高。",
+        "sense_key": "grow",
+        "source": "dev"
+      },
+      {
+        "sentence": "长辈说话时，晚辈要虚心听。",
+        "sense_key": "elder",
+        "source": "dev"
+      },
+      {
+        "sentence": "他年长我五岁，处处让着我。",
+        "sense_key": "elder",
+        "source": "dev"
+      },
+      {
+        "sentence": "校长在开学典礼上致辞。",
+        "sense_key": "leader",
+        "source": "dev"
+      },
+      {
+        "sentence": "班长负责收发作业。",
+        "sense_key": "leader",
+        "source": "dev"
       }
     ],
     "notes": "cháng:量值=length，长短性状=long，擅长=strong_point；zhǎng:生长=grow，年长辈分=elder，负责人=leader。"
@@ -529,7 +899,7 @@
       "raw": "未煮熟(生肉/生水/夹生)，与熟相对，非鲜活义",
       "student": "正在学习的人(学生/新生/值日生)，指人名词",
       "occur": "发出起动(生病/生气/生效/发生)，事件产生非生长或生育",
-      "profession": "有学问专业知识的人(儒生/医生/书生)，指人非学生或生长"
+      "profession": "有学问或有专业知识的人(儒生/书生/医生)，读shēng，指人，非正在学习的学生"
     },
     "fewshot": [
       {
@@ -556,9 +926,64 @@
         "sentence": "这位医生是儒生出身。",
         "sense_key": "profession",
         "source": "dev"
+      },
+      {
+        "sentence": "潮湿的墙角滋生了青苔。",
+        "sense_key": "grow",
+        "source": "dev"
+      },
+      {
+        "sentence": "这家工厂生产精密零件。",
+        "sense_key": "produce",
+        "source": "dev"
+      },
+      {
+        "sentence": "工厂每天生产上千台电机。",
+        "sense_key": "produce",
+        "source": "dev"
+      },
+      {
+        "sentence": "这场雨让庄稼恢复了生机。",
+        "sense_key": "alive",
+        "source": "dev"
+      },
+      {
+        "sentence": "大熊猫今年生了两只幼崽。",
+        "sense_key": "bear",
+        "source": "dev"
+      },
+      {
+        "sentence": "生肉和熟食要分开存放。",
+        "sense_key": "raw",
+        "source": "dev"
+      },
+      {
+        "sentence": "饺子还没熟，馅儿还是生的。",
+        "sense_key": "raw",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是三年级的学生。",
+        "sense_key": "student",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是今年入学的新生。",
+        "sense_key": "student",
+        "source": "dev"
+      },
+      {
+        "sentence": "两国之间发生了贸易摩擦。",
+        "sense_key": "occur",
+        "source": "dev"
+      },
+      {
+        "sentence": "他不过是一介书生，手无缚鸡之力。",
+        "sense_key": "profession",
+        "source": "dev"
       }
     ],
-    "notes": "生芽生根=grow，生产=produce，生孩子=bear；活的有活力=alive(生猛/生机)，未熟=raw(生肉)，学习者=student。"
+    "notes": "生芽/滋生=grow自然长出，生产=produce人工造出，生孩子=bear生育；活的/生机=alive，未熟=raw(生肉/夹生)；学生/新生=student学习者，儒生/书生/医生=profession有专业知识的人；生病/发生/生效=occur事件起动。"
   },
   "背": {
     "contrastive": {
@@ -589,10 +1014,10 @@
   },
   "数": {
     "contrastive": {
-      "count_v": "逐个点数(数星星/数钱/数数)，读shǔ，动词非名词",
-      "number": "数目数量(数字/人数/数额)，读shù，确数名词非几个",
-      "several": "几个不定量(数年/数人/数次)，读shù，约数非确数",
-      "frequently": "屡次(数见不鲜)，读shuò，副词，文言色彩"
+      "count_v": "一个一个地计算(数星星/数钱/数了数/数不清)，读shǔ，动作动词",
+      "number": "数目、数量(数字/人数/数量/数额/数学)，读shù，确数或数的概念，名词",
+      "several": "几、几个(数人/数日/数年/数次)，读shù，不定约数，数+量词/名词，非确数",
+      "frequently": "屡次(数见不鲜)，读shuò，文言频率副词，限固定搭配"
     },
     "fewshot": [
       {
@@ -609,15 +1034,40 @@
         "sentence": "这种虚假宣传如今已数见不鲜。",
         "sense_key": "frequently",
         "source": "dev"
+      },
+      {
+        "sentence": "他数了数口袋里的硬币，还差两块。",
+        "sense_key": "count_v",
+        "source": "dev"
+      },
+      {
+        "sentence": "这个数字写错了，请核对。",
+        "sense_key": "number",
+        "source": "dev"
+      },
+      {
+        "sentence": "今年报考的人数创了新高。",
+        "sense_key": "number",
+        "source": "dev"
+      },
+      {
+        "sentence": "这场雨持续了数日才停。",
+        "sense_key": "several",
+        "source": "dev"
+      },
+      {
+        "sentence": "这类错误在初学者中数见不鲜。",
+        "sense_key": "frequently",
+        "source": "dev"
       }
     ],
-    "notes": "shǔ点数=count_v；shù:数目=number，几个=several(数年/数人)；shuò屡次=frequently，限数见不鲜等文言。"
+    "notes": "shǔ点数=count_v动词；shù:数字/人数=number确数概念，数年/数人/数次=several约数\"几个\"；shuò屡次=frequently仅限数见不鲜。人数(确数)≠数人(几个人)。"
   },
   "面子": {
     "contrastive": {
-      "prestige": "体面光彩(爱面子/丢面子)，自身尊严虚荣，非情面",
-      "favor": "情面人情(给面子/看在面子上)，人际情分，非体面",
-      "surface": "衣物等的外表(被面子/鞋面子)，实物面料，与里子相对"
+      "prestige": "体面、光彩(爱面子/丢面子/死要面子)，自身的尊严与虚荣，非人际情分",
+      "favor": "情面、人情(给面子/看在我的面子上/不买他的面子)，人际间的情分，非自身体面",
+      "surface": "衣物等的外表面料(被面子/鞋面子/料子的面子)，实物外层与里子相对，非抽象体面"
     },
     "fewshot": [
       {
@@ -634,9 +1084,24 @@
         "sentence": "这件棉袄的面子是绸缎做的。",
         "sense_key": "surface",
         "source": "dev"
+      },
+      {
+        "sentence": "他死要面子，从不肯认错。",
+        "sense_key": "prestige",
+        "source": "dev"
+      },
+      {
+        "sentence": "看在我的面子上，这事就别追究了。",
+        "sense_key": "favor",
+        "source": "dev"
+      },
+      {
+        "sentence": "鞋面子脏了，擦一擦就好。",
+        "sense_key": "surface",
+        "source": "dev"
       }
     ],
-    "notes": "爱/丢面子=prestige体面；给/看在面子上=favor情面；被面子/鞋面子=surface实物面料，对里子。"
+    "notes": "爱/丢/死要面子=prestige自身体面；给面子/看在…面子上=favor人际情分；被面子/鞋面子=surface实物面料对里子。丢面子是尊严受损，给面子是送情分。"
   },
   "假": {
     "contrastive": {
@@ -666,11 +1131,11 @@
   },
   "深": {
     "contrastive": {
-      "deep": "空间距离大(水深/井深/深山)，形容词，与浅相对",
-      "depth": "深度量值(深度/深浅/水深三尺)，名词度量非性状",
-      "long_time": "时间久(深夜/深秋/年深日久)，指时晚或历时久",
-      "profound": "程度高深(深思/深厚/造诣深)，抽象程度非空间",
-      "dark_color": "颜色浓(深红/深色/颜色深)，指色浓非空间深度"
+      "deep": "从表面到底或从外到里距离大(水深/深山/深挖)，空间性状形容词，与浅相对，非抽象程度",
+      "depth": "深度的量值(深度/深浅/水深三尺)，名词度量，问\"多深\"的数值，非性状本身",
+      "long_time": "时间久或晚(深夜/深秋/年深日久)，指历时久/时节晚，非空间非程度",
+      "profound": "抽象程度高(深思/深交/深厚/造诣深)，程度形容词，修饰思想感情关系，非空间距离",
+      "dark_color": "颜色浓(深红/深色/深蓝)，指色浓与浅淡相对，非空间深度"
     },
     "fewshot": [
       {
@@ -687,9 +1152,44 @@
         "sentence": "两国人民有着深厚的友谊。",
         "sense_key": "profound",
         "source": "dev"
+      },
+      {
+        "sentence": "这条河越往中间越深。",
+        "sense_key": "deep",
+        "source": "dev"
+      },
+      {
+        "sentence": "工程师测量了桥墩处的水深。",
+        "sense_key": "depth",
+        "source": "dev"
+      },
+      {
+        "sentence": "深夜里，办公室的灯还亮着。",
+        "sense_key": "long_time",
+        "source": "dev"
+      },
+      {
+        "sentence": "深秋的香山满是红叶。",
+        "sense_key": "long_time",
+        "source": "dev"
+      },
+      {
+        "sentence": "这部纪录片引发了人们的深思。",
+        "sense_key": "profound",
+        "source": "dev"
+      },
+      {
+        "sentence": "她今天穿了一件深蓝色的外套。",
+        "sense_key": "dark_color",
+        "source": "dev"
+      },
+      {
+        "sentence": "他喜欢深色的家具。",
+        "sense_key": "dark_color",
+        "source": "dev"
       }
     ],
-    "notes": "空间大=deep(井深)，量值=depth(深度)，程度高=profound(深厚/深思)，时间久=long_time(深夜)，色浓=dark_color。"
+    "notes": "空间距离大=deep(井深/水深)；量值=depth(深度/测量水深)；抽象程度=profound(深思/深厚)；时间久晚=long_time(深夜/深秋)；色浓=dark_color(深红)。水深(空间)≠情深(程度)≠色深(颜色)。"
   },
   "行": {
     "contrastive": {
@@ -741,7 +1241,7 @@
       "attach_importance": "认为重要而认真对待(重视/尊重/看重)，是态度动词",
       "repeat": "读chóng，再一次(重新/重写/重逢)，非分量大",
       "layer": "读chóng，层(双重保险/三重岗哨)，表层数非再一次",
-      "severe": "程度深(严重/重病/重创/重望，读zhòng)，程度深非分量重"
+      "severe": "程度深(严重/重病/重创)，读zhòng，程度深非分量重"
     },
     "fewshot": [
       {
@@ -761,6 +1261,46 @@
       },
       {
         "sentence": "他的病很严重。",
+        "sense_key": "severe",
+        "source": "dev"
+      },
+      {
+        "sentence": "这袋米太重了，我提不动。",
+        "sense_key": "heavy",
+        "source": "dev"
+      },
+      {
+        "sentence": "水是生命之源，节约用水十分重要。",
+        "sense_key": "important",
+        "source": "dev"
+      },
+      {
+        "sentence": "这次会议的重点是环保议题。",
+        "sense_key": "important",
+        "source": "dev"
+      },
+      {
+        "sentence": "老师器重他的才华。",
+        "sense_key": "attach_importance",
+        "source": "dev"
+      },
+      {
+        "sentence": "他重申了自己的立场。",
+        "sense_key": "repeat",
+        "source": "dev"
+      },
+      {
+        "sentence": "这份计划有双重保险。",
+        "sense_key": "layer",
+        "source": "dev"
+      },
+      {
+        "sentence": "远处重峦叠嶂，景色壮丽。",
+        "sense_key": "layer",
+        "source": "dev"
+      },
+      {
+        "sentence": "这次打击对他造成了重创。",
         "sense_key": "severe",
         "source": "dev"
       }
@@ -896,18 +1436,63 @@
         "sentence": "一打铅笔。",
         "sense_key": "dozen",
         "source": "dev"
+      },
+      {
+        "sentence": "他敲锣打鼓迎接队伍。",
+        "sense_key": "hit",
+        "source": "dev"
+      },
+      {
+        "sentence": "蚊子太多，他半夜起来打蚊子。",
+        "sense_key": "hit",
+        "source": "dev"
+      },
+      {
+        "sentence": "他胳膊上刚打了一针疫苗。",
+        "sense_key": "emit",
+        "source": "dev"
+      },
+      {
+        "sentence": "远处打雷了，快收衣服。",
+        "sense_key": "emit",
+        "source": "dev"
+      },
+      {
+        "sentence": "铁匠打了一把新菜刀。",
+        "sense_key": "make",
+        "source": "dev"
+      },
+      {
+        "sentence": "他给家里打了一套新家具。",
+        "sense_key": "make",
+        "source": "dev"
+      },
+      {
+        "sentence": "周末我们一起去打球吧。",
+        "sense_key": "play",
+        "source": "dev"
+      },
+      {
+        "sentence": "渔民清晨出海打鱼。",
+        "sense_key": "fetch",
+        "source": "dev"
+      },
+      {
+        "sentence": "这批货按打计价，一打十二个。",
+        "sense_key": "dozen",
+        "source": "dev"
       }
     ],
     "notes": "hit击打(打鼓)；emit发出注入(打针/打雷)；make制作(打家具)；play玩耍(打牌)；fetch取(打水)；dá量词一打=12个。"
   },
   "老": {
     "contrastive": {
-      "old": "年岁大、年久、有经验(老树/老手/老化)，形容词",
-      "elder_honorific": "对年长者的尊称(吴老/老人家/老先生)，称谓",
-      "very": "极、很(老早/老响/老半天)，程度副词非年岁",
-      "elderly": "老年人(敬老院/扶老携幼/老人)，指人群",
-      "always": "总是、经常(老是生病/老迟到)，频率副词",
-      "former": "原先的、旧有的(老规矩/老宅/老地方)，非年龄"
+      "old": "年纪大、历时久、有经验、陈旧(老树/老练/老化/老朋友)，性状形容词；指年岁/时间/经验属性，非\"原先那个\"",
+      "elder_honorific": "对年长者的尊称(吴老/老人家/老大爷)，姓+老或老+称谓的称呼语，非性状非泛指人群",
+      "very": "极、很(老早/老远/老半天)，程度副词，修饰形容词表程度深，非频率非年龄",
+      "elderly": "老年人这一人群(敬老院/老弱病残/养老)，指人的名词性用法，非\"年老\"性状",
+      "always": "总是、经常(老是生病/老迟到/老忘事)，频率副词修饰动词，非程度副词\"很\"",
+      "former": "原来的、先前的(老地方/老单位/老领导)，指原先那个、与现在/新的相对，非年龄大非陈旧"
     },
     "fewshot": [
       {
@@ -924,9 +1509,54 @@
         "sentence": "他老是生病。",
         "sense_key": "always",
         "source": "dev"
+      },
+      {
+        "sentence": "村口那棵老槐树已经活了两百年。",
+        "sense_key": "old",
+        "source": "dev"
+      },
+      {
+        "sentence": "他是个老水手，什么风浪都见过。",
+        "sense_key": "old",
+        "source": "dev"
+      },
+      {
+        "sentence": "吴老今年八十高龄，仍坚持做研究。",
+        "sense_key": "elder_honorific",
+        "source": "dev"
+      },
+      {
+        "sentence": "老人家，您慢点儿走，我扶您。",
+        "sense_key": "elder_honorific",
+        "source": "dev"
+      },
+      {
+        "sentence": "学校离这儿老远，得坐半小时车。",
+        "sense_key": "very",
+        "source": "dev"
+      },
+      {
+        "sentence": "敬老院里的老人每天都有人照料。",
+        "sense_key": "elderly",
+        "source": "dev"
+      },
+      {
+        "sentence": "公交车前排设有老弱病残孕专座。",
+        "sense_key": "elderly",
+        "source": "dev"
+      },
+      {
+        "sentence": "他出门老忘带钥匙，只好又折回去。",
+        "sense_key": "always",
+        "source": "dev"
+      },
+      {
+        "sentence": "他调走后还常回老单位看看。",
+        "sense_key": "former",
+        "source": "dev"
       }
     ],
-    "notes": "老规矩/老宅=former原先≠old陈旧；老是=always总是；老响/老半天=very很；敬老院=elderly老人；吴老=尊称。"
+    "notes": "老+形容词=very极(老远/老早)；老是/老+动词=always总是；old性状(老树/老练/老朋友)≠former原先那个(老地方/老单位)；elderly指老年人人群(敬老院/老弱病残)；姓+老=尊称(吴老)。"
   },
   "还": {
     "contrastive": {
