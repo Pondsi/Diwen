@@ -29,6 +29,7 @@ const enc = {};
 const walk = (d, rel = '') => {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const r = rel ? rel + '/' + e.name : e.name;
+    if (/(^|\/)_[^/]*backup/.test(r) || /\.bak/.test(e.name)) continue; // 排除备份目录/文件（与私有发布白名单一致；备份不入公开加密包）
     if (e.isDirectory()) walk(path.join(d, e.name), r);
     else if (e.name.endsWith('.json')) {
       const iv = crypto.randomBytes(12);

@@ -18,6 +18,6 @@ for(const [lang,text,id]of [
 assert.equal(tw.concepts['信箱'],945);assert.equal(zh.concepts['信箱'],945);passed++;
 assert.equal(tw.concepts['郵箱'],626);assert.equal(zh.concepts['邮箱'],626);passed++;
 assert.equal(tw.concepts['黏'],2522);assert.equal(zh.concepts['黏'],2522);passed++;
-assert.equal(new Set(Object.values(tw.concepts)).size,3119);assert.equal(new Set(Object.values(zh.concepts)).size,3119);passed++; // round178 T3 batch1：3055→3092（简繁同步）
+assert.equal(new Set(Object.values(tw.concepts)).size,3167);assert.equal(new Set(Object.values(zh.concepts)).size,3167);passed++; // round178 T3 batch1：3055→3092（简繁同步）
 assert.equal(tw.size,Object.keys(tw.concepts).length);assert.equal(zh.size,Object.keys(zh.concepts).length);passed++;
 console.log(JSON.stringify({passed,total:passed,note:'Regional lexical mapping regression, not an independent semantic accuracy evaluation.'},null,2));

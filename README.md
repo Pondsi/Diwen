@@ -68,7 +68,7 @@
 
 | 包 | 版本 | 形态 |
 |---|---|---|
-| [diwen](https://www.npmjs.com/package/diwen) | **6.5.0** | 核心：开源加载壳 + 闭源核心 + 加密概念数据 + 私有迪文扩展 |
+| [diwen](https://www.npmjs.com/package/diwen) | **6.6.1** | 核心：开源加载壳 + 闭源核心 + 加密概念数据 + 私有迪文扩展 |
 | [diwen-mcp](https://www.npmjs.com/package/diwen-mcp) | **6.3.1** | MCP server（3 工具 diwen_map/diwen_describe/diwen_select），依赖 npm diwen |
 | [diwen-dsh](https://www.npmjs.com/package/diwen-dsh) | **0.3.1** | DeepSeek Harness 插件（开源 Cordis 壳 + 确定性强制层 + 设置开关），依赖 npm diwen |
 

@@ -3827,5 +3827,571 @@
       }
     ],
     "notes": "edge外缘 vs border国界 vs geometry_side几何边 vs beside旁侧 须区分。"
+  },
+  "多": {
+    "contrastive": {
+      "many": "数量大（很多/众多），与少相对",
+      "more_than": "有余超出某数（多余/多出），非单纯数量大",
+      "multiple": "数目二以上（多个/多方），非有余",
+      "excess": "过分不必要（多嘴/多事），非数量",
+      "degree_gap": "相差程度大（好得多），verbatim 补语",
+      "exclaim": "惊异赞叹（多美啊），verbatim",
+      "question": "表疑问（多少/几多），verbatim",
+      "surname": "姓，verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "街上人很多。",
+        "sense_key": "many",
+        "source": "dev"
+      },
+      {
+        "sentence": "这些钱多余了。",
+        "sense_key": "more_than",
+        "source": "dev"
+      }
+    ],
+    "notes": "many数量大 vs more_than有余 vs multiple多个 vs excess过分 须区分；degree_gap/exclaim/question虚化。"
+  },
+  "早": {
+    "contrastive": {
+      "morning": "太阳出来时（清早/早晨），非时间靠前",
+      "early": "时间靠前（早到/早期），非早晨",
+      "former": "时间在先从前的（早年/早先），非早期"
+    },
+    "fewshot": [
+      {
+        "sentence": "他一大早就出门了。",
+        "sense_key": "morning",
+        "source": "dev"
+      },
+      {
+        "sentence": "请早点到。",
+        "sense_key": "early",
+        "source": "dev"
+      }
+    ],
+    "notes": "morning早晨 vs early时间靠前 vs former从前 须区分。"
+  },
+  "晚": {
+    "contrastive": {
+      "evening": "太阳落时（晚上/傍晚），非时间靠后",
+      "late": "时间靠后（晚到/晚期），非傍晚",
+      "junior": "后来的（晚辈/后晚），非时间",
+      "surname": "姓，verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "晚上我们看电影。",
+        "sense_key": "evening",
+        "source": "dev"
+      },
+      {
+        "sentence": "他来晚了。",
+        "sense_key": "late",
+        "source": "dev"
+      }
+    ],
+    "notes": "evening傍晚 vs late靠后 vs junior晚辈 须区分。"
+  },
+  "年": {
+    "contrastive": {
+      "year": "地球绕日一周（三年），非每年",
+      "annual": "每年的（年会/年鉴），非一年时长",
+      "new_year": "一年开始（新年/过年），非每年",
+      "era": "时期时代（年代/近年），非岁数",
+      "harvest": "收成（年成/丰年），非时期",
+      "age": "岁数（年龄/年纪），非时期",
+      "life_stage": "人生分期（少年/青年），非岁数",
+      "exam_peer": "科举同年互称（年兄），verbatim",
+      "surname": "姓，verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "他在这里住了三年。",
+        "sense_key": "year",
+        "source": "dev"
+      },
+      {
+        "sentence": "今年是个丰年。",
+        "sense_key": "harvest",
+        "source": "dev"
+      }
+    ],
+    "notes": "year一年 vs annual每年 vs era时代 vs age岁数 vs harvest收成 vs life_stage分期 易混。"
+  },
+  "时": {
+    "contrastive": {
+      "time": "发展变化过程（时光），非时代",
+      "era": "较长时间（时代/时期），非时刻",
+      "current": "现在当前（时局/时事），非时代",
+      "often": "常常（时常/时时），非时间名词",
+      "season": "一年一季（时令/四时），非时代",
+      "traditional_hour": "旧时辰（十二分之一），verbatim",
+      "hour": "小时（钟头/工时），非时辰",
+      "moment": "某一时刻（此时/按时），非过程",
+      "sometimes": "有时候（不时/时而），非常常",
+      "opportunity": "机会（时机/失时），非时刻",
+      "surname": "姓，verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "时光飞逝。",
+        "sense_key": "time",
+        "source": "dev"
+      },
+      {
+        "sentence": "我们要抓住时机。",
+        "sense_key": "opportunity",
+        "source": "dev"
+      }
+    ],
+    "notes": "time过程 vs era时代 vs current当前 vs often常常 vs hour小时 vs moment时刻 vs opportunity机会 须按语境区分。"
+  },
+  "更": {
+    "contrastive": {
+      "change": "改变改换（更改/变更），非愈加",
+      "undergo": "经历（更事），非改变",
+      "night_watch": "旧夜间计时（五更），verbatim",
+      "more": "愈加越发（更加/更好），非改变",
+      "again": "再又（更迭），verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "计划需要更改。",
+        "sense_key": "change",
+        "source": "dev"
+      },
+      {
+        "sentence": "他更加努力了。",
+        "sense_key": "more",
+        "source": "dev"
+      }
+    ],
+    "notes": "change改变(gēng) vs more愈加(gèng) 读音义皆不同；night_watch/again虚化。"
+  },
+  "底": {
+    "contrastive": {
+      "bottom": "最下面部分（底部/海底），非末了",
+      "end": "末了（年底/月底），非底部",
+      "basis": "根基根据（底稿/底子），非末了",
+      "base_color": "图案基层（底色），非根基",
+      "what": "何什么（底事），verbatim",
+      "de": "同的，verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "海水很底清澈。",
+        "sense_key": "bottom",
+        "source": "dev"
+      },
+      {
+        "sentence": "年底我们要结算。",
+        "sense_key": "end",
+        "source": "dev"
+      }
+    ],
+    "notes": "bottom底部 vs end末了 vs basis根据 vs base_color底色 须区分。"
+  },
+  "根": {
+    "contrastive": {
+      "root": "植物土里部分（树根），非基部",
+      "base": "物体基部连着部分（墙根/根基），非植物根",
+      "origin": "事物本源（根本/根源），非基部",
+      "thorough": "彻底（根治/根除），非本源",
+      "measure": "量词长条（一根），verbatim",
+      "square_root": "数学平方根（根号），非植物根"
+    },
+    "fewshot": [
+      {
+        "sentence": "这棵树的根很深。",
+        "sense_key": "root",
+        "source": "dev"
+      },
+      {
+        "sentence": "要根治这个问题。",
+        "sense_key": "thorough",
+        "source": "dev"
+      }
+    ],
+    "notes": "root植物根 vs base基部 vs origin本源 vs thorough彻底 vs square_root数学根 须区分。"
+  },
+  "本": {
+    "contrastive": {
+      "root": "草木根（本草），非根源抽象",
+      "origin": "根源与末相对（本源/忘本），非草木根",
+      "stem": "草茎树干（木本/草本），非根",
+      "main": "中心主要（本位/主体），非原来",
+      "original": "原来（本意/原本），非主要",
+      "self": "自己这方面（本人/本地），非原来"
+    },
+    "fewshot": [
+      {
+        "sentence": "做人不能忘本。",
+        "sense_key": "origin",
+        "source": "dev"
+      },
+      {
+        "sentence": "这是本人的意见。",
+        "sense_key": "self",
+        "source": "dev"
+      }
+    ],
+    "notes": "root草木根 vs origin根源 vs stem茎干 vs main主要 vs original原来 vs self自己 易混。"
+  },
+  "先": {
+    "contrastive": {
+      "first": "次序在前（先后/领先），非时间",
+      "before": "时间在前（先前/事先），非次序",
+      "ancestor": "较早一代（祖先/先辈），非时间",
+      "late_honorific": "死者尊称（先父/先烈），verbatim",
+      "surname": "姓，verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "他领先一步。",
+        "sense_key": "first",
+        "source": "dev"
+      },
+      {
+        "sentence": "事先要通知。",
+        "sense_key": "before",
+        "source": "dev"
+      }
+    ],
+    "notes": "first次序 vs before时间 vs ancestor祖先 vs late_honorific死者尊称 须区分。"
+  },
+  "近": {
+    "contrastive": {
+      "near": "距离短（附近/近处），与远相对",
+      "recent": "不久以前（近日/近年），非距离",
+      "intimate": "亲密（亲近/近臣），非距离",
+      "close_to": "差别小差不多（接近/相近），非亲密",
+      "simple": "浅显（浅近/平易近人），非差不多"
+    },
+    "fewshot": [
+      {
+        "sentence": "学校就在附近。",
+        "sense_key": "near",
+        "source": "dev"
+      },
+      {
+        "sentence": "近日天气转凉。",
+        "sense_key": "recent",
+        "source": "dev"
+      }
+    ],
+    "notes": "near距离 vs recent时间 vs intimate亲密 vs close_to差不多 vs simple浅显 须区分。"
+  },
+  "远": {
+    "contrastive": {
+      "far": "距离长（遥远/远方），与近相对",
+      "long_t": "时间长（远古/长远），非距离",
+      "distant": "关系疏（疏远/远亲），非距离",
+      "profound": "深奥（深远），非关系疏",
+      "surname": "姓，verbatim",
+      "avoid": "避开（远离/远避），非深奥"
+    },
+    "fewshot": [
+      {
+        "sentence": "路途很遥远。",
+        "sense_key": "far",
+        "source": "dev"
+      },
+      {
+        "sentence": "他要远离喧嚣。",
+        "sense_key": "avoid",
+        "source": "dev"
+      }
+    ],
+    "notes": "far距离 vs long_t时间 vs distant关系疏 vs profound深奥 vs avoid避开 须区分。"
+  },
+  "通": {
+    "contrastive": {
+      "through": "无阻碍穿过达到（通过/畅通），非懂得",
+      "understand": "懂得明了（通晓/精通），非穿过",
+      "convey": "传达（通知/通报），非懂得",
+      "intercourse": "往来交接（通商/沟通），非传达",
+      "common": "普遍（通常/通用），非往来",
+      "whole": "全（通夜/通宵），非普遍",
+      "adultery": "不正当性行为（私通），非全"
+    },
+    "fewshot": [
+      {
+        "sentence": "道路畅通无阻。",
+        "sense_key": "through",
+        "source": "dev"
+      },
+      {
+        "sentence": "他精通三门外语。",
+        "sense_key": "understand",
+        "source": "dev"
+      }
+    ],
+    "notes": "through穿过 vs understand懂得 vs convey传达 vs common普遍 vs whole全 须区分。"
+  },
+  "对": {
+    "contrastive": {
+      "answer": "回答（对答/应答），非朝着",
+      "toward": "朝着（面对/对着），非回答",
+      "opposite": "相反方向（对面/对立），非朝着",
+      "with": "跟和（对他），verbatim 介词",
+      "mutual": "互相彼此（对等/对视），非相反",
+      "treat": "看待应付（对待/应对），非互相",
+      "check": "照样本检查（核对/对照），非看待",
+      "match": "投合适合（对劲/配对），非检查",
+      "correct": "正确肯定（对错/答对），非适合",
+      "pair": "双成双（成对），非正确",
+      "half": "平分一半（对半），非成双",
+      "mix": "搀和液体（对水），非一半",
+      "pair_measure": "量词双（一对），verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "他无言以对。",
+        "sense_key": "answer",
+        "source": "dev"
+      },
+      {
+        "sentence": "请核对答案。",
+        "sense_key": "check",
+        "source": "dev"
+      }
+    ],
+    "notes": "answer回答 vs toward朝着 vs opposite相反 vs check核对 vs correct正确 vs match适合 易混；with/pair_measure虚化。"
+  },
+  "给": {
+    "contrastive": {
+      "give": "交付送与（送给/给予），非供应",
+      "impose": "把动作态度加对方（给以打击），非送与",
+      "for": "替为（给他），verbatim 介词",
+      "passive": "被遭受（给骗），verbatim",
+      "ba": "把将（给以），verbatim",
+      "supply": "供应（供给/补给），非送与",
+      "enough": "富裕充足（家给），非供应",
+      "agile": "敏捷（给捷），非充足"
+    },
+    "fewshot": [
+      {
+        "sentence": "他送给我一本书。",
+        "sense_key": "give",
+        "source": "dev"
+      },
+      {
+        "sentence": "部队补给充足。",
+        "sense_key": "supply",
+        "source": "dev"
+      }
+    ],
+    "notes": "give送与(gěi) vs supply供应(jǐ) vs enough充足(jǐ) 读音义不同；for/passive/ba虚化。"
+  },
+  "把": {
+    "contrastive": {
+      "hold": "拿抓住（把握/把持），非控制",
+      "control": "控制掌握（把控），非拿",
+      "guard": "看守（把门/把关），非控制",
+      "handlebar": "车手柄（车把），非看守",
+      "bundle": "小捆（草把），非手柄",
+      "monopolize": "专权独揽（独把），非控制",
+      "ba_prep": "介词拿处置致使（把门关上），verbatim",
+      "measure": "量词（一把），verbatim",
+      "handle_n": "便于手拿部分（刀把），非小捆"
+    },
+    "fewshot": [
+      {
+        "sentence": "他把握住机会。",
+        "sense_key": "hold",
+        "source": "dev"
+      },
+      {
+        "sentence": "请把门关上。",
+        "sense_key": "ba_prep",
+        "source": "dev"
+      }
+    ],
+    "notes": "hold拿 vs control控制 vs guard看守 vs handlebar车把 vs handle_n刀把 vs ba_prep介词 须区分。"
+  },
+  "朝": {
+    "contrastive": {
+      "morning": "早晨（朝阳/朝霞），读zhāo",
+      "day": "日天（今朝/明朝），读zhāo",
+      "toward": "向着对着（朝向/面朝），读cháo",
+      "audience": "臣见君参拜（朝见/朝拜），读cháo",
+      "court": "帝王接见处（朝廷），读cháo",
+      "dynasty": "统治时代（朝代/唐朝），读cháo",
+      "surname": "姓，verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "朝霞映红了天空。",
+        "sense_key": "morning",
+        "source": "dev"
+      },
+      {
+        "sentence": "窗户朝南开。",
+        "sense_key": "toward",
+        "source": "dev"
+      }
+    ],
+    "notes": "morning/day读zhāo vs toward/audience/court/dynasty读cháo；按读音义区分。"
+  },
+  "极": {
+    "contrastive": {
+      "summit": "顶端最高点（极点/登峰造极），非磁极",
+      "pole": "地球南北端电路正负端（北极/电极），非顶点",
+      "utmost": "尽达到顶点（极力/极尽），非最高点名词",
+      "limit": "最高最终（极限/极端），非尽力",
+      "extremely": "副词最高程度（极其/极好），verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "他登上了山顶极点。",
+        "sense_key": "summit",
+        "source": "dev"
+      },
+      {
+        "sentence": "北极气候严寒。",
+        "sense_key": "pole",
+        "source": "dev"
+      }
+    ],
+    "notes": "summit顶点 vs pole磁极 vs utmost尽力 vs limit极限 vs extremely副词 须区分。"
+  },
+  "顶": {
+    "contrastive": {
+      "top": "最高最上部分（山顶/头顶），非支撑动作",
+      "head_support": "用头支承（顶碗），非一般支撑",
+      "prop": "支撑抵住（顶住/支撑），非用头",
+      "push_up": "从下面拱起（顶芽），非抵住",
+      "facing": "相对着（顶风），非拱起",
+      "equal": "相当等于（一个顶俩），非相对",
+      "undertake": "担当（顶事），非等于",
+      "replace": "代替（顶替），非担当",
+      "retort": "争辩冲撞（顶嘴），非代替",
+      "most": "最极（顶好），verbatim 副词",
+      "measure": "量词有顶物（一顶帽），verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "我们登上了山顶。",
+        "sense_key": "top",
+        "source": "dev"
+      },
+      {
+        "sentence": "他顶替了那个职位。",
+        "sense_key": "replace",
+        "source": "dev"
+      }
+    ],
+    "notes": "top顶部 vs head_support头顶 vs prop支撑 vs equal等于 vs replace代替 vs retort顶嘴 须区分；most/measure虚化。"
+  },
+  "左": {
+    "contrastive": {
+      "left": "面向南东边与右相对（左手），非地理东方",
+      "east": "地理东方（江左），非左右",
+      "progressive": "政治进步过头（左倾），verbatim",
+      "contrary": "斜偏差错（意见相左），非东方",
+      "demote": "降官职（左迁），非差错",
+      "surname": "姓，verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "他举起了左手。",
+        "sense_key": "left",
+        "source": "dev"
+      },
+      {
+        "sentence": "两人意见相左。",
+        "sense_key": "contrary",
+        "source": "dev"
+      }
+    ],
+    "notes": "left左右 vs east东方 vs contrary偏错 vs demote左迁 须区分。"
+  },
+  "被": {
+    "contrastive": {
+      "quilt": "睡觉覆盖物（被子/棉被），非遭受",
+      "cover": "盖遮覆（被覆），非被子名词",
+      "suffer": "遭遇遭受（受灾），非覆盖",
+      "passive": "介词受事（被他打），verbatim",
+      "drape": "同披覆盖（被发），verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "冬天盖厚被子。",
+        "sense_key": "quilt",
+        "source": "dev"
+      },
+      {
+        "sentence": "庄稼被灾了。",
+        "sense_key": "suffer",
+        "source": "dev"
+      }
+    ],
+    "notes": "quilt被子 vs cover覆盖 vs suffer遭受 vs passive介词 须区分。"
+  },
+  "内": {
+    "contrastive": {
+      "inside": "里面与外相对（内部/室内），非妻子",
+      "wife": "妻子或妻家亲戚（内人），非里面",
+      "intimate": "亲近（内交），非妻子",
+      "accept": "同纳收入接受（接纳），verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "室内很安静。",
+        "sense_key": "inside",
+        "source": "dev"
+      },
+      {
+        "sentence": "他向內人致意。",
+        "sense_key": "wife",
+        "source": "dev"
+      }
+    ],
+    "notes": "inside里面 vs wife妻子 vs intimate亲近 vs accept接纳 须区分。"
+  },
+  "尖": {
+    "contrastive": {
+      "point": "锐利末端细小部分（笔尖/尖刀），非敏锐",
+      "keen": "感觉敏锐（眼尖/耳尖），非末端",
+      "shrill": "声音高细（尖叫），非敏锐",
+      "elite": "出类拔萃（尖子/拔尖），非声音"
+    },
+    "fewshot": [
+      {
+        "sentence": "铅笔尖断了。",
+        "sense_key": "point",
+        "source": "dev"
+      },
+      {
+        "sentence": "他耳尖听到了动静。",
+        "sense_key": "keen",
+        "source": "dev"
+      }
+    ],
+    "notes": "point末端 vs keen敏锐 vs shrill声尖 vs elite尖子 须区分。"
+  },
+  "末": {
+    "contrastive": {
+      "tip": "尖端梢（末梢/树末），非最后",
+      "last": "最后终了（末尾/期末），非梢",
+      "minor": "非根本次要差一等（本末/末节），非最后",
+      "powder": "碎屑（粉末/药末），非次要",
+      "opera_role": "戏剧角色（末角），verbatim"
+    },
+    "fewshot": [
+      {
+        "sentence": "学期末要考试。",
+        "sense_key": "last",
+        "source": "dev"
+      },
+      {
+        "sentence": "把药研成末。",
+        "sense_key": "powder",
+        "source": "dev"
+      }
+    ],
+    "notes": "tip梢 vs last最后 vs minor次要 vs powder碎屑 须区分。"
   }
 }
