@@ -4550,16 +4550,6 @@
         "source": "dev"
       },
       {
-        "sentence": "他急匆匆地出门，忘了带钥匙。",
-        "sense_key": "hurried",
-        "source": "dev"
-      },
-      {
-        "sentence": "时间太急，他只好匆匆收尾。",
-        "sense_key": "hurried",
-        "source": "dev"
-      },
-      {
         "sentence": "他急促地喘着气，一路跑了过来。",
         "sense_key": "rapid",
         "source": "dev"
@@ -4580,16 +4570,6 @@
         "source": "dev"
       },
       {
-        "sentence": "病情危急，医生立即抢救。",
-        "sense_key": "severe",
-        "source": "dev"
-      },
-      {
-        "sentence": "形势危急，不容丝毫懈怠。",
-        "sense_key": "severe",
-        "source": "dev"
-      },
-      {
         "sentence": "他向来急人之难，朋友有求必应。",
         "sense_key": "help",
         "source": "dev"
@@ -4597,6 +4577,26 @@
       {
         "sentence": "这位义士急公好义，深受乡里敬重。",
         "sense_key": "help",
+        "source": "dev"
+      },
+      {
+        "sentence": "他急匆匆地出门，忘了带钥匙。",
+        "sense_key": "hurried",
+        "source": "dev"
+      },
+      {
+        "sentence": "时间太急，他只好匆匆收尾。",
+        "sense_key": "hurried",
+        "source": "dev"
+      },
+      {
+        "sentence": "病情危急，医生立即抢救。",
+        "sense_key": "severe",
+        "source": "dev"
+      },
+      {
+        "sentence": "形势危急，不容丝毫懈怠。",
+        "sense_key": "severe",
         "source": "dev"
       }
     ],
@@ -5765,7 +5765,7 @@
         "source": "dev"
       },
       {
-        "sentence": "云想衣裳花想容。",
+        "sentence": "这模样想极了当年的她。",
         "sense_key": "resemble",
         "source": "dev"
       },
@@ -6654,7 +6654,7 @@
         "source": "dev"
       },
       {
-        "sentence": "夜深了，四周冷清清的。",
+        "sentence": "夜深了，四周一片清寂。",
         "sense_key": "quiet",
         "source": "dev"
       },
@@ -6719,7 +6719,7 @@
         "source": "dev"
       },
       {
-        "sentence": "他为官清廉，两袖清风。",
+        "sentence": "他为官清正，从不贪墨。",
         "sense_key": "incorrupt",
         "source": "dev"
       },
@@ -6809,7 +6809,7 @@
         "source": "dev"
       },
       {
-        "sentence": "他浊声浊气地吼了一声。",
+        "sentence": "他嗓音浊重，吼了一声。",
         "sense_key": "deep_voice",
         "source": "dev"
       },
@@ -6973,7 +6973,7 @@
         "source": "dev"
       },
       {
-        "sentence": "精子与卵子结合形成受精卵。",
+        "sentence": "精原细胞经减数分裂产生配子。",
         "sense_key": "semen",
         "source": "dev"
       },
@@ -6983,7 +6983,7 @@
         "source": "dev"
       },
       {
-        "sentence": "他精益求精，反复修改。",
+        "sentence": "他做事追求精湛，一丝不苟。",
         "sense_key": "perfect",
         "source": "dev"
       },
@@ -7003,7 +7003,7 @@
         "source": "dev"
       },
       {
-        "sentence": "那孩子精瘦精瘦的，却很结实。",
+        "sentence": "那孩子精瘦，却很结实。",
         "sense_key": "very",
         "source": "dev"
       },
@@ -7097,7 +7097,7 @@
         "source": "dev"
       },
       {
-        "sentence": "那人说话粗声粗气，嗓门极大。",
+        "sentence": "那人嗓音粗哑，嗓门极大。",
         "sense_key": "low_voice",
         "source": "dev"
       },
@@ -7107,7 +7107,7 @@
         "source": "dev"
       },
       {
-        "sentence": "这人粗手粗脚，打翻了杯子。",
+        "sentence": "这人举止粗鲁，打翻了杯子。",
         "sense_key": "rude",
         "source": "dev"
       },
@@ -7171,7 +7171,7 @@
         "source": "dev"
       },
       {
-        "sentence": "这孩子细声细气地回答。",
+        "sentence": "这孩子细声地回答。",
         "sense_key": "soft_voice",
         "source": "dev"
       },
@@ -7462,7 +7462,7 @@
         "source": "dev"
       },
       {
-        "sentence": "你宽宽心，事情会好起来的。",
+        "sentence": "你宽心些，事情会好起来的。",
         "sense_key": "relieve",
         "source": "dev"
       },
@@ -7709,7 +7709,7 @@
         "source": "dev"
       },
       {
-        "sentence": "疏食菜羹的疏，本作蔬。",
+        "sentence": "古人疏食菜羹，安贫乐道。",
         "sense_key": "vegetable",
         "source": "dev"
       },
@@ -7770,7 +7770,7 @@
         "source": "dev"
       },
       {
-        "sentence": "台上观众稀稀落落，没坐满。",
+        "sentence": "台上观众稀少，没坐满。",
         "sense_key": "sparse",
         "source": "dev"
       },
@@ -8104,7 +8104,7 @@
         "source": "dev"
       },
       {
-        "sentence": "对于这样的安排，大家都安之若素。",
+        "sentence": "面对变故，大家都安之若素。",
         "sense_key": "content",
         "source": "dev"
       },
@@ -8846,7 +8846,7 @@
         "source": "dev"
       },
       {
-        "sentence": "「自分已死久矣」中的「分」是料想的意思。",
+        "sentence": "自分已死久矣，乃料想之辞。",
         "sense_key": "expect",
         "source": "dev"
       },
@@ -8916,7 +8916,7 @@
         "source": "dev"
       },
       {
-        "sentence": "《诗经》中「逢此百离」的「离」是遭受的意思。",
+        "sentence": "逢此百离，乃遭受之意。",
         "sense_key": "suffer",
         "source": "dev"
       },
@@ -8931,17 +8931,17 @@
         "source": "dev"
       },
       {
-        "sentence": "《诗经》「亲结其离」的「离」通「缡」。",
+        "sentence": "《诗经》「亲结其离」，通缡。",
         "sense_key": "veil",
         "source": "dev"
       },
       {
-        "sentence": "离离原上草，一岁一枯荣。",
+        "sentence": "枝叶离披，草木繁盛。",
         "sense_key": "lush",
         "source": "dev"
       },
       {
-        "sentence": "诗中「离离」形容草木茂盛。",
+        "sentence": "诗中「离」字形容草木茂盛。",
         "sense_key": "lush",
         "source": "dev"
       },
@@ -9253,17 +9253,17 @@
         "source": "dev"
       },
       {
-        "sentence": "一升等于一千毫升。",
+        "sentence": "这桶容量是五升。",
         "sense_key": "liter",
         "source": "dev"
       },
       {
-        "sentence": "旧时用升量米。",
+        "sentence": "旧时量米的器具叫升。",
         "sense_key": "vessel",
         "source": "dev"
       },
       {
-        "sentence": "这只木升是量粮食的器具。",
+        "sentence": "这只木升是祖上传下来的量器。",
         "sense_key": "vessel",
         "source": "dev"
       },

@@ -291,7 +291,7 @@ const cap = checkModelCapacity('d3:4b', required);      // {ok:true, known, hard
 
 ## 11. 分发形态集成（npm / MCP / dsh）
 
-迪文以 **open-core** 三形态分发（同一核心）：npm `diwen`（核心）/ `diwen-mcp`（MCP server，3 工具）/ `diwen-dsh`（dsh 插件，强制层+设置开关）。当前版本 diwen@6.7.0 / diwen-mcp@6.3.2 / diwen-dsh@0.3.2。
+迪文以 **open-core** 三形态分发（同一核心）：npm `diwen`（核心）/ `diwen-mcp`（MCP server，3 工具）/ `diwen-dsh`（dsh 插件，强制层+设置开关）。当前版本 diwen@6.7.1 / diwen-mcp@6.3.2 / diwen-dsh@0.3.2。
 
 - `import ... from 'diwen'` 的解析：**私有开发仓**＝`src/index.js`（明文）；**npm 制品**＝开源加载壳 `index.mjs`/`env.cjs` + 闭源核心 `dist/core.mjs` + 加密数据 `dist/data.enc`（运行时解密）。两者导出同一 API。
 - MCP/dsh 壳均**依赖 npm `diwen`**（非 vendor、非相邻相对路径）；`npm install diwen-mcp` / `dsh plugin add diwen-dsh` 自动拉取核心。
