@@ -62,18 +62,18 @@ export async function ensembleSelect(cases, candidates, opts = {}) {
   const perModel = [];
   for (const sp of specs) {
     const preds = await selectWithModel(cases, candidates, sp, keys, base);
-    perModel.push({ model: sp.model, preds });
+    perModel.push({ model: sp.model, preds, weight: opts.weights?.[sp.model] ?? 1 });
   }
   const predictions = {};
   for (const c of cases) {
     const votes = perModel.map((m) => m.preds[c.id]?.sense_key ?? null);
     const cnt = {};
-    for (const v of votes) cnt[v] = (cnt[v] || 0) + 1;
+    perModel.forEach((m, i) => { const v = votes[i]; cnt[v] = (cnt[v] || 0) + m.weight; }); // C3 加权投票（opts.weights 按模型赋权，默认等权）
     const best = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0];
     const sense = (candidates.entries.find((e) => e.surface === c.surface)?.senses || []).find((s) => s.sense_key === best);
     predictions[c.id] = { conceptId: sense && !sense.verbatim ? sense.concept : null, verbatim: !sense || !!sense.verbatim || best === null, sense_key: best, votes };
   }
-  return { predictions, models: perModel.map((m) => m.model), semanticApproval: false };
+  return { predictions, models: perModel.map((m) => m.model), weights: perModel.map((m) => m.weight), semanticApproval: false };
 }
 // C14 云内级联：小云模型跑全部易例，难例（小云判 verbatim/null 或低置信）升级大云模型复核。
 // 成本/精度平衡：多数易例由便宜小模型处理，仅难例付大模型成本。
