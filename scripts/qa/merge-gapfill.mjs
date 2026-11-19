@@ -60,13 +60,16 @@ if (idMap.size) console.log('id 压实:', idMap.size, '概念 →', maxId + 1, '
 
 // 新概念冲突检查 + 加入
 const usedId = new Set(roots.map((r) => r.id));
-const usedPair = new Set(roots.map((r) => r.s3a + ':' + r.s3b));
+// 无字形概念（s3a/s3b=null）共用默认字形、id 键控，退出坐标键冲突检查（镜像 validateLexicon:96-109）。
+const usedPair = new Set(roots.filter((r) => r.s3a != null && r.s3b != null).map((r) => r.s3a + ':' + r.s3b));
 const usedLemmaZh = new Set(roots.map((r) => r.lemma_zh));
 for (const c of concepts) {
   if (usedId.has(c.id)) { console.error('id 冲突', c.id); process.exit(1); }
-  if (usedPair.has(c.s3a + ':' + c.s3b)) { console.error('坐标冲突', c.id, c.s3a + ':' + c.s3b); process.exit(1); }
+  const glyphless = c.s3a == null && c.s3b == null;
+  if ((c.s3a == null) !== (c.s3b == null)) { console.error('s3a/s3b 须同为 null 或同为整数', c.id); process.exit(1); }
+  if (!glyphless && usedPair.has(c.s3a + ':' + c.s3b)) { console.error('坐标冲突', c.id, c.s3a + ':' + c.s3b); process.exit(1); }
   if (usedLemmaZh.has(c.lemma_zh)) { console.error('lemma_zh 冲突', c.id, c.lemma_zh); process.exit(1); }
-  roots.push(c); usedId.add(c.id); usedPair.add(c.s3a + ':' + c.s3b); usedLemmaZh.add(c.lemma_zh);
+  roots.push(c); usedId.add(c.id); if (!glyphless) usedPair.add(c.s3a + ':' + c.s3b); usedLemmaZh.add(c.lemma_zh);
 }
 // 升级现有 verbatim 义项 → mapped
 let upgraded = 0; const upgIndex = new Map();

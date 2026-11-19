@@ -1,0 +1,127 @@
+// 全覆盖合并：把 1-D 策展草案转为迪文概念+候选+表层，更新计数 pin，备份+校验。
+// content→立概念（lemma_zh 去重：已存在则复用 id；否则新建无字形概念）；function/proper→候选 verbatim 义。
+// 用法：node scripts/qa/fullcoverage/merge-fullcoverage.mjs [--limit=N] [--dry]
+//   --limit=N 仅合并前 N 个 content 词（验证管线）；缺省全量。--dry 只算不写。
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { loadLexicon, validateLexicon } from '../../../src/lexicon/index.js';
+import { toYaml, toOwl } from '../../../src/lexicon/export.js';
+import { toTW } from '../s2t-map.mjs';
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const D = (p) => path.join(ROOT, 'data', p);
+const arg = (k) => { const a = process.argv.find((x) => x.startsWith('--' + k + '=')); return a ? a.split('=')[1] : null; };
+const LIMIT = arg('limit') ? parseInt(arg('limit'), 10) : Infinity;
+const dry = process.argv.includes('--dry');
+// 读草案
+const fcDir = path.join(ROOT, 'tmp', 'fullcoverage');
+const draftFiles = fs.readdirSync(fcDir).filter((f) => /^(drafts-shard-\d+|main-drafts-\d+)\.json$/.test(f));
+const drafts = [];
+for (const f of draftFiles) { const j = JSON.parse(fs.readFileSync(path.join(fcDir, f), 'utf8')); for (const v of Object.values(j.results || {})) drafts.push(v); }
+const lex = loadLexicon(undefined, { noCache: true });
+const roots = JSON.parse(fs.readFileSync(D('roots.json'), 'utf8'));
+const cand = JSON.parse(fs.readFileSync(D('zh-sense-candidates.json'), 'utf8'));
+const zh = JSON.parse(fs.readFileSync(D('surfaces/zh.json'), 'utf8'));
+const tw = JSON.parse(fs.readFileSync(D('surfaces/zh-TW.json'), 'utf8'));
+const lemmaToId = new Map(roots.map((r) => [r.lemma_zh, r.id]));
+const candBySurface = new Map(cand.entries.map((e) => [e.surface, e]));
+let maxId = roots.reduce((a, r) => Math.max(a, r.id), 0);
+const newConcepts = [];
+const newCandidateEntries = [];
+const upgradedSenses = [];
+let contentWords = 0, reused = 0, verbatimWords = 0, skipped = 0, qualityPending = 0;
+const BFO_VALID = new Set(['Object', 'Process', 'Quality', 'Site', 'TemporalRegion', 'SpatialRegion', 'Disposition', 'ObjectAggregate', 'ProcessBoundary', 'Role', 'GenericallyDependentContinuant']);
+// 模型 field 标签 → 现有 194 场映射（不新建场，保 194 pin）；未知归 abstract1。
+const existingFields = new Set(lex.fields());
+const FIELD_MAP = { tech: 'technology', technology: 'technology', food: 'food2', emotion: 'emotion2', social: 'social', body: 'health2', health: 'health2', nature: 'space', abstract: 'abstract1', education: 'education', commerce: 'commerce', transport: 'city', city: 'city', media: 'media2', speech: 'speech', perception: 'perception', time: 'time', space: 'space', quantity: 'quantity', evaluation: 'evaluation', governance: 'governance', office: 'office', everyday: 'everyday2a', family: 'social', animal: 'animal3', plant: 'plant1' };
+function resolveField(f) { if (existingFields.has(f)) return f; if (FIELD_MAP[f]) return FIELD_MAP[f]; return 'abstract1'; }
+// NSM 65 原语质量门（nsm ⊆ 65）：无效原语映射为有效组合，未知丢弃。
+const NSM_VALID = new Set(['I','YOU','SOMEONE','PEOPLE','SOMETHING','BODY','THIS','THE_SAME','OTHER','ELSE','ANOTHER','ONE','TWO','SOME','ALL','MUCH','MANY','LITTLE','FEW','GOOD','BAD','BIG','SMALL','THINK','KNOW','WANT','DONT_WANT','FEEL','SEE','HEAR','SAY','WORDS','TRUE','DO','HAPPEN','MOVE','EXIST','HAVE','LIVE','DIE','TIME','NOW','BEFORE','AFTER','A_LONG_TIME','A_SHORT_TIME','FOR_SOME_TIME','MOMENT','PLACE','HERE','ABOVE','BELOW','FAR','NEAR','SIDE','INSIDE','TOUCH','NOT','MAYBE','CAN','BECAUSE','IF','VERY','MORE','LIKE']);
+const NSM_MAP = { GOVERN:['DO','PEOPLE'], MONEY:['HAVE','SOMETHING'], MAKE:['DO'], TEACH:['SAY','KNOW'], NEW:['NOT','BEFORE'], IMPORTANT:['BIG','GOOD'], LONG:['BIG'], MEASURE:['KNOW','SOMETHING'], NOT_SAME:['NOT','THE_SAME'], NOT_STOP:['NOT','A_SHORT_TIME'], NOT_PART:['NOT','SOMETHING'], NOT_OTHER:['NOT','OTHER'], PART:['SOMETHING'], KIND:['SOMETHING','LIKE'], STOP:['NOT','HAPPEN'], BE:['EXIST'], BECOME:['HAPPEN','EXIST'] };
+function sanitizeNsm(arr) {
+  const out = [];
+  for (const p of (Array.isArray(arr) ? arr : [])) {
+    if (NSM_VALID.has(p)) out.push(p);
+    else if (NSM_MAP[p]) out.push(...NSM_MAP[p]);
+  }
+  return [...new Set(out)].slice(0, 6);
+}
+for (const d of drafts) {
+  if (!d || !d.word) continue;
+  if (d.type === 'function' || d.type === 'proper') {
+    // verbatim 候选义（公理④）
+    if (!candBySurface.has(d.word)) {
+      const entry = { surface: d.word, senses: [{ sense_key: 'verbatim', pinyin: '', concept: null, definitionZh: '', example: '', source: '1-D-curated', verbatim: true, verbatimNote: '公理④：' + (d.type === 'function' ? '语法化虚词' : '专有名词') + '（' + (d.reason || '').slice(0, 40) + '）' }] };
+      newCandidateEntries.push(entry); candBySurface.set(d.word, entry); verbatimWords++;
+    }
+    continue;
+  }
+  if (d.type !== 'content' || !Array.isArray(d.senses) || d.senses.length === 0) { skipped++; continue; }
+  if (contentWords >= LIMIT) { skipped++; continue; }
+  contentWords++;
+  const senses = [];
+  for (const s of d.senses) {
+    const lz = s.lemma_zh || d.word;
+    if (!s.sense_key || !lz) continue;
+    if ((s.definitionZh || '').length < 4) { qualityPending++; continue; } // 质量门：定义须≥4字
+    let cid;
+    if (lemmaToId.has(lz)) { cid = lemmaToId.get(lz); reused++; }
+    else {
+      maxId++; cid = maxId;
+      const bfo = BFO_VALID.has(s.bfo_type) ? s.bfo_type : 'Object';
+      const nsmClean = sanitizeNsm(s.nsm); if (nsmClean.length === 0) nsmClean.push('SOMETHING');
+      const concept = { id: cid, s3a: null, s3b: null, field: resolveField(d.field), lemma_zh: lz, lemma_en: s.sense_key + '_' + cid, bfo_type: bfo, place: [{ role: 'C', type: bfo }], nsm: nsmClean, pinyin: Array.isArray(s.pinyin) ? s.pinyin : [], pinyin_source: 'model_curated_pending_verify', pinyin_note: '1-D策展草案,待Unihan/zdic验证;semanticApproval=false' };
+      newConcepts.push(concept); lemmaToId.set(lz, cid);
+    }
+    senses.push({ sense_key: s.sense_key, pinyin: Array.isArray(s.pinyin) ? s.pinyin.join(' ') : '', concept: cid, definitionZh: s.definitionZh || '', example: '', source: '1-D-curated', verbatim: false });
+  }
+  if (senses.length === 0) continue;
+  if (candBySurface.has(d.word)) {
+    const entry = candBySurface.get(d.word);
+    for (const ns of senses) if (!entry.senses.some((x) => x.sense_key === ns.sense_key)) { entry.senses.push(ns); upgradedSenses.push(d.word + '/' + ns.sense_key); }
+  } else {
+    const entry = { surface: d.word, senses };
+    newCandidateEntries.push(entry); candBySurface.set(d.word, entry);
+  }
+}
+// 表层镜像（新概念 lemma_zh）
+for (const c of newConcepts) { zh.concepts[c.lemma_zh] = c.id; tw.concepts[toTW(c.lemma_zh)] = c.id; }
+zh.size = Object.keys(zh.concepts).length; tw.size = Object.keys(tw.concepts).length;
+const newRoots = [...roots, ...newConcepts];
+const oldCount = roots.length;
+const oldLemmaUnique = new Set(roots.map((r) => r.lemma_zh)).size;
+const { valid, errors } = validateLexicon(newRoots);
+const newLemmaUnique = new Set(newRoots.map((r) => r.lemma_zh)).size;
+const summary = { dry, contentWords, newConcepts: newConcepts.length, reusedExisting: reused, verbatimWords, newCandidateEntries: newCandidateEntries.length, upgradedSenses: upgradedSenses.length, skipped, qualityPending, totalRootsAfter: newRoots.length, lemmaUniqueAfter: newLemmaUnique, validateValid: valid, validateErrors: errors.slice(0, 5) };
+console.log(JSON.stringify(summary, null, 1));
+if (!valid) { console.error('VALIDATE FAILED, aborting write'); process.exit(1); }
+if (dry) { console.log('DRY run, no write'); process.exit(0); }
+// 备份
+const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+const backupDir = path.join(ROOT, 'data', '_fullcov-backup-' + stamp);
+fs.mkdirSync(backupDir, { recursive: true });
+const FILES = ['roots.json', 'zh-sense-candidates.json', 'surfaces/zh.json', 'surfaces/zh-TW.json'];
+const sha = {};
+for (const f of FILES) { const buf = fs.readFileSync(D(f)); sha[f] = crypto.createHash('sha256').update(buf).digest('hex'); fs.writeFileSync(path.join(backupDir, f.replace(/\//g, '__')), buf); }
+fs.writeFileSync(path.join(backupDir, 'SHA256.json'), JSON.stringify(sha, null, 2));
+// 写
+fs.writeFileSync(D('roots.json'), JSON.stringify(newRoots, null, 1) + '\n');
+cand.entries.push(...newCandidateEntries);
+fs.writeFileSync(D('zh-sense-candidates.json'), JSON.stringify(cand, null, 1) + '\n');
+fs.writeFileSync(D('surfaces/zh.json'), JSON.stringify(zh, null, 1) + '\n');
+fs.writeFileSync(D('surfaces/zh-TW.json'), JSON.stringify(tw, null, 1) + '\n');
+// 重生成导出（保 EXPORT 同步 pin）
+fs.writeFileSync(D('roots.yaml'), toYaml(newRoots));
+fs.writeFileSync(D('diwen-ontology.owl'), toOwl(newRoots));
+// 更新计数 pin（3317→newRoots.length, 3316→newLemmaUnique）
+const pinFiles = ['tests/selftest.js', 'tests/run-all.js', 'tests/zh-coverage-kpi.mjs', 'tests/zh-natural-entry-fixes.mjs', 'tests/zh-regional-surfaces.mjs', 'tests/zh-sense-gold.mjs'];
+let pinUpdates = 0;
+for (const pf of pinFiles) {
+  const fp = path.join(ROOT, pf);
+  let txt = fs.readFileSync(fp, 'utf8');
+  const before = txt;
+  txt = txt.replace(new RegExp('\\b' + oldCount + '\\b', 'g'), String(newRoots.length)).replace(new RegExp('\\b' + oldLemmaUnique + '\\b', 'g'), String(newLemmaUnique));
+  if (txt !== before) { fs.writeFileSync(fp, txt); pinUpdates++; }
+}
+console.log('WROTE concepts', newConcepts.length, 'candidates', newCandidateEntries.length, 'pinFilesUpdated', pinUpdates, 'backup', backupDir);
