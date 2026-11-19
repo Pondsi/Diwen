@@ -1,0 +1,338 @@
+{
+  "semanticApproval": false,
+  "role": "B 模型路径全量 gold 重测（2889句/1024义项，多模型+跨家族κ）",
+  "goldN": 2889,
+  "models": {
+    "qwen4-session": {
+      "family": "qwen",
+      "coverage": 2889,
+      "subsetAccuracy": null,
+      "n": 2889,
+      "senses": 1024,
+      "microAccuracy": 0.9723,
+      "clusterCI": {
+        "lo": 0.9654,
+        "hi": 0.9789,
+        "halfWidth": 0.0067
+      },
+      "rhoAnova": 0.2811,
+      "effectiveN": 2227,
+      "verbatim": {
+        "goldCount": 634,
+        "predCount": 626,
+        "correctRefusals": 619,
+        "precision": 0.9888,
+        "recall": 0.9763
+      },
+      "overMap": 15,
+      "underMap": 7,
+      "decomposition": {
+        "mono": {
+          "n": 60,
+          "accuracy": 1
+        },
+        "poly": {
+          "n": 2829,
+          "accuracy": 0.9717
+        },
+        "polyMapped": {
+          "n": 2195,
+          "accuracy": 0.9704
+        },
+        "polyVerbatim": {
+          "n": 634,
+          "accuracy": 0.9763
+        },
+        "verbatimGold": {
+          "n": 634,
+          "accuracy": 0.9763
+        },
+        "mappedGold": {
+          "n": 2255,
+          "accuracy": 0.9712
+        }
+      }
+    },
+    "d3:4b-local": {
+      "family": "local-decision",
+      "coverage": 2889,
+      "n": 2889,
+      "senses": 1024,
+      "microAccuracy": 0.9436,
+      "clusterCI": {
+        "lo": 0.9336,
+        "hi": 0.9532,
+        "halfWidth": 0.0098
+      },
+      "rhoAnova": 0.3211,
+      "effectiveN": 2090.6,
+      "verbatim": {
+        "goldCount": 634,
+        "predCount": 700,
+        "correctRefusals": 613,
+        "precision": 0.8757,
+        "recall": 0.9669
+      },
+      "overMap": 21,
+      "underMap": 87,
+      "decomposition": {
+        "mono": {
+          "n": 60,
+          "accuracy": 0.9667
+        },
+        "poly": {
+          "n": 2829,
+          "accuracy": 0.9431
+        },
+        "polyMapped": {
+          "n": 2195,
+          "accuracy": 0.9362
+        },
+        "polyVerbatim": {
+          "n": 634,
+          "accuracy": 0.9669
+        },
+        "verbatimGold": {
+          "n": 634,
+          "accuracy": 0.9669
+        },
+        "mappedGold": {
+          "n": 2255,
+          "accuracy": 0.937
+        }
+      }
+    },
+    "clef-flash-local": {
+      "family": "local-decision",
+      "coverage": 2889,
+      "n": 2889,
+      "senses": 1024,
+      "microAccuracy": 0.937,
+      "clusterCI": {
+        "lo": 0.9262,
+        "hi": 0.9472,
+        "halfWidth": 0.0105
+      },
+      "rhoAnova": 0.3138,
+      "effectiveN": 2010.5,
+      "verbatim": {
+        "goldCount": 634,
+        "predCount": 664,
+        "correctRefusals": 594,
+        "precision": 0.8946,
+        "recall": 0.9369
+      },
+      "overMap": 40,
+      "underMap": 70,
+      "decomposition": {
+        "mono": {
+          "n": 60,
+          "accuracy": 1
+        },
+        "poly": {
+          "n": 2829,
+          "accuracy": 0.9357
+        },
+        "polyMapped": {
+          "n": 2195,
+          "accuracy": 0.9353
+        },
+        "polyVerbatim": {
+          "n": 634,
+          "accuracy": 0.9369
+        },
+        "verbatimGold": {
+          "n": 634,
+          "accuracy": 0.9369
+        },
+        "mappedGold": {
+          "n": 2255,
+          "accuracy": 0.937
+        }
+      }
+    },
+    "mimo-v2.6-flash": {
+      "family": "mimo",
+      "coverage": 2889,
+      "subsetAccuracy": null,
+      "n": 2889,
+      "senses": 1024,
+      "microAccuracy": 0.9218,
+      "clusterCI": {
+        "lo": 0.9093,
+        "hi": 0.934,
+        "halfWidth": 0.0123
+      },
+      "rhoAnova": 0.4411,
+      "effectiveN": 1819.2,
+      "verbatim": {
+        "goldCount": 634,
+        "predCount": 667,
+        "correctRefusals": 603,
+        "precision": 0.904,
+        "recall": 0.9511
+      },
+      "overMap": 31,
+      "underMap": 64,
+      "decomposition": {
+        "mono": {
+          "n": 60,
+          "accuracy": 1
+        },
+        "poly": {
+          "n": 2829,
+          "accuracy": 0.9201
+        },
+        "polyMapped": {
+          "n": 2195,
+          "accuracy": 0.9112
+        },
+        "polyVerbatim": {
+          "n": 634,
+          "accuracy": 0.9511
+        },
+        "verbatimGold": {
+          "n": 634,
+          "accuracy": 0.9511
+        },
+        "mappedGold": {
+          "n": 2255,
+          "accuracy": 0.9135
+        }
+      }
+    },
+    "deepseek-v4-flash": {
+      "family": "deepseek",
+      "coverage": 215,
+      "subsetAccuracy": 0.9767,
+      "n": 2889,
+      "senses": 1024,
+      "microAccuracy": 0.2648,
+      "clusterCI": {
+        "lo": 0.2344,
+        "hi": 0.2957,
+        "halfWidth": 0.0307
+      },
+      "rhoAnova": 0.7397,
+      "effectiveN": 781.5,
+      "verbatim": {
+        "goldCount": 634,
+        "predCount": 2750,
+        "correctRefusals": 630,
+        "precision": 0.2291,
+        "recall": 0.9937
+      },
+      "overMap": 4,
+      "underMap": 2120,
+      "decomposition": {
+        "mono": {
+          "n": 60,
+          "accuracy": 0.1333
+        },
+        "poly": {
+          "n": 2829,
+          "accuracy": 0.2676
+        },
+        "polyMapped": {
+          "n": 2195,
+          "accuracy": 0.0579
+        },
+        "polyVerbatim": {
+          "n": 634,
+          "accuracy": 0.9937
+        },
+        "verbatimGold": {
+          "n": 634,
+          "accuracy": 0.9937
+        },
+        "mappedGold": {
+          "n": 2255,
+          "accuracy": 0.0599
+        }
+      }
+    },
+    "deepseek-v4-pro": {
+      "family": "deepseek",
+      "coverage": 260,
+      "subsetAccuracy": 0.9654,
+      "n": 2889,
+      "senses": 1024,
+      "microAccuracy": 0.2755,
+      "clusterCI": {
+        "lo": 0.2453,
+        "hi": 0.3058,
+        "halfWidth": 0.0303
+      },
+      "rhoAnova": 0.7025,
+      "effectiveN": 812.3,
+      "verbatim": {
+        "goldCount": 634,
+        "predCount": 2722,
+        "correctRefusals": 632,
+        "precision": 0.2322,
+        "recall": 0.9968
+      },
+      "overMap": 2,
+      "underMap": 2090,
+      "decomposition": {
+        "mono": {
+          "n": 60,
+          "accuracy": 0.25
+        },
+        "poly": {
+          "n": 2829,
+          "accuracy": 0.2761
+        },
+        "polyMapped": {
+          "n": 2195,
+          "accuracy": 0.0679
+        },
+        "polyVerbatim": {
+          "n": 634,
+          "accuracy": 0.9968
+        },
+        "verbatimGold": {
+          "n": 634,
+          "accuracy": 0.9968
+        },
+        "mappedGold": {
+          "n": 2255,
+          "accuracy": 0.0727
+        }
+      }
+    }
+  },
+  "kappa": {
+    "qwen4-session×mimo-v2.6-flash": {
+      "kappa": 0.924,
+      "po": 0.9242,
+      "n": 2889
+    },
+    "qwen4-session×deepseek-v4-flash": {
+      "kappa": 0.9765,
+      "po": 0.9767,
+      "n": 215
+    },
+    "qwen4-session×deepseek-v4-pro": {
+      "kappa": 0.965,
+      "po": 0.9654,
+      "n": 260
+    },
+    "mimo-v2.6-flash×deepseek-v4-flash": {
+      "kappa": 0.9765,
+      "po": 0.9767,
+      "n": 215
+    },
+    "mimo-v2.6-flash×deepseek-v4-pro": {
+      "kappa": 0.9612,
+      "po": 0.9615,
+      "n": 260
+    },
+    "deepseek-v4-flash×deepseek-v4-pro": {
+      "kappa": 0.9545,
+      "po": 0.955,
+      "n": 200
+    }
+  },
+  "note": "gold为冻结draft参考（已多模型交叉验证）；本测为模型与gold一致率全量复核，产品±3pp认证仍以冻结holdout为准。"
+}

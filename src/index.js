@@ -77,6 +77,12 @@ export { ensembleSelect, cascadeSelect } from './mapping/cloud-ensemble.js';
 export { selectSenses, evaluateAdapter, deterministicSelect, PROVIDER_PRESETS, resolveProvider } from './mapping/model-adapter.js';
 export { wrapAsFillContract, validateFillContract, validateCandidateChoice, rootIndex } from './mapping/fill-contract.js';
 export { buildSenseSelectionPrompt, parseSenseSelectionResponse, senseSelectionPredictions, candidateIndex, evaluateSenseSelection, dualStrategyDivergence } from './mapping/sense-selection.js';
+export { LANG_CODES, LANG_REGISTRY, BASE_ID_SPACE_OWNER, getLangConfig, listLanguages, morphologyOptions, assertRegistryInvariants } from './mapping/lang/lang-registry.js';
+export { mapLanguage, evaluateLanguage, loadLangConcepts, loadLangCandidates, loadLangGold, isLangLocalId, makeLocalId, legacySurfaceForms, auditMappingInvariant, assertMappingInvariant, crossLanguageMergeGate, assertMergeAllowed, proposeCrossLanguageMerge, recordIndependentCompletion } from './mapping/lang/independent-mapping.js';
+export { enableLanguage, disableLanguage, isLanguageActive, activeLanguages, checkEnableGate, gateReport, resolveModeWithLanguages } from './mapping/lang/enable-switch.js';
+export { validateLangGold, validateLangCandidates, crossCheckGoldCandidates, definitionFieldFor, langConceptId, inLangIdSpace } from './mapping/lang/lang-data-schema.js';
+export { auditLanguageIndependence } from './mapping/lang/no-pivot-harness.js';
+export { canProposeMerge, proposeMergeCandidates } from './mapping/lang/post-merge-gate.js';
 
 export { SYLLABLE_SLOTS, SLOT_WEIGHTS, syllableFor, isValidSyllable, parseSyllable, slotsToKey, syllableIndex, toneFor, TONE_CONTOURS } from './phon/syllables.js';
 export { slotDomain, buildProbeGrid, buildLookupTables, slotsForSyllable, checkPhonS8Consistency } from './phon/consistency.js';

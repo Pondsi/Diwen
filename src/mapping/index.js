@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { segmentWithBounds, alignToTokens, segmenterAvailable } from '../lexicon/segment-zh.mjs';
 import { splitRuns, contentScripts, buildSegments, hasPausedLanguageIndicator } from './mixed.js';
 import { dataDir } from '../data-dir.js';
+import { isLanguageActive } from './lang/enable-switch.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const LEXICON_ALIASES_PATH = join(dataDir(), 'lexicon-aliases.json');
@@ -129,7 +130,8 @@ export function resolveMode(opts = {}) {
   if (lang === undefined) return DEFAULT_LANG;
   if (lang === 'zh') return 'zh';
   if (lang === 'legacy') return 'legacy';
-  throw new RangeError('lang 仅支持 zh / legacy；其他语言实施暂停');
+  if (isLanguageActive(lang)) return lang;
+  throw new RangeError('lang 仅支持 zh / legacy / 已启用独立语言；其他语言实施暂停');
 }
 
 function mappingMode(opts) { return resolveMode(opts); } // 兼容旧内部调用
