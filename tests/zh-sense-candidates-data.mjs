@@ -76,10 +76,17 @@ assert.equal(approx, 0, 'D1 后全面近似挂靠已消除，approximate 须归�
   assert.equal(s.concept, 1223, '折/fold 须映射到概念 1223');
   assert.equal(lex.getId(s.concept).lemma_en, 'fold', '概念 1223 lemma_en 须为 fold');
   assert.equal(lex.getId(s.concept).lemma_zh, '折', '概念 1223 lemma_zh 须为 折');
-  for (const key of ['break', 'bend', 'discount']) {
+  // 折/bend round181 gapfill 复用 弯/bend(1181) 升级为映射（折 bend=弯转屈曲，语义匹配）；break/discount 仍 verbatim（holdout 冻结保护）。
+  {
+    const bs = e.senses.find((x) => x.sense_key === 'bend');
+    assert(bs, '缺义项 折/bend');
+    assert.equal(bs.verbatim, false, '折/bend gapfill 后须为映射（非 verbatim）');
+    assert.equal(bs.concept, 1181, '折/bend 复用 弯/bend 概念 1181');
+  }
+  for (const key of ['break', 'discount']) {
     const vs = e.senses.find((x) => x.sense_key === key);
     assert(vs, '缺义项 折/' + key);
-    assert.equal(vs.verbatim, true, '折/' + key + ' 须维持 verbatim（迪文确无对应概念）');
+    assert.equal(vs.verbatim, true, '折/' + key + ' 须维持 verbatim（holdout 冻结保护，暂不升级）');
     assert.equal(vs.concept, null, '折/' + key + ' 禁止强映射到概念');
   }
 }
