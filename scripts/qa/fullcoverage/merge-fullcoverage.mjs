@@ -18,7 +18,7 @@ const dry = process.argv.includes('--dry');
 const fcDir = path.join(ROOT, 'tmp', 'fullcoverage');
 const draftFiles = fs.readdirSync(fcDir).filter((f) => /^(drafts-shard-\d+|main-drafts-\d+)\.json$/.test(f));
 const drafts = [];
-for (const f of draftFiles) { const j = JSON.parse(fs.readFileSync(path.join(fcDir, f), 'utf8')); for (const v of Object.values(j.results || {})) drafts.push(v); }
+for (const f of draftFiles) { const j = JSON.parse(fs.readFileSync(path.join(fcDir, f), 'utf8')); for (const [k, v] of Object.entries(j.results || {})) { if (v && !v.word) v.word = k; drafts.push(v); } }
 const lex = loadLexicon(undefined, { noCache: true });
 const roots = JSON.parse(fs.readFileSync(D('roots.json'), 'utf8'));
 const cand = JSON.parse(fs.readFileSync(D('zh-sense-candidates.json'), 'utf8'));

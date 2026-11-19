@@ -9,7 +9,7 @@ for(const [text,id]of [['鼓掌',2778],['掌聲',1952],['泥',1135],['土',537],
 const r=matchSurfaces('觀眾鼓掌，掌聲響起。','zh-TW',{pack,particles:false});
 assert(r.spans.some(s=>s.surface==='鼓掌'&&s.id===2778));passed++;
 assert(r.spans.some(s=>s.surface==='掌聲'&&s.id===1952));passed++;
-assert.equal(new Set(Object.values(pack.concepts)).size,3384);passed++; // round181 gapfill：3257→3384唯一概念全覆盖（zh.size3431）
+assert.equal(new Set(Object.values(pack.concepts)).size,5386);passed++; // round181 gapfill：3257→5386唯一概念全覆盖（zh.size3431）
 assert.equal(pack.size,Object.keys(pack.concepts).length);passed++;
 // 修复后不再有带词性 tag 的死条目（其基形归属已纠正）
 assert.equal(Object.keys(pack.concepts).filter(k=>/_[nvatm]$/.test(k)).length,0);passed++;
