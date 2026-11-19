@@ -6,6 +6,7 @@ import { basename } from 'node:path';
 import { validateDocument } from './schema/index.js';
 import { loadLexicon } from './lexicon/index.js';
 import { PRIVATE_ID_MIN, privateLexiconPath, loadPrivateRoots, freeCoordinates, privateTemplate } from './lexicon/private.js';
+import { exportPrivatePackage, writePrivatePackage, readPrivatePackage, validatePrivatePackage, importPrivatePackage, uninstallPrivatePackage, listPrivatePackages, resolvePrivateDir } from './lexicon/private-package.js';
 import { checkTypes, resolveFrame } from './validate/l2.js';
 import { S3A_GLYPHS, S3B_MARKERS, glyphToAscii, verifyConstraints } from './glyph/primitives.js';
 import { renderCells, renderDocument, decodeCells, decodeDocument, flattenDocument, toSVG, toAscii } from './render/index.js';
@@ -476,7 +477,7 @@ export async function run(argv = process.argv.slice(2)) {
 
     case 'private': {
       const sub = rest[0];
-      const baseLex = loadLexicon(undefined, { privatePath: null, noCache: true });
+      const baseLex = loadLexicon(undefined, { privatePath: null, privateDir: null, noCache: true });
       if (sub === 'template') {
         const out = argOf(rest, '-o');
         const json = JSON.stringify(privateTemplate(baseLex.roots), null, 2);
@@ -498,15 +499,43 @@ export async function run(argv = process.argv.slice(2)) {
         return 0;
       }
       if (sub === 'list') {
+        const pkgs = listPrivatePackages();
+        if (pkgs.length) {
+          console.log(`私有包目录 ${resolvePrivateDir()}：${pkgs.length} 个包`);
+          pkgs.forEach((p) => console.log(`  ${p.namespace}@${p.version} seq=${p.seq} 概念=${p.counts?.concepts ?? '?'} 义项=${p.counts?.senses ?? '?'}`));
+        }
         const p = privateLexiconPath();
-        if (!p) { console.log('未设 DIWEN_PRIVATE_LEXICON（当前未加载私有概念）'); return 0; }
-        const llex = loadLexicon(undefined, { noCache: true });
-        const priv = llex.roots.filter((r) => r.private);
-        console.log(`私有迪文 ${p}: ${priv.length} 个概念（已合并入词库，全链路可用）`);
-        priv.forEach((r) => console.log(`  ${r.id} (${r.s3a}:${r.s3b}) ${r.lemma_zh} [${r.field}]`));
+        if (p) {
+          const llex = loadLexicon(undefined, { noCache: true });
+          const priv = llex.roots.filter((r) => r.private);
+          console.log(`旧单文件 ${p}: ${priv.length} 个概念`);
+        }
+        if (!pkgs.length && !p) console.log('无私有包（设 DIWEN_PRIVATE_DIR 或用 diwen private import 导入）');
         return 0;
       }
-      throw new Error('用法: diwen private <template|free-coords|validate|list>');
+      if (sub === 'export') {
+        const out = argOf(rest, '-o') || 'private.diwenpkg';
+        const llex = loadLexicon(undefined, { noCache: true });
+        const pkg = exportPrivatePackage(llex, { name: argOf(rest, '--name'), namespace: argOf(rest, '--namespace'), version: argOf(rest, '--version'), author: argOf(rest, '--author'), license: argOf(rest, '--license'), candidates: rest.includes('--candidates'), enhance: rest.includes('--enhance') });
+        writePrivatePackage(out, pkg, { zip: rest.includes('--zip') });
+        console.log(`私有包已导出 ${out}（概念 ${pkg.concepts.length}）`);
+        return 0;
+      }
+      if (sub === 'import') {
+        const target = rest[1];
+        if (!target) throw new Error('用法: diwen private import <pkg目录|.diwenpkg> [--dry]');
+        const res = importPrivatePackage(target, baseLex.roots, null, { dry: rest.includes('--dry') });
+        console.log(JSON.stringify({ added: res.added, remapped: res.remapped?.length ?? 0, rejected: res.rejected, noop: res.noop ?? false, conflicts: res.conflicts }, null, 1));
+        return res.rejected?.length ? 2 : 0;
+      }
+      if (sub === 'uninstall') {
+        const ns = rest[1];
+        if (!ns) throw new Error('用法: diwen private uninstall <namespace> [--dry] [--backup]');
+        const res = uninstallPrivatePackage(ns, { baseRoots: baseLex.roots, dry: rest.includes('--dry'), backup: rest.includes('--backup') });
+        console.log(JSON.stringify({ removedConcepts: res.removedConcepts, removedSenses: res.removedSenses, baseIntact: res.baseIntact, noop: res.noop ?? false, notFound: res.notFound ?? false }, null, 1));
+        return 0;
+      }
+      throw new Error('用法: diwen private <template|free-coords|validate|list|export|import|uninstall>');
     }
 
     case '--help':

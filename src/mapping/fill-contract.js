@@ -14,7 +14,7 @@ const spanOk = (s) => Array.isArray(s) && s.length === 2 && int(s[0]) && int(s[1
 export function rootIndex(lex = loadLexicon()) {
   const byId = new Map();
   const byCoord = new Map();
-  for (const r of lex.roots) { byId.set(r.id, r); byCoord.set(r.s3a + ':' + r.s3b, r); }
+  for (const r of lex.roots) { byId.set(r.id, r); if (r.s3a != null && r.s3b != null) byCoord.set(r.s3a + ':' + r.s3b, r); }
   return { byId, byCoord };
 }
 
@@ -41,13 +41,16 @@ function validateWord(w, i, opts, errors) {
   if (w.segment !== undefined && !text(w.segment)) errors.push(p + '.segment须为段id文本');
   if (!object(w.root)) { errors.push(p + '.root须为对象'); return; }
   const r = w.root;
-  if (!int(r.id) || !int(r.s3a) || !int(r.s3b)) errors.push(p + '.root须同时给出整数id/s3a/s3b');
+  const glyphless = r.s3a == null && r.s3b == null;
+  if (!int(r.id) || (!glyphless && (!int(r.s3a) || !int(r.s3b)))) errors.push(p + '.root须给出整数id（有字形概念另须整数s3a/s3b，无字形概念s3a/s3b=null）');
   else {
     const real = opts.byId.get(r.id);
     if (!real) errors.push(p + '.root.id指向不存在的概念:' + r.id);
-    else if (real.s3a !== r.s3a || real.s3b !== r.s3b) errors.push(p + '.root坐标与id不互验（防编造）:' + r.id);
-    const coordRoot = opts.byCoord.get(r.s3a + ':' + r.s3b);
-    if (!coordRoot || coordRoot.id !== r.id) errors.push(p + '.root坐标反查id不一致');
+    else if (!glyphless && (real.s3a !== r.s3a || real.s3b !== r.s3b)) errors.push(p + '.root坐标与id不互验（防编造）:' + r.id);
+    if (!glyphless) {
+      const coordRoot = opts.byCoord.get(r.s3a + ':' + r.s3b);
+      if (!coordRoot || coordRoot.id !== r.id) errors.push(p + '.root坐标反查id不一致');
+    }
   }
   if (w.slots !== undefined) {
     if (!object(w.slots)) errors.push(p + '.slots须为对象');

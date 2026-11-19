@@ -75,7 +75,7 @@ export function measureCoverage(cases, options = {}) {
   const roots = lex.roots;
   const fields = {};
   for (const r of roots) fields[r.field] = (fields[r.field] || 0) + 1;
-  const capacity = 150 * 25;
+  const capacity = 128 * 25; // 视觉带组合空间（机器带已删除，round181）
   const topGaps = [...gapCount.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 20);
 
   return {

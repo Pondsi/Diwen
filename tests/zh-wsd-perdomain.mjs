@@ -2,23 +2,23 @@ import assert from 'node:assert/strict';
 import { loadThresholds, domainOfSense, resolveDomainThreshold, abstain } from '../src/mapping/wsd-enhance.js';
 import { decisionSelect } from '../src/mapping/decision-provider.js';
 import { isGlyphRenderable } from '../src/render/index.js';
-import { S3A_VISUAL_MAX, S3A_MACHINE_BAND_MIN, S3A_MAX } from '../src/core/constants.js';
+import { S3A_VISUAL_MAX, S3A_MAX, DEFAULT_GLYPH } from '../src/core/constants.js';
 
 // #59 按域阈值（方案A）+ round181 坐标口径演进 机械单测（无 ollama/无网络）。semanticApproval=false。
 let passed = 0;
 const ok = () => { passed += 1; };
 
-// 1) 坐标口径常量
+// 1) 坐标口径常量（round181 机器带删除）
 assert.equal(S3A_VISUAL_MAX, 127);
-assert.equal(S3A_MACHINE_BAND_MIN, 128);
-assert.equal(S3A_MAX, 149);
+assert.equal(S3A_MAX, 127);
+assert.equal(DEFAULT_GLYPH.s3a, 0);
 ok();
 
-// 2) isGlyphRenderable：视觉带可渲染，机器带不可，缺失/非整数不可
+// 2) isGlyphRenderable：视觉带可渲染，越界/无字形(null)/缺失不可
 assert.equal(isGlyphRenderable({ s3a: 0 }), true);
 assert.equal(isGlyphRenderable({ s3a: 127 }), true);
 assert.equal(isGlyphRenderable({ s3a: 128 }), false);
-assert.equal(isGlyphRenderable({ s3a: 149 }), false);
+assert.equal(isGlyphRenderable({ s3a: null }), false);
 assert.equal(isGlyphRenderable({}), false);
 ok();
 

@@ -78,7 +78,7 @@ const ok = () => { passed += 1; };
   ok();
 }
 
-// 3) 无多音字 + 全量确定性：3750 造型重复读恒一致，且 ∈ 28CV
+// 3) 无多音字 + 全量确定性：3200 造型重复读恒一致，且 ∈ 28CV
 {
   let combos = 0;
   for (let a = 0; a <= S3A_MAX; a++) for (let b = 0; b <= S3B_MAX; b++) {
@@ -87,7 +87,7 @@ const ok = () => { passed += 1; };
     assert.equal(r, readingOfGlyph(a, b), '无多音字: ' + a + ',' + b);
     combos++;
   }
-  assert.equal(combos, 3750);
+  assert.equal(combos, 3200);
   ok();
 }
 

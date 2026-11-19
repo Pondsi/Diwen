@@ -25,7 +25,7 @@ for(const lang of ['en','fr','ja','',null,'ZH',123]) assert.throws(()=>mapText('
 // 降级态根因③：单字命中被抑制，'give 水' 等 roots 为空；生产态仍 ['36:0']
 for(const text of ['give 水','水 give','水 water']) {
  assert.deepEqual(mapText(text,undefined,zh).roots,[]);
- assert.deepEqual(mapText(text,undefined,zhProd).roots,['36:0']);
+ assert.deepEqual(mapText(text,undefined,zhProd).roots,[965]); // round181 result.roots 用 id（水=965）
 }
 for(const text of ['给予水','give','水 water']) {
  assert.deepEqual(mapText(text),mapText(text,undefined,{lang:'zh'}));

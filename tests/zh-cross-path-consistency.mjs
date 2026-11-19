@@ -40,7 +40,7 @@ const MUST_HIT_COORD = [
 ];
 for (const [text, coord, id] of MUST_HIT_COORD) {
   const a = mapText(text);
-  assert.ok(a.roots.includes(coord), `[路径A mapText] ${text} 应命中 ${coord}，实际 ${JSON.stringify(a.roots)}`);
+  assert.ok(a.roots.includes(id), `[路径A mapText] ${text} 应命中概念 ${id}，实际 ${JSON.stringify(a.roots)}`); // round181 result.roots 用 id
   passed++;
   const pack = loadSurfacePack('zh');
   const b = matchSurfaces(text, 'zh', { pack, particles: false });
@@ -71,8 +71,8 @@ passed++;
 // 方面 现为 aspect(3041) 的双字整词表层：开启分词与降级态都须命中（决策③降级只禁单字，不禁双字整词）。
 const withSeg = mapText('方面');
 const withoutSeg = mapText('方面', undefined, { segmentZh: false });
-assert.ok(withSeg.roots.includes('55:4'), '开启分词时 方面 应命中 aspect(3041@55:4)');
-assert.ok(withoutSeg.roots.includes('55:4'), '降级态 方面（双字整词）仍应命中 aspect(3041)');
+assert.ok(withSeg.roots.includes(3041), '开启分词时 方面 应命中 aspect(3041)');
+assert.ok(withoutSeg.roots.includes(3041), '降级态 方面（双字整词）仍应命中 aspect(3041)');
 assert.equal(withoutSeg.degraded, true, '降级态结果应带 degraded 标记');
 // 决策③单字禁用守卫：原以「方面」里的「面」验证，D1 后 方面 成词，改用单字「面」直接验证降级禁单字。
 const singleCharDegraded = mapText('面', undefined, { segmentZh: false });

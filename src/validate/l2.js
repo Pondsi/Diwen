@@ -84,9 +84,10 @@ export function checkTypes(words, opts = {}) {
     // 2. 基础枚举
     if (!S2_VALUES.includes(word.s2)) add(L2_ERRORS.BAD_S2, { s2: word.s2 });
 
-    // 3. 词根存在性
-    const entry = lexicon.getPair(word.s3a, word.s3b);
-    if (!entry) {
+    // 3. 词根存在性（无字形概念 s3a/s3b=null 共默认字形，退出坐标键，跳过坐标存在性校验）
+    const glyphless = word.s3a == null && word.s3b == null;
+    const entry = glyphless ? null : lexicon.getPair(word.s3a, word.s3b);
+    if (!glyphless && !entry) {
       add(L2_ERRORS.UNKNOWN_ROOT, { s3a: word.s3a, s3b: word.s3b });
       return;
     }

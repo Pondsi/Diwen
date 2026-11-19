@@ -8,7 +8,7 @@
 // 多词版面：每个词一个 3×3 块，块间距 WORD_GAP；词序=阅读顺序（左→右、上→下）。
 import {
   GRID_LAYOUT, READING_ORDER, SLOT_TO_FIELD, DATA_SLOTS,
-  PRAGMATIC_CLASSES, DIWEN_VERSION, S3A_VISUAL_MAX,
+  PRAGMATIC_CLASSES, DIWEN_VERSION, S3A_VISUAL_MAX, DEFAULT_GLYPH,
 } from '../core/constants.js';
 import { computeS8, hamming, localizeS8, s8Code, s8Matrix } from '../core/s8.js';
 import { patternFor, valueForPattern } from './pattern.js';
@@ -40,7 +40,7 @@ export function slotsOf(word) {
 /** S8 校验格算法版本：v2 = 逐格签名（当前默认）· legacy = 加权和+LCG（d138c46 之前，用于复现旧文档） */
 export const S8_MODES = ['v2', 'legacy'];
 
-/** 字形可渲染性：视觉带 s3a ≤ 127 可渲染 S8 字形；机器带 128-149 仅供机器沟通（字形不可达）。 */
+/** 是否有独立字形：s3a 为整数且 ≤127（视觉带）。无字形概念（s3a/s3b=null）共用默认字形（此谓词返回 false）。 */
 export function isGlyphRenderable(word) {
   return Number.isInteger(word?.s3a) && word.s3a <= S3A_VISUAL_MAX;
 }
@@ -54,20 +54,23 @@ export function isGlyphRenderable(word) {
  */
 export function wordCellsOf(word, index = 0, opts = {}) {
   if (!word || typeof word !== 'object') throw new TypeError(`words[${index}] 不是对象`);
-  // 机器带概念（s3a 为整数且 >127）无 S8 字形：明确报"字形不可达"（公理①未来口径：唯一确定或不可达，绝不静默别名）。
-  // 自然语渲染请用 describeConcept（lemma_zh 唯一确定，不受此限）。s3a 缺失/非整数交由下方槽位校验报错。
-  if (Number.isInteger(word.s3a) && word.s3a > S3A_VISUAL_MAX) throw new Error(`words[${index}] 机器带概念 s3a=${word.s3a}>${S3A_VISUAL_MAX}：S8 字形不可达（仅供机器沟通）；自然语渲染用 describeConcept`);
+  // 无字形概念（s3a/s3b=null，私有/部分扩样）：视觉层用 DEFAULT_GLYPH 替值渲染（机器层 JSON 保持 null）。
+  // 默认字形是多对一别名，字形往返不再身份往返；身份唯一性由 id/lemma_zh（describeConcept）承担（公理①）。
+  const w = (word.s3a == null && word.s3b == null)
+    ? { ...word, s3a: DEFAULT_GLYPH.s3a, s3b: DEFAULT_GLYPH.s3b }
+    : word;
+  if (Number.isInteger(w.s3a) && w.s3a > S3A_VISUAL_MAX) throw new Error(`words[${index}] s3a=${w.s3a}>${S3A_VISUAL_MAX}：超出视觉带（机器带已删除）；自然语渲染用 describeConcept`);
   const s8Mode = opts.s8Mode ?? 'v2';
   if (!S8_MODES.includes(s8Mode)) throw new Error(`s8Mode 只能是 ${S8_MODES.join(' / ')}（实际 ${s8Mode}）`);
   const bySlot = new Map();
   for (const slot of DATA_SLOTS) {
     const field = SLOT_TO_FIELD[slot];
-    const value = word[field];
+    const value = w[field];
     if (value === undefined) throw new Error(`words[${index}].${field} 缺失`);
     bySlot.set(slot, patternFor(slot, value));
   }
   // 旧算法：加权和 → LCG 点阵；新算法：8 行签名（每格一行，可定位篡改）。
-  bySlot.set('S8', s8Mode === 'legacy' ? s8Matrix(s8Code(word)) : computeS8(word));
+  bySlot.set('S8', s8Mode === 'legacy' ? s8Matrix(s8Code(w)) : computeS8(w));
   return GRID_LAYOUT.map((row) => row.map((slot) => bySlot.get(slot)));
 }
 

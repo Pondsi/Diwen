@@ -14,10 +14,10 @@ const ok = (fn) => { fn(); passed += 1; };
 
 const baseLex = loadLexicon(undefined, { privatePath: null, noCache: true });
 const baseSize = baseLex.size;
-const free = freeCoordinates(baseLex.roots, 1)[0];
 const tmp = path.join(os.tmpdir(), 'diwen-private-test-' + process.pid + '.json');
+// round181：私有概念无字形（s3a/s3b=null，共默认字形）。
 const privConcept = {
-  id: PRIVATE_ID_MIN, s3a: free.s3a, s3b: free.s3b, field: 'privateTest',
+  id: PRIVATE_ID_MIN, s3a: null, s3b: null, field: 'privateTest',
   lemma_zh: '测试私有词', bfo_type: 'Object', place: [{ role: 'C', type: 'Object' }],
   nsm: ['SOMETHING'], pinyin: ['cè', 'shì'],
 };
@@ -35,13 +35,13 @@ ok(() => {
 ok(() => {
   const lex = loadLexicon(undefined, { privatePath: tmp, noCache: true });
   const m = mapText('这是一个测试私有词例子', lex, { segmentZh: false });
-  assert.ok(m.roots.includes(free.s3a + ':' + free.s3b), '私有概念坐标须被匹配');
+  assert.ok(m.roots.includes(PRIVATE_ID_MIN), '私有概念 id 须被匹配');
 });
 // 3. describeConcept 私有概念
 ok(() => {
   const lex = loadLexicon(undefined, { privatePath: tmp, noCache: true });
   const d = describeConcept(PRIVATE_ID_MIN, { lex });
-  assert.equal(d.ok, true); assert.equal(d.lemma_zh, '测试私有词'); assert.equal(d.coord, free.s3a + ':' + free.s3b);
+  assert.equal(d.ok, true); assert.equal(d.lemma_zh, '测试私有词'); assert.equal(d.coord, null); // 无字形 coord=null
 });
 // 4. 校验拒绝 id 占用基础分区
 ok(() => {
@@ -59,12 +59,11 @@ ok(() => {
   const r = validatePrivateRoots([{ ...privConcept, lemma_zh: '' }], baseLex.roots);
   assert.equal(r.valid, false);
 });
-// 7. freeCoordinates 返回空闲坐标
+// 7. freeCoordinates：视觉带已满（3200），无空闲视觉坐标（私有概念用默认字形，不需坐标）
 ok(() => {
   const f = freeCoordinates(baseLex.roots, 5);
-  assert.equal(f.length, 5);
-  const used = new Set(baseLex.roots.map((r) => r.s3a + ':' + r.s3b));
-  for (const c of f) assert.ok(!used.has(c.s3a + ':' + c.s3b));
+  assert.ok(Array.isArray(f));
+  assert.equal(f.length, 0); // round181 视觉带填满
 });
 // 8. 模板合法且 id 在私有分区
 ok(() => {

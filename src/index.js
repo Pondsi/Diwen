@@ -3,7 +3,7 @@
 // 视觉层（9 格图案 + 外环）为派生视图，不入机器层；S8 只做视觉校验。
 export {
   DIWEN_VERSION, S1, NSM_COUNT, S3B_CONSTRUCTIONS, SYLLABLES,
-  S3A_MAX, S3A_VISUAL_MAX, S3A_MACHINE_BAND_MIN, S3B_MAX, GRID_LAYOUT, READING_ORDER, DATA_SLOTS, SLOT_TO_FIELD, MIN_HAMMING,
+  S3A_MAX, S3A_VISUAL_MAX, DEFAULT_GLYPH, S3B_MAX, GRID_LAYOUT, READING_ORDER, DATA_SLOTS, SLOT_TO_FIELD, MIN_HAMMING,
 } from './core/constants.js';
 
 export { S8_WEIGHTS, S8_MODULUS, S8_SIZE, S8_SLOT_VALUES, S8_ROW_SLOTS, slotPatternId, s8Code, s8Matrix, s8SlotSignature, s8SignatureValue, s8RowsOf, s8RowsFromMatrix, s8MatrixFromRows, computeS8, verifyS8, localizeS8, hamming, normalizeSlots } from './core/s8.js';
@@ -16,6 +16,12 @@ export {
   PRIVATE_ID_MIN, PRIVATE_ID_MAX, privateLexiconPath, privateCandidatesPath,
   validatePrivateRoots, loadPrivateRoots, freeCoordinates, privateTemplate,
 } from './lexicon/private.js';
+export {
+  PACKAGE_FORMAT, PRIVATE_CAPACITY, resolvePrivateDir, baseRootsHash, computeMergedPrivate,
+  validatePrivatePackage, exportPrivatePackage, writePrivatePackage, readPrivatePackage,
+  importPrivatePackage, uninstallPrivatePackage, listPrivatePackages, readInstalledPrivate,
+  mergeCandidates, mergeEnhance, combineRoots,
+} from './lexicon/private-package.js';
 export { validateNamespacePack, mergeLexicon, BASE_ROOTS, MAX_CUSTOM_ROOTS, BASE_FRAMES } from './lexicon/namespace.js';
 
 export { loadFrames, validateFrames, resolvedSlots, matchFrame, instantiate, frameStats } from './frames/index.js';

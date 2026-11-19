@@ -62,7 +62,7 @@ const ok = () => { passed += 1; };
 // 5) 核心输出保持：'水 water' 生产态 roots['36:0']/coverage 0.167/FALLBACK_TEXT；降级态 REJECT
 {
   const prod = mapText('水 water');
-  assert.deepEqual(prod.roots, ['36:0']);
+  assert.deepEqual(prod.roots, [965]); // round181 result.roots 用 id（水=965）
   assert.equal(prod.status, 'FALLBACK_TEXT');
   assert.ok(Math.abs(prod.coverage - 1 / 6) < 1e-9);
   const deg = mapText('水 water', undefined, { lang: 'zh', segmentZh: false });

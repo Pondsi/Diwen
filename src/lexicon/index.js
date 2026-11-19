@@ -8,6 +8,7 @@ import { S3A_MIN, S3A_MAX, S3B_MIN, S3B_MAX, NSM_BY_ID, BFO } from '../core/cons
 import { validatePinyin } from '../validate/pinyin-guard.js';
 import { dataDir } from '../data-dir.js';
 import { privateLexiconPath, loadPrivateRoots } from './private.js';
+import { resolvePrivateDir, readInstalledPrivate, computeMergedPrivate, combineRoots } from './private-package.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOTS_PATH = join(dataDir(), 'roots.json');
@@ -15,10 +16,13 @@ const ROOTS_PATH = join(dataDir(), 'roots.json');
 let cache = null;
 let cacheKey = null;
 
-/** 读取并校验词典；首次调用后缓存。私有迪文（DIWEN_PRIVATE_LEXICON）存在时合并基础+私有概念。 */
+/** 读取并校验词典；首次调用后缓存。私有迪文合并：旧单文件 DIWEN_PRIVATE_LEXICON + 私有包目录（方案B pristine+确定性重算）。 */
 export function loadLexicon(path = ROOTS_PATH, opts = {}) {
   const privPath = opts.privatePath !== undefined ? opts.privatePath : privateLexiconPath();
-  const key = path + '|' + (privPath || '');
+  const privateDir = opts.privateDir !== undefined ? opts.privateDir : resolvePrivateDir();
+  const installed = privateDir === null ? [] : readInstalledPrivate(privateDir);
+  const pkgSig = installed.map((e) => e.namespace + ':' + (e.seq ?? '')).join(',');
+  const key = path + '|' + (privPath || '') + '|' + privateDir + '|' + pkgSig;
   if (cache && cacheKey === key && !opts.noCache) return cache;
   if (!existsSync(path)) throw new Error(`词典文件不存在: ${path}`);
   const baseRoots = JSON.parse(readFileSync(path, 'utf8'));
@@ -35,6 +39,14 @@ export function loadLexicon(path = ROOTS_PATH, opts = {}) {
     roots = [...baseRoots, ...priv];
     privateCount = priv.length;
   }
+  // 私有包目录（方案B）：pristine 存储 + computeMergedPrivate 纯函数重算（冲突自动裁决，卸载完美还原）。
+  if (installed.length) {
+    let baseCandidates = null;
+    try { baseCandidates = JSON.parse(readFileSync(join(dataDir(), 'zh-sense-candidates.json'), 'utf8')); } catch { /* 无候选表则跳过义项键撞基础检测 */ }
+    const merged = computeMergedPrivate(baseRoots, installed, { candidates: baseCandidates });
+    roots = combineRoots(roots, merged.roots);
+    privateCount += merged.roots.length;
+  }
   const lex = buildIndex(roots);
   lex.privateCount = privateCount;
   if (path === ROOTS_PATH && !opts.noCache) { cache = lex; cacheKey = key; }
@@ -47,7 +59,8 @@ export function buildIndex(roots) {
   const byId = new Map();
   const byField = new Map();
   for (const r of roots) {
-    byPair.set(`${r.s3a}:${r.s3b}`, r);
+    // 无字形概念（s3a/s3b=null）不进 byPair（共用默认字形，坐标键会碰撞）；身份由 byId 承担。
+    if (r.s3a != null && r.s3b != null) byPair.set(`${r.s3a}:${r.s3b}`, r);
     byId.set(r.id, r);
     if (!byField.has(r.field)) byField.set(r.field, []);
     byField.get(r.field).push(r);
@@ -78,15 +91,22 @@ export function validateLexicon(roots, opts = {}) {
     else if (seenIds.has(r.id)) errors.push(`${p}.id 重复: ${r.id}`);
     else seenIds.add(r.id);
 
-    if (!Number.isInteger(r?.s3a) || r.s3a < S3A_MIN || r.s3a > S3A_MAX) {
-      errors.push(`${p}.s3a 必须是 ${S3A_MIN}..${S3A_MAX} 的整数`);
+    // 字形坐标（round181 重设计）：有字形概念 s3a/s3b 为整数（视觉带 0..S3A_MAX）；
+    // 无字形概念（私有/扩样）s3a/s3b 同为 null，共用默认字形，退出坐标键结构（身份由 id 承担）。
+    const glyphless = r?.s3a == null && r?.s3b == null;
+    const halfNull = (r?.s3a == null) !== (r?.s3b == null);
+    if (halfNull) errors.push(`${p} s3a/s3b 须同为 null（无字形）或同为整数`);
+    if (!glyphless) {
+      if (!Number.isInteger(r?.s3a) || r.s3a < S3A_MIN || r.s3a > S3A_MAX) {
+        errors.push(`${p}.s3a 必须是 ${S3A_MIN}..${S3A_MAX} 的整数`);
+      }
+      if (!Number.isInteger(r?.s3b) || r.s3b < S3B_MIN || r.s3b > S3B_MAX) {
+        errors.push(`${p}.s3b 必须是 ${S3B_MIN}..${S3B_MAX} 的整数`);
+      }
+      const pair = `${r?.s3a}:${r?.s3b}`;
+      if (seenPairs.has(pair)) errors.push(`${p} (s3a,s3b) 组合重复: ${pair}`);
+      else seenPairs.add(pair);
     }
-    if (!Number.isInteger(r?.s3b) || r.s3b < S3B_MIN || r.s3b > S3B_MAX) {
-      errors.push(`${p}.s3b 必须是 ${S3B_MIN}..${S3B_MAX} 的整数`);
-    }
-    const pair = `${r?.s3a}:${r?.s3b}`;
-    if (seenPairs.has(pair)) errors.push(`${p} (s3a,s3b) 组合重复: ${pair}`);
-    else seenPairs.add(pair);
 
     // 语言独立映射（公理⑤）：lemma_zh 为必需语义锚；lemma_en 降级为可选技术标识（非语义锚，可缺省）。
     if (!r?.lemma_zh && !r?.demoted) errors.push(`${p}.lemma_zh 缺失`);

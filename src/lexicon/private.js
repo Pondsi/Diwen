@@ -37,12 +37,18 @@ export function validatePrivateRoots(roots, baseRoots = []) {
     else if (seenIds.has(r.id)) errors.push(`${p}.id 重复: ${r.id}`);
     else seenIds.add(r.id);
 
-    if (!Number.isInteger(r?.s3a) || r.s3a < S3A_MIN || r.s3a > S3A_MAX) errors.push(`${p}.s3a 须为 ${S3A_MIN}..${S3A_MAX} 整数`);
-    if (!Number.isInteger(r?.s3b) || r.s3b < S3B_MIN || r.s3b > S3B_MAX) errors.push(`${p}.s3b 须为 ${S3B_MIN}..${S3B_MAX} 整数`);
-    const pair = `${r?.s3a}:${r?.s3b}`;
-    if (basePairs.has(pair)) errors.push(`${p} 字形坐标 ${pair} 已被基础概念占用（用 freeCoordinates 查空闲坐标）`);
-    else if (seenPairs.has(pair)) errors.push(`${p} 字形坐标 ${pair} 在私有概念内重复`);
-    else seenPairs.add(pair);
+    // 字形坐标（round181）：私有概念一律无字形（s3a/s3b=null，共默认字形）；若有字形则须整数且避撞。
+    const glyphless = r?.s3a == null && r?.s3b == null;
+    const halfNull = (r?.s3a == null) !== (r?.s3b == null);
+    if (halfNull) errors.push(`${p} s3a/s3b 须同为 null（无字形）或同为整数`);
+    if (!glyphless) {
+      if (!Number.isInteger(r?.s3a) || r.s3a < S3A_MIN || r.s3a > S3A_MAX) errors.push(`${p}.s3a 须为 ${S3A_MIN}..${S3A_MAX} 整数`);
+      if (!Number.isInteger(r?.s3b) || r.s3b < S3B_MIN || r.s3b > S3B_MAX) errors.push(`${p}.s3b 须为 ${S3B_MIN}..${S3B_MAX} 整数`);
+      const pair = `${r?.s3a}:${r?.s3b}`;
+      if (basePairs.has(pair)) errors.push(`${p} 字形坐标 ${pair} 已被基础概念占用（用 freeCoordinates 查空闲坐标）`);
+      else if (seenPairs.has(pair)) errors.push(`${p} 字形坐标 ${pair} 在私有概念内重复`);
+      else seenPairs.add(pair);
+    }
 
     if (typeof r?.lemma_zh !== 'string' || !r.lemma_zh) errors.push(`${p}.lemma_zh 缺失（私有概念须有中文词形）`);
     else if (r.lemma_zh.includes('_')) errors.push(`${p}.lemma_zh 含内部标记下划线: ${r.lemma_zh}`);
@@ -76,7 +82,7 @@ export function loadPrivateRoots(path, baseRoots = []) {
 
 /** 列出空闲字形坐标（未被基础概念占用），供使用者为私有概念挑选 (s3a,s3b)。 */
 export function freeCoordinates(baseRoots = [], count = 20) {
-  const used = new Set(baseRoots.map((r) => `${r.s3a}:${r.s3b}`));
+  const used = new Set(baseRoots.filter((r) => r.s3a != null && r.s3b != null).map((r) => `${r.s3a}:${r.s3b}`));
   const free = [];
   for (let a = S3A_MIN; a <= S3A_MAX && free.length < count; a += 1) {
     for (let b = S3B_MIN; b <= S3B_MAX && free.length < count; b += 1) {
@@ -86,13 +92,12 @@ export function freeCoordinates(baseRoots = [], count = 20) {
   return free;
 }
 
-/** 生成私有迪文模板（含一个示例概念，坐标取空闲位），使用者据此填写自己的概念。 */
+/** 生成私有迪文模板（含一个示例概念，无字形 s3a/s3b=null 共默认字形），使用者据此填写自己的概念。 */
 export function privateTemplate(baseRoots = []) {
-  const coord = freeCoordinates(baseRoots, 1)[0] || { s3a: 149, s3b: 24 };
   return [
     {
       id: PRIVATE_ID_MIN,
-      s3a: coord.s3a, s3b: coord.s3b,
+      s3a: null, s3b: null,
       field: 'privateDomain',
       lemma_zh: '示例私有概念',
       bfo_type: 'Object',

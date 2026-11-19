@@ -20,6 +20,7 @@ import { wrapAsFillContract, validateFillContract, rootIndex } from './fill-cont
 import { buildEnhanceAddon } from './wsd-enhance.js';
 import { decisionSelect } from './decision-provider.js';
 import { dataDir } from '../data-dir.js';
+import { resolvePrivateDir, readInstalledPrivate, computeMergedPrivate, mergeCandidates } from '../lexicon/private-package.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const CANDIDATES_PATH = join(dataDir(), 'zh-sense-candidates.json');
@@ -47,6 +48,14 @@ export function loadCandidates(path = CANDIDATES_PATH) {
         bySurface.set(pe.surface, entry);
       }
     }
+  }
+  // 私有包目录候选合并（方案B pristine+重算；基础键不动，私有键追加/覆盖）。
+  const installed = readInstalledPrivate(resolvePrivateDir());
+  if (installed.length) {
+    let baseRoots = [];
+    try { baseRoots = JSON.parse(readFileSync(join(dataDir(), 'roots.json'), 'utf8')); } catch { /* 无基础词根则跳过 */ }
+    const merged = computeMergedPrivate(baseRoots, installed, { candidates: base });
+    return mergeCandidates(base, merged.candidates);
   }
   return base;
 }
@@ -214,14 +223,14 @@ export async function mapChinese(text, opts = {}) {
   // 步骤5（续）：由回填后的 token 重建 §5 契约（复用 wrapAsFillContract 的槽位/coverage/三态逻辑）。
   const resolvedSpans = tokens.filter((t) => t.root).map((t) => ({ start: t.start, end: t.end, lemma: t.surface, surface: t.surface, root: t.root }));
   const resolvedUncovered = tokens.filter((t) => !t.root).map((t) => ({ start: t.start, end: t.end, surface: t.surface, reason: t.reason || 'no-concept', detail: t.detail }));
-  const coordSet = new Set(resolvedSpans.map((s) => s.root.s3a + ':' + s.root.s3b));
+  const rootIdSet = new Set(resolvedSpans.map((s) => s.root.id)); // 身份锚点用 id（无字形概念共默认坐标）
   const contentChars = [...text].filter(isContentChar).length;
   const matchedChars = resolvedSpans.reduce((n, s) => n + (s.end - s.start), 0);
   const coverage = contentChars === 0 ? 0 : Math.min(1, matchedChars / contentChars);
   const minRoots = opts.minRoots ?? 1;
   const minCoverage = opts.minCoverage ?? 0.4;
-  const status = coordSet.size === 0 ? 'REJECT'
-    : (coordSet.size >= minRoots && coverage >= minCoverage) ? 'STRUCTURED' : 'FALLBACK_TEXT';
+  const status = rootIdSet.size === 0 ? 'REJECT'
+    : (rootIdSet.size >= minRoots && coverage >= minCoverage) ? 'STRUCTURED' : 'FALLBACK_TEXT';
   const synth = { status, spans: resolvedSpans, uncovered: resolvedUncovered, contentChars, matchedChars, lang };
   const contract = wrapAsFillContract(synth, text, { lang });
 
@@ -277,7 +286,7 @@ export function describeConcept(id, opts = {}) {
     s4: 'INF', s5: 'LG', s6: p.role === 'C' ? 'PRED' : 'ARG', s7: 'N',
   }));
   return {
-    ok: true, id, s3a: root.s3a, s3b: root.s3b, coord: root.s3a + ':' + root.s3b,
+    ok: true, id, s3a: root.s3a, s3b: root.s3b, coord: (root.s3a != null && root.s3b != null) ? root.s3a + ':' + root.s3b : null,
     lemma_zh: root.lemma_zh, field: root.field, bfo_type: root.bfo_type, nsm: root.nsm,
     pinyin: root.pinyin || null, definitions, slots, semanticApproval: false,
   };

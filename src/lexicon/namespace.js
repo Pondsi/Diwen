@@ -24,9 +24,11 @@ export function validateNamespacePack(pack, baseLex, baseFrames = []) {
   if (p.frames !== undefined && !Array.isArray(p.frames)) errors.push('扩展包 frames 必须是数组');
 
   const roots = Array.isArray(p.roots) ? p.roots : [];
-  const freeSlots = CODEC_SPACE - (baseLex ? baseLex.size : BASE_ROOTS); // 动态空闲字形坐标
-  if (roots.length > freeSlots) errors.push('扩展词根超过字形空闲坐标 ' + freeSlots + '（实为 ' + roots.length + '）');
-  if (baseLex && baseLex.size + roots.length > CODEC_SPACE) errors.push('总词根超过编码空间 ' + CODEC_SPACE);
+  // 容量口径（round181）：只有有字形概念（s3a!=null）占视觉坐标（≤CODEC_SPACE=3200）；无字形概念（null）不占坐标，数量不限。
+  const baseVisual = baseLex ? baseLex.roots.filter((r) => r.s3a != null).length : BASE_ROOTS;
+  const freeSlots = CODEC_SPACE - baseVisual; // 视觉空闲格
+  const packVisual = roots.filter((r) => r.s3a != null).length;
+  if (packVisual > freeSlots) errors.push('扩展有字形词根超过视觉空闲坐标 ' + freeSlots + '（实为 ' + packVisual + '）');
 
   const baseEn = new Set((baseLex ? baseLex.roots : []).map((r) => r.lemma_en).filter(Boolean));
   const baseZh = new Set((baseLex ? baseLex.roots : []).map((r) => r.lemma_zh));
@@ -60,7 +62,7 @@ export function validateNamespacePack(pack, baseLex, baseFrames = []) {
 /** 合并基础词典与扩展包（不改原对象） */
 export function mergeLexicon(baseLex, pack) {
   const roots = [...baseLex.roots, ...((pack && pack.roots) || [])];
-  const byPair = new Map(roots.map((r) => [r.s3a + ':' + r.s3b, r]));
+  const byPair = new Map(roots.filter((r) => r.s3a != null && r.s3b != null).map((r) => [r.s3a + ':' + r.s3b, r]));
   const byId = new Map(roots.map((r) => [r.id, r]));
   const byField = new Map();
   for (const r of roots) {

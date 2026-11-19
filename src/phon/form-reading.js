@@ -22,7 +22,7 @@
 // （语义哈希保留供 S8 视觉校验对齐）；本字形读音层为主人指定的权威读音层。
 // ============================================================================
 
-import { SYLLABLES, CONSONANTS, VOWELS } from '../core/constants.js';
+import { SYLLABLES, CONSONANTS, VOWELS, DEFAULT_GLYPH } from '../core/constants.js';
 import { SYLLABLE_RE } from './syllables.js';
 
 // ---------------------------------------------------------------------------
@@ -128,7 +128,9 @@ export function readingOfGlyph(s3a, s3b) {
  */
 export function readingOf(word) {
   if (!word || typeof word !== 'object') throw new TypeError('readingOf 需要词对象');
-  return readingOfGlyph(word.s3a, word.s3b);
+  // 无字形概念（s3a/s3b=null）共默认字形读音（round181）；24 活跃音节不变。
+  const glyphless = word.s3a == null && word.s3b == null;
+  return readingOfGlyph(glyphless ? DEFAULT_GLYPH.s3a : word.s3a, glyphless ? DEFAULT_GLYPH.s3b : word.s3b);
 }
 
 /**

@@ -23,13 +23,13 @@ export function evaluatePredicted(cases, predictions, options = {}) {
     const gold = [];
     for (const lemma of c.gold || []) {
       const r = idx.get(lemma);
-      if (r) gold.push(r.s3a + ':' + r.s3b);
+      if (r) gold.push(r.id); // 身份用 id（无字形概念共默认坐标）
     }
     const predLemmas = Array.isArray(predictions[c.id]) ? predictions[c.id] : [];
     const pred = [];
     for (const lemma of predLemmas) {
       const r = idx.get(lemma);
-      if (r) pred.push(r.s3a + ':' + r.s3b);
+      if (r) pred.push(r.id);
       else unknown += 1;
     }
     const goldSet = new Set(gold);

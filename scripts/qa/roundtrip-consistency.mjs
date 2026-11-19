@@ -31,7 +31,7 @@ export function renderConcept(root) {
 /** 全词库概念身份往返 + 渲染确定性。返回 {total, identityFailures, determinismFailures, failures[]} */
 export function roundtripAll(lex = loadLexicon()) {
   const byId = new Map(lex.roots.map((r) => [r.id, r]));
-  const byCoord = new Map(lex.roots.map((r) => [r.s3a + ':' + r.s3b, r]));
+  const byCoord = new Map(lex.roots.filter((r) => r.s3a != null && r.s3b != null).map((r) => [r.s3a + ':' + r.s3b, r]));
   const failures = [];
   let identityFailures = 0, determinismFailures = 0;
   for (const r of lex.roots) {
@@ -42,7 +42,9 @@ export function roundtripAll(lex = loadLexicon()) {
       failures.push({ id: r.id, kind: 'DETERMINISM' });
     }
     const backById = byId.get(rendered.id);
-    const backByCoord = byCoord.get(rendered.s3a + ':' + rendered.s3b);
+    // 无字形概念（s3a/s3b=null）只走 byId 身份腿（共默认坐标，坐标腿会张冠李戴）。
+    const glyphless = r.s3a == null && r.s3b == null;
+    const backByCoord = glyphless ? backById : byCoord.get(rendered.s3a + ':' + rendered.s3b);
     if (!backById || backById.id !== r.id || !backByCoord || backByCoord.id !== r.id) {
       identityFailures += 1;
       failures.push({ id: r.id, kind: 'IDENTITY', byId: backById?.id ?? null, byCoord: backByCoord?.id ?? null });

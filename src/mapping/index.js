@@ -284,7 +284,7 @@ export function matchRoots(text, lex = loadLexicon(), aliases, opts = {}) {
   const seen = new Set();
   let matchedChars = 0;
   for (const sp of spans) {
-    const key = sp.root.s3a + ':' + sp.root.s3b;
+    const key = sp.root.id; // 身份去重用 id（无字形概念共默认坐标，坐标键会误吞）
     if (!seen.has(key)) { seen.add(key); hits.push(sp.root); }
     matchedChars += sp.lemma.length;
   }
@@ -337,7 +337,7 @@ export function mapText(text, lex = loadLexicon(), opts = {}) {
       const seen = new Set();
       let matchedChars = 0;
       for (const sp of merged) {
-        const key = sp.root.s3a + ':' + sp.root.s3b;
+        const key = sp.root.id; // 身份去重用 id（无字形概念共默认坐标）
         if (!seen.has(key)) { seen.add(key); hits.push(sp.root); }
         matchedChars += sp.lemma.length;
       }
@@ -362,7 +362,7 @@ export function mapText(text, lex = loadLexicon(), opts = {}) {
   if (roots.length === 0) status = 'REJECT';
   else if (roots.length >= minRoots && coverage >= minCoverage) status = 'STRUCTURED';
   else status = 'FALLBACK_TEXT';
-  const result = { status, roots: roots.map((r) => r.s3a + ':' + r.s3b), words, coverage, spans, lang: mode, uncovered: uncoveredSpans(text, spans, knownGlyphs(lex)) };
+  const result = { status, roots: roots.map((r) => r.id), words, coverage, spans, lang: mode, uncovered: uncoveredSpans(text, spans, knownGlyphs(lex)) };
   if (mixedRuns !== null) {
     result.lang = 'mixed';
     result.mixed = true;
@@ -409,7 +409,7 @@ export function evaluateMapping(cases, options = {}) {
     for (const lemma of c.gold || []) {
       const r = idx.get(lemma);
       if (!r) { missingGold += 1; continue; }
-      gold.push(r.s3a + ':' + r.s3b);
+      gold.push(r.id); // 身份用 id（与 pred.roots 同口径；无字形概念共默认坐标）
     }
     const pred = mapText(c.text, lex, { lang: mode, segmentZh: options.segmentZh, minRoots: options.minRoots, minCoverage: options.minCoverage });
     const goldSet = new Set(gold);

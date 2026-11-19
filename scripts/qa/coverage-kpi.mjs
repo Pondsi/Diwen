@@ -70,12 +70,10 @@ export function buildKPI(opts = {}) {
     semanticApproval: false,
     conceptInventory: {
       totalRoots: lex.roots.length,
-      visualBandRoots: lex.roots.filter((r) => r.s3a <= 127).length,
-      machineBandRoots: lex.roots.filter((r) => r.s3a > 127).length,
-      machineCodespace: 150 * 25,
+      visualBandRoots: lex.roots.filter((r) => r.s3a != null && r.s3a <= 127).length,
+      glyphlessRoots: lex.roots.filter((r) => r.s3a == null).length,
       visualCodespace: 128 * 25,
-      machineUtilization: +(lex.roots.length / (150 * 25)).toFixed(4),
-      visualUtilization: +(lex.roots.filter((r) => r.s3a <= 127).length / (128 * 25)).toFixed(4),
+      visualUtilization: +(lex.roots.filter((r) => r.s3a != null && r.s3a <= 127).length / (128 * 25)).toFixed(4),
     },
     slotCoverage: slot,
     senseLibrary: { surfaces: candidates.entries.length, senses: senseTotal, mappedToExisting: mapped, verbatim, approximate },
@@ -92,7 +90,8 @@ export function formatKPIReport(kpi) {
   L.push('> 生成：' + kpi.generatedAt + ' ｜ semanticApproval=false（测量看板，非语义批准）', '');
   L.push('## 概念库存', '', '| 指标 | 值 |', '|---|---|');
   L.push('| 概念总数 | ' + kpi.conceptInventory.totalRoots + ' |');
-  L.push('| 机器码位空间 | ' + kpi.conceptInventory.machineCodespace + '（利用率 ' + (kpi.conceptInventory.machineUtilization * 100).toFixed(1) + '%） |');
+  L.push('| 有字形概念（视觉带） | ' + kpi.conceptInventory.visualBandRoots + ' |');
+  L.push('| 无字形概念（默认字形） | ' + kpi.conceptInventory.glyphlessRoots + ' |');
   L.push('| 视觉码位空间 | ' + kpi.conceptInventory.visualCodespace + '（利用率 ' + (kpi.conceptInventory.visualUtilization * 100).toFixed(1) + '%） |');
   L.push('', '## 槽位分工', '', '- place 覆盖率：' + (kpi.slotCoverage.placeCoverage * 100).toFixed(1) + '%（多 place 概念 ' + kpi.slotCoverage.multiPlaceRoots + '）');
   L.push('- 机械默认：S4=' + kpi.slotCoverage.mechanicalSlotDefaults.S4 + ' S5=' + kpi.slotCoverage.mechanicalSlotDefaults.S5 + ' S7=' + kpi.slotCoverage.mechanicalSlotDefaults.S7 + '（语境敏感赋值覆盖率=0，须模型填）');

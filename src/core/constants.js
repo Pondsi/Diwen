@@ -54,26 +54,25 @@ export const S2 = {
 export const S2_VALUES = [...Object.keys(S2), '?'];
 
 // ---------------------------------------------------------------------------
-// S3a：基础象形索引（机器层 0—149，共 150；视觉层 0—127，共 128）
-// S3b：修饰标记索引 0—24（25 个）
-// 机器组合空间 150 × 25 = 3750；视觉组合空间 128 × 25 = 3200（S8 每行 8 位含岸位，最多 128 值）。
-// 坐标口径（round181，主人授权 T3 坐标自决）：迪文以机器沟通为本，9 格字形是可选可视化。
-//   视觉带 s3a ∈ [0,127]：可渲染 S8 字形（基础包 3167 概念全在此带，零回归）。
-//   机器带 s3a ∈ [128,149]：仅供机器沟通（JSON 坐标 + lemma_zh 自然语渲染唯一确定，公理①），
-//     无 S8 字形（字形渲染不可达，明确报错而非静默别名）；视觉带满（3200）后扩样用此带（550 位）。
-//   自然语渲染（describeConcept→lemma_zh）对两带都唯一确定；字形渲染仅视觉带可达。
+// S3a：基础象形索引 0—127（共 128）；S3b：修饰标记索引 0—24（25 个）。
+// 组合空间 128 × 25 = 3200（S8 每行 8 位含岸位，最多 128 值）。
+// 坐标口径（round181 重设计，主人裁定）：机器带已删除。字形非必须——
+//   有字形概念：s3a ∈ [0,127]，可渲染 S8 字形（基础包 3200 个人类可读概念，视觉带填满）。
+//   无字形概念：s3a/s3b = null（私有包一律无字形 + 部分扩样概念），共用 DEFAULT_GLYPH 默认字形。
+//   机器通讯靠 id/根码（不靠字形）；自然语渲染（describeConcept→lemma_zh）唯一确定（公理①）。
+//   字形冲突轴消失：唯一标识全归 id；无字形概念退出坐标键结构（byPair 等），身份由 id 承担。
 // ---------------------------------------------------------------------------
 export const S3A_MIN = 0;
-export const S3A_MAX = 149;
+export const S3A_MAX = 127;
 /** 视觉层可编码的最大 s3a 索引（S8 岸位扩容后每槽 128 值，序号 0..127）。共享上限，禁止各处硬编码 128。 */
 export const S3A_VISUAL_MAX = 127;
-/** 机器带起始 s3a（视觉带之外，仅供机器沟通，无 S8 字形）。 */
-export const S3A_MACHINE_BAND_MIN = S3A_VISUAL_MAX + 1; // 128
 export const S3B_MIN = 0;
 export const S3B_MAX = 24;
-export const COMBINATION_SPACE = (S3A_MAX - S3A_MIN + 1) * (S3B_MAX - S3B_MIN + 1); // 3750
-/** 视觉层组合空间（128 × 25 = 3200），与机器层 COMBINATION_SPACE 区分。 */
+export const COMBINATION_SPACE = (S3A_MAX - S3A_MIN + 1) * (S3B_MAX - S3B_MIN + 1); // 3200
+/** 视觉层组合空间（128 × 25 = 3200）；机器带删除后与 COMBINATION_SPACE 相等。 */
 export const VISUAL_COMBINATION_SPACE = (S3A_VISUAL_MAX + 1) * (S3B_MAX - S3B_MIN + 1); // 3200
+/** 默认字形坐标（无字形概念共用；渲染 fallback 用，机器层 JSON 保持 s3a/s3b=null）。 */
+export const DEFAULT_GLYPH = { s3a: 0, s3b: 0 };
 
 // ---------------------------------------------------------------------------
 // S4：示证（6）
