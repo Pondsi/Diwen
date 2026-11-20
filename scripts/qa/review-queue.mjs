@@ -11,9 +11,11 @@ const here = (f) => new URL(f, import.meta.url);
 export function buildReviewQueue(opts = {}) {
   const lex = opts.lex || loadLexicon();
   const candidates = opts.candidates || JSON.parse(fs.readFileSync(here('../../data/zh-sense-candidates.json'), 'utf8'));
+  // 方案A 金/bulk 分离：审定队列仅含 verified gold 义（source≠'1-D-curated'）；bulk 待验义另计代批，不入 gold 认证队列。
+  const goldEntries = candidates.entries.map((e) => ({ ...e, senses: (e.senses || []).filter((s) => s.source !== '1-D-curated') })).filter((e) => e.senses.length > 0);
   const items = [];
   // P1：概念缺口（verbatim 义项 → 概念批次候选）
-  for (const e of candidates.entries) for (const s of e.senses) {
+  for (const e of goldEntries) for (const s of e.senses) {
     if (s.verbatim) {
       items.push({ priority: 1, kind: 'concept-gap-verbatim', target: `${e.surface}/${s.sense_key}`, reason: s.verbatimNote || '迪文无对应概念，如实 verbatim；概念批次候选', status: 'pending-review' });
     } else if (s.approximate) {
@@ -21,7 +23,7 @@ export function buildReviewQueue(opts = {}) {
     }
   }
   // P2：多义边界审定（≥2 义项的表面 → 义项边界是否自洽）
-  for (const e of candidates.entries) {
+  for (const e of goldEntries) {
     if ((e.senses || []).length >= 2) {
       items.push({ priority: 2, kind: 'polysemy-boundary', target: e.surface, reason: `${e.senses.length} 义项，需审定边界清晰度（field/bfo/place 自洽）`, status: 'pending-review' });
     }

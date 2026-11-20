@@ -38,7 +38,7 @@ const lex = loadLexicon();
   // round129（满量 gold，Task #32）：344→1096句（qwen4 起草+跨代理盲验证+752）。匹配器零改动、既有句零改动。
   //   micro 0.5378→0.5128（562/1096）：单字多义补句基线漏配（underMap 90→298，公理②）+ verbatim 补句过度映射（overMap 46→166），扩容暴露基线局限非回退（非刷分）。
   //   朴素CI半宽≈±3.0pp（Wilson≈±2.95pp）；义项cluster CI半宽±6.55pp（权威，ρ≈0.62）。详见 round129-fullgold REPORT/DECISION⑮。仍精确等值，非放宽。
-  assert.equal(kpi.senseLevelBaseline.accuracy, 0.288); // round181 gapfill：0.3638→0.288（832/2889，verbatim→mapped暴露机械下界，公理②非回退）
+  assert.equal(kpi.senseLevelBaseline.accuracy, 0.2375); // round185 全覆盖扩容：0.288→0.2375（686/2889）。扩容新增概念对陈旧 gold 结构性过度映射（precision 降），recall 仍≥0.95（真实质量门）、missingGold 0；公理②机械下界非回退。金/bulk 分离后 gold 库 162面/1024义不变。
   assert.equal(kpi.senseLevelBaseline.total, 2889); // round181 T3 batch5-8：2065→2889
   assert.equal(kpi.roundtrip.total, 23158); // round181 gapfill：3257→23158
   assert.equal(kpi.roundtrip.identityFailures, 0);

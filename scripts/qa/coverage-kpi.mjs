@@ -52,13 +52,18 @@ export function buildKPI(opts = {}) {
   const score = scoreSenseLevel(gold, baselinePredictions(gold, lex));
   const ci = bootstrapCI(score.rows.map((r) => (r.ok ? 1 : 0)), { nResamples: 2000, seed: 1 });
   const rt = roundtripAll(lex);
-  // 义项库统计
-  let mapped = 0, verbatim = 0, approximate = 0, senseTotal = 0;
-  for (const e of candidates.entries) for (const s of e.senses) {
-    senseTotal += 1;
-    if (s.verbatim) verbatim += 1;
-    else if (s.approximate) approximate += 1;
-    else mapped += 1;
+  // 义项库统计（方案A 金/bulk 分离：gold 库仅计 verified 义 source≠'1-D-curated'；bulk 待验义不计入 gold 认证基准）
+  let mapped = 0, verbatim = 0, approximate = 0, senseTotal = 0, goldSurfaces = 0;
+  for (const e of candidates.entries) {
+    let hasGold = false;
+    for (const s of e.senses) {
+      if (s.source === '1-D-curated') continue; // bulk 待验义（semanticApproval=false）另计，不入 gold 库
+      hasGold = true; senseTotal += 1;
+      if (s.verbatim) verbatim += 1;
+      else if (s.approximate) approximate += 1;
+      else mapped += 1;
+    }
+    if (hasGold) goldSurfaces += 1;
   }
   // pinyin 覆盖
   const withPinyin = lex.roots.filter((r) => Array.isArray(r.pinyin) && r.pinyin.length).length;
@@ -76,7 +81,7 @@ export function buildKPI(opts = {}) {
       visualUtilization: +(lex.roots.filter((r) => r.s3a != null && r.s3a <= 127).length / (128 * 25)).toFixed(4),
     },
     slotCoverage: slot,
-    senseLibrary: { surfaces: candidates.entries.length, senses: senseTotal, mappedToExisting: mapped, verbatim, approximate },
+    senseLibrary: { surfaces: goldSurfaces, senses: senseTotal, mappedToExisting: mapped, verbatim, approximate },
     senseLevelBaseline: { accuracy: score.accuracy, correct: score.correct, total: score.total, bootstrap95CI: [ci.lo, ci.hi], verbatim: score.verbatim, overMap: score.overMapVerbatim, underMap: score.underMapMissed },
     pinyinCoverage: { withPinyin, total: lex.roots.length, ratio: +(withPinyin / lex.roots.length).toFixed(4), note: 'D4（第118轮）单字 538 + T29（第123轮）多字词 +1446（全字 Unihan kTGHZ2013/kXHC1983 权威单读机械合成）+ 4 缺陷修复 + T29b（第124轮）kTGHZ2013 现行规范单读判据再解 193 字典分歧词（kXHC1983 多出为古读/变调依2013从略）+ T30（第125轮）抹/嚼单字多音按义取音 curated +2（mǒ/jiáo，zdic+Unihan kTGHZ2013 证据，单字活跃层 535/535 全覆盖）= 2179/3043（round128 建筑面积 +1 → 2180/3044）+ T34（第131轮，决策①b）863 kTGHZ2013 多读词逐词按义取音（5 qwen4 子代理生成→主线机械校验音节∈kTGHZ2013/长度=字数/不覆盖→全量独立盲验证一致率 99.54%（859/863）→4 分歧主线权威裁定（拖把 bǎ 修正/抹刀 mǒ/播种 zhòng/眩晕 yùn 维持）→串行合并，semanticApproval=false 代批可用）→ 3043/3044；逐字音节数组+pinyin_note，warn灰度未切strict；余 1 数字词 id3037「144个」豁免（含 ASCII 数字读音合成不适用）+ T36（第132轮）⑩注水媒体级义项立项虚增(3045) pinyin[xū,zēng] kTGHZ2013 单读机械合成 → 3044/3045（两步法新闻取证+3独立盲判读100%一致，非规范术语边界强制，semanticApproval=false）+ T37（第133轮）⑧人口/population 立项人口(3046) pinyin[rén,kǒu] kTGHZ2013 单读机械合成（单义多字词安全映射，南京统计局指标解释+国家统计局权威定义）→ 3045/3046；候选层 157/157 全覆盖（round128 建筑面积 +1；T36 注水/inflate→映射3045；T37 人口/population→映射3046，义项数不变）' },
     roundtrip: { total: rt.total, identityFailures: rt.identityFailures, determinismFailures: rt.determinismFailures },
