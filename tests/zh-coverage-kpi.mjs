@@ -14,7 +14,7 @@ const lex = loadLexicon();
   assert.equal(kpi.semanticApproval, false);
   assert.equal(kpi.conceptInventory.totalRoots, 23158); // round181 gapfill +60概念：3257→23158
   assert.equal(kpi.conceptInventory.visualBandRoots, 3200); // round181 视觉带填满
-  assert.equal(kpi.conceptInventory.glyphlessRoots, 117); // round181 无字形概念
+  assert.equal(kpi.conceptInventory.glyphlessRoots, 19958); // round185 全覆盖扩容：无字形id键控概念 117→19958（公理①lemma_zh渲染仍唯一）
   assert.equal(kpi.conceptInventory.visualCodespace, 3200);
   assert.equal(kpi.slotCoverage.placeCoverage, 1);
   // 计数随第111轮义项库扩容迁移（24→34词形/90→144义项/210→318句）；非放宽，仍为精确等值。
