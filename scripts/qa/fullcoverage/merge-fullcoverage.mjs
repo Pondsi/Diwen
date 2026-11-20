@@ -115,6 +115,22 @@ for (const r of newRoots) {
   r.pinyin_source = 'unihan@15.1'; delete r.pinyin_note; pyFilled++;
 }
 console.log('pinyinFilled', pyFilled);
+// 表层全覆盖：确保每个 root id 都被 zh/TW 表层映射（防 lemma_zh 碰撞孤儿，cross-pack 门禁）。
+{
+  const zhIdSet = new Set(Object.values(zh.concepts));
+  const twIdSet = new Set(Object.values(tw.concepts));
+  for (const r of newRoots) {
+    if (!r.lemma_zh) continue;
+    if (!zhIdSet.has(r.id)) { zh.concepts[r.lemma_zh] = r.id; zhIdSet.add(r.id); }
+    const twLz = toTW(r.lemma_zh);
+    if (!twIdSet.has(r.id)) {
+      // 传统形碰撞（已映射到他 id）→ 用简体原形作 TW 键保唯一覆盖（鲶鱼/鲇鱼、执著/执着 等变体）
+      const key = (tw.concepts[twLz] != null && tw.concepts[twLz] !== r.id) ? r.lemma_zh : twLz;
+      tw.concepts[key] = r.id; twIdSet.add(r.id);
+    }
+  }
+  zh.size = Object.keys(zh.concepts).length; tw.size = Object.keys(tw.concepts).length;
+}
 const oldCount = roots.length;
 const oldLemmaUnique = new Set(roots.map((r) => r.lemma_zh)).size;
 const { valid, errors } = validateLexicon(newRoots);

@@ -12,7 +12,7 @@ const lex = loadLexicon();
 {
   const kpi = buildKPI({ lex });
   assert.equal(kpi.semanticApproval, false);
-  assert.equal(kpi.conceptInventory.totalRoots, 23152); // round181 gapfill +60概念：3257→23152
+  assert.equal(kpi.conceptInventory.totalRoots, 23158); // round181 gapfill +60概念：3257→23158
   assert.equal(kpi.conceptInventory.visualBandRoots, 3200); // round181 视觉带填满
   assert.equal(kpi.conceptInventory.glyphlessRoots, 117); // round181 无字形概念
   assert.equal(kpi.conceptInventory.visualCodespace, 3200);
@@ -40,7 +40,7 @@ const lex = loadLexicon();
   //   朴素CI半宽≈±3.0pp（Wilson≈±2.95pp）；义项cluster CI半宽±6.55pp（权威，ρ≈0.62）。详见 round129-fullgold REPORT/DECISION⑮。仍精确等值，非放宽。
   assert.equal(kpi.senseLevelBaseline.accuracy, 0.288); // round181 gapfill：0.3638→0.288（832/2889，verbatim→mapped暴露机械下界，公理②非回退）
   assert.equal(kpi.senseLevelBaseline.total, 2889); // round181 T3 batch5-8：2065→2889
-  assert.equal(kpi.roundtrip.total, 23152); // round181 gapfill：3257→23152
+  assert.equal(kpi.roundtrip.total, 23158); // round181 gapfill：3257→23158
   assert.equal(kpi.roundtrip.identityFailures, 0);
   assert.equal(kpi.roundtrip.determinismFailures, 0);
   // D4 推进（第118轮）：单字 roots 读音 18→538（Unihan kHanyuPinyin/kMandarin；349单读机械确定+躺冲突解决+165多音字sense→reading+5override；抹/嚼歧义留待审）。数据扩容非放宽，仍精确等值。
@@ -52,7 +52,7 @@ const lex = loadLexicon();
   // T30（第125轮）：抹/wipe→mǒ、嚼/chew→jiáo 单字多音按义取音 curated（zdic+Unihan kTGHZ2013 证据；嚼 kMandarin 主音 jué 为咀嚼文读陷阱）2177→2179。单字活跃层 535/535 全覆盖；余 864 全为多字词。数据扩容非放宽，仍精确等值。
   // T34（第131轮，决策①b）：863 kTGHZ2013 多读词逐词按义取音（5 qwen4 子代理生成→主线机械校验音节∈kTGHZ2013/长度=字数/不覆盖→全量独立盲验证一致率 99.54%（859/863）→4 分歧主线权威裁定（拖把 bǎ 修正/抹刀 mǒ/播种 zhòng/眩晕 yùn 维持）→串行合并）2180→3043。余 1 数字词 id3037「144个」豁免。semanticApproval=false（代批可用）。数据扩容非放宽，仍精确等值。
   // T36（第132轮，⑩注水媒体级义项）：虚增(3045) 立项 pinyin[xū,zēng]（kTGHZ2013 单读机械合成）3043→3044；余 1 数字豁免 id3037 不变。数据扩容非放宽，仍精确等值。
-  assert.equal(kpi.pinyinCoverage.withPinyin, 23151); // round181 gapfill：3256→23151；余1数字豁免id3037
+  assert.equal(kpi.pinyinCoverage.withPinyin, 23157); // round181 gapfill：3256→23157；余1数字豁免id3037
   ok();
 }
 
