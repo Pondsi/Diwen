@@ -137,6 +137,8 @@ export function encodeOuter(outer = {}) {
     confidence: ticks ? { lower: ticks.lower / OUTER_CONF_TICKS, upper: ticks.upper / OUTER_CONF_TICKS } : null,
     confTicks: ticks ? { lower: ticks.lower, upper: ticks.upper } : null,
     confQuantized: ticks ? ticks.quantized : false,
+    degree: typeof outer.degree === 'number' ? clamp01(outer.degree) : null,
+    degreeTick: typeof outer.degree === 'number' ? Math.round(clamp01(outer.degree) * OUTER_CONF_TICKS) : null,
     grounding,
   };
 }
@@ -146,7 +148,7 @@ export function encodeOuter(outer = {}) {
  * 注意：grounding_id 只能恢复「存在性 + 指纹」，全串需由机器层提供并用 verifyGrounding 核对。
  */
 export function decodeOuter(desc = {}) {
-  const out = { pragmatics: {}, confidence: null, grounding: null, warnings: [] };
+  const out = { pragmatics: {}, confidence: null, degree: null, grounding: null, warnings: [] };
 
   if (Number.isInteger(desc.classIdx) && desc.classIdx >= 0 && desc.classIdx < PRAGMATIC_CLASSES.length) {
     out.pragmatics.class = PRAGMATIC_CLASSES[desc.classIdx];
@@ -167,6 +169,12 @@ export function decodeOuter(desc = {}) {
       upper: desc.confTicks.upper / OUTER_CONF_TICKS,
     };
     if (desc.confQuantized) out.warnings.push(`CONF: 已量化到 ${OUTER_CONF_STEP} 步长`);
+  }
+
+  if (typeof desc.degree === 'number') {
+    out.degree = clamp01(desc.degree);
+  } else if (Number.isInteger(desc.degreeTick)) {
+    out.degree = desc.degreeTick / OUTER_CONF_TICKS;
   }
 
   if (desc.grounding?.present) {
@@ -251,6 +259,17 @@ export function renderOuterSpec(desc = {}, w, h) {
     }
   }
 
+  // 右侧：连续程度 degree（0..20 刻度，复用置信刻度机制；D3 方案A）
+  if (Number.isInteger(desc.degreeTick)) {
+    const x = w - 8;
+    const baseY = h - 10;
+    const height = OUTER_CONF_TICKS;
+    const topY = baseY - height;
+    parts.push(`<rect class="degree-rail" x="${x - 1}" y="${topY}" width="2" height="${height}" fill="#999"/>`);
+    const y = baseY - desc.degreeTick;
+    parts.push(`<rect class="degree-tick" data-tick="${desc.degreeTick}" data-degree="${desc.degree}" x="${x - 4}" y="${y - 0.75}" width="10" height="1.5" fill="#111"/>`);
+  }
+
   // 左上带：接地指纹 8×4 点阵
   if (desc.grounding?.present && desc.grounding.bits) {
     const x0 = CS + 4;
@@ -306,6 +325,12 @@ export function parseOuterSvg(svg) {
       desc.confTicks = { lower: byBound.lower, upper: byBound.upper };
       desc.confQuantized = /data-quantized="1"/.test(s);
     }
+  }
+
+  const degMatch = s.match(/class="degree-tick"[^>]*data-tick="(\d+)"[^>]*data-degree="([\d.]+)"/);
+  if (degMatch) {
+    desc.degreeTick = Number(degMatch[1]);
+    desc.degree = Number(degMatch[2]);
   }
 
   const bitMatches = [...s.matchAll(/class="grounding-bit"[^>]*data-bit="(\d+)"/g)];

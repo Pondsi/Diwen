@@ -137,6 +137,7 @@ export function renderDocument(doc, opts = {}) {
     const outer = encodeOuter({
       pragmatics: doc.pragmatics,
       confidence: word.confidence,
+      degree: word.degree,
       grounding_id: word.grounding_id,
     });
     return { index, word, cells: wordCellsOf(word, index, opts), outer, x, y, width: blockW, height: blockH };
@@ -309,6 +310,9 @@ function applyOuterToWord(word, outer) {
   const out = { ...word };
   if (outer.confidence && typeof outer.confidence === 'object') {
     out.confidence = { lower: outer.confidence.lower, upper: outer.confidence.upper };
+  }
+  if (typeof outer.degree === 'number') {
+    out.degree = outer.degree;
   }
   if (outer.grounding?.present && typeof outer.grounding.id === 'string') {
     out.grounding_id = outer.grounding.id;

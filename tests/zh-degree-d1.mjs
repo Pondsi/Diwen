@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { DEG_INTERVALS, DEG_MIDPOINT, degreeToLabel, degreeToS7, s7ToDegree, S7_DEGREE, S7_VALUES } from '../src/core/constants.js';
 import { mapText, degreeFromSpans } from '../src/mapping/index.js';
 import { composeRoot } from '../src/compose/engine.js';
+import { encodeOuter, decodeOuter, renderOuterSpec, parseOuterSvg } from '../src/render/outer.js';
 
 // D1 连续程度 degree float64[0,1] 契约门禁（additive，不替换冻结 S7 序数槽）。
 let passed = 0;
@@ -89,6 +90,24 @@ const ok = () => { passed += 1; };
   assert.equal(r2.entry.degree, 0.6);
   const r3 = composeRoot({ ...base, degree: undefined }, 'COLLECTIVE', [arg]);
   assert.equal(r3.entry.degree, null);
+  ok();
+}
+
+// 7) D3：外环 degree 连续刻度渲染往返（encode→render→parse→decode），confidence 不受扰
+{
+  const enc = encodeOuter({ degree: 0.675, confidence: { lower: 0.6, upper: 0.8 } });
+  assert.equal(enc.degree, 0.675);
+  assert.equal(enc.degreeTick, 14);
+  const svg = renderOuterSpec(enc, 100, 100);
+  const parsed = parseOuterSvg(svg);
+  assert.equal(parsed.degreeTick, 14);
+  const dec = decodeOuter(parsed);
+  assert.ok(Math.abs(dec.degree - 0.675) < 1e-9);
+  assert.deepEqual(dec.confidence, { lower: 0.6, upper: 0.8 });
+  // 无 degree 时不渲染 degree 刻度
+  const enc2 = encodeOuter({ confidence: { lower: 0.2, upper: 0.4 } });
+  assert.equal(enc2.degree, null);
+  assert.equal(decodeOuter(parseOuterSvg(renderOuterSpec(enc2, 100, 100))).degree, null);
   ok();
 }
 
