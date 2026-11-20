@@ -14,7 +14,7 @@ import { segmentWithBounds, alignToTokens, segmenterAvailable } from '../lexicon
 import { splitRuns, contentScripts, buildSegments, hasPausedLanguageIndicator } from './mixed.js';
 import { dataDir } from '../data-dir.js';
 import { isLanguageActive } from './lang/enable-switch.js';
-import { DEG_INTERVALS, DEG_MIDPOINT, degreeToLabel } from '../core/constants.js';
+import { DEG_INTERVALS, DEG_MIDPOINT, degreeToLabel, degreeToS7 } from '../core/constants.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const LEXICON_ALIASES_PATH = join(dataDir(), 'lexicon-aliases.json');
@@ -305,7 +305,7 @@ function slotsOfRoot(root) {
     s4: 'INF',
     s5: 'LG',
     s6: p.role === 'C' ? 'PRED' : 'ARG',
-    s7: 'N',
+    s7: degreeToS7(typeof root.degree === 'number' ? root.degree : null),
     degree: typeof root.degree === 'number' ? root.degree : null,
   }));
 }
@@ -396,7 +396,7 @@ export function mapText(text, lex = loadLexicon(), opts = {}) {
     ({ roots, coverage, spans } = matchRoots(text, lex, undefined, inner));
   }
   const { byRoot: degreeByRoot } = degreeFromSpans(spans, text);
-  const words = roots.flatMap((r) => slotsOfRoot(r).map((s) => (degreeByRoot[r.id] != null ? { ...s, degree: degreeByRoot[r.id] } : s)));
+  const words = roots.flatMap((r) => slotsOfRoot(r).map((s) => (degreeByRoot[r.id] != null ? { ...s, degree: degreeByRoot[r.id], s7: degreeToS7(degreeByRoot[r.id]) } : s)));
   let status;
   // 三态口径（可校准）：锚点数量与覆盖率同时达标才算结构化
   // 历史校准曾试验0.2；现行默认仍为0.4，本轮未调整阈值。

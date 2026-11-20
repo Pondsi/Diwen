@@ -95,6 +95,7 @@ export function composeRoot(baseEntry, construction, args = [], opts = {}) {
       lemma_zh: `${baseEntry.lemma_zh}·${c.zh}`,
       bfo_type: unified.outputType,
       place,
+      degree: typeof opts.degree === 'number' ? opts.degree : (typeof baseEntry.degree === 'number' ? baseEntry.degree : null),
       composedFrom: [baseEntry.id],
       composition: { construction: c.id, args: argTypes },
     },

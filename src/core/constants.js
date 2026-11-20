@@ -151,6 +151,22 @@ export function degreeToLabel(d) {
   return '最';
 }
 
+// D1 方案A：float64 degree 为唯一连续源；S7 序数槽 = degree 的按需量化视图（不另存储）。
+// degree→S7 量化（保 S8 离散字形签名兼容）；S7→degree 取该档代表值。
+export const S7_DEGREE = { Z: 0.0, S: 0.1, L: 0.3, N: 0.5, G: 0.7, X: 0.95 };
+export function degreeToS7(d) {
+  if (d == null) return 'N';
+  if (d <= 0.02) return 'Z';
+  if (d < 0.2) return 'S';
+  if (d < 0.45) return 'L';
+  if (d < 0.6) return 'N';
+  if (d < 0.85) return 'G';
+  return 'X';
+}
+export function s7ToDegree(s7) {
+  return s7 in S7_DEGREE ? S7_DEGREE[s7] : null;
+}
+
 // ---------------------------------------------------------------------------
 // 语用类别（C_S_L）
 // ---------------------------------------------------------------------------

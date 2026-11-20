@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { DEG_INTERVALS, DEG_MIDPOINT, degreeToLabel, S7_VALUES } from '../src/core/constants.js';
+import { DEG_INTERVALS, DEG_MIDPOINT, degreeToLabel, degreeToS7, s7ToDegree, S7_DEGREE, S7_VALUES } from '../src/core/constants.js';
 import { mapText, degreeFromSpans } from '../src/mapping/index.js';
+import { composeRoot } from '../src/compose/engine.js';
 
 // D1 连续程度 degree float64[0,1] 契约门禁（additive，不替换冻结 S7 序数槽）。
 let passed = 0;
@@ -54,10 +55,40 @@ const ok = () => { passed += 1; };
     const withDeg = (r.words || []).filter((w) => w.degree != null);
     assert.ok(withDeg.length >= 1, `无 degree ${text}`);
     assert.ok(Math.abs(withDeg[0].degree - DEG_MIDPOINT[adv]) < 1e-9, `degree 值错 ${text}`);
-    assert.equal(withDeg[0].s7, 'N'); // S7 序数槽冻结不变
+    assert.equal(withDeg[0].s7, degreeToS7(withDeg[0].degree)); // 方案A：S7 序数槽 = degree 量化视图
   }
-  // S7 枚举未被替换（additive 契约）
+  // S7 枚举仍为量化目标域（保 S8 离散字形签名兼容）
   assert.deepEqual(S7_VALUES, ['N', 'S', 'L', 'G', 'X', 'Z', '?']);
+  ok();
+}
+
+// 5) 方案A：degree↔S7 量化双射（连续源 → 序数视图 → 代表值）
+{
+  assert.equal(degreeToS7(null), 'N');
+  assert.equal(degreeToS7(0.0), 'Z');
+  assert.equal(degreeToS7(0.1), 'S');
+  assert.equal(degreeToS7(0.3), 'L');
+  assert.equal(degreeToS7(0.5), 'N');
+  assert.equal(degreeToS7(0.7), 'G');
+  assert.equal(degreeToS7(0.95), 'X');
+  for (const s7 of ['Z', 'S', 'L', 'N', 'G', 'X']) {
+    assert.equal(degreeToS7(s7ToDegree(s7)), s7); // 代表值量化回自身
+  }
+  assert.equal(s7ToDegree('?'), null);
+  ok();
+}
+
+// 6) D3：compose 携带 degree（opts.degree 优先，否则继承 base；additive）
+{
+  const base = { id: 1, bfo_type: 'Process', lemma_en: 'run', lemma_zh: '跑', degree: 0.6, place: [{ role: 'C', type: 'Process' }] };
+  const arg = { bfo_type: 'Object' };
+  const r = composeRoot(base, 'COLLECTIVE', [arg], { degree: 0.9 });
+  assert.ok(r.ok);
+  assert.equal(r.entry.degree, 0.9);
+  const r2 = composeRoot(base, 'COLLECTIVE', [arg]);
+  assert.equal(r2.entry.degree, 0.6);
+  const r3 = composeRoot({ ...base, degree: undefined }, 'COLLECTIVE', [arg]);
+  assert.equal(r3.entry.degree, null);
   ok();
 }
 
