@@ -50,6 +50,7 @@ const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeo
 async function callBatch(batch) {
   const cfg = resolveProvider({ name: 'fullcov', baseURL: base, model: MODEL, schemaMode: 'strict', think: false, apiKeyEnv: null });
   cfg.apiKey = keys['1-D']; cfg.hasKey = true;
+  cfg.timeoutMs = TIMEOUT; // 透传超时：transport 默认 AbortSignal.timeout(60000) 会在 60s 提前中断（1-D 聚合器 TTFT ~50s，批量策展 >60s）。
   let lastErr = '';
   for (let a = 0; a < 2; a++) {
     try {
