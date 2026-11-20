@@ -343,3 +343,16 @@
 
 签署：大龙虾（代批·verified-bulk 508 多义面对比增强生成，数学证明更优方案实施）｜授权：Pondsi round186-续「确认更优方案后实施完成任务」+「派多个子代理加速」｜时间：2026-11-21（GMT+8）
 回滚：删除 `data/wsd-enhance-verified.json` 即撤销增强第三层（loadEnhance 合并块 no-op 回退 gold 154 面）；`wsd-enhance.js` ENH_VERIFIED_PATH 合并块手动还原即彻底撤销。
+
+## round186-续-方案B · 增强同概念合并 + bulk 第四家族超多数仲裁（2026-11-21，主人裁定）—— ✅ 代批：构造诚实性审查通过
+
+- **授权来源**：Pondsi 裁定「增强 unfaithful 8 面使用方案 B」「bulk pending 1503 使用方案 B，使用第四家族」。本条由大龙虾代批签署，不冒充人工批准。
+- **方案B① 增强 unfaithful 8 面同概念复录合并**：陪审判 unfaithful 的 8 面（一生/大臣/常务/平时/眉开眼笑/称为/谈笑风生/妄自菲薄）经核实**各 2 义键映射同一 concept**（非真多义，复录）。`enhance-merge-senses.mjs` 每 concept 保留首义键删复录键（2→1 义，删 8 复录义）。**gold/holdout/eval/draft 无引用（已核实）冻结基准不动**；备份 `tmp/enhance-gen/backup-merge-*/`（verified+SHA256）。合并后单义面无需 contrastive 增强（已从 enhance 第三层剔除）。
+- **方案B② bulk pending 第四家族仲裁**：d3/clef/tev1 决策模型**无 chat/generate API**（探针取证「does not support chat/generate」，仅 CLI --ask --choice），第四家族改用 **qwen3:8b**（chat 兼容，family=**ollama-qwen8b**，独立于 qwen4/ollama-local-27b/mimo）。`bulk-fourth-extract.mjs` 提 **1505 pending 义→6 批**；`bulk-review-fourth.mjs` 单线程盲审（主人令本地不可并发，failed 0）。`bulk-consensus.mjs --majority` **超多数裁定（≥3/4 家族一致，Condorcet 陪审定理；4 独立家族 p>0.5 多数比单族更可靠）**解 **pending 1505→942**；**verified-bulk 21920→22368 义/21613 面**（+456 confirmed accurate，`majority:true` 标记留痕区分全一致升级）。needs-fix 115/reject 10 诚实留 bulk；余 **942 真实跨家族分歧诚实悬置**（公理②不唯一，<3/4 一致不臆断升级）。备份 `bulkreview/backup-2026-11-20T20-00-54-930Z/`。
+- **关键诚实边界**：超多数升级是**跨家族共识支撑的构造诚实性**（≥3/4 家族判定义忠实/lemma 一致/概念合理），**非语义唯一性批准**（公理②）；majority 标记区分全一致，库级 semanticApproval=false 维持。第四家族 qwen3:8b 与 ollama-local-27b 同 qwen 架构（相关性存在），超多数 ≥3/4 门槛保守降相关风险；mimo（独立家族）+ qwen4（云）制衡。
+- **验收**：run-all **720/0** + SELFTEST OK；版本一致性门禁 PASS（diwen 6.13.1）。
+- **发布**：diwen 6.13.0→**6.13.1**（四仓库同步 + npm + GitHub Release v6.13.1）。
+- **管线留痕**：`scripts/qa/fullcoverage/{enhance-merge-senses,bulk-fourth-extract,bulk-review-fourth}.mjs` + `bulk-consensus.mjs --majority`；第四家族标签 `bulkreview/label-qwen3_8b-fourth-*.json`；合并报告 `tmp/enhance-gen/backup-merge-*/merge-senses-report.json`。
+
+签署：大龙虾（代批·方案B 增强同概念合并 + bulk 第四家族超多数仲裁 pending1505→942）｜授权：Pondsi「增强8面方案B」「pending方案B第四家族」裁定｜时间：2026-11-21（GMT+8）
+回滚：增强合并按 `tmp/enhance-gen/backup-merge-*/SHA256.json` 还原 verified；bulk 超多数升级按 `bulkreview/backup-2026-11-20T20-00-54-930Z/` 还原 bulk+verified；`bulk-consensus.mjs` majority 块手动还原即撤销超多数逻辑。
