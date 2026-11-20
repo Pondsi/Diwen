@@ -16,9 +16,9 @@ const LIMIT = arg('limit') ? parseInt(arg('limit'), 10) : Infinity;
 const dry = process.argv.includes('--dry');
 // 读草案
 const fcDir = path.join(ROOT, 'tmp', 'fullcoverage');
-const draftFiles = fs.readdirSync(fcDir).filter((f) => /^(drafts-shard-\d+|main-drafts-\d+|mech-proper)\.json$/.test(f));
+const draftFiles = fs.readdirSync(fcDir).filter((f) => /^(drafts-shard-\d+|main-drafts-\d+|mech-proper|sub-drafts-[A-Z]|drafts-local)\.json$/.test(f));
 const drafts = [];
-for (const f of draftFiles) { const j = JSON.parse(fs.readFileSync(path.join(fcDir, f), 'utf8')); for (const [k, v] of Object.entries(j.results || {})) { if (v && !v.word) v.word = k; drafts.push(v); } }
+for (const f of draftFiles) { let j; try { j = JSON.parse(fs.readFileSync(path.join(fcDir, f), 'utf8')); } catch (e) { console.log('SKIP unreadable draft', f, String(e.message).slice(0, 50)); continue; } for (const [k, v] of Object.entries(j.results || {})) { if (v && !v.word) v.word = k; drafts.push(v); } }
 const lex = loadLexicon(undefined, { noCache: true });
 const roots = JSON.parse(fs.readFileSync(D('roots.json'), 'utf8'));
 const cand = JSON.parse(fs.readFileSync(D('zh-sense-candidates.json'), 'utf8'));
