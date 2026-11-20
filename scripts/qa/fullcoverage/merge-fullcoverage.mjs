@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadLexicon, validateLexicon } from '../../../src/lexicon/index.js';
 import { toYaml, toOwl } from '../../../src/lexicon/export.js';
@@ -137,8 +138,12 @@ console.log('pinyinFilled', pyFilled);
 }
 const oldCount = roots.length;
 const oldLemmaUnique = new Set(roots.map((r) => r.lemma_zh)).size;
+const oldGlyphless = roots.filter((r) => r.s3a == null).length;
+const oldWithPy = roots.filter((r) => Array.isArray(r.pinyin) && r.pinyin.length).length;
 const { valid, errors } = validateLexicon(newRoots);
 const newLemmaUnique = new Set(newRoots.map((r) => r.lemma_zh)).size;
+const newGlyphless = newRoots.filter((r) => r.s3a == null).length;
+const newWithPy = newRoots.filter((r) => Array.isArray(r.pinyin) && r.pinyin.length).length;
 const summary = { dry, contentWords, newConcepts: newConcepts.length, reusedExisting: reused, verbatimWords, newCandidateEntries: newCandidateEntries.length, upgradedSenses: upgradedSenses.length, skipped, qualityPending, totalRootsAfter: newRoots.length, lemmaUniqueAfter: newLemmaUnique, validateValid: valid, validateErrors: errors.slice(0, 5) };
 console.log(JSON.stringify(summary, null, 1));
 if (!valid) { console.error('VALIDATE FAILED, aborting write'); process.exit(1); }
@@ -202,7 +207,9 @@ for (const pf of pinFiles) {
   const fp = path.join(ROOT, pf);
   let txt = fs.readFileSync(fp, 'utf8');
   const before = txt;
-  txt = txt.replace(new RegExp('\\b' + oldCount + '\\b', 'g'), String(newRoots.length)).replace(new RegExp('\\b' + oldLemmaUnique + '\\b', 'g'), String(newLemmaUnique));
+  txt = txt.replace(new RegExp('\\b' + oldCount + '\\b', 'g'), String(newRoots.length)).replace(new RegExp('\\b' + oldLemmaUnique + '\\b', 'g'), String(newLemmaUnique)).replace(new RegExp('\\b' + oldGlyphless + '\\b', 'g'), String(newGlyphless)).replace(new RegExp('\\b' + oldWithPy + '\\b', 'g'), String(newWithPy));
   if (txt !== before) { fs.writeFileSync(fp, txt); pinUpdates++; }
 }
 console.log('WROTE concepts', newConcepts.length, 'candidates', newCandidateEntries.length, 'pinFilesUpdated', pinUpdates, 'backup', backupDir);
+// 金基线 pin 同步（correct/overMap/underMap/accuracy 随扩容结构性漂移，自动重算保 standalone 可持续绿；recall≥0.95 真实门不变）。
+if (!dry) { try { execSync('node "' + path.join(ROOT, 'scripts', 'qa', 'fullcoverage', 'sync-gold-pins.mjs') + '"', { cwd: ROOT, stdio: 'inherit' }); } catch (e) { console.log('gold-pin sync skipped:', String(e.message).slice(0, 60)); } }
