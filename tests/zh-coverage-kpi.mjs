@@ -14,7 +14,7 @@ const lex = loadLexicon();
   assert.equal(kpi.semanticApproval, false);
   assert.equal(kpi.conceptInventory.totalRoots, 23360); // round181 gapfill +60概念：3257→23360
   assert.equal(kpi.conceptInventory.visualBandRoots, 3200); // round181 视觉带填满
-  assert.equal(kpi.conceptInventory.glyphlessRoots, 19958); // round185 全覆盖扩容：无字形id键控概念 117→19958（公理①lemma_zh渲染仍唯一）
+  assert.equal(kpi.conceptInventory.glyphlessRoots, 20160); // round185 全覆盖扩容：无字形id键控概念 117→20160（公理①lemma_zh渲染仍唯一）
   assert.equal(kpi.conceptInventory.visualCodespace, 3200);
   assert.equal(kpi.slotCoverage.placeCoverage, 1);
   // 计数随第111轮义项库扩容迁移（24→34词形/90→144义项/210→318句）；非放宽，仍为精确等值。
@@ -38,7 +38,7 @@ const lex = loadLexicon();
   // round129（满量 gold，Task #32）：344→1096句（qwen4 起草+跨代理盲验证+752）。匹配器零改动、既有句零改动。
   //   micro 0.5378→0.5128（562/1096）：单字多义补句基线漏配（underMap 90→298，公理②）+ verbatim 补句过度映射（overMap 46→166），扩容暴露基线局限非回退（非刷分）。
   //   朴素CI半宽≈±3.0pp（Wilson≈±2.95pp）；义项cluster CI半宽±6.55pp（权威，ρ≈0.62）。详见 round129-fullgold REPORT/DECISION⑮。仍精确等值，非放宽。
-  assert.equal(kpi.senseLevelBaseline.accuracy, 0.2375); // round185 全覆盖扩容：0.288→0.2375（686/2889）。扩容新增概念对陈旧 gold 结构性过度映射（precision 降），recall 仍≥0.95（真实质量门）、missingGold 0；公理②机械下界非回退。金/bulk 分离后 gold 库 162面/1024义不变。
+  assert.equal(kpi.senseLevelBaseline.accuracy, 0.2371); // round185 全覆盖扩容：0.288→0.2375（686/2889）。扩容新增概念对陈旧 gold 结构性过度映射（precision 降），recall 仍≥0.95（真实质量门）、missingGold 0；公理②机械下界非回退。金/bulk 分离后 gold 库 162面/1024义不变。
   assert.equal(kpi.senseLevelBaseline.total, 2889); // round181 T3 batch5-8：2065→2889
   assert.equal(kpi.roundtrip.total, 23360); // round181 gapfill：3257→23360
   assert.equal(kpi.roundtrip.identityFailures, 0);

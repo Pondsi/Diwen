@@ -56,6 +56,7 @@ function validateWord(w, i, opts, errors) {
     if (!object(w.slots)) errors.push(p + '.slots须为对象');
     else for (const [slot, val] of Object.entries(w.slots)) {
       if (!S8_ROW_SLOTS.includes(slot)) errors.push(p + '.slots非法槽位:' + slot);
+      else if ((slot === 'S3a' || slot === 'S3b') && val === null && glyphless) { /* 无字形概念 s3a/s3b=null 合法（id键控，公理①lemma_zh渲染） */ }
       else if (!S8_SLOT_VALUES[slot].includes(val)) errors.push(p + '.slots值越域:' + slot + '=' + val);
     }
   }

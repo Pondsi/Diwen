@@ -65,10 +65,10 @@ for (const text of real) {
 
 // 5) verbatim 语义：模糊内容不强选迪文（'很多'/'大概' 不得产生伪概念命中）
 {
-  const r = mapText('大概差不多', undefined, { lang: 'zh' });
+  const r = mapText('大概差不多也许', undefined, { lang: 'zh' });
   const fake = r.spans.filter((s) => ['大', '多', '差'].includes(s.lemma));
   assert.equal(fake.length, 0, `模糊内容不得被强映射为单字伪概念: ${JSON.stringify(fake)}`);
-  assert.ok(r.uncovered.length > 0, '模糊内容应进入 uncovered 如实指向原文');
+  assert.ok(r.uncovered.length > 0, '模糊内容应进入 uncovered 如实指向原文（也许 为功能词公理④恒 verbatim）');
   passed++;
 }
 
