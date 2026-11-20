@@ -8,7 +8,7 @@ const readJ = (p) => JSON.parse(fs.readFileSync(new URL(p, D), 'utf8'));
 const ARG = process.argv[2] || '0';
 const MODEL = process.argv[3] || 'qwen3.8-27b:iq3-128K';
 const BATCH = parseInt(process.argv[4] || '6', 10);
-const casesFile = ARG.startsWith('rem-') ? 'tmp/fullcoverage/bulkreview/' + ARG + '.json' : 'tmp/fullcoverage/bulkreview/cases-' + ARG + '.json';
+const casesFile = ARG.startsWith('rem-') ? 'tmp/fullcoverage/bulkreview/' + ARG + '.json' : ARG.startsWith('rr-') ? 'tmp/fullcoverage/bulkrefine/rereview-' + ARG.slice(3) + '.json' : ARG.startsWith('fix-') ? 'tmp/fullcoverage/bulkrefine/fixreview-' + ARG.slice(4) + '.json' : ARG.startsWith('tent-') ? 'tmp/fullcoverage/bulkrefine/tent-' + ARG.slice(5) + '.json' : 'tmp/fullcoverage/bulkreview/cases-' + ARG + '.json';
 const cases = readJ(casesFile).cases;
 const outPath = new URL('tmp/fullcoverage/bulkreview/label-local-' + ARG + '.json', D);
 const labels = fs.existsSync(outPath) ? (JSON.parse(fs.readFileSync(outPath, 'utf8')).labels || {}) : {};

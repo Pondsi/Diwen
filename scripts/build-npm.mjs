@@ -34,7 +34,9 @@ const walk = (d, rel = '') => {
     else if (e.name.endsWith('.json')) {
       const iv = crypto.randomBytes(12);
       const c = crypto.createCipheriv('aes-256-gcm', key, iv);
-      const ct = Buffer.concat([c.update(fs.readFileSync(path.join(d, e.name))), c.final()]);
+      // minify JSON 去缩进缩小 data.enc（loadLexicon JSON.parse 不受格式影响）；防 GitHub blob API ~50MB base64 处理限制。
+      const pt = Buffer.from(JSON.stringify(JSON.parse(fs.readFileSync(path.join(d, e.name), 'utf8'))));
+      const ct = Buffer.concat([c.update(pt), c.final()]);
       enc[r] = { iv: iv.toString('base64'), tag: c.getAuthTag().toString('base64'), ct: ct.toString('base64') };
     }
   }

@@ -1,0 +1,4077 @@
+{
+ "format": "diwen-goal-cases/1",
+ "source": "xiaohuangji50w_nofenci.conv",
+ "sourceLanguage": "zh-Hans",
+ "domainScope": "对话域口语（聊天机器人语料中的人类自然口语），非新闻书面语",
+ "sampling": {
+  "seed": 20261117,
+  "topupSeed": 20261118,
+  "topup2Seed": 20261119,
+  "method": "LCG(1664525,1013904223,2^32)+Fisher-Yates；轮1按面分层每面≤2句保覆盖，轮2全局随机补足(每面≤6)；人工复核后按丢失面/稀缺域随机补样(seed20261118,每面≤3)与稀缺域平衡补样(seed20261119,天气/交通/数量/职场)；另8句稀有面显式行号定向补样(非随机,破例规则见notes)",
+  "corpusLines": 1363668,
+  "mLines": 908262,
+  "poolSize": 178132,
+  "uniquePoolAfterDedup": 93397,
+  "cleanPoolAfterLeak": 93356,
+  "round1Sampled": 480,
+  "round1HumanKept": 307,
+  "round1HumanDropped": 173,
+  "topupCandidates": 124,
+  "topupHumanKept": 89,
+  "topupHumanDropped": 35,
+  "topup2Purpose": "稀缺域平衡（天气季节/交通出行/数量价格/工作职场）",
+  "topup2Candidates": 44,
+  "topup2HumanKept": 32,
+  "topup2HumanDropped": 12,
+  "targetedPicks": 8,
+  "dupRemovedInPool": 84735,
+  "lengthFilter": "8-40字优选（1句7字破例、1句含计量单位mm破例，均为稀有面定向补样，见notes）",
+  "noiseFilters": [
+   "len",
+   "botRoleplay",
+   "spam",
+   "hanRatio",
+   "vulgar",
+   "latin",
+   "noSurface",
+   "botChicken",
+   "repeatTrigram",
+   "digits",
+   "symbol",
+   "lowDiversity",
+   "repeatChar",
+   "url",
+   "interjection",
+   "bracketTag"
+  ]
+ },
+ "leakageCheck": {
+  "holdoutRemoved": 6,
+  "draftRemoved": 35,
+  "method": "归一化(去空白/标点/符号+小写)后精确相等 + 双向子串包含；3-gram锚索引加速；在抽样前对全池执行，最终句集再独立复检",
+  "holdoutKinds": {
+   "case-contains-gold": 6
+  },
+  "draftKinds": {
+   "case-contains-gold": 34,
+   "exact": 1
+  },
+  "finalRecheck": {
+   "holdoutHits": 0,
+   "draftHits": 0,
+   "dupRemoved": 0,
+   "badSurfaceRemoved": 0
+  },
+  "holdoutFile": "data/zh-sense-gold-holdout.json",
+  "draftFile": "data/zh-sense-gold-draft.json"
+ },
+ "n": 436,
+ "surfacesCovered": 161,
+ "surfaceTotal": 162,
+ "uncoveredSurfaces": [
+  "注水"
+ ],
+ "domainDist": {
+  "学习考试": 41,
+  "评价判断": 56,
+  "日常起居": 20,
+  "身体健康": 16,
+  "情感婚恋": 84,
+  "社交闲聊": 43,
+  "娱乐休闲": 41,
+  "数量价格": 13,
+  "社会常识": 25,
+  "工作职场": 13,
+  "饮食": 21,
+  "时间作息": 22,
+  "科技网络": 14,
+  "交通出行": 9,
+  "家庭人际": 10,
+  "天气季节": 8
+ },
+ "lengthDist": {
+  "<8": 1,
+  "8-15": 371,
+  "16-25": 56,
+  "26-40": 8,
+  ">40": 0
+ },
+ "perSurface": {
+  "左": 3,
+  "纯": 1,
+  "湿": 2,
+  "软": 2,
+  "慢": 3,
+  "定": 3,
+  "松": 1,
+  "里": 2,
+  "教": 2,
+  "道": 4,
+  "散": 2,
+  "退": 2,
+  "地": 7,
+  "意": 4,
+  "干": 7,
+  "老": 7,
+  "吃": 7,
+  "记": 5,
+  "生": 8,
+  "厚": 2,
+  "时": 7,
+  "目": 2,
+  "看": 7,
+  "大": 5,
+  "间": 2,
+  "缓": 1,
+  "点": 3,
+  "空": 2,
+  "想": 2,
+  "满": 2,
+  "长": 2,
+  "打": 2,
+  "心": 2,
+  "中": 2,
+  "热": 3,
+  "被": 2,
+  "忘": 2,
+  "动": 4,
+  "好": 4,
+  "根": 2,
+  "花": 2,
+  "折": 1,
+  "后": 2,
+  "白": 4,
+  "面": 2,
+  "对": 6,
+  "会": 6,
+  "开": 4,
+  "说": 6,
+  "累": 2,
+  "近": 4,
+  "杂": 2,
+  "下": 7,
+  "光": 1,
+  "手": 3,
+  "密": 2,
+  "上": 9,
+  "分": 7,
+  "头": 5,
+  "志": 2,
+  "早": 2,
+  "方面": 1,
+  "月": 2,
+  "正": 3,
+  "晚": 2,
+  "边": 3,
+  "子": 2,
+  "内": 2,
+  "清": 3,
+  "听": 3,
+  "出": 5,
+  "年": 4,
+  "冷": 5,
+  "远": 2,
+  "快": 3,
+  "细": 2,
+  "今": 2,
+  "天": 4,
+  "要": 6,
+  "明": 5,
+  "走": 5,
+  "数": 4,
+  "藏": 2,
+  "难": 2,
+  "水": 3,
+  "聚": 1,
+  "给": 4,
+  "面子": 2,
+  "高": 5,
+  "能": 6,
+  "少": 2,
+  "口": 2,
+  "来": 3,
+  "合": 1,
+  "末": 2,
+  "面临": 2,
+  "念": 2,
+  "粗": 2,
+  "风": 5,
+  "觉": 3,
+  "进": 2,
+  "还": 1,
+  "本": 3,
+  "行": 3,
+  "建筑面积": 1,
+  "真": 3,
+  "安": 1,
+  "面积": 2,
+  "极": 2,
+  "外": 1,
+  "重": 1,
+  "硬": 2,
+  "思": 2,
+  "精": 1,
+  "火": 3,
+  "顶": 2,
+  "得": 1,
+  "朝": 2,
+  "降": 2,
+  "急": 1,
+  "感": 2,
+  "离": 2,
+  "静": 2,
+  "背": 3,
+  "多": 5,
+  "疏": 2,
+  "温": 2,
+  "尖": 2,
+  "先": 1,
+  "浓": 1,
+  "情": 2,
+  "暖": 1,
+  "恶": 2,
+  "理": 2,
+  "全面": 1,
+  "去": 3,
+  "宽": 1,
+  "通": 2,
+  "深": 2,
+  "窄": 1,
+  "反": 1,
+  "紧": 1,
+  "日": 1,
+  "假": 3,
+  "知": 1,
+  "升": 3,
+  "薄": 1,
+  "喝": 2,
+  "稀": 2,
+  "燥": 2,
+  "更": 1,
+  "淡": 2,
+  "把": 1,
+  "凉": 2,
+  "浊": 2,
+  "差": 2,
+  "人口": 1,
+  "前": 1,
+  "寒": 1,
+  "底": 2,
+  "平": 1
+ },
+ "perBucket": {
+  "round1": 307,
+  "topup-lost": 33,
+  "targeted": 8,
+  "topup-general": 56,
+  "topup-domain": 32
+ },
+ "cases": [
+  {
+   "id": "A0001",
+   "surface": "左",
+   "sentence": "做我左边的人考试快挂科了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:边/快",
+   "srcLine": 1730
+  },
+  {
+   "id": "A0002",
+   "surface": "纯",
+   "sentence": "切  我是纯爷们",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 11352
+  },
+  {
+   "id": "A0003",
+   "surface": "湿",
+   "sentence": "翅膀太湿了，飞不了",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 12106
+  },
+  {
+   "id": "A0004",
+   "surface": "软",
+   "sentence": "可以让身体更柔软，让身体更有柔韧度！",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "notes": "定向补样(稀有面覆盖)；其他候选面:更",
+   "srcLine": 16409
+  },
+  {
+   "id": "A0005",
+   "surface": "慢",
+   "sentence": "没关系，我在慢慢学习",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "该面在句中出现2次",
+   "srcLine": 17900
+  },
+  {
+   "id": "A0006",
+   "surface": "定",
+   "sentence": "没有，但是你肯定很漂亮！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 18375
+  },
+  {
+   "id": "A0007",
+   "surface": "松",
+   "sentence": "你让人放松,很自然的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 21124
+  },
+  {
+   "id": "A0008",
+   "surface": "里",
+   "sentence": "因为我家里不让谈恋爱。那你为什么没有女朋友？",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 24857
+  },
+  {
+   "id": "A0009",
+   "surface": "里",
+   "sentence": "那我问你你是哪里人",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 25149
+  },
+  {
+   "id": "A0010",
+   "surface": "教",
+   "sentence": "没有办法，人家很乖，别人教什么就是什么",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 25417
+  },
+  {
+   "id": "A0011",
+   "surface": "道",
+   "sentence": "我想知道你和本山大叔谁能忽悠谁",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:大/本/能/想/知",
+   "srcLine": 26001
+  },
+  {
+   "id": "A0012",
+   "surface": "散",
+   "sentence": "让我陪你逛逛街，散散心吧",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:心；该面在句中出现2次",
+   "srcLine": 27557
+  },
+  {
+   "id": "A0013",
+   "surface": "退",
+   "sentence": "不退票是我的服务宗旨！",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "srcLine": 35070
+  },
+  {
+   "id": "A0014",
+   "surface": "地",
+   "sentence": "孔孟之乡，礼仪之帮。美女盛产地",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 35855
+  },
+  {
+   "id": "A0015",
+   "surface": "意",
+   "sentence": "木有好心眼,全是馊主意",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:好/心",
+   "srcLine": 36623
+  },
+  {
+   "id": "A0016",
+   "surface": "干",
+   "sentence": "好吧,干活了~加油",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "其他候选面:好",
+   "srcLine": 37535
+  },
+  {
+   "id": "A0017",
+   "surface": "老",
+   "sentence": "老了不可怕 可怕的是老了还没伴儿！",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:还；该面在句中出现2次",
+   "srcLine": 42783
+  },
+  {
+   "id": "A0018",
+   "surface": "吃",
+   "sentence": "别吃了 饿死事小，胖死事大啊",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:大",
+   "srcLine": 43407
+  },
+  {
+   "id": "A0019",
+   "surface": "记",
+   "sentence": "喜欢吸血鬼日记里的大门！",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:日/大/里",
+   "srcLine": 44508
+  },
+  {
+   "id": "A0020",
+   "surface": "生",
+   "sentence": "爱是你我，用心交织的生活~",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心",
+   "srcLine": 45045
+  },
+  {
+   "id": "A0021",
+   "surface": "厚",
+   "sentence": "他不是脸皮厚的子弹打不穿蛮",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:打/子",
+   "srcLine": 49901
+  },
+  {
+   "id": "A0022",
+   "surface": "时",
+   "sentence": "何必呢！时间总会过去的！睡一觉吧！",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:间/去/会/觉",
+   "srcLine": 50975
+  },
+  {
+   "id": "A0023",
+   "surface": "目",
+   "sentence": "低调什么，像您这样的男人，就犹如黑夜里的萤火虫，如此的闪耀夺目。",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:火/里",
+   "srcLine": 51182
+  },
+  {
+   "id": "A0024",
+   "surface": "看",
+   "sentence": "瞬间就在你的评论里看见一个名字一样的",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:间/里",
+   "srcLine": 52214
+  },
+  {
+   "id": "A0025",
+   "surface": "大",
+   "sentence": "你不说事实大于雄辩么!!笨笨的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:说",
+   "srcLine": 53669
+  },
+  {
+   "id": "A0026",
+   "surface": "间",
+   "sentence": "最爱没有之一 红亮的颜色 肥腻的汤汁 人间美味",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 55008
+  },
+  {
+   "id": "A0027",
+   "surface": "老",
+   "sentence": "叫老板娘请你去啊",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:去",
+   "srcLine": 57551
+  },
+  {
+   "id": "A0028",
+   "surface": "缓",
+   "sentence": "给我讲个段子缓缓",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:子/给；该面在句中出现2次",
+   "srcLine": 61177
+  },
+  {
+   "id": "A0029",
+   "surface": "点",
+   "sentence": "加油！宝贝儿！勇敢一点",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 61364
+  },
+  {
+   "id": "A0030",
+   "surface": "空",
+   "sentence": "哪里有空气哪里就有爱你的气息。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:里",
+   "srcLine": 61878
+  },
+  {
+   "id": "A0031",
+   "surface": "想",
+   "sentence": "没错，你也想学？",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 63414
+  },
+  {
+   "id": "A0032",
+   "surface": "软",
+   "sentence": "哎呦，不要欺负我心软",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "定向补样(稀有面覆盖)；其他候选面:心/要",
+   "srcLine": 65611
+  },
+  {
+   "id": "A0033",
+   "surface": "满",
+   "sentence": "谁也不认识谁 苍蝇蚊子满天飞~",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:子/天",
+   "srcLine": 69883
+  },
+  {
+   "id": "A0034",
+   "surface": "长",
+   "sentence": "嗯,我也喜欢胖胖的!但是为什么喜欢的人总是长那么瘦",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 70134
+  },
+  {
+   "id": "A0035",
+   "surface": "打",
+   "sentence": "哎哟,不错嘛,你们有没有结婚的打算",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 73111
+  },
+  {
+   "id": "A0036",
+   "surface": "心",
+   "sentence": "你是我的心肝宝贝甜蜜饯",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 74441
+  },
+  {
+   "id": "A0037",
+   "surface": "中",
+   "sentence": "眼熟?!!笨蛋耳熟吧,敢问你哪初中的",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 77540
+  },
+  {
+   "id": "A0038",
+   "surface": "热",
+   "sentence": "来个鸡蛋,我要热乎的",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:来/要",
+   "srcLine": 77579
+  },
+  {
+   "id": "A0039",
+   "surface": "被",
+   "sentence": "我也喜欢被你喜欢着的喜欢你的我",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 89385
+  },
+  {
+   "id": "A0040",
+   "surface": "忘",
+   "sentence": "我很好，忘了你。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:好",
+   "srcLine": 95570
+  },
+  {
+   "id": "A0041",
+   "surface": "动",
+   "sentence": "得不到的永远在骚动",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:得/远",
+   "srcLine": 102089
+  },
+  {
+   "id": "A0042",
+   "surface": "好",
+   "sentence": "期待第三季~刀女好强",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 104326
+  },
+  {
+   "id": "A0043",
+   "surface": "根",
+   "sentence": "你根本就没看懂我说的什么",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:看/说/本",
+   "srcLine": 105297
+  },
+  {
+   "id": "A0044",
+   "surface": "花",
+   "sentence": "花心的坏男人最有爱了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心",
+   "srcLine": 106648
+  },
+  {
+   "id": "A0045",
+   "surface": "大",
+   "sentence": "赵迪是个大美女～",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 108125
+  },
+  {
+   "id": "A0046",
+   "surface": "心",
+   "sentence": "怎么答非所问,伤心了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 112721
+  },
+  {
+   "id": "A0047",
+   "surface": "吃",
+   "sentence": "没有呢 在等跟你一起吃哦 饿死了啦",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 114300
+  },
+  {
+   "id": "A0048",
+   "surface": "折",
+   "sentence": "大半夜折腾,真难受",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:难/真/大",
+   "srcLine": 117157
+  },
+  {
+   "id": "A0049",
+   "surface": "生",
+   "sentence": "你喜欢用什么牌的卫生巾",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 117817
+  },
+  {
+   "id": "A0050",
+   "surface": "后",
+   "sentence": "前言不搭后语 你是大傻瓜",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:大/前",
+   "srcLine": 117998
+  },
+  {
+   "id": "A0051",
+   "surface": "白",
+   "sentence": "在没遇到你之前，我的世界是黑白的，在遇见你以后，我的世界全黑了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:前/后",
+   "srcLine": 125037
+  },
+  {
+   "id": "A0052",
+   "surface": "面",
+   "sentence": "加油，面包会有的。",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:会",
+   "srcLine": 125760
+  },
+  {
+   "id": "A0053",
+   "surface": "对",
+   "sentence": "对啊对啊 免费吃",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "notes": "其他候选面:吃；该面在句中出现2次",
+   "srcLine": 126401
+  },
+  {
+   "id": "A0054",
+   "surface": "会",
+   "sentence": "我会跟我现在的男朋友结婚么",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 126638
+  },
+  {
+   "id": "A0055",
+   "surface": "开",
+   "sentence": "奋不顾身的勇敢，挡开流言的子弹。。。。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:子",
+   "srcLine": 127758
+  },
+  {
+   "id": "A0056",
+   "surface": "说",
+   "sentence": "当然不是，说他的人才是。",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 130582
+  },
+  {
+   "id": "A0057",
+   "surface": "累",
+   "sentence": "不考，考研太累了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 130906
+  },
+  {
+   "id": "A0058",
+   "surface": "近",
+   "sentence": "虽然接近零'但还是有的喔'亲",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "notes": "其他候选面:还",
+   "srcLine": 131782
+  },
+  {
+   "id": "A0059",
+   "surface": "杂",
+   "sentence": "那是陕西台的家庭大片啊，只不过人物关系有些杂啊！",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:大",
+   "srcLine": 132622
+  },
+  {
+   "id": "A0060",
+   "surface": "好",
+   "sentence": "西安有什么好玩的",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "notes": "surface-override:安→好(西安为专名)；其他候选面:安",
+   "srcLine": 135214
+  },
+  {
+   "id": "A0061",
+   "surface": "老",
+   "sentence": "趁老师不注意，我给你把风~",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:风/给/把/意",
+   "srcLine": 135551
+  },
+  {
+   "id": "A0062",
+   "surface": "下",
+   "sentence": "接下来的每一秒都是未知的未来",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:来/知",
+   "srcLine": 138944
+  },
+  {
+   "id": "A0063",
+   "surface": "目",
+   "sentence": "想做什么?有什么目的",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:想",
+   "srcLine": 139039
+  },
+  {
+   "id": "A0064",
+   "surface": "散",
+   "sentence": "失散多年的亲兄妹",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "notes": "其他候选面:多/年",
+   "srcLine": 140312
+  },
+  {
+   "id": "A0065",
+   "surface": "光",
+   "sentence": "那他就是你的光。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 141861
+  },
+  {
+   "id": "A0066",
+   "surface": "干",
+   "sentence": "问时间干嘛  要睡了",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:间/时/要",
+   "srcLine": 143423
+  },
+  {
+   "id": "A0067",
+   "surface": "手",
+   "sentence": "手机里好友为啥没有你",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:好/里",
+   "srcLine": 144737
+  },
+  {
+   "id": "A0068",
+   "surface": "会",
+   "sentence": "嗯嗯，我会自己盖被子哦",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:子/被",
+   "srcLine": 147303
+  },
+  {
+   "id": "A0069",
+   "surface": "干",
+   "sentence": "不想上课你想干嘛？！好好活着吧亲！",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:好/上/想",
+   "srcLine": 148694
+  },
+  {
+   "id": "A0070",
+   "surface": "密",
+   "sentence": "那我想和你说隐密的话",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:说/想",
+   "srcLine": 150304
+  },
+  {
+   "id": "A0071",
+   "surface": "会",
+   "sentence": "我会好好听你说的",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:好/听/说",
+   "srcLine": 151737
+  },
+  {
+   "id": "A0072",
+   "surface": "上",
+   "sentence": "马上过年了,没人陪",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:年",
+   "srcLine": 153480
+  },
+  {
+   "id": "A0073",
+   "surface": "分",
+   "sentence": "你英雄联盟排位多少分",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:少/多",
+   "srcLine": 155456
+  },
+  {
+   "id": "A0074",
+   "surface": "头",
+   "sentence": "你回答的牛头不对马嘴",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:对",
+   "srcLine": 156173
+  },
+  {
+   "id": "A0075",
+   "surface": "志",
+   "sentence": "我就是妹子,没有同志倾向",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:子",
+   "srcLine": 159227
+  },
+  {
+   "id": "A0076",
+   "surface": "早",
+   "sentence": "其实早已经厌倦了吧",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 160982
+  },
+  {
+   "id": "A0077",
+   "surface": "方面",
+   "sentence": "那也未必，人是多方面的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:面/多",
+   "srcLine": 162005
+  },
+  {
+   "id": "A0078",
+   "surface": "吃",
+   "sentence": "我最爱吃甜食，甜食什么的最爱了",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 163946
+  },
+  {
+   "id": "A0079",
+   "surface": "生",
+   "sentence": "那就拼了命的和他在一起，靠爱情生活",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:情",
+   "srcLine": 168336
+  },
+  {
+   "id": "A0080",
+   "surface": "月",
+   "sentence": "岁月蹉跎珍惜眼前",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:前",
+   "srcLine": 168783
+  },
+  {
+   "id": "A0081",
+   "surface": "正",
+   "sentence": "我想给你最大的幸福，正在努力呢，别急哦",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:大/给/急/想",
+   "srcLine": 170439
+  },
+  {
+   "id": "A0082",
+   "surface": "晚",
+   "sentence": "这么晚了你还不睡觉",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:还/觉",
+   "srcLine": 170775
+  },
+  {
+   "id": "A0083",
+   "surface": "边",
+   "sentence": "山的那边海的那边",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "该面在句中出现2次",
+   "srcLine": 172098
+  },
+  {
+   "id": "A0084",
+   "surface": "说",
+   "sentence": "好吧…我说的是小熊",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:好",
+   "srcLine": 173653
+  },
+  {
+   "id": "A0085",
+   "surface": "子",
+   "sentence": "可是我喜欢漂亮的妹子",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 175108
+  },
+  {
+   "id": "A0086",
+   "surface": "内",
+   "sentence": "其实话剧更有内涵",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:更",
+   "srcLine": 177879
+  },
+  {
+   "id": "A0087",
+   "surface": "湿",
+   "sentence": "我的心像大雨将至那么潮湿",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心/大",
+   "srcLine": 183644
+  },
+  {
+   "id": "A0088",
+   "surface": "清",
+   "sentence": "看什么 重口味还是小清新？",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:重/还/口/看",
+   "srcLine": 188779
+  },
+  {
+   "id": "A0089",
+   "surface": "听",
+   "sentence": "嗯嗯，他们的歌都很好听！",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:好",
+   "srcLine": 190091
+  },
+  {
+   "id": "A0090",
+   "surface": "出",
+   "sentence": "这样你都看的出来？",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:看/来",
+   "srcLine": 190430
+  },
+  {
+   "id": "A0091",
+   "surface": "年",
+   "sentence": "你为什么不换个颜色啊,新年新气象吗",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 191506
+  },
+  {
+   "id": "A0092",
+   "surface": "冷",
+   "sentence": "腹黑冷静帅气什么的最喜欢了！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:静",
+   "srcLine": 193253
+  },
+  {
+   "id": "A0093",
+   "surface": "远",
+   "sentence": "你永远不懂我伤悲",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 193499
+  },
+  {
+   "id": "A0094",
+   "surface": "分",
+   "sentence": "他配不上黄馨慰，时间是最好的老师。现在不要去打扰他们。因为他们会分开的。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:开/好/打/老/间/去/上/时/会/要",
+   "srcLine": 193595
+  },
+  {
+   "id": "A0095",
+   "surface": "快",
+   "sentence": "你打字怎么那么快",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:打",
+   "srcLine": 196137
+  },
+  {
+   "id": "A0096",
+   "surface": "细",
+   "sentence": "病毒跟细菌有什么区别",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 197895
+  },
+  {
+   "id": "A0097",
+   "surface": "边",
+   "sentence": "陪在您身边，心甘情愿",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心/情",
+   "srcLine": 198725
+  },
+  {
+   "id": "A0098",
+   "surface": "吃",
+   "sentence": "那快去吃饭吧~业务挺忙嘛",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "其他候选面:去/快",
+   "srcLine": 211980
+  },
+  {
+   "id": "A0099",
+   "surface": "干",
+   "sentence": "认识，认识，我暗恋他很久了，哪怕只是开学才看见他，（他星期六扫包干区）",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:开/看",
+   "srcLine": 225853
+  },
+  {
+   "id": "A0100",
+   "surface": "今",
+   "sentence": "但为君故，沉吟至今",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 226348
+  },
+  {
+   "id": "A0101",
+   "surface": "面",
+   "sentence": "她在毛厕里面唱最炫民族风!!",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:风/里",
+   "srcLine": 226966
+  },
+  {
+   "id": "A0102",
+   "surface": "天",
+   "sentence": "改天介绍你们认识",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 227130
+  },
+  {
+   "id": "A0103",
+   "surface": "开",
+   "sentence": "你开心，我就开心呐",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心；该面在句中出现2次",
+   "srcLine": 227275
+  },
+  {
+   "id": "A0104",
+   "surface": "要",
+   "sentence": "我还没吃饭,今天有好多事要做",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:好/今/还/天/吃/多",
+   "srcLine": 231033
+  },
+  {
+   "id": "A0105",
+   "surface": "明",
+   "sentence": "你最喜欢哪个明星内",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:内",
+   "srcLine": 231291
+  },
+  {
+   "id": "A0106",
+   "surface": "被",
+   "sentence": "那个被苹果砸傻了的二货",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 239368
+  },
+  {
+   "id": "A0107",
+   "surface": "走",
+   "sentence": "饭被隔壁家二胖抢走拉。。。",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:被",
+   "srcLine": 239914
+  },
+  {
+   "id": "A0108",
+   "surface": "数",
+   "sentence": "初等代数只讲整数问题嘛",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "该面在句中出现2次",
+   "srcLine": 240286
+  },
+  {
+   "id": "A0109",
+   "surface": "说",
+   "sentence": "刚说贵州,现在又武汉",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 241078
+  },
+  {
+   "id": "A0110",
+   "surface": "藏",
+   "sentence": "你隐藏的都告诉我",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 243367
+  },
+  {
+   "id": "A0111",
+   "surface": "难",
+   "sentence": "你说,车票怎么那么难买",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "notes": "surface-override:说→难(难买更显著)；其他候选面:说",
+   "srcLine": 243589
+  },
+  {
+   "id": "A0112",
+   "surface": "水",
+   "sentence": "电解水的化学方程式是啥",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 245152
+  },
+  {
+   "id": "A0113",
+   "surface": "明",
+   "sentence": "告诉我明天双色球的号码",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:天",
+   "srcLine": 248595
+  },
+  {
+   "id": "A0114",
+   "surface": "天",
+   "sentence": "我天天刷牙好么。哪像你没牙不用刷",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:好；该面在句中出现2次",
+   "srcLine": 249508
+  },
+  {
+   "id": "A0115",
+   "surface": "大",
+   "sentence": "刘兆文觉得武汉大学好！",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:好/得/觉",
+   "srcLine": 252665
+  },
+  {
+   "id": "A0116",
+   "surface": "聚",
+   "sentence": "三聚氰胺里参奶粉",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:里",
+   "srcLine": 252966
+  },
+  {
+   "id": "A0117",
+   "surface": "地",
+   "sentence": "是什么，放心大胆地说吧！",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:心/大/说",
+   "srcLine": 262530
+  },
+  {
+   "id": "A0118",
+   "surface": "定",
+   "sentence": "那一定是我亲戚。",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "srcLine": 263214
+  },
+  {
+   "id": "A0119",
+   "surface": "生",
+   "sentence": "你喜欢看《生活大爆炸》吗",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:大/看",
+   "srcLine": 263771
+  },
+  {
+   "id": "A0120",
+   "surface": "给",
+   "sentence": "给我好久不见的歌词",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:好",
+   "srcLine": 266529
+  },
+  {
+   "id": "A0121",
+   "surface": "面子",
+   "sentence": "我是不是有时候放下一点那所谓的面子",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "notes": "其他候选面:面/点/子/下/时",
+   "srcLine": 266643
+  },
+  {
+   "id": "A0122",
+   "surface": "意",
+   "sentence": "注意,是几号的车票",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 267180
+  },
+  {
+   "id": "A0123",
+   "surface": "高",
+   "sentence": "我明天考高数祝福我",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:数/天/明",
+   "srcLine": 273891
+  },
+  {
+   "id": "A0124",
+   "surface": "下",
+   "sentence": "是的，在下冰雹的日子里你还是一样高兴啊",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "notes": "其他候选面:还/子/日/高/里",
+   "srcLine": 282106
+  },
+  {
+   "id": "A0125",
+   "surface": "时",
+   "sentence": "今时今日这样的服务态度怎么行？",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "其他候选面:今/行/日",
+   "srcLine": 282109
+  },
+  {
+   "id": "A0126",
+   "surface": "藏",
+   "sentence": "如果你快乐不是为我 总是不能懂不能隐藏寂寞",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:快/能",
+   "srcLine": 282524
+  },
+  {
+   "id": "A0127",
+   "surface": "能",
+   "sentence": "爱因斯坦质能方程",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 289891
+  },
+  {
+   "id": "A0128",
+   "surface": "少",
+   "sentence": "我不是漂亮的妹纸,我是漂亮的少妇",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 290717
+  },
+  {
+   "id": "A0129",
+   "surface": "老",
+   "sentence": "老师说解剖就能看性别了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:看/说/能",
+   "srcLine": 294578
+  },
+  {
+   "id": "A0130",
+   "surface": "口",
+   "sentence": "总有一些人是心口的朱砂",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心",
+   "srcLine": 294747
+  },
+  {
+   "id": "A0131",
+   "surface": "来",
+   "sentence": "别这样，你很坚强的，站起来，加油!",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 295788
+  },
+  {
+   "id": "A0132",
+   "surface": "合",
+   "sentence": "狮子座和双子座合拍吗",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:子",
+   "srcLine": 296336
+  },
+  {
+   "id": "A0133",
+   "surface": "冷",
+   "sentence": "毯子冷,这个傻孩子",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:子",
+   "srcLine": 298082
+  },
+  {
+   "id": "A0134",
+   "surface": "末",
+   "sentence": "因为南方没有周末",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 304822
+  },
+  {
+   "id": "A0135",
+   "surface": "给",
+   "sentence": "你给别人也这么说的",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:说",
+   "srcLine": 305869
+  },
+  {
+   "id": "A0136",
+   "surface": "面临",
+   "sentence": "老三即将面临癫痫",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "notes": "其他候选面:面/老",
+   "srcLine": 307669
+  },
+  {
+   "id": "A0137",
+   "surface": "意",
+   "sentence": "他不是故意的 不是有意的 爸爸是爱你的",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "notes": "该面在句中出现2次",
+   "srcLine": 307739
+  },
+  {
+   "id": "A0138",
+   "surface": "干",
+   "sentence": "自己洗干净了,下锅去",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:去/下",
+   "srcLine": 308910
+  },
+  {
+   "id": "A0139",
+   "surface": "念",
+   "sentence": "不好好念书当和尚",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:好",
+   "srcLine": 311350
+  },
+  {
+   "id": "A0140",
+   "surface": "冷",
+   "sentence": "你每次讲的笑话比这外面的气温还冷",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "notes": "surface-override:面→冷(气温冷为语义焦点)；其他候选面:面/还/外/温",
+   "srcLine": 311842
+  },
+  {
+   "id": "A0141",
+   "surface": "粗",
+   "sentence": "不许说粗话,谁教你的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:教/说",
+   "srcLine": 316031
+  },
+  {
+   "id": "A0142",
+   "surface": "风",
+   "sentence": "哼,我讨厌跟风的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 320187
+  },
+  {
+   "id": "A0143",
+   "surface": "觉",
+   "sentence": "你觉得我是什么样的人",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:得",
+   "srcLine": 320340
+  },
+  {
+   "id": "A0144",
+   "surface": "进",
+   "sentence": "我们小牛能进季后赛不",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:后/能",
+   "srcLine": 323298
+  },
+  {
+   "id": "A0145",
+   "surface": "觉",
+   "sentence": "我现在很可爱啊，不觉得吗？",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:得",
+   "srcLine": 325339
+  },
+  {
+   "id": "A0146",
+   "surface": "时",
+   "sentence": "这个月的时间都被别人预约光了。",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:光/间/月/被",
+   "srcLine": 329764
+  },
+  {
+   "id": "A0147",
+   "surface": "风",
+   "sentence": "风流和语文有关吗",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 336109
+  },
+  {
+   "id": "A0148",
+   "surface": "还",
+   "sentence": "当自己何炅还是谢娜呢～！",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 341695
+  },
+  {
+   "id": "A0149",
+   "surface": "意",
+   "sentence": "没创意嘛,抄袭糗百",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 342642
+  },
+  {
+   "id": "A0150",
+   "surface": "水",
+   "sentence": "美女美女，我喜欢美女，哇~流口水了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:口",
+   "srcLine": 347594
+  },
+  {
+   "id": "A0151",
+   "surface": "本",
+   "sentence": "你又回归你的本质,了",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 348666
+  },
+  {
+   "id": "A0152",
+   "surface": "看",
+   "sentence": "看你想买多少钱的手机了。",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "notes": "其他候选面:少/手/多/想",
+   "srcLine": 350771
+  },
+  {
+   "id": "A0153",
+   "surface": "道",
+   "sentence": "早知道昨晚就不拒绝那个学长了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:长/早/晚/知",
+   "srcLine": 351856
+  },
+  {
+   "id": "A0154",
+   "surface": "冷",
+   "sentence": "天这么冷,怎么办",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "notes": "其他候选面:天",
+   "srcLine": 353601
+  },
+  {
+   "id": "A0155",
+   "surface": "行",
+   "sentence": "我想你了,你换个说发,说想我了行不",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:说/想",
+   "srcLine": 354061
+  },
+  {
+   "id": "A0156",
+   "surface": "今",
+   "sentence": "至今为止一直爱着一个混蛋。。。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 354948
+  },
+  {
+   "id": "A0157",
+   "surface": "月",
+   "sentence": "让我代替月亮消灭他！",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 355566
+  },
+  {
+   "id": "A0158",
+   "surface": "近",
+   "sentence": "最近好累,总是加班…你累了,想怎么发泄",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "其他候选面:累/好/想",
+   "srcLine": 355646
+  },
+  {
+   "id": "A0159",
+   "surface": "建筑面积",
+   "sentence": "建筑面积怎么算",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "定向补样(稀有面覆盖)；破例：7字，低于8字优选下限；其他候选面:面/面积",
+   "srcLine": 358349
+  },
+  {
+   "id": "A0160",
+   "surface": "年",
+   "sentence": "我和男友一年多没见了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:多",
+   "srcLine": 362687
+  },
+  {
+   "id": "A0161",
+   "surface": "数",
+   "sentence": "等我哪儿天考数学我问你",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:天",
+   "srcLine": 363428
+  },
+  {
+   "id": "A0162",
+   "surface": "天",
+   "sentence": "一如见到你的那天",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 368906
+  },
+  {
+   "id": "A0163",
+   "surface": "清",
+   "sentence": "更哪堪冷落清秋节",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:更/冷",
+   "srcLine": 370538
+  },
+  {
+   "id": "A0164",
+   "surface": "对",
+   "sentence": "你对我不好,我能不伤心么",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:好/心/能",
+   "srcLine": 377127
+  },
+  {
+   "id": "A0165",
+   "surface": "老",
+   "sentence": "不就是开飞机和开坦克的那两只老鼠嘛。",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:开",
+   "srcLine": 377269
+  },
+  {
+   "id": "A0166",
+   "surface": "空",
+   "sentence": "他很忙，没空招呼你",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 380525
+  },
+  {
+   "id": "A0167",
+   "surface": "看",
+   "sentence": "那我陪你一起看咯…",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 385368
+  },
+  {
+   "id": "A0168",
+   "surface": "干",
+   "sentence": "你整天都在干什么",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:天",
+   "srcLine": 385817
+  },
+  {
+   "id": "A0169",
+   "surface": "给",
+   "sentence": "有人给你发工资吗",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "srcLine": 386402
+  },
+  {
+   "id": "A0170",
+   "surface": "白",
+   "sentence": "可是我希望他明白他错了,然后回来",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:明/来/后",
+   "srcLine": 404080
+  },
+  {
+   "id": "A0171",
+   "surface": "真",
+   "sentence": "真的吗?你为什么这么说",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:说",
+   "srcLine": 405323
+  },
+  {
+   "id": "A0172",
+   "surface": "安",
+   "sentence": "可是我都受伤了,你都不安慰我",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 405753
+  },
+  {
+   "id": "A0173",
+   "surface": "开",
+   "sentence": "与你的开水泡馍馍",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:水",
+   "srcLine": 407567
+  },
+  {
+   "id": "A0174",
+   "surface": "面积",
+   "sentence": "中国有多少个省,面积最大和最小的分别是哪个省",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:面/少/大/中/多/分",
+   "srcLine": 408575
+  },
+  {
+   "id": "A0175",
+   "surface": "极",
+   "sentence": "想必也是极好的！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:好/想",
+   "srcLine": 409905
+  },
+  {
+   "id": "A0176",
+   "surface": "外",
+   "sentence": "投资外汇比较快！",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "notes": "其他候选面:快",
+   "srcLine": 411891
+  },
+  {
+   "id": "A0177",
+   "surface": "远",
+   "sentence": "性本善，性相近，习相远",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:本/近",
+   "srcLine": 415917
+  },
+  {
+   "id": "A0178",
+   "surface": "重",
+   "sentence": "又回来了。。。重复了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:来",
+   "srcLine": 418126
+  },
+  {
+   "id": "A0179",
+   "surface": "硬",
+   "sentence": "你的嘴那么硬,那我的脸不就变成蜂窝",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 419014
+  },
+  {
+   "id": "A0180",
+   "surface": "思",
+   "sentence": "公共汽车是什么意思",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:意",
+   "srcLine": 420535
+  },
+  {
+   "id": "A0181",
+   "surface": "说",
+   "sentence": "那为什么现在不说了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 421974
+  },
+  {
+   "id": "A0182",
+   "surface": "左",
+   "sentence": "矮油！好羞射。。今儿个是押左还是押右呢？",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:好/今/还",
+   "srcLine": 423211
+  },
+  {
+   "id": "A0183",
+   "surface": "年",
+   "sentence": "过年不能回家怎么办",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "notes": "其他候选面:能",
+   "srcLine": 425317
+  },
+  {
+   "id": "A0184",
+   "surface": "长",
+   "sentence": "睡眠有助于增长……",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 426677
+  },
+  {
+   "id": "A0185",
+   "surface": "精",
+   "sentence": "恭喜你摆脱一个黏人精",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 428606
+  },
+  {
+   "id": "A0186",
+   "surface": "地",
+   "sentence": "悠悠地唱着最炫的民族风",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:风",
+   "srcLine": 432304
+  },
+  {
+   "id": "A0187",
+   "surface": "火",
+   "sentence": "你回家的火车票抢到了吗",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 436581
+  },
+  {
+   "id": "A0188",
+   "surface": "会",
+   "sentence": "一定会爱你，这就是答案",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:定",
+   "srcLine": 438022
+  },
+  {
+   "id": "A0189",
+   "surface": "顶",
+   "sentence": "你是你是!不许顶嘴",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "srcLine": 438417
+  },
+  {
+   "id": "A0190",
+   "surface": "真",
+   "sentence": "你真幸运，他抱你没？",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 444631
+  },
+  {
+   "id": "A0191",
+   "surface": "走",
+   "sentence": "嗯,说走样了,你忙",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:说",
+   "srcLine": 447341
+  },
+  {
+   "id": "A0192",
+   "surface": "得",
+   "sentence": "你得告诉我她名字",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 450354
+  },
+  {
+   "id": "A0193",
+   "surface": "朝",
+   "sentence": "看过明朝那些事吗",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:明/看",
+   "srcLine": 452416
+  },
+  {
+   "id": "A0194",
+   "surface": "明",
+   "sentence": "明天还得再待一天再回家",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:得/还/天",
+   "srcLine": 453113
+  },
+  {
+   "id": "A0195",
+   "surface": "上",
+   "sentence": "是的！放心吧！不行我上！！",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:行/心",
+   "srcLine": 453807
+  },
+  {
+   "id": "A0196",
+   "surface": "对",
+   "sentence": "对了,你是萌妹纸么",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 458105
+  },
+  {
+   "id": "A0197",
+   "surface": "热",
+   "sentence": "告诉我为嘛海南现在还那么热",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "notes": "其他候选面:还",
+   "srcLine": 458432
+  },
+  {
+   "id": "A0198",
+   "surface": "硬",
+   "sentence": "妈呀!智商是硬伤",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 459869
+  },
+  {
+   "id": "A0199",
+   "surface": "对",
+   "sentence": "神马玩意儿。驴唇不对马嘴的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:意",
+   "srcLine": 460179
+  },
+  {
+   "id": "A0200",
+   "surface": "降",
+   "sentence": "是一个必将降临的节日",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:日",
+   "srcLine": 462560
+  },
+  {
+   "id": "A0201",
+   "surface": "给",
+   "sentence": "那你给我算算财运",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 462670
+  },
+  {
+   "id": "A0202",
+   "surface": "听",
+   "sentence": "爷爷我说鸡爪就鸡爪!听好了",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:好/说",
+   "srcLine": 464642
+  },
+  {
+   "id": "A0203",
+   "surface": "时",
+   "sentence": "你的女朋友和明天的真题同时掉到水里,你先去救哪个",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:真/水/天/明/去/里/先",
+   "srcLine": 466436
+  },
+  {
+   "id": "A0204",
+   "surface": "末",
+   "sentence": "怎么样才能期末考试考得好",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:好/得/能",
+   "srcLine": 468082
+  },
+  {
+   "id": "A0205",
+   "surface": "下",
+   "sentence": "下礼拜考试怎么班",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 468970
+  },
+  {
+   "id": "A0206",
+   "surface": "难",
+   "sentence": "好难的课，我懂得",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:好/得",
+   "srcLine": 471190
+  },
+  {
+   "id": "A0207",
+   "surface": "老",
+   "sentence": "王老师不喜欢你了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 474966
+  },
+  {
+   "id": "A0208",
+   "surface": "高",
+   "sentence": "我高数已经不用学了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:数",
+   "srcLine": 478392
+  },
+  {
+   "id": "A0209",
+   "surface": "急",
+   "sentence": "没事的，慢慢来，不着急，你好好的",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:好/来/慢",
+   "srcLine": 479890
+  },
+  {
+   "id": "A0210",
+   "surface": "真",
+   "sentence": "这人人的客户端真垃圾",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 482936
+  },
+  {
+   "id": "A0211",
+   "surface": "感",
+   "sentence": "不怎么帅，很喜感",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 491331
+  },
+  {
+   "id": "A0212",
+   "surface": "能",
+   "sentence": "你觉得我能找到好工作吗",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "其他候选面:好/得/觉",
+   "srcLine": 493076
+  },
+  {
+   "id": "A0213",
+   "surface": "分",
+   "sentence": "女孩十分感动，然后拒绝了他。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:后/感/动",
+   "srcLine": 493230
+  },
+  {
+   "id": "A0214",
+   "surface": "年",
+   "sentence": "属猴的今年命运咋样",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:今",
+   "srcLine": 495353
+  },
+  {
+   "id": "A0215",
+   "surface": "出",
+   "sentence": "不要出现这种东西",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:要",
+   "srcLine": 496712
+  },
+  {
+   "id": "A0216",
+   "surface": "说",
+   "sentence": "我说你!!不是说我",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "该面在句中出现2次",
+   "srcLine": 497878
+  },
+  {
+   "id": "A0217",
+   "surface": "离",
+   "sentence": "我尝试远离你不让你看见我的丑脸",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:看/远",
+   "srcLine": 499088
+  },
+  {
+   "id": "A0218",
+   "surface": "火",
+   "sentence": "一个人坐火车好无聊",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "notes": "其他候选面:好",
+   "srcLine": 500894
+  },
+  {
+   "id": "A0219",
+   "surface": "大",
+   "sentence": "我也是耶,你什么大学",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 500978
+  },
+  {
+   "id": "A0220",
+   "surface": "地",
+   "sentence": "冬冷夏凉有哪些地方",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "notes": "其他候选面:冷/凉",
+   "srcLine": 502433
+  },
+  {
+   "id": "A0221",
+   "surface": "静",
+   "sentence": "那就好好复习吧。心静自然考得好〜〜〜",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:好/得/心",
+   "srcLine": 508438
+  },
+  {
+   "id": "A0222",
+   "surface": "背",
+   "sentence": "没有背叛 就是累了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:累",
+   "srcLine": 516877
+  },
+  {
+   "id": "A0223",
+   "surface": "点",
+   "sentence": "那你讲几个新一点的笑话",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 517418
+  },
+  {
+   "id": "A0224",
+   "surface": "多",
+   "sentence": "谁教你这么多名字",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:教",
+   "srcLine": 521949
+  },
+  {
+   "id": "A0225",
+   "surface": "根",
+   "sentence": "根本看不到!  算了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:看/本",
+   "srcLine": 527082
+  },
+  {
+   "id": "A0226",
+   "surface": "吃",
+   "sentence": "我不吃鸡蛋  我吃鸡肉",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "该面在句中出现2次",
+   "srcLine": 528093
+  },
+  {
+   "id": "A0227",
+   "surface": "对",
+   "sentence": "你当初也是这么对我们的",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 529440
+  },
+  {
+   "id": "A0228",
+   "surface": "来",
+   "sentence": "好吧!我第一次来",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:好",
+   "srcLine": 530205
+  },
+  {
+   "id": "A0229",
+   "surface": "疏",
+   "sentence": "肝主疏泄的含义是啥",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 530283
+  },
+  {
+   "id": "A0230",
+   "surface": "温",
+   "sentence": "温柔美丽可爱大方的晶晶呀！！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:大",
+   "srcLine": 536727
+  },
+  {
+   "id": "A0231",
+   "surface": "疏",
+   "sentence": "才疏学浅，露个脸~",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 537486
+  },
+  {
+   "id": "A0232",
+   "surface": "上",
+   "sentence": "每天都要上班,好困",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "其他候选面:好/天/要",
+   "srcLine": 539539
+  },
+  {
+   "id": "A0233",
+   "surface": "头",
+   "sentence": "秘密号码是什么开头",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:开/密",
+   "srcLine": 542961
+  },
+  {
+   "id": "A0234",
+   "surface": "尖",
+   "sentence": "我会痛,你的嘴很尖",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:会",
+   "srcLine": 542988
+  },
+  {
+   "id": "A0235",
+   "surface": "头",
+   "sentence": "笑个头啊,赶紧讲",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:紧",
+   "srcLine": 544218
+  },
+  {
+   "id": "A0236",
+   "surface": "对",
+   "sentence": "对的话我就不让你算了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 544638
+  },
+  {
+   "id": "A0237",
+   "surface": "退",
+   "sentence": "退役了,我爱阿隆索",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 545243
+  },
+  {
+   "id": "A0238",
+   "surface": "花",
+   "sentence": "你教他葵花宝典了",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:教",
+   "srcLine": 549382
+  },
+  {
+   "id": "A0239",
+   "surface": "教",
+   "sentence": "不管教什么都很乐意学！",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:意",
+   "srcLine": 550627
+  },
+  {
+   "id": "A0240",
+   "surface": "先",
+   "sentence": "那就先做好朋友吧",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:好",
+   "srcLine": 550879
+  },
+  {
+   "id": "A0241",
+   "surface": "高",
+   "sentence": "高铁票,我买到了",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 557391
+  },
+  {
+   "id": "A0242",
+   "surface": "手",
+   "sentence": "手机没电了了,不和你玩了",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 563529
+  },
+  {
+   "id": "A0243",
+   "surface": "面临",
+   "sentence": "我在面临两难的选择",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:面/难",
+   "srcLine": 566562
+  },
+  {
+   "id": "A0244",
+   "surface": "走",
+   "sentence": "你看过行尸走肉吗?推荐你看看,很好看",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:好/行/看",
+   "srcLine": 569199
+  },
+  {
+   "id": "A0245",
+   "surface": "热",
+   "sentence": "那你要是热了会怎么做",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "notes": "其他候选面:会/要",
+   "srcLine": 572433
+  },
+  {
+   "id": "A0246",
+   "surface": "出",
+   "sentence": "最近真累   但是我很想出门",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:累/真/近/想",
+   "srcLine": 572652
+  },
+  {
+   "id": "A0247",
+   "surface": "开",
+   "sentence": "各种不开心、不准说我",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心/说",
+   "srcLine": 575328
+  },
+  {
+   "id": "A0248",
+   "surface": "浓",
+   "sentence": "这么牛,再试试,n型半导体电子浓度公式",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:子",
+   "srcLine": 576918
+  },
+  {
+   "id": "A0249",
+   "surface": "早",
+   "sentence": "不早了,你不休息吗",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 577278
+  },
+  {
+   "id": "A0250",
+   "surface": "念",
+   "sentence": "你在说想念我吗？",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:说/想",
+   "srcLine": 578846
+  },
+  {
+   "id": "A0251",
+   "surface": "老",
+   "sentence": "你们金老师吧哈哈,我认识他",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 581714
+  },
+  {
+   "id": "A0252",
+   "surface": "上",
+   "sentence": "上次和你说话你没理我",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:说/理",
+   "srcLine": 585077
+  },
+  {
+   "id": "A0253",
+   "surface": "情",
+   "sentence": "摩羯座的爱情运势怎么样",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 587360
+  },
+  {
+   "id": "A0254",
+   "surface": "进",
+   "sentence": "我看不进书,后天考试,肿么办",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:天/看/后",
+   "srcLine": 590573
+  },
+  {
+   "id": "A0255",
+   "surface": "分",
+   "sentence": "问你,你是喜欢齐刘海还是中分",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:还/中",
+   "srcLine": 597824
+  },
+  {
+   "id": "A0256",
+   "surface": "走",
+   "sentence": "我们俩都会被抓走的",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:被/会",
+   "srcLine": 603604
+  },
+  {
+   "id": "A0257",
+   "surface": "暖",
+   "sentence": "每次想到她心里都暖暖的",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心/里/想；该面在句中出现2次",
+   "srcLine": 611956
+  },
+  {
+   "id": "A0258",
+   "surface": "恶",
+   "sentence": "你这个可恶的王二小",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 615083
+  },
+  {
+   "id": "A0259",
+   "surface": "背",
+   "sentence": "背一遍元素周期表",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 621485
+  },
+  {
+   "id": "A0260",
+   "surface": "理",
+   "sentence": "没有阿,物理治疗法有木有",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 622952
+  },
+  {
+   "id": "A0261",
+   "surface": "全面",
+   "sentence": "“呵呵”是对你人生的全面概括！你就像“呵呵”永远都是别人的过客，毫无作用",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:面/生/远/对",
+   "srcLine": 637867
+  },
+  {
+   "id": "A0262",
+   "surface": "密",
+   "sentence": "我当然有秘密啦,你没有吗",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 642988
+  },
+  {
+   "id": "A0263",
+   "surface": "能",
+   "sentence": "你能不能不敷衍我",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "该面在句中出现2次",
+   "srcLine": 644912
+  },
+  {
+   "id": "A0264",
+   "surface": "道",
+   "sentence": "我也在陪着一个人,但是他不知道",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:知",
+   "srcLine": 646811
+  },
+  {
+   "id": "A0265",
+   "surface": "左",
+   "sentence": "向前向后向左向右转！",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:前/后",
+   "srcLine": 648045
+  },
+  {
+   "id": "A0266",
+   "surface": "本",
+   "sentence": "本来就是啊!不爽",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:来",
+   "srcLine": 656447
+  },
+  {
+   "id": "A0267",
+   "surface": "明",
+   "sentence": "那你说你哪儿聪明了",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:说",
+   "srcLine": 657383
+  },
+  {
+   "id": "A0268",
+   "surface": "快",
+   "sentence": "健康快乐就很好啦",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:好",
+   "srcLine": 661525
+  },
+  {
+   "id": "A0269",
+   "surface": "听",
+   "sentence": "你皮肤又好，人也听话",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:好",
+   "srcLine": 663037
+  },
+  {
+   "id": "A0270",
+   "surface": "头",
+   "sentence": "绝对不行！馒头是玖玖的专属！",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:行/对",
+   "srcLine": 676025
+  },
+  {
+   "id": "A0271",
+   "surface": "厚",
+   "sentence": "你脸皮那么厚,长那么丑",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:长",
+   "srcLine": 676342
+  },
+  {
+   "id": "A0272",
+   "surface": "动",
+   "sentence": "刚看完电视剧,心情很激动",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:心/看/情",
+   "srcLine": 678232
+  },
+  {
+   "id": "A0273",
+   "surface": "细",
+   "sentence": "那问问你,水瓶座的详细情况,行了",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:行/水/情",
+   "srcLine": 678271
+  },
+  {
+   "id": "A0274",
+   "surface": "杂",
+   "sentence": "你是解决疑难杂症的吗",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "notes": "其他候选面:难",
+   "srcLine": 679108
+  },
+  {
+   "id": "A0275",
+   "surface": "看",
+   "sentence": "春晚你希望看见谁",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:晚",
+   "srcLine": 681183
+  },
+  {
+   "id": "A0276",
+   "surface": "风",
+   "sentence": "风速以及风向怎么样",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "notes": "该面在句中出现2次",
+   "srcLine": 681327
+  },
+  {
+   "id": "A0277",
+   "surface": "觉",
+   "sentence": "你觉的我的星座运势怎么样",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 681819
+  },
+  {
+   "id": "A0278",
+   "surface": "离",
+   "sentence": "茉莉花莫离花，一辈子不相离",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:花/子；该面在句中出现2次",
+   "srcLine": 682009
+  },
+  {
+   "id": "A0279",
+   "surface": "明",
+   "sentence": "明天英语,祝我能过",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:天/能",
+   "srcLine": 683155
+  },
+  {
+   "id": "A0280",
+   "surface": "去",
+   "sentence": "说到我心里去了,谢谢你",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心/说/里",
+   "srcLine": 684073
+  },
+  {
+   "id": "A0281",
+   "surface": "宽",
+   "sentence": "善良娴熟大方宽容爱笑爱自己的大大大美女！！！！！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:大",
+   "srcLine": 684764
+  },
+  {
+   "id": "A0282",
+   "surface": "天",
+   "sentence": "今天南京到北京的航班",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "notes": "其他候选面:今",
+   "srcLine": 691515
+  },
+  {
+   "id": "A0283",
+   "surface": "好",
+   "sentence": "嘉利姐姐好，我是糖糖！",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 691717
+  },
+  {
+   "id": "A0284",
+   "surface": "少",
+   "sentence": "太棒了 那就废话少说 睡觉",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:说/觉",
+   "srcLine": 691966
+  },
+  {
+   "id": "A0285",
+   "surface": "通",
+   "sentence": "你要是能提前预知什么事通知别人就好了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:好/前/要/能/知",
+   "srcLine": 692434
+  },
+  {
+   "id": "A0286",
+   "surface": "深",
+   "sentence": "政治很深奥 是当官的学问哦",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 694760
+  },
+  {
+   "id": "A0287",
+   "surface": "地",
+   "sentence": "想你想的天崩地裂！",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:天/想",
+   "srcLine": 695870
+  },
+  {
+   "id": "A0288",
+   "surface": "粗",
+   "sentence": "我腿不粗,腰很细",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:细",
+   "srcLine": 696952
+  },
+  {
+   "id": "A0289",
+   "surface": "感",
+   "sentence": "非常非常有同感额,我只想你说给我听",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:听/说/给/想",
+   "srcLine": 701228
+  },
+  {
+   "id": "A0290",
+   "surface": "下",
+   "sentence": "哎呀，翻翻冰箱吧，好像还有我上周吃剩下的～",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:好/还/吃/上",
+   "srcLine": 701826
+  },
+  {
+   "id": "A0291",
+   "surface": "上",
+   "sentence": "刚来,折腾了半天,电脑卡死了,只能手机上了,就因为你",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:折/手/天/来/能",
+   "srcLine": 704738
+  },
+  {
+   "id": "A0292",
+   "surface": "分",
+   "sentence": "分开后的经历却有更多",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:开/后/多/更",
+   "srcLine": 711405
+  },
+  {
+   "id": "A0293",
+   "surface": "忘",
+   "sentence": "我忘不掉她怎么办",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 711725
+  },
+  {
+   "id": "A0294",
+   "surface": "下",
+   "sentence": "嗯，那就休息一下",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 716881
+  },
+  {
+   "id": "A0295",
+   "surface": "高",
+   "sentence": "那你怎么能让我高兴",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:能",
+   "srcLine": 721412
+  },
+  {
+   "id": "A0296",
+   "surface": "能",
+   "sentence": "我真的希望我有能力好好让自己家人幸福一点",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "notes": "其他候选面:点/好/真",
+   "srcLine": 727199
+  },
+  {
+   "id": "A0297",
+   "surface": "窄",
+   "sentence": "一窄束射线透过2.1mm的铝板,衰减掉一半。求宽束的半价层",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "定向补样(稀有面覆盖)；破例：含计量单位mm(拉丁字母)，物理习题原文；其他候选面:宽",
+   "srcLine": 728666
+  },
+  {
+   "id": "A0298",
+   "surface": "生",
+   "sentence": "天秤座的女生怎么样",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:天",
+   "srcLine": 729930
+  },
+  {
+   "id": "A0299",
+   "surface": "反",
+   "sentence": "宇宙之外的反物质洞洞'略知一二",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:外/知",
+   "srcLine": 743544
+  },
+  {
+   "id": "A0300",
+   "surface": "水",
+   "sentence": "糖水,我想喝糖水了",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:喝/想；该面在句中出现2次",
+   "srcLine": 746213
+  },
+  {
+   "id": "A0301",
+   "surface": "要",
+   "sentence": "我爸爸不要我说。。",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "notes": "其他候选面:说",
+   "srcLine": 751698
+  },
+  {
+   "id": "A0302",
+   "surface": "极",
+   "sentence": "真真儿是极好的！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:好/真",
+   "srcLine": 754851
+  },
+  {
+   "id": "A0303",
+   "surface": "尖",
+   "sentence": "你的嘴太尖了,不跟你",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 763249
+  },
+  {
+   "id": "A0304",
+   "surface": "紧",
+   "sentence": "不用紧，还有我。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:还",
+   "srcLine": 764288
+  },
+  {
+   "id": "A0305",
+   "surface": "快",
+   "sentence": "妹子妹子,快到碗里来",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:子/来/里",
+   "srcLine": 768647
+  },
+  {
+   "id": "A0306",
+   "surface": "干",
+   "sentence": "施工单位干什么的",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "srcLine": 770459
+  },
+  {
+   "id": "A0307",
+   "surface": "理",
+   "sentence": "怪不得今天艾特你你不理我",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:今/得/天",
+   "srcLine": 770612
+  },
+  {
+   "id": "A0308",
+   "surface": "日",
+   "sentence": "处女座今日运程如何",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:今",
+   "srcLine": 771317
+  },
+  {
+   "id": "A0309",
+   "surface": "多",
+   "sentence": "好多人觉得当学习党很丢人",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:好/得/觉",
+   "srcLine": 774047
+  },
+  {
+   "id": "A0310",
+   "surface": "看",
+   "sentence": "给钱先我试试看，不成功钱不还",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "notes": "其他候选面:还/先/给",
+   "srcLine": 774639
+  },
+  {
+   "id": "A0311",
+   "surface": "生",
+   "sentence": "生日就这样过去了",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:日/去",
+   "srcLine": 777129
+  },
+  {
+   "id": "A0312",
+   "surface": "深",
+   "sentence": "夜深了我还不想睡",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:还/想",
+   "srcLine": 778446
+  },
+  {
+   "id": "A0313",
+   "surface": "假",
+   "sentence": "人家都放假了,我还有考试",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:还",
+   "srcLine": 778620
+  },
+  {
+   "id": "A0314",
+   "surface": "时",
+   "sentence": "忙的没有时间烧水",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:间/水",
+   "srcLine": 780445
+  },
+  {
+   "id": "A0315",
+   "surface": "满",
+   "sentence": "友爱友爱很有爱～～～这个基情满满的世界，你懂的呢",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:情；该面在句中出现2次",
+   "srcLine": 784632
+  },
+  {
+   "id": "A0316",
+   "surface": "冷",
+   "sentence": "好冷 哪里复制粘贴来的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:好/来/里",
+   "srcLine": 786134
+  },
+  {
+   "id": "A0317",
+   "surface": "能",
+   "sentence": "你说我能过英语四级不",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:说",
+   "srcLine": 786674
+  },
+  {
+   "id": "A0318",
+   "surface": "知",
+   "sentence": "介于两种已知性别之间吧？",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:间",
+   "srcLine": 789324
+  },
+  {
+   "id": "A0319",
+   "surface": "升",
+   "sentence": "太阳为什么东升西落",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 791817
+  },
+  {
+   "id": "A0320",
+   "surface": "下",
+   "sentence": "那我勉强认识一下吧，好无奈",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:好",
+   "srcLine": 794234
+  },
+  {
+   "id": "A0321",
+   "surface": "面积",
+   "sentence": "球的表面积公式是什么",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:面",
+   "srcLine": 797918
+  },
+  {
+   "id": "A0322",
+   "surface": "薄",
+   "sentence": "他是个负心薄幸寡情之人，花心，不负责任，谎话连篇",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:花/心/情",
+   "srcLine": 798804
+  },
+  {
+   "id": "A0323",
+   "surface": "喝",
+   "sentence": "我说的是炖猪蹄,你喝不",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:说",
+   "srcLine": 798827
+  },
+  {
+   "id": "A0324",
+   "surface": "下",
+   "sentence": "你就不能说话安慰下",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:说/能/安",
+   "srcLine": 803288
+  },
+  {
+   "id": "A0325",
+   "surface": "要",
+   "sentence": "要钱没有,要命不给",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:给；该面在句中出现2次",
+   "srcLine": 807111
+  },
+  {
+   "id": "A0326",
+   "surface": "上",
+   "sentence": "我身上哪个部位最帅",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 809019
+  },
+  {
+   "id": "A0327",
+   "surface": "记",
+   "sentence": "我以前都说的啥,你都不记得",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:得/说/前",
+   "srcLine": 811932
+  },
+  {
+   "id": "A0328",
+   "surface": "情",
+   "sentence": "这你还笑,你也太没同情心了",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:还/心",
+   "srcLine": 814572
+  },
+  {
+   "id": "A0329",
+   "surface": "通",
+   "sentence": "真是沟通无国界啊,我真心不懂",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:真/心",
+   "srcLine": 821529
+  },
+  {
+   "id": "A0330",
+   "surface": "朝",
+   "sentence": "天朝最接近神的男人！",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:天/近",
+   "srcLine": 822229
+  },
+  {
+   "id": "A0331",
+   "surface": "地",
+   "sentence": "盐城地震你怎么看",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:看",
+   "srcLine": 824950
+  },
+  {
+   "id": "A0332",
+   "surface": "想",
+   "sentence": "我想骂你有不忍心",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:心",
+   "srcLine": 827147
+  },
+  {
+   "id": "A0333",
+   "surface": "道",
+   "sentence": "我看你也不知道骗我的",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:看/知",
+   "srcLine": 831293
+  },
+  {
+   "id": "A0334",
+   "surface": "假",
+   "sentence": "不是已经放假了吗",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 836963
+  },
+  {
+   "id": "A0335",
+   "surface": "分",
+   "sentence": "大傻瓜！数分最容易了，球哥给我满分啦。",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:数/满/大/给；该面在句中出现2次",
+   "srcLine": 838020
+  },
+  {
+   "id": "A0336",
+   "surface": "温",
+   "sentence": "滚到你温暖的怀抱里'",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:里/暖",
+   "srcLine": 839181
+  },
+  {
+   "id": "A0337",
+   "surface": "要",
+   "sentence": "明天考试要挂科了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:天/明",
+   "srcLine": 840200
+  },
+  {
+   "id": "A0338",
+   "surface": "生",
+   "sentence": "男生和女生有什么区别",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "该面在句中出现2次",
+   "srcLine": 841085
+  },
+  {
+   "id": "A0339",
+   "surface": "看",
+   "sentence": "刚才说什么了,没看见",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:说",
+   "srcLine": 846963
+  },
+  {
+   "id": "A0340",
+   "surface": "子",
+   "sentence": "儿子不听话怎么办",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "notes": "其他候选面:听",
+   "srcLine": 848256
+  },
+  {
+   "id": "A0341",
+   "surface": "去",
+   "sentence": "去买王菲的羽绒被",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:被",
+   "srcLine": 851607
+  },
+  {
+   "id": "A0342",
+   "surface": "稀",
+   "sentence": "不稀罕你…我有人了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 855050
+  },
+  {
+   "id": "A0343",
+   "surface": "升",
+   "sentence": "一公升的眼泪哭死我了",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 868999
+  },
+  {
+   "id": "A0344",
+   "surface": "看",
+   "sentence": "看书，旅行，相信自己！",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "notes": "其他候选面:行",
+   "srcLine": 870046
+  },
+  {
+   "id": "A0345",
+   "surface": "会",
+   "sentence": "哎,不敢自己写么?就会抄糗百",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 872684
+  },
+  {
+   "id": "A0346",
+   "surface": "燥",
+   "sentence": "最近燥的晚上睡不着了,都",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "notes": "定向补样(稀有面覆盖)；其他候选面:上/晚/近",
+   "srcLine": 872687
+  },
+  {
+   "id": "A0347",
+   "surface": "火",
+   "sentence": "帮我弄张火车票撒",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 873440
+  },
+  {
+   "id": "A0348",
+   "surface": "风",
+   "sentence": "我要怎么骂她显得比较有风度",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:得/要",
+   "srcLine": 877201
+  },
+  {
+   "id": "A0349",
+   "surface": "升",
+   "sentence": "今天太阳从哪边升起来的",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:今/天/来/边",
+   "srcLine": 877726
+  },
+  {
+   "id": "A0350",
+   "surface": "更",
+   "sentence": "我更爱你的人民币",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "srcLine": 881118
+  },
+  {
+   "id": "A0351",
+   "surface": "点",
+   "sentence": "怎么这个点都醒了",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 883605
+  },
+  {
+   "id": "A0352",
+   "surface": "稀",
+   "sentence": "不理你了!我不稀罕你了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:理",
+   "srcLine": 890026
+  },
+  {
+   "id": "A0353",
+   "surface": "累",
+   "sentence": "心累还是身体累。",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "notes": "其他候选面:还/心；该面在句中出现2次",
+   "srcLine": 894019
+  },
+  {
+   "id": "A0354",
+   "surface": "地",
+   "sentence": "程序不咋地,鉴定完毕",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:定",
+   "srcLine": 897453
+  },
+  {
+   "id": "A0355",
+   "surface": "时",
+   "sentence": "你感冒时是不是叫禽流感",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "notes": "其他候选面:感",
+   "srcLine": 899196
+  },
+  {
+   "id": "A0356",
+   "surface": "正",
+   "sentence": "正太分布公式的不定积分是哪个函数",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:数/定/分",
+   "srcLine": 906588
+  },
+  {
+   "id": "A0357",
+   "surface": "背",
+   "sentence": "达朗贝尔公式背一遍",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 908929
+  },
+  {
+   "id": "A0358",
+   "surface": "生",
+   "sentence": "他爱我,我是幸福小女生",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 911132
+  },
+  {
+   "id": "A0359",
+   "surface": "动",
+   "sentence": "失恋了有找前男友的冲动  该怎么办",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:前",
+   "srcLine": 917968
+  },
+  {
+   "id": "A0360",
+   "surface": "中",
+   "sentence": "我能中双色球一等奖吗",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "notes": "其他候选面:能",
+   "srcLine": 918199
+  },
+  {
+   "id": "A0361",
+   "surface": "清",
+   "sentence": "不要重口味也不要小清新",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:重/口/要",
+   "srcLine": 925841
+  },
+  {
+   "id": "A0362",
+   "surface": "内",
+   "sentence": "除了校内,你还有其他联系方式吗",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:还",
+   "srcLine": 926714
+  },
+  {
+   "id": "A0363",
+   "surface": "去",
+   "sentence": "去哪里旅游比较好",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "notes": "其他候选面:好/里",
+   "srcLine": 928922
+  },
+  {
+   "id": "A0364",
+   "surface": "淡",
+   "sentence": "我懂了，不说了，爱淡了，梦远了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:说/远",
+   "srcLine": 936944
+  },
+  {
+   "id": "A0365",
+   "surface": "出",
+   "sentence": "我和我的女友大学毕业后还会在一起吗 我考军校她出国 感觉前途渺茫",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:还/大/前/后/会/感/觉",
+   "srcLine": 937087
+  },
+  {
+   "id": "A0366",
+   "surface": "多",
+   "sentence": "谁买的啊'多少钱的",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "notes": "其他候选面:少",
+   "srcLine": 940019
+  },
+  {
+   "id": "A0367",
+   "surface": "数",
+   "sentence": "你说话不算数啊,我终于还是来单位加班啦〜",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "其他候选面:还/说/来",
+   "srcLine": 940718
+  },
+  {
+   "id": "A0368",
+   "surface": "慢",
+   "sentence": "你的世界转的比我们慢",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 940880
+  },
+  {
+   "id": "A0369",
+   "surface": "分",
+   "sentence": "好吧,你说我电磁学能考多少分",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:少/好/说/多/能",
+   "srcLine": 954088
+  },
+  {
+   "id": "A0370",
+   "surface": "白",
+   "sentence": "行了…我明白了,彻底无语了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:行/明/底",
+   "srcLine": 957198
+  },
+  {
+   "id": "A0371",
+   "surface": "数",
+   "sentence": "数学专业本科跟人力资源专业的研究生我该选哪个",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "其他候选面:生/本",
+   "srcLine": 961616
+  },
+  {
+   "id": "A0372",
+   "surface": "上",
+   "sentence": "晚上打不打英雄联盟",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:打/晚",
+   "srcLine": 961818
+  },
+  {
+   "id": "A0373",
+   "surface": "会",
+   "sentence": "冬天结婚会不会太冷",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "notes": "其他候选面:天/冷；该面在句中出现2次",
+   "srcLine": 962826
+  },
+  {
+   "id": "A0374",
+   "surface": "吃",
+   "sentence": "吃食了吗你吃的什么",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "该面在句中出现2次",
+   "srcLine": 967824
+  },
+  {
+   "id": "A0375",
+   "surface": "近",
+   "sentence": "最近总是失眠啊,神马情况",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "notes": "其他候选面:情",
+   "srcLine": 968127
+  },
+  {
+   "id": "A0376",
+   "surface": "来",
+   "sentence": "好吧,我这有便宜的,来不来点",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "notes": "其他候选面:点/好；该面在句中出现2次",
+   "srcLine": 969357
+  },
+  {
+   "id": "A0377",
+   "surface": "吃",
+   "sentence": "挂了哪有心情吃饭",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:心/情",
+   "srcLine": 971109
+  },
+  {
+   "id": "A0378",
+   "surface": "高",
+   "sentence": "其实 我是高富帅〜〜",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 975037
+  },
+  {
+   "id": "A0379",
+   "surface": "行",
+   "sentence": "人还行吧，就是太啰嗦了！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:还",
+   "srcLine": 975803
+  },
+  {
+   "id": "A0380",
+   "surface": "把",
+   "sentence": "你把你电话号给我",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:给",
+   "srcLine": 976525
+  },
+  {
+   "id": "A0381",
+   "surface": "上",
+   "sentence": "大晚上的都睡觉了",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:大/晚/觉",
+   "srcLine": 977096
+  },
+  {
+   "id": "A0382",
+   "surface": "凉",
+   "sentence": "挺好 。凉拌鸡蛋",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:好",
+   "srcLine": 977650
+  },
+  {
+   "id": "A0383",
+   "surface": "喝",
+   "sentence": "嗯嗯、好久没喝奶了",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:好",
+   "srcLine": 978143
+  },
+  {
+   "id": "A0384",
+   "surface": "恶",
+   "sentence": "我很喜欢医学'单医疗环境很恶劣'完全打压人激情",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "其他候选面:打/情",
+   "srcLine": 983411
+  },
+  {
+   "id": "A0385",
+   "surface": "能",
+   "sentence": "能把人气死,也能把人乐死",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:把；该面在句中出现2次",
+   "srcLine": 983617
+  },
+  {
+   "id": "A0386",
+   "surface": "假",
+   "sentence": "怎么还不放假,我想骂人",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "notes": "其他候选面:还/想",
+   "srcLine": 989942
+  },
+  {
+   "id": "A0387",
+   "surface": "间",
+   "sentence": "瞬间就找不到了好吗",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:好",
+   "srcLine": 993994
+  },
+  {
+   "id": "A0388",
+   "surface": "手",
+   "sentence": "你真的有千手观音",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:真",
+   "srcLine": 1003741
+  },
+  {
+   "id": "A0389",
+   "surface": "浊",
+   "sentence": "你能告诉我 城镇污水处理厂二沉池出水比较浑浊怎么办",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "定向补样(稀有面覆盖)；真实污水处理技术咨询，非机器人互动；其他候选面:水/出/能/理",
+   "srcLine": 1019257
+  },
+  {
+   "id": "A0390",
+   "surface": "上",
+   "sentence": "说说上帝之手什么意思",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:手/说/意/思",
+   "srcLine": 1035941
+  },
+  {
+   "id": "A0391",
+   "surface": "记",
+   "sentence": "忘记吃药了,我的儿",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "notes": "其他候选面:吃/忘",
+   "srcLine": 1050450
+  },
+  {
+   "id": "A0392",
+   "surface": "慢",
+   "sentence": "慢性胃炎如何医治",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 1088819
+  },
+  {
+   "id": "A0393",
+   "surface": "说",
+   "sentence": "再说脏话,封了你的嘴",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 1100873
+  },
+  {
+   "id": "A0394",
+   "surface": "面子",
+   "sentence": "哎 主页君 好歹我是你学弟啊 给点面子",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:面/点/好/子/给",
+   "srcLine": 1113041
+  },
+  {
+   "id": "A0395",
+   "surface": "静",
+   "sentence": "简述肝门静脉的侧支循环",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 1130703
+  },
+  {
+   "id": "A0396",
+   "surface": "记",
+   "sentence": "我爱刘忻,你记住",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 1140199
+  },
+  {
+   "id": "A0397",
+   "surface": "正",
+   "sentence": "轻轻的你走了,正如你轻轻的来",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:走/来",
+   "srcLine": 1148159
+  },
+  {
+   "id": "A0398",
+   "surface": "燥",
+   "sentence": "好枯燥我在上交规课",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "notes": "定向补样(稀有面覆盖)；其他候选面:好/上",
+   "srcLine": 1163914
+  },
+  {
+   "id": "A0399",
+   "surface": "差",
+   "sentence": "嘻嘻、这才差不多",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:多",
+   "srcLine": 1175458
+  },
+  {
+   "id": "A0400",
+   "surface": "差",
+   "sentence": "最近脾气越来越差了",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:来/近",
+   "srcLine": 1224308
+  },
+  {
+   "id": "A0401",
+   "surface": "浊",
+   "sentence": "众人皆浊我独清，众人皆醒我独混",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "定向补样(稀有面覆盖)；《楚辞·渔父》引文；其他候选面:清",
+   "srcLine": 1224444
+  },
+  {
+   "id": "A0402",
+   "surface": "白",
+   "sentence": "没有蛋白质,健康个屁",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 1232712
+  },
+  {
+   "id": "A0403",
+   "surface": "头",
+   "sentence": "求双色球头奖号码",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "srcLine": 1236705
+  },
+  {
+   "id": "A0404",
+   "surface": "人口",
+   "sentence": "再问你一遍,北京多少人口",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:少/口/多",
+   "srcLine": 1241278
+  },
+  {
+   "id": "A0405",
+   "surface": "凉",
+   "sentence": "让你哪凉快哪呆着去",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:去/快",
+   "srcLine": 1246756
+  },
+  {
+   "id": "A0406",
+   "surface": "前",
+   "sentence": "那你前女友叫什么",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 1248421
+  },
+  {
+   "id": "A0407",
+   "surface": "近",
+   "sentence": "我有男朋友了,表靠近",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 1249613
+  },
+  {
+   "id": "A0408",
+   "surface": "顶",
+   "sentence": "你给我回的被人顶没了",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:给/被",
+   "srcLine": 1252041
+  },
+  {
+   "id": "A0409",
+   "surface": "降",
+   "sentence": "如果你眼神能够为我片刻的降临",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:能",
+   "srcLine": 1264679
+  },
+  {
+   "id": "A0410",
+   "surface": "时",
+   "sentence": "喜欢你有时还可怕",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:还",
+   "srcLine": 1265103
+  },
+  {
+   "id": "A0411",
+   "surface": "寒",
+   "sentence": "寒假肿么迅速减肥",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "notes": "其他候选面:假",
+   "srcLine": 1266633
+  },
+  {
+   "id": "A0412",
+   "surface": "思",
+   "sentence": "你这又是什么意思",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "notes": "其他候选面:意",
+   "srcLine": 1268396
+  },
+  {
+   "id": "A0413",
+   "surface": "定",
+   "sentence": "你确定么、负心汉",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心",
+   "srcLine": 1269993
+  },
+  {
+   "id": "A0414",
+   "surface": "记",
+   "sentence": "我忘记带充电器了",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:忘",
+   "srcLine": 1270507
+  },
+  {
+   "id": "A0415",
+   "surface": "大",
+   "sentence": "太不真诚,欺骗大众",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:真",
+   "srcLine": 1277698
+  },
+  {
+   "id": "A0416",
+   "surface": "要",
+   "sentence": "你不要用什么无脑的软件了,有意思么",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:软/意/思",
+   "srcLine": 1279818
+  },
+  {
+   "id": "A0417",
+   "surface": "出",
+   "sentence": "我想出去玩,爸妈不让,呜呜",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "notes": "其他候选面:去/想",
+   "srcLine": 1283808
+  },
+  {
+   "id": "A0418",
+   "surface": "本",
+   "sentence": "几天不见,你还长本事了",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:长/还/天",
+   "srcLine": 1290356
+  },
+  {
+   "id": "A0419",
+   "surface": "底",
+   "sentence": "都是花钱不见底的深坑",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "notes": "其他候选面:花/深",
+   "srcLine": 1292025
+  },
+  {
+   "id": "A0420",
+   "surface": "多",
+   "sentence": "好吧。。多放点盐",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "notes": "其他候选面:点/好",
+   "srcLine": 1294968
+  },
+  {
+   "id": "A0421",
+   "surface": "淡",
+   "sentence": "淡定,这也是他和我说的最后一句话",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:说/后/定",
+   "srcLine": 1298073
+  },
+  {
+   "id": "A0422",
+   "surface": "走",
+   "sentence": "林雅家的大暖男，谁也抢不走~",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:大/暖",
+   "srcLine": 1298371
+  },
+  {
+   "id": "A0423",
+   "surface": "边",
+   "sentence": "谁？恩…你旁边有人么？",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 1303285
+  },
+  {
+   "id": "A0424",
+   "surface": "口",
+   "sentence": "不停守候 在你心门口",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:心",
+   "srcLine": 1305347
+  },
+  {
+   "id": "A0425",
+   "surface": "要",
+   "sentence": "就是说明天要辛苦了",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "其他候选面:天/明/说",
+   "srcLine": 1307442
+  },
+  {
+   "id": "A0426",
+   "surface": "底",
+   "sentence": "刘力扬到底美不美",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 1314194
+  },
+  {
+   "id": "A0427",
+   "surface": "后",
+   "sentence": "加油。以后改音乐发展前途无良",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:前",
+   "srcLine": 1315470
+  },
+  {
+   "id": "A0428",
+   "surface": "动",
+   "sentence": "颐叔超爱，每次听都会感动……",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:听/会/感",
+   "srcLine": 1316066
+  },
+  {
+   "id": "A0429",
+   "surface": "志",
+   "sentence": "那跟不写日志有什么关系",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "notes": "其他候选面:日",
+   "srcLine": 1320892
+  },
+  {
+   "id": "A0430",
+   "surface": "打",
+   "sentence": "我打赌输了,愿赌服输给你的",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "notes": "其他候选面:给",
+   "srcLine": 1322152
+  },
+  {
+   "id": "A0431",
+   "surface": "风",
+   "sentence": "早该停止风流的游戏",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "notes": "其他候选面:早",
+   "srcLine": 1323644
+  },
+  {
+   "id": "A0432",
+   "surface": "行",
+   "sentence": "这句话最近很流行诶",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "notes": "其他候选面:近",
+   "srcLine": 1335119
+  },
+  {
+   "id": "A0433",
+   "surface": "好",
+   "sentence": "发型么?做不好就毁了",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 1336074
+  },
+  {
+   "id": "A0434",
+   "surface": "平",
+   "sentence": "世界上最大的平原",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "notes": "其他候选面:大/上",
+   "srcLine": 1338625
+  },
+  {
+   "id": "A0435",
+   "surface": "多",
+   "sentence": "你们团队有多少个人",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "notes": "其他候选面:少",
+   "srcLine": 1344982
+  },
+  {
+   "id": "A0436",
+   "surface": "晚",
+   "sentence": "今晚双色球号码,告诉我",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "notes": "其他候选面:今",
+   "srcLine": 1362166
+  }
+ ]
+}

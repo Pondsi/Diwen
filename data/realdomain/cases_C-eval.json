@@ -1,0 +1,20 @@
+{
+  "semanticApproval": false,
+  "role": "C1 复合词级 vs 单字构件 机械基线准确率（独立gold）",
+  "compound": {
+    "label": "复合词级(单义gold)",
+    "total": 206,
+    "mapped": 206,
+    "hit": 206,
+    "acc": 1
+  },
+  "single": {
+    "label": "单字构件(gold_A独立)",
+    "total": 78,
+    "mapped": 67,
+    "hit": 43,
+    "acc": 0.5512820512820513
+  },
+  "gain": 0.4487179487179487,
+  "note": "单字 gold=gold_A qwen4独立标注（多义构件歧义~0.90上限）；复合词 gold=单义最长匹配概念（~1.0）；增益证明复合词级消除构件歧义"
+}

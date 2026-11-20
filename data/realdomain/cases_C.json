@@ -1,0 +1,4555 @@
+{
+ "format": "diwen-realdomain-cases-C/1",
+ "semanticApproval": false,
+ "note": "C1 复合词级 surface 重构（消除单字构件歧义）；span 显式；conceptId 为最长匹配机械基线（非 gold，gold 须模型/代批裁定）",
+ "total": 284,
+ "compound": 206,
+ "single": 78,
+ "noSpan": 152,
+ "cases": [
+  {
+   "id": "C0004",
+   "surface": "柔软",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "软",
+   "conceptId": 7222,
+   "lemma_zh": "柔软",
+   "sentence": "可以让身体更柔软，让身体更有柔韧度！",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 16409,
+   "compound": true
+  },
+  {
+   "id": "C0005",
+   "surface": "慢慢",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "慢",
+   "conceptId": 18153,
+   "lemma_zh": "慢慢",
+   "sentence": "没关系，我在慢慢学习",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 17900,
+   "compound": true
+  },
+  {
+   "id": "C0006",
+   "surface": "肯定",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "定",
+   "conceptId": 4365,
+   "lemma_zh": "肯定",
+   "sentence": "没有，但是你肯定很漂亮！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 18375,
+   "compound": true
+  },
+  {
+   "id": "C0007",
+   "surface": "放松",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "松",
+   "conceptId": 2999,
+   "lemma_zh": "放松",
+   "sentence": "你让人放松,很自然的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 21124,
+   "compound": true
+  },
+  {
+   "id": "C0010",
+   "surface": "教",
+   "span": [
+    12,
+    13
+   ],
+   "originalSurface": "教",
+   "conceptId": 242,
+   "lemma_zh": "教",
+   "sentence": "没有办法，人家很乖，别人教什么就是什么",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 25417,
+   "compound": false
+  },
+  {
+   "id": "C0013",
+   "surface": "退票",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "退",
+   "conceptId": 641,
+   "lemma_zh": "退票",
+   "sentence": "不退票是我的服务宗旨！",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "srcLine": 35070,
+   "compound": true
+  },
+  {
+   "id": "C0015",
+   "surface": "主意",
+   "span": [
+    9,
+    11
+   ],
+   "originalSurface": "意",
+   "conceptId": 4885,
+   "lemma_zh": "主意",
+   "sentence": "木有好心眼,全是馊主意",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 36623,
+   "compound": true
+  },
+  {
+   "id": "C0016",
+   "surface": "干活",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "干",
+   "conceptId": 3398,
+   "lemma_zh": "干活",
+   "sentence": "好吧,干活了~加油",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "srcLine": 37535,
+   "compound": true
+  },
+  {
+   "id": "C0018",
+   "surface": "吃",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "吃",
+   "conceptId": 999,
+   "lemma_zh": "吃",
+   "sentence": "别吃了 饿死事小，胖死事大啊",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 43407,
+   "compound": false
+  },
+  {
+   "id": "C0019",
+   "surface": "日记",
+   "span": [
+    5,
+    7
+   ],
+   "originalSurface": "记",
+   "conceptId": 7494,
+   "lemma_zh": "日记",
+   "sentence": "喜欢吸血鬼日记里的大门！",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 44508,
+   "compound": true
+  },
+  {
+   "id": "C0020",
+   "surface": "生活",
+   "span": [
+    10,
+    12
+   ],
+   "originalSurface": "生",
+   "conceptId": 3469,
+   "lemma_zh": "生活",
+   "sentence": "爱是你我，用心交织的生活~",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 45045,
+   "compound": true
+  },
+  {
+   "id": "C0022",
+   "surface": "时间",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "时",
+   "conceptId": 3319,
+   "lemma_zh": "时间",
+   "sentence": "何必呢！时间总会过去的！睡一觉吧！",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 50975,
+   "compound": true
+  },
+  {
+   "id": "C0023",
+   "surface": "夺目",
+   "span": [
+    29,
+    31
+   ],
+   "originalSurface": "目",
+   "conceptId": 12791,
+   "lemma_zh": "夺目",
+   "sentence": "低调什么，像您这样的男人，就犹如黑夜里的萤火虫，如此的闪耀夺目。",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 51182,
+   "compound": true
+  },
+  {
+   "id": "C0024",
+   "surface": "看见",
+   "span": [
+    9,
+    11
+   ],
+   "originalSurface": "看",
+   "conceptId": 3457,
+   "lemma_zh": "看见",
+   "sentence": "瞬间就在你的评论里看见一个名字一样的",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 52214,
+   "compound": true
+  },
+  {
+   "id": "C0026",
+   "surface": "人间",
+   "span": [
+    19,
+    21
+   ],
+   "originalSurface": "间",
+   "conceptId": 5325,
+   "lemma_zh": "人间",
+   "sentence": "最爱没有之一 红亮的颜色 肥腻的汤汁 人间美味",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 55008,
+   "compound": true
+  },
+  {
+   "id": "C0027",
+   "surface": "老板娘",
+   "span": [
+    1,
+    4
+   ],
+   "originalSurface": "老",
+   "conceptId": 16357,
+   "lemma_zh": "老板娘",
+   "sentence": "叫老板娘请你去啊",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 57551,
+   "compound": true
+  },
+  {
+   "id": "C0030",
+   "surface": "空气",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "空",
+   "conceptId": 538,
+   "lemma_zh": "空气",
+   "sentence": "哪里有空气哪里就有爱你的气息。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 61878,
+   "compound": true
+  },
+  {
+   "id": "C0031",
+   "surface": "想",
+   "span": [
+    5,
+    6
+   ],
+   "originalSurface": "想",
+   "conceptId": 1000,
+   "lemma_zh": "想",
+   "sentence": "没错，你也想学？",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 63414,
+   "compound": false
+  },
+  {
+   "id": "C0032",
+   "surface": "心软",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "软",
+   "conceptId": 3268,
+   "lemma_zh": "心软",
+   "sentence": "哎呦，不要欺负我心软",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 65611,
+   "compound": true
+  },
+  {
+   "id": "C0033",
+   "surface": "满天",
+   "span": [
+    11,
+    13
+   ],
+   "originalSurface": "满",
+   "conceptId": 17916,
+   "lemma_zh": "满天",
+   "sentence": "谁也不认识谁 苍蝇蚊子满天飞~",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 69883,
+   "compound": true
+  },
+  {
+   "id": "C0034",
+   "surface": "长",
+   "span": [
+    21,
+    22
+   ],
+   "originalSurface": "长",
+   "conceptId": 1241,
+   "lemma_zh": "长",
+   "sentence": "嗯,我也喜欢胖胖的!但是为什么喜欢的人总是长那么瘦",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 70134,
+   "compound": false
+  },
+  {
+   "id": "C0035",
+   "surface": "打算",
+   "span": [
+    15,
+    17
+   ],
+   "originalSurface": "打",
+   "conceptId": 23709,
+   "lemma_zh": "打算",
+   "sentence": "哎哟,不错嘛,你们有没有结婚的打算",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 73111,
+   "compound": true
+  },
+  {
+   "id": "C0036",
+   "surface": "心肝",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "心",
+   "conceptId": 15196,
+   "lemma_zh": "心肝",
+   "sentence": "你是我的心肝宝贝甜蜜饯",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 74441,
+   "compound": true
+  },
+  {
+   "id": "C0037",
+   "surface": "初中",
+   "span": [
+    15,
+    17
+   ],
+   "originalSurface": "中",
+   "conceptId": 5005,
+   "lemma_zh": "初中",
+   "sentence": "眼熟?!!笨蛋耳熟吧,敢问你哪初中的",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 77540,
+   "compound": true
+  },
+  {
+   "id": "C0041",
+   "surface": "骚动",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "动",
+   "conceptId": 10931,
+   "lemma_zh": "骚动",
+   "sentence": "得不到的永远在骚动",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 102089,
+   "compound": true
+  },
+  {
+   "id": "C0042",
+   "surface": "好",
+   "span": [
+    8,
+    9
+   ],
+   "originalSurface": "好",
+   "conceptId": 181,
+   "lemma_zh": "好",
+   "sentence": "期待第三季~刀女好强",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 104326,
+   "compound": false
+  },
+  {
+   "id": "C0043",
+   "surface": "根本",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "根",
+   "conceptId": 3346,
+   "lemma_zh": "根本",
+   "sentence": "你根本就没看懂我说的什么",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 105297,
+   "compound": true
+  },
+  {
+   "id": "C0046",
+   "surface": "伤心",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "心",
+   "conceptId": 4075,
+   "lemma_zh": "伤心",
+   "sentence": "怎么答非所问,伤心了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 112721,
+   "compound": true
+  },
+  {
+   "id": "C0047",
+   "surface": "吃",
+   "span": [
+    10,
+    11
+   ],
+   "originalSurface": "吃",
+   "conceptId": 999,
+   "lemma_zh": "吃",
+   "sentence": "没有呢 在等跟你一起吃哦 饿死了啦",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 114300,
+   "compound": false
+  },
+  {
+   "id": "C0048",
+   "surface": "折腾",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "折",
+   "conceptId": 6793,
+   "lemma_zh": "折腾",
+   "sentence": "大半夜折腾,真难受",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 117157,
+   "compound": true
+  },
+  {
+   "id": "C0049",
+   "surface": "卫生",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "生",
+   "conceptId": 4562,
+   "lemma_zh": "卫生",
+   "sentence": "你喜欢用什么牌的卫生巾",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 117817,
+   "compound": true
+  },
+  {
+   "id": "C0051",
+   "surface": "黑白",
+   "span": [
+    13,
+    15
+   ],
+   "originalSurface": "白",
+   "conceptId": 7333,
+   "lemma_zh": "黑白",
+   "sentence": "在没遇到你之前，我的世界是黑白的，在遇见你以后，我的世界全黑了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 125037,
+   "compound": true
+  },
+  {
+   "id": "C0052",
+   "surface": "面包",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "面",
+   "conceptId": 1384,
+   "lemma_zh": "面包",
+   "sentence": "加油，面包会有的。",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 125760,
+   "compound": true
+  },
+  {
+   "id": "C0056",
+   "surface": "说",
+   "span": [
+    5,
+    6
+   ],
+   "originalSurface": "说",
+   "conceptId": 31,
+   "lemma_zh": "说",
+   "sentence": "当然不是，说他的人才是。",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 130582,
+   "compound": false
+  },
+  {
+   "id": "C0057",
+   "surface": "累",
+   "span": [
+    6,
+    7
+   ],
+   "originalSurface": "累",
+   "conceptId": 1083,
+   "lemma_zh": "累",
+   "sentence": "不考，考研太累了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 130906,
+   "compound": false
+  },
+  {
+   "id": "C0058",
+   "surface": "接近",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "近",
+   "conceptId": 1545,
+   "lemma_zh": "接近",
+   "sentence": "虽然接近零'但还是有的喔'亲",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "srcLine": 131782,
+   "compound": true
+  },
+  {
+   "id": "C0061",
+   "surface": "老师",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "老",
+   "conceptId": 582,
+   "lemma_zh": "老师",
+   "sentence": "趁老师不注意，我给你把风~",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 135551,
+   "compound": true
+  },
+  {
+   "id": "C0063",
+   "surface": "目的",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "目",
+   "conceptId": 763,
+   "lemma_zh": "目的",
+   "sentence": "想做什么?有什么目的",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 139039,
+   "compound": true
+  },
+  {
+   "id": "C0064",
+   "surface": "失散",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "散",
+   "conceptId": 17373,
+   "lemma_zh": "失散",
+   "sentence": "失散多年的亲兄妹",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "srcLine": 140312,
+   "compound": true
+  },
+  {
+   "id": "C0065",
+   "surface": "光",
+   "span": [
+    6,
+    7
+   ],
+   "originalSurface": "光",
+   "conceptId": 1418,
+   "lemma_zh": "光",
+   "sentence": "那他就是你的光。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 141861,
+   "compound": false
+  },
+  {
+   "id": "C0067",
+   "surface": "手机",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "手",
+   "conceptId": 481,
+   "lemma_zh": "手机",
+   "sentence": "手机里好友为啥没有你",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 144737,
+   "compound": true
+  },
+  {
+   "id": "C0072",
+   "surface": "马上",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "上",
+   "conceptId": 26254,
+   "lemma_zh": "马上",
+   "sentence": "马上过年了,没人陪",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 153480,
+   "compound": true
+  },
+  {
+   "id": "C0075",
+   "surface": "同志",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "志",
+   "conceptId": 3537,
+   "lemma_zh": "同志",
+   "sentence": "我就是妹子,没有同志倾向",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 159227,
+   "compound": true
+  },
+  {
+   "id": "C0076",
+   "surface": "早",
+   "span": [
+    2,
+    3
+   ],
+   "originalSurface": "早",
+   "conceptId": 143,
+   "lemma_zh": "早",
+   "sentence": "其实早已经厌倦了吧",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 160982,
+   "compound": false
+  },
+  {
+   "id": "C0077",
+   "surface": "多方",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "方面",
+   "conceptId": 19533,
+   "lemma_zh": "多方",
+   "sentence": "那也未必，人是多方面的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 162005,
+   "compound": false
+  },
+  {
+   "id": "C0078",
+   "surface": "吃",
+   "span": [
+    3,
+    4
+   ],
+   "originalSurface": "吃",
+   "conceptId": 999,
+   "lemma_zh": "吃",
+   "sentence": "我最爱吃甜食，甜食什么的最爱了",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 163946,
+   "compound": false
+  },
+  {
+   "id": "C0079",
+   "surface": "生活",
+   "span": [
+    15,
+    17
+   ],
+   "originalSurface": "生",
+   "conceptId": 3469,
+   "lemma_zh": "生活",
+   "sentence": "那就拼了命的和他在一起，靠爱情生活",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 168336,
+   "compound": true
+  },
+  {
+   "id": "C0080",
+   "surface": "岁月",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "月",
+   "conceptId": 6226,
+   "lemma_zh": "岁月",
+   "sentence": "岁月蹉跎珍惜眼前",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 168783,
+   "compound": true
+  },
+  {
+   "id": "C0084",
+   "surface": "说",
+   "span": [
+    4,
+    5
+   ],
+   "originalSurface": "说",
+   "conceptId": 31,
+   "lemma_zh": "说",
+   "sentence": "好吧…我说的是小熊",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 173653,
+   "compound": false
+  },
+  {
+   "id": "C0085",
+   "surface": "妹子",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "子",
+   "conceptId": 6189,
+   "lemma_zh": "妹子",
+   "sentence": "可是我喜欢漂亮的妹子",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 175108,
+   "compound": true
+  },
+  {
+   "id": "C0086",
+   "surface": "内涵",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "内",
+   "conceptId": 5774,
+   "lemma_zh": "内涵",
+   "sentence": "其实话剧更有内涵",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 177879,
+   "compound": true
+  },
+  {
+   "id": "C0087",
+   "surface": "潮湿",
+   "span": [
+    10,
+    12
+   ],
+   "originalSurface": "湿",
+   "conceptId": 7691,
+   "lemma_zh": "潮湿",
+   "sentence": "我的心像大雨将至那么潮湿",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 183644,
+   "compound": true
+  },
+  {
+   "id": "C0088",
+   "surface": "清新",
+   "span": [
+    10,
+    12
+   ],
+   "originalSurface": "清",
+   "conceptId": 6814,
+   "lemma_zh": "清新",
+   "sentence": "看什么 重口味还是小清新？",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 188779,
+   "compound": true
+  },
+  {
+   "id": "C0089",
+   "surface": "好听",
+   "span": [
+    9,
+    11
+   ],
+   "originalSurface": "听",
+   "conceptId": 11204,
+   "lemma_zh": "好听",
+   "sentence": "嗯嗯，他们的歌都很好听！",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 190091,
+   "compound": true
+  },
+  {
+   "id": "C0091",
+   "surface": "新年",
+   "span": [
+    11,
+    13
+   ],
+   "originalSurface": "年",
+   "conceptId": 3124,
+   "lemma_zh": "新年",
+   "sentence": "你为什么不换个颜色啊,新年新气象吗",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 191506,
+   "compound": true
+  },
+  {
+   "id": "C0092",
+   "surface": "冷静",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "冷",
+   "conceptId": 5768,
+   "lemma_zh": "冷静",
+   "sentence": "腹黑冷静帅气什么的最喜欢了！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 193253,
+   "compound": true
+  },
+  {
+   "id": "C0093",
+   "surface": "永远",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "远",
+   "conceptId": 18058,
+   "lemma_zh": "永远",
+   "sentence": "你永远不懂我伤悲",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 193499,
+   "compound": true
+  },
+  {
+   "id": "C0094",
+   "surface": "分开",
+   "span": [
+    32,
+    34
+   ],
+   "originalSurface": "分",
+   "conceptId": 2985,
+   "lemma_zh": "分开",
+   "sentence": "他配不上黄馨慰，时间是最好的老师。现在不要去打扰他们。因为他们会分开的。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 193595,
+   "compound": true
+  },
+  {
+   "id": "C0095",
+   "surface": "快",
+   "span": [
+    7,
+    8
+   ],
+   "originalSurface": "快",
+   "conceptId": 227,
+   "lemma_zh": "快",
+   "sentence": "你打字怎么那么快",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 196137,
+   "compound": false
+  },
+  {
+   "id": "C0096",
+   "surface": "细菌",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "细",
+   "conceptId": 1697,
+   "lemma_zh": "细菌",
+   "sentence": "病毒跟细菌有什么区别",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 197895,
+   "compound": true
+  },
+  {
+   "id": "C0097",
+   "surface": "身边",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "边",
+   "conceptId": 4405,
+   "lemma_zh": "身边",
+   "sentence": "陪在您身边，心甘情愿",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 198725,
+   "compound": true
+  },
+  {
+   "id": "C0098",
+   "surface": "吃饭",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "吃",
+   "conceptId": 4824,
+   "lemma_zh": "吃饭",
+   "sentence": "那快去吃饭吧~业务挺忙嘛",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "srcLine": 211980,
+   "compound": true
+  },
+  {
+   "id": "C0100",
+   "surface": "至今",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "今",
+   "conceptId": 23037,
+   "lemma_zh": "至今",
+   "sentence": "但为君故，沉吟至今",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 226348,
+   "compound": true
+  },
+  {
+   "id": "C0101",
+   "surface": "里面",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "面",
+   "conceptId": 10570,
+   "lemma_zh": "里面",
+   "sentence": "她在毛厕里面唱最炫民族风!!",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 226966,
+   "compound": true
+  },
+  {
+   "id": "C0103",
+   "surface": "开心",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "开",
+   "conceptId": 8685,
+   "lemma_zh": "开心",
+   "sentence": "你开心，我就开心呐",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 227275,
+   "compound": true
+  },
+  {
+   "id": "C0104",
+   "surface": "要",
+   "span": [
+    12,
+    13
+   ],
+   "originalSurface": "要",
+   "conceptId": 1296,
+   "lemma_zh": "要",
+   "sentence": "我还没吃饭,今天有好多事要做",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 231033,
+   "compound": false
+  },
+  {
+   "id": "C0105",
+   "surface": "明星",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "明",
+   "conceptId": 5197,
+   "lemma_zh": "明星",
+   "sentence": "你最喜欢哪个明星内",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 231291,
+   "compound": true
+  },
+  {
+   "id": "C0107",
+   "surface": "抢走",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "走",
+   "conceptId": 14879,
+   "lemma_zh": "抢走",
+   "sentence": "饭被隔壁家二胖抢走拉。。。",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 239914,
+   "compound": true
+  },
+  {
+   "id": "C0108",
+   "surface": "代数",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "数",
+   "conceptId": 1868,
+   "lemma_zh": "代数",
+   "sentence": "初等代数只讲整数问题嘛",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 240286,
+   "compound": true
+  },
+  {
+   "id": "C0109",
+   "surface": "说",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "说",
+   "conceptId": 31,
+   "lemma_zh": "说",
+   "sentence": "刚说贵州,现在又武汉",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 241078,
+   "compound": false
+  },
+  {
+   "id": "C0110",
+   "surface": "隐藏",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "藏",
+   "conceptId": 5524,
+   "lemma_zh": "隐藏",
+   "sentence": "你隐藏的都告诉我",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 243367,
+   "compound": true
+  },
+  {
+   "id": "C0111",
+   "surface": "难",
+   "span": [
+    9,
+    10
+   ],
+   "originalSurface": "难",
+   "conceptId": 186,
+   "lemma_zh": "难",
+   "sentence": "你说,车票怎么那么难买",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 243589,
+   "compound": false
+  },
+  {
+   "id": "C0113",
+   "surface": "明天",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "明",
+   "conceptId": 548,
+   "lemma_zh": "明天",
+   "sentence": "告诉我明天双色球的号码",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 248595,
+   "compound": true
+  },
+  {
+   "id": "C0115",
+   "surface": "大学",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "大",
+   "conceptId": 818,
+   "lemma_zh": "大学",
+   "sentence": "刘兆文觉得武汉大学好！",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 252665,
+   "compound": true
+  },
+  {
+   "id": "C0118",
+   "surface": "一定",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "定",
+   "conceptId": 15348,
+   "lemma_zh": "一定",
+   "sentence": "那一定是我亲戚。",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "srcLine": 263214,
+   "compound": true
+  },
+  {
+   "id": "C0119",
+   "surface": "生活",
+   "span": [
+    5,
+    7
+   ],
+   "originalSurface": "生",
+   "conceptId": 3469,
+   "lemma_zh": "生活",
+   "sentence": "你喜欢看《生活大爆炸》吗",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 263771,
+   "compound": true
+  },
+  {
+   "id": "C0121",
+   "surface": "面子",
+   "span": [
+    15,
+    17
+   ],
+   "originalSurface": "面子",
+   "conceptId": 4169,
+   "lemma_zh": "面子",
+   "sentence": "我是不是有时候放下一点那所谓的面子",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "srcLine": 266643,
+   "compound": false
+  },
+  {
+   "id": "C0122",
+   "surface": "注意",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "意",
+   "conceptId": 29,
+   "lemma_zh": "注意",
+   "sentence": "注意,是几号的车票",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 267180,
+   "compound": true
+  },
+  {
+   "id": "C0123",
+   "surface": "高",
+   "span": [
+    4,
+    5
+   ],
+   "originalSurface": "高",
+   "conceptId": 1242,
+   "lemma_zh": "高",
+   "sentence": "我明天考高数祝福我",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 273891,
+   "compound": false
+  },
+  {
+   "id": "C0124",
+   "surface": "下",
+   "span": [
+    4,
+    5
+   ],
+   "originalSurface": "下",
+   "conceptId": 122,
+   "lemma_zh": "下",
+   "sentence": "是的，在下冰雹的日子里你还是一样高兴啊",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "srcLine": 282106,
+   "compound": false
+  },
+  {
+   "id": "C0125",
+   "surface": "时",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "时",
+   "conceptId": 1346,
+   "lemma_zh": "时",
+   "sentence": "今时今日这样的服务态度怎么行？",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "srcLine": 282109,
+   "compound": false
+  },
+  {
+   "id": "C0126",
+   "surface": "隐藏",
+   "span": [
+    17,
+    19
+   ],
+   "originalSurface": "藏",
+   "conceptId": 5524,
+   "lemma_zh": "隐藏",
+   "sentence": "如果你快乐不是为我 总是不能懂不能隐藏寂寞",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 282524,
+   "compound": true
+  },
+  {
+   "id": "C0128",
+   "surface": "少妇",
+   "span": [
+    14,
+    16
+   ],
+   "originalSurface": "少",
+   "conceptId": 9153,
+   "lemma_zh": "少妇",
+   "sentence": "我不是漂亮的妹纸,我是漂亮的少妇",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 290717,
+   "compound": true
+  },
+  {
+   "id": "C0129",
+   "surface": "老师",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "老",
+   "conceptId": 582,
+   "lemma_zh": "老师",
+   "sentence": "老师说解剖就能看性别了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 294578,
+   "compound": true
+  },
+  {
+   "id": "C0130",
+   "surface": "心口",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "口",
+   "conceptId": 19823,
+   "lemma_zh": "心口",
+   "sentence": "总有一些人是心口的朱砂",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 294747,
+   "compound": true
+  },
+  {
+   "id": "C0133",
+   "surface": "冷",
+   "span": [
+    2,
+    3
+   ],
+   "originalSurface": "冷",
+   "conceptId": 1038,
+   "lemma_zh": "冷",
+   "sentence": "毯子冷,这个傻孩子",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 298082,
+   "compound": false
+  },
+  {
+   "id": "C0134",
+   "surface": "周末",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "末",
+   "conceptId": 7396,
+   "lemma_zh": "周末",
+   "sentence": "因为南方没有周末",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 304822,
+   "compound": true
+  },
+  {
+   "id": "C0136",
+   "surface": "面临",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "面临",
+   "conceptId": 3042,
+   "lemma_zh": "面临",
+   "sentence": "老三即将面临癫痫",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 307669,
+   "compound": false
+  },
+  {
+   "id": "C0138",
+   "surface": "干净",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "干",
+   "conceptId": 1588,
+   "lemma_zh": "干净",
+   "sentence": "自己洗干净了,下锅去",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 308910,
+   "compound": true
+  },
+  {
+   "id": "C0139",
+   "surface": "念书",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "念",
+   "conceptId": 12706,
+   "lemma_zh": "念书",
+   "sentence": "不好好念书当和尚",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 311350,
+   "compound": true
+  },
+  {
+   "id": "C0140",
+   "surface": "冷",
+   "span": [
+    15,
+    16
+   ],
+   "originalSurface": "冷",
+   "conceptId": 1038,
+   "lemma_zh": "冷",
+   "sentence": "你每次讲的笑话比这外面的气温还冷",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "srcLine": 311842,
+   "compound": false
+  },
+  {
+   "id": "C0141",
+   "surface": "粗话",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "粗",
+   "conceptId": 19003,
+   "lemma_zh": "粗话",
+   "sentence": "不许说粗话,谁教你的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 316031,
+   "compound": true
+  },
+  {
+   "id": "C0143",
+   "surface": "觉得",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "觉",
+   "conceptId": 3486,
+   "lemma_zh": "觉得",
+   "sentence": "你觉得我是什么样的人",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 320340,
+   "compound": true
+  },
+  {
+   "id": "C0145",
+   "surface": "觉得",
+   "span": [
+    9,
+    11
+   ],
+   "originalSurface": "觉",
+   "conceptId": 3486,
+   "lemma_zh": "觉得",
+   "sentence": "我现在很可爱啊，不觉得吗？",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 325339,
+   "compound": true
+  },
+  {
+   "id": "C0146",
+   "surface": "时间",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "时",
+   "conceptId": 3319,
+   "lemma_zh": "时间",
+   "sentence": "这个月的时间都被别人预约光了。",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 329764,
+   "compound": true
+  },
+  {
+   "id": "C0147",
+   "surface": "风流",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "风",
+   "conceptId": 8363,
+   "lemma_zh": "风流",
+   "sentence": "风流和语文有关吗",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 336109,
+   "compound": true
+  },
+  {
+   "id": "C0149",
+   "surface": "创意",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "意",
+   "conceptId": 8738,
+   "lemma_zh": "创意",
+   "sentence": "没创意嘛,抄袭糗百",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 342642,
+   "compound": true
+  },
+  {
+   "id": "C0151",
+   "surface": "本质",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "本",
+   "conceptId": 1980,
+   "lemma_zh": "本质",
+   "sentence": "你又回归你的本质,了",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 348666,
+   "compound": true
+  },
+  {
+   "id": "C0152",
+   "surface": "看",
+   "span": [
+    0,
+    1
+   ],
+   "originalSurface": "看",
+   "conceptId": 21,
+   "lemma_zh": "看",
+   "sentence": "看你想买多少钱的手机了。",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "srcLine": 350771,
+   "compound": false
+  },
+  {
+   "id": "C0153",
+   "surface": "知道",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "道",
+   "conceptId": 25,
+   "lemma_zh": "知道",
+   "sentence": "早知道昨晚就不拒绝那个学长了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 351856,
+   "compound": true
+  },
+  {
+   "id": "C0154",
+   "surface": "冷",
+   "span": [
+    3,
+    4
+   ],
+   "originalSurface": "冷",
+   "conceptId": 1038,
+   "lemma_zh": "冷",
+   "sentence": "天这么冷,怎么办",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "srcLine": 353601,
+   "compound": false
+  },
+  {
+   "id": "C0156",
+   "surface": "至今",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "今",
+   "conceptId": 23037,
+   "lemma_zh": "至今",
+   "sentence": "至今为止一直爱着一个混蛋。。。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 354948,
+   "compound": true
+  },
+  {
+   "id": "C0157",
+   "surface": "月亮",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "月",
+   "conceptId": 529,
+   "lemma_zh": "月亮",
+   "sentence": "让我代替月亮消灭他！",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 355566,
+   "compound": true
+  },
+  {
+   "id": "C0158",
+   "surface": "最近",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "近",
+   "conceptId": 2340,
+   "lemma_zh": "最近",
+   "sentence": "最近好累,总是加班…你累了,想怎么发泄",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "srcLine": 355646,
+   "compound": true
+  },
+  {
+   "id": "C0159",
+   "surface": "建筑面积",
+   "span": [
+    0,
+    4
+   ],
+   "originalSurface": "建筑面积",
+   "conceptId": 3044,
+   "lemma_zh": "建筑面积",
+   "sentence": "建筑面积怎么算",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 358349,
+   "compound": false
+  },
+  {
+   "id": "C0160",
+   "surface": "一年",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "年",
+   "conceptId": 7164,
+   "lemma_zh": "一年",
+   "sentence": "我和男友一年多没见了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 362687,
+   "compound": true
+  },
+  {
+   "id": "C0161",
+   "surface": "数学",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "数",
+   "conceptId": 4381,
+   "lemma_zh": "数学",
+   "sentence": "等我哪儿天考数学我问你",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 363428,
+   "compound": true
+  },
+  {
+   "id": "C0165",
+   "surface": "老鼠",
+   "span": [
+    14,
+    16
+   ],
+   "originalSurface": "老",
+   "conceptId": 6921,
+   "lemma_zh": "老鼠",
+   "sentence": "不就是开飞机和开坦克的那两只老鼠嘛。",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 377269,
+   "compound": true
+  },
+  {
+   "id": "C0167",
+   "surface": "看",
+   "span": [
+    6,
+    7
+   ],
+   "originalSurface": "看",
+   "conceptId": 21,
+   "lemma_zh": "看",
+   "sentence": "那我陪你一起看咯…",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 385368,
+   "compound": false
+  },
+  {
+   "id": "C0170",
+   "surface": "明白",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "白",
+   "conceptId": 3505,
+   "lemma_zh": "明白",
+   "sentence": "可是我希望他明白他错了,然后回来",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 404080,
+   "compound": true
+  },
+  {
+   "id": "C0172",
+   "surface": "安慰",
+   "span": [
+    11,
+    13
+   ],
+   "originalSurface": "安",
+   "conceptId": 88,
+   "lemma_zh": "安慰",
+   "sentence": "可是我都受伤了,你都不安慰我",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 405753,
+   "compound": true
+  },
+  {
+   "id": "C0174",
+   "surface": "面积",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "面积",
+   "conceptId": 3043,
+   "lemma_zh": "面积",
+   "sentence": "中国有多少个省,面积最大和最小的分别是哪个省",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 408575,
+   "compound": false
+  },
+  {
+   "id": "C0176",
+   "surface": "外汇",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "外",
+   "conceptId": 4078,
+   "lemma_zh": "外汇",
+   "sentence": "投资外汇比较快！",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "srcLine": 411891,
+   "compound": true
+  },
+  {
+   "id": "C0178",
+   "surface": "重复",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "重",
+   "conceptId": 3616,
+   "lemma_zh": "重复",
+   "sentence": "又回来了。。。重复了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 418126,
+   "compound": true
+  },
+  {
+   "id": "C0179",
+   "surface": "硬",
+   "span": [
+    5,
+    6
+   ],
+   "originalSurface": "硬",
+   "conceptId": 1251,
+   "lemma_zh": "硬",
+   "sentence": "你的嘴那么硬,那我的脸不就变成蜂窝",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 419014,
+   "compound": false
+  },
+  {
+   "id": "C0180",
+   "surface": "意思",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "思",
+   "conceptId": 4375,
+   "lemma_zh": "意思",
+   "sentence": "公共汽车是什么意思",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 420535,
+   "compound": true
+  },
+  {
+   "id": "C0181",
+   "surface": "说",
+   "span": [
+    7,
+    8
+   ],
+   "originalSurface": "说",
+   "conceptId": 31,
+   "lemma_zh": "说",
+   "sentence": "那为什么现在不说了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 421974,
+   "compound": false
+  },
+  {
+   "id": "C0182",
+   "surface": "左",
+   "span": [
+    13,
+    14
+   ],
+   "originalSurface": "左",
+   "conceptId": 127,
+   "lemma_zh": "左",
+   "sentence": "矮油！好羞射。。今儿个是押左还是押右呢？",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 423211,
+   "compound": false
+  },
+  {
+   "id": "C0183",
+   "surface": "过年",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "年",
+   "conceptId": 5676,
+   "lemma_zh": "过年",
+   "sentence": "过年不能回家怎么办",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "srcLine": 425317,
+   "compound": true
+  },
+  {
+   "id": "C0184",
+   "surface": "增长",
+   "span": [
+    5,
+    7
+   ],
+   "originalSurface": "长",
+   "conceptId": 3361,
+   "lemma_zh": "增长",
+   "sentence": "睡眠有助于增长……",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 426677,
+   "compound": true
+  },
+  {
+   "id": "C0187",
+   "surface": "火车",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "火",
+   "conceptId": 634,
+   "lemma_zh": "火车",
+   "sentence": "你回家的火车票抢到了吗",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 436581,
+   "compound": true
+  },
+  {
+   "id": "C0189",
+   "surface": "顶嘴",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "顶",
+   "conceptId": 3157,
+   "lemma_zh": "顶嘴",
+   "sentence": "你是你是!不许顶嘴",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "srcLine": 438417,
+   "compound": true
+  },
+  {
+   "id": "C0190",
+   "surface": "真",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "真",
+   "conceptId": 57,
+   "lemma_zh": "真",
+   "sentence": "你真幸运，他抱你没？",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 444631,
+   "compound": false
+  },
+  {
+   "id": "C0191",
+   "surface": "走样",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "走",
+   "conceptId": 3095,
+   "lemma_zh": "走样",
+   "sentence": "嗯,说走样了,你忙",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 447341,
+   "compound": true
+  },
+  {
+   "id": "C0193",
+   "surface": "明朝",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "朝",
+   "conceptId": 4646,
+   "lemma_zh": "明朝",
+   "sentence": "看过明朝那些事吗",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 452416,
+   "compound": true
+  },
+  {
+   "id": "C0194",
+   "surface": "明天",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "明",
+   "conceptId": 548,
+   "lemma_zh": "明天",
+   "sentence": "明天还得再待一天再回家",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 453113,
+   "compound": true
+  },
+  {
+   "id": "C0195",
+   "surface": "上",
+   "span": [
+    10,
+    11
+   ],
+   "originalSurface": "上",
+   "conceptId": 121,
+   "lemma_zh": "上",
+   "sentence": "是的！放心吧！不行我上！！",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 453807,
+   "compound": false
+  },
+  {
+   "id": "C0197",
+   "surface": "热",
+   "span": [
+    12,
+    13
+   ],
+   "originalSurface": "热",
+   "conceptId": 1037,
+   "lemma_zh": "热",
+   "sentence": "告诉我为嘛海南现在还那么热",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "srcLine": 458432,
+   "compound": false
+  },
+  {
+   "id": "C0202",
+   "surface": "听",
+   "span": [
+    10,
+    11
+   ],
+   "originalSurface": "听",
+   "conceptId": 22,
+   "lemma_zh": "听",
+   "sentence": "爷爷我说鸡爪就鸡爪!听好了",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 464642,
+   "compound": false
+  },
+  {
+   "id": "C0206",
+   "surface": "难",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "难",
+   "conceptId": 186,
+   "lemma_zh": "难",
+   "sentence": "好难的课，我懂得",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 471190,
+   "compound": false
+  },
+  {
+   "id": "C0207",
+   "surface": "老师",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "老",
+   "conceptId": 582,
+   "lemma_zh": "老师",
+   "sentence": "王老师不喜欢你了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 474966,
+   "compound": true
+  },
+  {
+   "id": "C0208",
+   "surface": "高",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "高",
+   "conceptId": 1242,
+   "lemma_zh": "高",
+   "sentence": "我高数已经不用学了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 478392,
+   "compound": false
+  },
+  {
+   "id": "C0209",
+   "surface": "着急",
+   "span": [
+    9,
+    11
+   ],
+   "originalSurface": "急",
+   "conceptId": 5850,
+   "lemma_zh": "着急",
+   "sentence": "没事的，慢慢来，不着急，你好好的",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 479890,
+   "compound": true
+  },
+  {
+   "id": "C0210",
+   "surface": "真",
+   "span": [
+    7,
+    8
+   ],
+   "originalSurface": "真",
+   "conceptId": 57,
+   "lemma_zh": "真",
+   "sentence": "这人人的客户端真垃圾",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 482936,
+   "compound": false
+  },
+  {
+   "id": "C0213",
+   "surface": "十分",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "分",
+   "conceptId": 3409,
+   "lemma_zh": "十分",
+   "sentence": "女孩十分感动，然后拒绝了他。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 493230,
+   "compound": true
+  },
+  {
+   "id": "C0214",
+   "surface": "今年",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "年",
+   "conceptId": 3453,
+   "lemma_zh": "今年",
+   "sentence": "属猴的今年命运咋样",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 495353,
+   "compound": true
+  },
+  {
+   "id": "C0215",
+   "surface": "出现",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "出",
+   "conceptId": 51,
+   "lemma_zh": "出现",
+   "sentence": "不要出现这种东西",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 496712,
+   "compound": true
+  },
+  {
+   "id": "C0216",
+   "surface": "说",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "说",
+   "conceptId": 31,
+   "lemma_zh": "说",
+   "sentence": "我说你!!不是说我",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 497878,
+   "compound": false
+  },
+  {
+   "id": "C0217",
+   "surface": "远离",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "离",
+   "conceptId": 6599,
+   "lemma_zh": "远离",
+   "sentence": "我尝试远离你不让你看见我的丑脸",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 499088,
+   "compound": true
+  },
+  {
+   "id": "C0218",
+   "surface": "火车",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "火",
+   "conceptId": 634,
+   "lemma_zh": "火车",
+   "sentence": "一个人坐火车好无聊",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 500894,
+   "compound": true
+  },
+  {
+   "id": "C0219",
+   "surface": "大学",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "大",
+   "conceptId": 818,
+   "lemma_zh": "大学",
+   "sentence": "我也是耶,你什么大学",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 500978,
+   "compound": true
+  },
+  {
+   "id": "C0220",
+   "surface": "地方",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "地",
+   "conceptId": 3466,
+   "lemma_zh": "地方",
+   "sentence": "冬冷夏凉有哪些地方",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "srcLine": 502433,
+   "compound": true
+  },
+  {
+   "id": "C0222",
+   "surface": "背叛",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "背",
+   "conceptId": 8242,
+   "lemma_zh": "背叛",
+   "sentence": "没有背叛 就是累了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 516877,
+   "compound": true
+  },
+  {
+   "id": "C0224",
+   "surface": "多",
+   "span": [
+    5,
+    6
+   ],
+   "originalSurface": "多",
+   "conceptId": 161,
+   "lemma_zh": "多",
+   "sentence": "谁教你这么多名字",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 521949,
+   "compound": false
+  },
+  {
+   "id": "C0225",
+   "surface": "根本",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "根",
+   "conceptId": 3346,
+   "lemma_zh": "根本",
+   "sentence": "根本看不到!  算了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 527082,
+   "compound": true
+  },
+  {
+   "id": "C0226",
+   "surface": "吃",
+   "span": [
+    2,
+    3
+   ],
+   "originalSurface": "吃",
+   "conceptId": 999,
+   "lemma_zh": "吃",
+   "sentence": "我不吃鸡蛋  我吃鸡肉",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 528093,
+   "compound": false
+  },
+  {
+   "id": "C0228",
+   "surface": "来",
+   "span": [
+    7,
+    8
+   ],
+   "originalSurface": "来",
+   "conceptId": 1385,
+   "lemma_zh": "来",
+   "sentence": "好吧!我第一次来",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 530205,
+   "compound": false
+  },
+  {
+   "id": "C0230",
+   "surface": "温柔",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "温",
+   "conceptId": 5943,
+   "lemma_zh": "温柔",
+   "sentence": "温柔美丽可爱大方的晶晶呀！！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 536727,
+   "compound": true
+  },
+  {
+   "id": "C0231",
+   "surface": "才疏学浅",
+   "span": [
+    0,
+    4
+   ],
+   "originalSurface": "疏",
+   "conceptId": 22915,
+   "lemma_zh": "才疏学浅",
+   "sentence": "才疏学浅，露个脸~",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 537486,
+   "compound": true
+  },
+  {
+   "id": "C0232",
+   "surface": "上班",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "上",
+   "conceptId": 301,
+   "lemma_zh": "上班",
+   "sentence": "每天都要上班,好困",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "srcLine": 539539,
+   "compound": true
+  },
+  {
+   "id": "C0233",
+   "surface": "开头",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "头",
+   "conceptId": 7803,
+   "lemma_zh": "开头",
+   "sentence": "秘密号码是什么开头",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 542961,
+   "compound": true
+  },
+  {
+   "id": "C0234",
+   "surface": "尖",
+   "span": [
+    8,
+    9
+   ],
+   "originalSurface": "尖",
+   "conceptId": 1253,
+   "lemma_zh": "尖",
+   "sentence": "我会痛,你的嘴很尖",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 542988,
+   "compound": false
+  },
+  {
+   "id": "C0235",
+   "surface": "个头",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "头",
+   "conceptId": 8212,
+   "lemma_zh": "个头",
+   "sentence": "笑个头啊,赶紧讲",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 544218,
+   "compound": true
+  },
+  {
+   "id": "C0237",
+   "surface": "退役",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "退",
+   "conceptId": 7722,
+   "lemma_zh": "退役",
+   "sentence": "退役了,我爱阿隆索",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 545243,
+   "compound": true
+  },
+  {
+   "id": "C0238",
+   "surface": "葵花",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "花",
+   "conceptId": 10374,
+   "lemma_zh": "葵花",
+   "sentence": "你教他葵花宝典了",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 549382,
+   "compound": true
+  },
+  {
+   "id": "C0239",
+   "surface": "管教",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "教",
+   "conceptId": 11745,
+   "lemma_zh": "管教",
+   "sentence": "不管教什么都很乐意学！",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 550627,
+   "compound": true
+  },
+  {
+   "id": "C0241",
+   "surface": "高铁",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "高",
+   "conceptId": 635,
+   "lemma_zh": "高铁",
+   "sentence": "高铁票,我买到了",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 557391,
+   "compound": true
+  },
+  {
+   "id": "C0242",
+   "surface": "手机",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "手",
+   "conceptId": 481,
+   "lemma_zh": "手机",
+   "sentence": "手机没电了了,不和你玩了",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 563529,
+   "compound": true
+  },
+  {
+   "id": "C0243",
+   "surface": "面临",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "面临",
+   "conceptId": 3042,
+   "lemma_zh": "面临",
+   "sentence": "我在面临两难的选择",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 566562,
+   "compound": false
+  },
+  {
+   "id": "C0244",
+   "surface": "行尸走肉",
+   "span": [
+    3,
+    7
+   ],
+   "originalSurface": "走",
+   "conceptId": 22021,
+   "lemma_zh": "行尸走肉",
+   "sentence": "你看过行尸走肉吗?推荐你看看,很好看",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 569199,
+   "compound": true
+  },
+  {
+   "id": "C0245",
+   "surface": "热",
+   "span": [
+    4,
+    5
+   ],
+   "originalSurface": "热",
+   "conceptId": 1037,
+   "lemma_zh": "热",
+   "sentence": "那你要是热了会怎么做",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "srcLine": 572433,
+   "compound": false
+  },
+  {
+   "id": "C0247",
+   "surface": "开心",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "开",
+   "conceptId": 8685,
+   "lemma_zh": "开心",
+   "sentence": "各种不开心、不准说我",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 575328,
+   "compound": true
+  },
+  {
+   "id": "C0248",
+   "surface": "浓度",
+   "span": [
+    15,
+    17
+   ],
+   "originalSurface": "浓",
+   "conceptId": 5912,
+   "lemma_zh": "浓度",
+   "sentence": "这么牛,再试试,n型半导体电子浓度公式",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 576918,
+   "compound": true
+  },
+  {
+   "id": "C0250",
+   "surface": "想念",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "念",
+   "conceptId": 11045,
+   "lemma_zh": "想念",
+   "sentence": "你在说想念我吗？",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 578846,
+   "compound": true
+  },
+  {
+   "id": "C0251",
+   "surface": "老师",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "老",
+   "conceptId": 582,
+   "lemma_zh": "老师",
+   "sentence": "你们金老师吧哈哈,我认识他",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 581714,
+   "compound": true
+  },
+  {
+   "id": "C0253",
+   "surface": "爱情",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "情",
+   "conceptId": 4989,
+   "lemma_zh": "爱情",
+   "sentence": "摩羯座的爱情运势怎么样",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 587360,
+   "compound": true
+  },
+  {
+   "id": "C0258",
+   "surface": "可恶",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "恶",
+   "conceptId": 11610,
+   "lemma_zh": "可恶",
+   "sentence": "你这个可恶的王二小",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 615083,
+   "compound": true
+  },
+  {
+   "id": "C0259",
+   "surface": "背",
+   "span": [
+    0,
+    1
+   ],
+   "originalSurface": "背",
+   "conceptId": 1404,
+   "lemma_zh": "背",
+   "sentence": "背一遍元素周期表",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 621485,
+   "compound": false
+  },
+  {
+   "id": "C0260",
+   "surface": "物理",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "理",
+   "conceptId": 4945,
+   "lemma_zh": "物理",
+   "sentence": "没有阿,物理治疗法有木有",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 622952,
+   "compound": true
+  },
+  {
+   "id": "C0261",
+   "surface": "全面",
+   "span": [
+    10,
+    12
+   ],
+   "originalSurface": "全面",
+   "conceptId": 3040,
+   "lemma_zh": "全面",
+   "sentence": "“呵呵”是对你人生的全面概括！你就像“呵呵”永远都是别人的过客，毫无作用",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 637867,
+   "compound": false
+  },
+  {
+   "id": "C0262",
+   "surface": "秘密",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "密",
+   "conceptId": 1107,
+   "lemma_zh": "秘密",
+   "sentence": "我当然有秘密啦,你没有吗",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 642988,
+   "compound": true
+  },
+  {
+   "id": "C0266",
+   "surface": "本来",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "本",
+   "conceptId": 4318,
+   "lemma_zh": "本来",
+   "sentence": "本来就是啊!不爽",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 656447,
+   "compound": true
+  },
+  {
+   "id": "C0267",
+   "surface": "聪明",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "明",
+   "conceptId": 2014,
+   "lemma_zh": "聪明",
+   "sentence": "那你说你哪儿聪明了",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 657383,
+   "compound": true
+  },
+  {
+   "id": "C0268",
+   "surface": "快乐",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "快",
+   "conceptId": 2934,
+   "lemma_zh": "快乐",
+   "sentence": "健康快乐就很好啦",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 661525,
+   "compound": true
+  },
+  {
+   "id": "C0269",
+   "surface": "听话",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "听",
+   "conceptId": 16578,
+   "lemma_zh": "听话",
+   "sentence": "你皮肤又好，人也听话",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 663037,
+   "compound": true
+  },
+  {
+   "id": "C0270",
+   "surface": "馒头",
+   "span": [
+    5,
+    7
+   ],
+   "originalSurface": "头",
+   "conceptId": 6652,
+   "lemma_zh": "馒头",
+   "sentence": "绝对不行！馒头是玖玖的专属！",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 676025,
+   "compound": true
+  },
+  {
+   "id": "C0271",
+   "surface": "厚",
+   "span": [
+    5,
+    6
+   ],
+   "originalSurface": "厚",
+   "conceptId": 1245,
+   "lemma_zh": "厚",
+   "sentence": "你脸皮那么厚,长那么丑",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 676342,
+   "compound": false
+  },
+  {
+   "id": "C0272",
+   "surface": "激动",
+   "span": [
+    10,
+    12
+   ],
+   "originalSurface": "动",
+   "conceptId": 4948,
+   "lemma_zh": "激动",
+   "sentence": "刚看完电视剧,心情很激动",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 678232,
+   "compound": true
+  },
+  {
+   "id": "C0273",
+   "surface": "详细",
+   "span": [
+    9,
+    11
+   ],
+   "originalSurface": "细",
+   "conceptId": 5018,
+   "lemma_zh": "详细",
+   "sentence": "那问问你,水瓶座的详细情况,行了",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 678271,
+   "compound": true
+  },
+  {
+   "id": "C0275",
+   "surface": "看见",
+   "span": [
+    5,
+    7
+   ],
+   "originalSurface": "看",
+   "conceptId": 3457,
+   "lemma_zh": "看见",
+   "sentence": "春晚你希望看见谁",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 681183,
+   "compound": true
+  },
+  {
+   "id": "C0276",
+   "surface": "风速",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "风",
+   "conceptId": 12662,
+   "lemma_zh": "风速",
+   "sentence": "风速以及风向怎么样",
+   "source": "xiaohuangji",
+   "domain": "天气季节",
+   "srcLine": 681327,
+   "compound": true
+  },
+  {
+   "id": "C0279",
+   "surface": "明天",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "明",
+   "conceptId": 548,
+   "lemma_zh": "明天",
+   "sentence": "明天英语,祝我能过",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 683155,
+   "compound": true
+  },
+  {
+   "id": "C0280",
+   "surface": "去",
+   "span": [
+    5,
+    6
+   ],
+   "originalSurface": "去",
+   "conceptId": 1386,
+   "lemma_zh": "去",
+   "sentence": "说到我心里去了,谢谢你",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 684073,
+   "compound": false
+  },
+  {
+   "id": "C0281",
+   "surface": "宽容",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "宽",
+   "conceptId": 3231,
+   "lemma_zh": "宽容",
+   "sentence": "善良娴熟大方宽容爱笑爱自己的大大大美女！！！！！",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 684764,
+   "compound": true
+  },
+  {
+   "id": "C0282",
+   "surface": "今天",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "天",
+   "conceptId": 1578,
+   "lemma_zh": "今天",
+   "sentence": "今天南京到北京的航班",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 691515,
+   "compound": true
+  },
+  {
+   "id": "C0283",
+   "surface": "好",
+   "span": [
+    4,
+    5
+   ],
+   "originalSurface": "好",
+   "conceptId": 181,
+   "lemma_zh": "好",
+   "sentence": "嘉利姐姐好，我是糖糖！",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 691717,
+   "compound": false
+  },
+  {
+   "id": "C0285",
+   "surface": "通知",
+   "span": [
+    11,
+    13
+   ],
+   "originalSurface": "通",
+   "conceptId": 4815,
+   "lemma_zh": "通知",
+   "sentence": "你要是能提前预知什么事通知别人就好了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 692434,
+   "compound": true
+  },
+  {
+   "id": "C0286",
+   "surface": "深奥",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "深",
+   "conceptId": 15972,
+   "lemma_zh": "深奥",
+   "sentence": "政治很深奥 是当官的学问哦",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 694760,
+   "compound": true
+  },
+  {
+   "id": "C0287",
+   "surface": "天崩地裂",
+   "span": [
+    4,
+    8
+   ],
+   "originalSurface": "地",
+   "conceptId": 25491,
+   "lemma_zh": "天崩地裂",
+   "sentence": "想你想的天崩地裂！",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 695870,
+   "compound": true
+  },
+  {
+   "id": "C0288",
+   "surface": "粗",
+   "span": [
+    3,
+    4
+   ],
+   "originalSurface": "粗",
+   "conceptId": 1287,
+   "lemma_zh": "粗",
+   "sentence": "我腿不粗,腰很细",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 696952,
+   "compound": false
+  },
+  {
+   "id": "C0289",
+   "surface": "同感",
+   "span": [
+    5,
+    7
+   ],
+   "originalSurface": "感",
+   "conceptId": 20353,
+   "lemma_zh": "同感",
+   "sentence": "非常非常有同感额,我只想你说给我听",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 701228,
+   "compound": true
+  },
+  {
+   "id": "C0290",
+   "surface": "剩下",
+   "span": [
+    17,
+    19
+   ],
+   "originalSurface": "下",
+   "conceptId": 23330,
+   "lemma_zh": "剩下",
+   "sentence": "哎呀，翻翻冰箱吧，好像还有我上周吃剩下的～",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 701826,
+   "compound": true
+  },
+  {
+   "id": "C0291",
+   "surface": "上",
+   "span": [
+    19,
+    20
+   ],
+   "originalSurface": "上",
+   "conceptId": 121,
+   "lemma_zh": "上",
+   "sentence": "刚来,折腾了半天,电脑卡死了,只能手机上了,就因为你",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 704738,
+   "compound": false
+  },
+  {
+   "id": "C0292",
+   "surface": "分开",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "分",
+   "conceptId": 2985,
+   "lemma_zh": "分开",
+   "sentence": "分开后的经历却有更多",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 711405,
+   "compound": true
+  },
+  {
+   "id": "C0295",
+   "surface": "高兴",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "高",
+   "conceptId": 401,
+   "lemma_zh": "高兴",
+   "sentence": "那你怎么能让我高兴",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 721412,
+   "compound": true
+  },
+  {
+   "id": "C0296",
+   "surface": "能力",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "能",
+   "conceptId": 749,
+   "lemma_zh": "能力",
+   "sentence": "我真的希望我有能力好好让自己家人幸福一点",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "srcLine": 727199,
+   "compound": true
+  },
+  {
+   "id": "C0297",
+   "surface": "窄",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "窄",
+   "conceptId": 1244,
+   "lemma_zh": "窄",
+   "sentence": "一窄束射线透过2.1mm的铝板,衰减掉一半。求宽束的半价层",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 728666,
+   "compound": false
+  },
+  {
+   "id": "C0298",
+   "surface": "女生",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "生",
+   "conceptId": 7082,
+   "lemma_zh": "女生",
+   "sentence": "天秤座的女生怎么样",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 729930,
+   "compound": true
+  },
+  {
+   "id": "C0299",
+   "surface": "反物质",
+   "span": [
+    5,
+    8
+   ],
+   "originalSurface": "反",
+   "conceptId": 22557,
+   "lemma_zh": "反物质",
+   "sentence": "宇宙之外的反物质洞洞'略知一二",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 743544,
+   "compound": true
+  },
+  {
+   "id": "C0304",
+   "surface": "紧",
+   "span": [
+    2,
+    3
+   ],
+   "originalSurface": "紧",
+   "conceptId": 1304,
+   "lemma_zh": "紧",
+   "sentence": "不用紧，还有我。",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 764288,
+   "compound": false
+  },
+  {
+   "id": "C0305",
+   "surface": "快",
+   "span": [
+    5,
+    6
+   ],
+   "originalSurface": "快",
+   "conceptId": 227,
+   "lemma_zh": "快",
+   "sentence": "妹子妹子,快到碗里来",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 768647,
+   "compound": false
+  },
+  {
+   "id": "C0308",
+   "surface": "今日",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "日",
+   "conceptId": 3442,
+   "lemma_zh": "今日",
+   "sentence": "处女座今日运程如何",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 771317,
+   "compound": true
+  },
+  {
+   "id": "C0311",
+   "surface": "生日",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "生",
+   "conceptId": 1580,
+   "lemma_zh": "生日",
+   "sentence": "生日就这样过去了",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 777129,
+   "compound": true
+  },
+  {
+   "id": "C0313",
+   "surface": "放假",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "假",
+   "conceptId": 14264,
+   "lemma_zh": "放假",
+   "sentence": "人家都放假了,我还有考试",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 778620,
+   "compound": true
+  },
+  {
+   "id": "C0314",
+   "surface": "时间",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "时",
+   "conceptId": 3319,
+   "lemma_zh": "时间",
+   "sentence": "忙的没有时间烧水",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 780445,
+   "compound": true
+  },
+  {
+   "id": "C0315",
+   "surface": "满满的",
+   "span": [
+    14,
+    17
+   ],
+   "originalSurface": "满",
+   "conceptId": 17901,
+   "lemma_zh": "满满的",
+   "sentence": "友爱友爱很有爱～～～这个基情满满的世界，你懂的呢",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 784632,
+   "compound": true
+  },
+  {
+   "id": "C0316",
+   "surface": "冷",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "冷",
+   "conceptId": 1038,
+   "lemma_zh": "冷",
+   "sentence": "好冷 哪里复制粘贴来的",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 786134,
+   "compound": false
+  },
+  {
+   "id": "C0318",
+   "surface": "已知",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "知",
+   "conceptId": 5468,
+   "lemma_zh": "已知",
+   "sentence": "介于两种已知性别之间吧？",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 789324,
+   "compound": true
+  },
+  {
+   "id": "C0321",
+   "surface": "表面",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "面积",
+   "conceptId": 2366,
+   "lemma_zh": "表面",
+   "sentence": "球的表面积公式是什么",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 797918,
+   "compound": false
+  },
+  {
+   "id": "C0323",
+   "surface": "喝",
+   "span": [
+    9,
+    10
+   ],
+   "originalSurface": "喝",
+   "conceptId": 1036,
+   "lemma_zh": "喝",
+   "sentence": "我说的是炖猪蹄,你喝不",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 798827,
+   "compound": false
+  },
+  {
+   "id": "C0324",
+   "surface": "下",
+   "span": [
+    8,
+    9
+   ],
+   "originalSurface": "下",
+   "conceptId": 122,
+   "lemma_zh": "下",
+   "sentence": "你就不能说话安慰下",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 803288,
+   "compound": false
+  },
+  {
+   "id": "C0325",
+   "surface": "要钱",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "要",
+   "conceptId": 10358,
+   "lemma_zh": "要钱",
+   "sentence": "要钱没有,要命不给",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 807111,
+   "compound": true
+  },
+  {
+   "id": "C0326",
+   "surface": "身上",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "上",
+   "conceptId": 3503,
+   "lemma_zh": "身上",
+   "sentence": "我身上哪个部位最帅",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 809019,
+   "compound": true
+  },
+  {
+   "id": "C0327",
+   "surface": "记得",
+   "span": [
+    11,
+    13
+   ],
+   "originalSurface": "记",
+   "conceptId": 5014,
+   "lemma_zh": "记得",
+   "sentence": "我以前都说的啥,你都不记得",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 811932,
+   "compound": true
+  },
+  {
+   "id": "C0328",
+   "surface": "同情",
+   "span": [
+    9,
+    11
+   ],
+   "originalSurface": "情",
+   "conceptId": 2330,
+   "lemma_zh": "同情",
+   "sentence": "这你还笑,你也太没同情心了",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 814572,
+   "compound": true
+  },
+  {
+   "id": "C0329",
+   "surface": "沟通",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "通",
+   "conceptId": 568,
+   "lemma_zh": "沟通",
+   "sentence": "真是沟通无国界啊,我真心不懂",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 821529,
+   "compound": true
+  },
+  {
+   "id": "C0331",
+   "surface": "地震",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "地",
+   "conceptId": 1801,
+   "lemma_zh": "地震",
+   "sentence": "盐城地震你怎么看",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 824950,
+   "compound": true
+  },
+  {
+   "id": "C0332",
+   "surface": "想",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "想",
+   "conceptId": 1000,
+   "lemma_zh": "想",
+   "sentence": "我想骂你有不忍心",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 827147,
+   "compound": false
+  },
+  {
+   "id": "C0334",
+   "surface": "放假",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "假",
+   "conceptId": 14264,
+   "lemma_zh": "放假",
+   "sentence": "不是已经放假了吗",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 836963,
+   "compound": true
+  },
+  {
+   "id": "C0337",
+   "surface": "要",
+   "span": [
+    4,
+    5
+   ],
+   "originalSurface": "要",
+   "conceptId": 1296,
+   "lemma_zh": "要",
+   "sentence": "明天考试要挂科了",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 840200,
+   "compound": false
+  },
+  {
+   "id": "C0338",
+   "surface": "男生",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "生",
+   "conceptId": 9271,
+   "lemma_zh": "男生",
+   "sentence": "男生和女生有什么区别",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 841085,
+   "compound": true
+  },
+  {
+   "id": "C0339",
+   "surface": "看见",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "看",
+   "conceptId": 3457,
+   "lemma_zh": "看见",
+   "sentence": "刚才说什么了,没看见",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 846963,
+   "compound": true
+  },
+  {
+   "id": "C0340",
+   "surface": "儿子",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "子",
+   "conceptId": 3461,
+   "lemma_zh": "儿子",
+   "sentence": "儿子不听话怎么办",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "srcLine": 848256,
+   "compound": true
+  },
+  {
+   "id": "C0341",
+   "surface": "去",
+   "span": [
+    0,
+    1
+   ],
+   "originalSurface": "去",
+   "conceptId": 1386,
+   "lemma_zh": "去",
+   "sentence": "去买王菲的羽绒被",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 851607,
+   "compound": false
+  },
+  {
+   "id": "C0342",
+   "surface": "稀罕",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "稀",
+   "conceptId": 13309,
+   "lemma_zh": "稀罕",
+   "sentence": "不稀罕你…我有人了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 855050,
+   "compound": true
+  },
+  {
+   "id": "C0343",
+   "surface": "公升",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "升",
+   "conceptId": 3256,
+   "lemma_zh": "公升",
+   "sentence": "一公升的眼泪哭死我了",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 868999,
+   "compound": true
+  },
+  {
+   "id": "C0347",
+   "surface": "火车",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "火",
+   "conceptId": 634,
+   "lemma_zh": "火车",
+   "sentence": "帮我弄张火车票撒",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 873440,
+   "compound": true
+  },
+  {
+   "id": "C0348",
+   "surface": "风度",
+   "span": [
+    11,
+    13
+   ],
+   "originalSurface": "风",
+   "conceptId": 11310,
+   "lemma_zh": "风度",
+   "sentence": "我要怎么骂她显得比较有风度",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 877201,
+   "compound": true
+  },
+  {
+   "id": "C0351",
+   "surface": "点",
+   "span": [
+    4,
+    5
+   ],
+   "originalSurface": "点",
+   "conceptId": 1855,
+   "lemma_zh": "点",
+   "sentence": "怎么这个点都醒了",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 883605,
+   "compound": false
+  },
+  {
+   "id": "C0352",
+   "surface": "稀罕",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "稀",
+   "conceptId": 13309,
+   "lemma_zh": "稀罕",
+   "sentence": "不理你了!我不稀罕你了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 890026,
+   "compound": true
+  },
+  {
+   "id": "C0353",
+   "surface": "累",
+   "span": [
+    1,
+    2
+   ],
+   "originalSurface": "累",
+   "conceptId": 1083,
+   "lemma_zh": "累",
+   "sentence": "心累还是身体累。",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 894019,
+   "compound": false
+  },
+  {
+   "id": "C0355",
+   "surface": "时",
+   "span": [
+    3,
+    4
+   ],
+   "originalSurface": "时",
+   "conceptId": 1346,
+   "lemma_zh": "时",
+   "sentence": "你感冒时是不是叫禽流感",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 899196,
+   "compound": false
+  },
+  {
+   "id": "C0357",
+   "surface": "背",
+   "span": [
+    6,
+    7
+   ],
+   "originalSurface": "背",
+   "conceptId": 1404,
+   "lemma_zh": "背",
+   "sentence": "达朗贝尔公式背一遍",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 908929,
+   "compound": false
+  },
+  {
+   "id": "C0358",
+   "surface": "女生",
+   "span": [
+    9,
+    11
+   ],
+   "originalSurface": "生",
+   "conceptId": 7082,
+   "lemma_zh": "女生",
+   "sentence": "他爱我,我是幸福小女生",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 911132,
+   "compound": true
+  },
+  {
+   "id": "C0359",
+   "surface": "冲动",
+   "span": [
+    9,
+    11
+   ],
+   "originalSurface": "动",
+   "conceptId": 6192,
+   "lemma_zh": "冲动",
+   "sentence": "失恋了有找前男友的冲动  该怎么办",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 917968,
+   "compound": true
+  },
+  {
+   "id": "C0361",
+   "surface": "清新",
+   "span": [
+    9,
+    11
+   ],
+   "originalSurface": "清",
+   "conceptId": 6814,
+   "lemma_zh": "清新",
+   "sentence": "不要重口味也不要小清新",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 925841,
+   "compound": true
+  },
+  {
+   "id": "C0362",
+   "surface": "校内",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "内",
+   "conceptId": 19631,
+   "lemma_zh": "校内",
+   "sentence": "除了校内,你还有其他联系方式吗",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 926714,
+   "compound": true
+  },
+  {
+   "id": "C0363",
+   "surface": "去",
+   "span": [
+    0,
+    1
+   ],
+   "originalSurface": "去",
+   "conceptId": 1386,
+   "lemma_zh": "去",
+   "sentence": "去哪里旅游比较好",
+   "source": "xiaohuangji",
+   "domain": "交通出行",
+   "srcLine": 928922,
+   "compound": false
+  },
+  {
+   "id": "C0364",
+   "surface": "淡",
+   "span": [
+    9,
+    10
+   ],
+   "originalSurface": "淡",
+   "conceptId": 3209,
+   "lemma_zh": "淡",
+   "sentence": "我懂了，不说了，爱淡了，梦远了",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 936944,
+   "compound": false
+  },
+  {
+   "id": "C0365",
+   "surface": "出国",
+   "span": [
+    23,
+    25
+   ],
+   "originalSurface": "出",
+   "conceptId": 6288,
+   "lemma_zh": "出国",
+   "sentence": "我和我的女友大学毕业后还会在一起吗 我考军校她出国 感觉前途渺茫",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 937087,
+   "compound": true
+  },
+  {
+   "id": "C0367",
+   "surface": "算数",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "数",
+   "conceptId": 15400,
+   "lemma_zh": "算数",
+   "sentence": "你说话不算数啊,我终于还是来单位加班啦〜",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "srcLine": 940718,
+   "compound": true
+  },
+  {
+   "id": "C0368",
+   "surface": "慢",
+   "span": [
+    9,
+    10
+   ],
+   "originalSurface": "慢",
+   "conceptId": 228,
+   "lemma_zh": "慢",
+   "sentence": "你的世界转的比我们慢",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 940880,
+   "compound": false
+  },
+  {
+   "id": "C0370",
+   "surface": "明白",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "白",
+   "conceptId": 3505,
+   "lemma_zh": "明白",
+   "sentence": "行了…我明白了,彻底无语了",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 957198,
+   "compound": true
+  },
+  {
+   "id": "C0371",
+   "surface": "数学",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "数",
+   "conceptId": 4381,
+   "lemma_zh": "数学",
+   "sentence": "数学专业本科跟人力资源专业的研究生我该选哪个",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 961616,
+   "compound": true
+  },
+  {
+   "id": "C0372",
+   "surface": "晚上",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "上",
+   "conceptId": 546,
+   "lemma_zh": "晚上",
+   "sentence": "晚上打不打英雄联盟",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 961818,
+   "compound": true
+  },
+  {
+   "id": "C0374",
+   "surface": "吃食",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "吃",
+   "conceptId": 19274,
+   "lemma_zh": "吃食",
+   "sentence": "吃食了吗你吃的什么",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 967824,
+   "compound": true
+  },
+  {
+   "id": "C0375",
+   "surface": "最近",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "近",
+   "conceptId": 2340,
+   "lemma_zh": "最近",
+   "sentence": "最近总是失眠啊,神马情况",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 968127,
+   "compound": true
+  },
+  {
+   "id": "C0376",
+   "surface": "来",
+   "span": [
+    10,
+    11
+   ],
+   "originalSurface": "来",
+   "conceptId": 1385,
+   "lemma_zh": "来",
+   "sentence": "好吧,我这有便宜的,来不来点",
+   "source": "xiaohuangji",
+   "domain": "数量价格",
+   "srcLine": 969357,
+   "compound": false
+  },
+  {
+   "id": "C0377",
+   "surface": "吃饭",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "吃",
+   "conceptId": 4824,
+   "lemma_zh": "吃饭",
+   "sentence": "挂了哪有心情吃饭",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 971109,
+   "compound": true
+  },
+  {
+   "id": "C0381",
+   "surface": "晚上",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "上",
+   "conceptId": 546,
+   "lemma_zh": "晚上",
+   "sentence": "大晚上的都睡觉了",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 977096,
+   "compound": true
+  },
+  {
+   "id": "C0382",
+   "surface": "凉拌",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "凉",
+   "conceptId": 10952,
+   "lemma_zh": "凉拌",
+   "sentence": "挺好 。凉拌鸡蛋",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 977650,
+   "compound": true
+  },
+  {
+   "id": "C0383",
+   "surface": "喝",
+   "span": [
+    6,
+    7
+   ],
+   "originalSurface": "喝",
+   "conceptId": 1036,
+   "lemma_zh": "喝",
+   "sentence": "嗯嗯、好久没喝奶了",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 978143,
+   "compound": false
+  },
+  {
+   "id": "C0386",
+   "surface": "放假",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "假",
+   "conceptId": 14264,
+   "lemma_zh": "放假",
+   "sentence": "怎么还不放假,我想骂人",
+   "source": "xiaohuangji",
+   "domain": "时间作息",
+   "srcLine": 989942,
+   "compound": true
+  },
+  {
+   "id": "C0387",
+   "surface": "瞬间",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "间",
+   "conceptId": 2337,
+   "lemma_zh": "瞬间",
+   "sentence": "瞬间就找不到了好吗",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 993994,
+   "compound": true
+  },
+  {
+   "id": "C0389",
+   "surface": "浑浊",
+   "span": [
+    20,
+    22
+   ],
+   "originalSurface": "浊",
+   "conceptId": 3197,
+   "lemma_zh": "浑浊",
+   "sentence": "你能告诉我 城镇污水处理厂二沉池出水比较浑浊怎么办",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "srcLine": 1019257,
+   "compound": true
+  },
+  {
+   "id": "C0390",
+   "surface": "上帝",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "上",
+   "conceptId": 5618,
+   "lemma_zh": "上帝",
+   "sentence": "说说上帝之手什么意思",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 1035941,
+   "compound": true
+  },
+  {
+   "id": "C0391",
+   "surface": "忘记",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "记",
+   "conceptId": 72,
+   "lemma_zh": "忘记",
+   "sentence": "忘记吃药了,我的儿",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 1050450,
+   "compound": true
+  },
+  {
+   "id": "C0392",
+   "surface": "慢性",
+   "span": [
+    0,
+    2
+   ],
+   "originalSurface": "慢",
+   "conceptId": 324,
+   "lemma_zh": "慢性",
+   "sentence": "慢性胃炎如何医治",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 1088819,
+   "compound": true
+  },
+  {
+   "id": "C0394",
+   "surface": "面子",
+   "span": [
+    17,
+    19
+   ],
+   "originalSurface": "面子",
+   "conceptId": 4169,
+   "lemma_zh": "面子",
+   "sentence": "哎 主页君 好歹我是你学弟啊 给点面子",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 1113041,
+   "compound": false
+  },
+  {
+   "id": "C0395",
+   "surface": "静脉",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "静",
+   "conceptId": 1684,
+   "lemma_zh": "静脉",
+   "sentence": "简述肝门静脉的侧支循环",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 1130703,
+   "compound": true
+  },
+  {
+   "id": "C0396",
+   "surface": "记住",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "记",
+   "conceptId": 71,
+   "lemma_zh": "记住",
+   "sentence": "我爱刘忻,你记住",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 1140199,
+   "compound": true
+  },
+  {
+   "id": "C0398",
+   "surface": "枯燥",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "燥",
+   "conceptId": 14319,
+   "lemma_zh": "枯燥",
+   "sentence": "好枯燥我在上交规课",
+   "source": "xiaohuangji",
+   "domain": "学习考试",
+   "srcLine": 1163914,
+   "compound": true
+  },
+  {
+   "id": "C0399",
+   "surface": "差不多",
+   "span": [
+    5,
+    8
+   ],
+   "originalSurface": "差",
+   "conceptId": 3464,
+   "lemma_zh": "差不多",
+   "sentence": "嘻嘻、这才差不多",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 1175458,
+   "compound": true
+  },
+  {
+   "id": "C0400",
+   "surface": "差",
+   "span": [
+    7,
+    8
+   ],
+   "originalSurface": "差",
+   "conceptId": 1840,
+   "lemma_zh": "差",
+   "sentence": "最近脾气越来越差了",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 1224308,
+   "compound": false
+  },
+  {
+   "id": "C0402",
+   "surface": "蛋白质",
+   "span": [
+    2,
+    5
+   ],
+   "originalSurface": "白",
+   "conceptId": 5216,
+   "lemma_zh": "蛋白质",
+   "sentence": "没有蛋白质,健康个屁",
+   "source": "xiaohuangji",
+   "domain": "身体健康",
+   "srcLine": 1232712,
+   "compound": true
+  },
+  {
+   "id": "C0404",
+   "surface": "人口",
+   "span": [
+    10,
+    12
+   ],
+   "originalSurface": "人口",
+   "conceptId": 3046,
+   "lemma_zh": "人口",
+   "sentence": "再问你一遍,北京多少人口",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 1241278,
+   "compound": false
+  },
+  {
+   "id": "C0407",
+   "surface": "靠近",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "近",
+   "conceptId": 6188,
+   "lemma_zh": "靠近",
+   "sentence": "我有男朋友了,表靠近",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 1249613,
+   "compound": true
+  },
+  {
+   "id": "C0410",
+   "surface": "有时",
+   "span": [
+    3,
+    5
+   ],
+   "originalSurface": "时",
+   "conceptId": 2345,
+   "lemma_zh": "有时",
+   "sentence": "喜欢你有时还可怕",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 1265103,
+   "compound": true
+  },
+  {
+   "id": "C0412",
+   "surface": "意思",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "思",
+   "conceptId": 4375,
+   "lemma_zh": "意思",
+   "sentence": "你这又是什么意思",
+   "source": "xiaohuangji",
+   "domain": "社交闲聊",
+   "srcLine": 1268396,
+   "compound": true
+  },
+  {
+   "id": "C0413",
+   "surface": "确定",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "定",
+   "conceptId": 4332,
+   "lemma_zh": "确定",
+   "sentence": "你确定么、负心汉",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 1269993,
+   "compound": true
+  },
+  {
+   "id": "C0414",
+   "surface": "忘记",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "记",
+   "conceptId": 72,
+   "lemma_zh": "忘记",
+   "sentence": "我忘记带充电器了",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 1270507,
+   "compound": true
+  },
+  {
+   "id": "C0415",
+   "surface": "大众",
+   "span": [
+    7,
+    9
+   ],
+   "originalSurface": "大",
+   "conceptId": 3904,
+   "lemma_zh": "大众",
+   "sentence": "太不真诚,欺骗大众",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 1277698,
+   "compound": true
+  },
+  {
+   "id": "C0417",
+   "surface": "出去",
+   "span": [
+    2,
+    4
+   ],
+   "originalSurface": "出",
+   "conceptId": 3458,
+   "lemma_zh": "出去",
+   "sentence": "我想出去玩,爸妈不让,呜呜",
+   "source": "xiaohuangji",
+   "domain": "家庭人际",
+   "srcLine": 1283808,
+   "compound": true
+  },
+  {
+   "id": "C0420",
+   "surface": "多",
+   "span": [
+    4,
+    5
+   ],
+   "originalSurface": "多",
+   "conceptId": 161,
+   "lemma_zh": "多",
+   "sentence": "好吧。。多放点盐",
+   "source": "xiaohuangji",
+   "domain": "饮食",
+   "srcLine": 1294968,
+   "compound": false
+  },
+  {
+   "id": "C0421",
+   "surface": "淡",
+   "span": [
+    0,
+    1
+   ],
+   "originalSurface": "淡",
+   "conceptId": 3209,
+   "lemma_zh": "淡",
+   "sentence": "淡定,这也是他和我说的最后一句话",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 1298073,
+   "compound": false
+  },
+  {
+   "id": "C0423",
+   "surface": "旁边",
+   "span": [
+    5,
+    7
+   ],
+   "originalSurface": "边",
+   "conceptId": 2351,
+   "lemma_zh": "旁边",
+   "sentence": "谁？恩…你旁边有人么？",
+   "source": "xiaohuangji",
+   "domain": "日常起居",
+   "srcLine": 1303285,
+   "compound": true
+  },
+  {
+   "id": "C0424",
+   "surface": "门口",
+   "span": [
+    8,
+    10
+   ],
+   "originalSurface": "口",
+   "conceptId": 4678,
+   "lemma_zh": "门口",
+   "sentence": "不停守候 在你心门口",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 1305347,
+   "compound": true
+  },
+  {
+   "id": "C0425",
+   "surface": "要",
+   "span": [
+    5,
+    6
+   ],
+   "originalSurface": "要",
+   "conceptId": 1296,
+   "lemma_zh": "要",
+   "sentence": "就是说明天要辛苦了",
+   "source": "xiaohuangji",
+   "domain": "工作职场",
+   "srcLine": 1307442,
+   "compound": false
+  },
+  {
+   "id": "C0428",
+   "surface": "感动",
+   "span": [
+    10,
+    12
+   ],
+   "originalSurface": "动",
+   "conceptId": 3235,
+   "lemma_zh": "感动",
+   "sentence": "颐叔超爱，每次听都会感动……",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 1316066,
+   "compound": true
+  },
+  {
+   "id": "C0429",
+   "surface": "日志",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "志",
+   "conceptId": 427,
+   "lemma_zh": "日志",
+   "sentence": "那跟不写日志有什么关系",
+   "source": "xiaohuangji",
+   "domain": "科技网络",
+   "srcLine": 1320892,
+   "compound": true
+  },
+  {
+   "id": "C0430",
+   "surface": "打赌",
+   "span": [
+    1,
+    3
+   ],
+   "originalSurface": "打",
+   "conceptId": 20602,
+   "lemma_zh": "打赌",
+   "sentence": "我打赌输了,愿赌服输给你的",
+   "source": "xiaohuangji",
+   "domain": "娱乐休闲",
+   "srcLine": 1322152,
+   "compound": true
+  },
+  {
+   "id": "C0431",
+   "surface": "风流",
+   "span": [
+    4,
+    6
+   ],
+   "originalSurface": "风",
+   "conceptId": 8363,
+   "lemma_zh": "风流",
+   "sentence": "早该停止风流的游戏",
+   "source": "xiaohuangji",
+   "domain": "情感婚恋",
+   "srcLine": 1323644,
+   "compound": true
+  },
+  {
+   "id": "C0432",
+   "surface": "流行",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "行",
+   "conceptId": 3068,
+   "lemma_zh": "流行",
+   "sentence": "这句话最近很流行诶",
+   "source": "xiaohuangji",
+   "domain": "评价判断",
+   "srcLine": 1335119,
+   "compound": true
+  },
+  {
+   "id": "C0434",
+   "surface": "平原",
+   "span": [
+    6,
+    8
+   ],
+   "originalSurface": "平",
+   "conceptId": 1774,
+   "lemma_zh": "平原",
+   "sentence": "世界上最大的平原",
+   "source": "xiaohuangji",
+   "domain": "社会常识",
+   "srcLine": 1338625,
+   "compound": true
+  }
+ ]
+}

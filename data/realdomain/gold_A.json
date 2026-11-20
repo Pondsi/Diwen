@@ -1,0 +1,6123 @@
+{
+ "format": "diwen-zh-sense-gold/1",
+ "sourceLanguage": "zh",
+ "independentGold": true,
+ "semanticApproval": false,
+ "frozen": false,
+ "provenance": {
+  "source": "xiaohuangji50w_nofenci.conv",
+  "goldMethod": "unanimous-consensus(qwen4-session)",
+  "models": [
+   "label-qwen4-session.json"
+  ],
+  "pendingDisagreement": 0,
+  "surfaceNotFound": 0,
+  "semanticApproval": false
+ },
+ "entries": [
+  {
+   "id": "A0001",
+   "text": "做我左边的人考试快挂科了",
+   "surface": "左",
+   "sense_key": "left",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 127,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0002",
+   "text": "切  我是纯爷们",
+   "surface": "纯",
+   "sense_key": "pure",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 3194,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0003",
+   "text": "翅膀太湿了，飞不了",
+   "surface": "湿",
+   "sense_key": "wet",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1258,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0004",
+   "text": "可以让身体更柔软，让身体更有柔韧度！",
+   "surface": "软",
+   "sense_key": "soft",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 1252,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0005",
+   "text": "没关系，我在慢慢学习",
+   "surface": "慢",
+   "sense_key": "slow",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 228,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0006",
+   "text": "没有，但是你肯定很漂亮！",
+   "surface": "定",
+   "sense_key": "certain",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 1295,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0007",
+   "text": "你让人放松,很自然的",
+   "surface": "松",
+   "sense_key": "lax",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 3269,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0008",
+   "text": "因为我家里不让谈恋爱。那你为什么没有女朋友？",
+   "surface": "里",
+   "sense_key": "inside",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 123,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0009",
+   "text": "那我问你你是哪里人",
+   "surface": "里",
+   "sense_key": "inside",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 123,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0010",
+   "text": "没有办法，人家很乖，别人教什么就是什么",
+   "surface": "教",
+   "sense_key": "teach",
+   "span": [
+    12,
+    13
+   ],
+   "conceptId": 242,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0011",
+   "text": "我想知道你和本山大叔谁能忽悠谁",
+   "surface": "道",
+   "sense_key": "principle",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 3179,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0012",
+   "text": "让我陪你逛逛街，散散心吧",
+   "surface": "散",
+   "sense_key": "relieve",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 2715,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0013",
+   "text": "不退票是我的服务宗旨！",
+   "surface": "退",
+   "sense_key": "return",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 64,
+   "verbatim": false,
+   "domain": "数量价格",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0014",
+   "text": "孔孟之乡，礼仪之帮。美女盛产地",
+   "surface": "地",
+   "sense_key": "region",
+   "span": [
+    14,
+    15
+   ],
+   "conceptId": 734,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0015",
+   "text": "木有好心眼,全是馊主意",
+   "surface": "意",
+   "sense_key": "meaning",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 3187,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0016",
+   "text": "好吧,干活了~加油",
+   "surface": "干",
+   "sense_key": "do",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 998,
+   "verbatim": false,
+   "domain": "工作职场",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0017",
+   "text": "老了不可怕 可怕的是老了还没伴儿！",
+   "surface": "老",
+   "sense_key": "old",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 3088,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0018",
+   "text": "别吃了 饿死事小，胖死事大啊",
+   "surface": "吃",
+   "sense_key": "eat",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 999,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0019",
+   "text": "喜欢吸血鬼日记里的大门！",
+   "surface": "记",
+   "sense_key": "written_record",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 427,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0020",
+   "text": "爱是你我，用心交织的生活~",
+   "surface": "生",
+   "sense_key": "alive",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 1290,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0021",
+   "text": "他不是脸皮厚的子弹打不穿蛮",
+   "surface": "厚",
+   "sense_key": "thick",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1245,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0022",
+   "text": "何必呢！时间总会过去的！睡一觉吧！",
+   "surface": "时",
+   "sense_key": "time",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1346,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0023",
+   "text": "低调什么，像您这样的男人，就犹如黑夜里的萤火虫，如此的闪耀夺目。",
+   "surface": "目",
+   "sense_key": "eye",
+   "span": [
+    30,
+    31
+   ],
+   "conceptId": 955,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0024",
+   "text": "瞬间就在你的评论里看见一个名字一样的",
+   "surface": "看",
+   "sense_key": "see",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 21,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0025",
+   "text": "你不说事实大于雄辩么!!笨笨的",
+   "surface": "大",
+   "sense_key": "big",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 167,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0026",
+   "text": "最爱没有之一 红亮的颜色 肥腻的汤汁 人间美味",
+   "surface": "间",
+   "sense_key": "between",
+   "span": [
+    20,
+    21
+   ],
+   "conceptId": 2352,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0027",
+   "text": "叫老板娘请你去啊",
+   "surface": "老",
+   "sense_key": "prefix",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "饮食",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0028",
+   "text": "给我讲个段子缓缓",
+   "surface": "缓",
+   "sense_key": "relax",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 2999,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0029",
+   "text": "加油！宝贝儿！勇敢一点",
+   "surface": "点",
+   "sense_key": "a_bit",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0030",
+   "text": "哪里有空气哪里就有爱你的气息。",
+   "surface": "空",
+   "sense_key": "sky",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0031",
+   "text": "没错，你也想学？",
+   "surface": "想",
+   "sense_key": "want_to",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1043,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0032",
+   "text": "哎呦，不要欺负我心软",
+   "surface": "软",
+   "sense_key": "soft_hearted",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 3268,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0033",
+   "text": "谁也不认识谁 苍蝇蚊子满天飞~",
+   "surface": "满",
+   "sense_key": "whole",
+   "span": [
+    11,
+    12
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "日常起居",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0034",
+   "text": "嗯,我也喜欢胖胖的!但是为什么喜欢的人总是长那么瘦",
+   "surface": "长",
+   "sense_key": "grow",
+   "span": [
+    21,
+    22
+   ],
+   "conceptId": 1603,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0035",
+   "text": "哎哟,不错嘛,你们有没有结婚的打算",
+   "surface": "打",
+   "sense_key": "make",
+   "span": [
+    15,
+    16
+   ],
+   "conceptId": 2417,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0036",
+   "text": "你是我的心肝宝贝甜蜜饯",
+   "surface": "心",
+   "sense_key": "heart",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 954,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0037",
+   "text": "眼熟?!!笨蛋耳熟吧,敢问你哪初中的",
+   "surface": "中",
+   "sense_key": "middle",
+   "span": [
+    16,
+    17
+   ],
+   "conceptId": 2369,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0038",
+   "text": "来个鸡蛋,我要热乎的",
+   "surface": "热",
+   "sense_key": "hot",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 1037,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0039",
+   "text": "我也喜欢被你喜欢着的喜欢你的我",
+   "surface": "被",
+   "sense_key": "passive",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0040",
+   "text": "我很好，忘了你。",
+   "surface": "忘",
+   "sense_key": "forget",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 72,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0041",
+   "text": "得不到的永远在骚动",
+   "surface": "动",
+   "sense_key": "move",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 139,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0042",
+   "text": "期待第三季~刀女好强",
+   "surface": "好",
+   "sense_key": "very",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0043",
+   "text": "你根本就没看懂我说的什么",
+   "surface": "根",
+   "sense_key": "thorough",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 3131,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0044",
+   "text": "花心的坏男人最有爱了",
+   "surface": "花",
+   "sense_key": "verbatim",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0045",
+   "text": "赵迪是个大美女～",
+   "surface": "大",
+   "sense_key": "scale",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 3087,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0046",
+   "text": "怎么答非所问,伤心了",
+   "surface": "心",
+   "sense_key": "mind",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 1395,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0047",
+   "text": "没有呢 在等跟你一起吃哦 饿死了啦",
+   "surface": "吃",
+   "sense_key": "eat",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 999,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0048",
+   "text": "大半夜折腾,真难受",
+   "surface": "折",
+   "sense_key": "bend",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1181,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0049",
+   "text": "你喜欢用什么牌的卫生巾",
+   "surface": "生",
+   "sense_key": "alive",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 1290,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0050",
+   "text": "前言不搭后语 你是大傻瓜",
+   "surface": "后",
+   "sense_key": "order",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 142,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0051",
+   "text": "在没遇到你之前，我的世界是黑白的，在遇见你以后，我的世界全黑了",
+   "surface": "白",
+   "sense_key": "white",
+   "span": [
+    14,
+    15
+   ],
+   "conceptId": 1280,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0052",
+   "text": "加油，面包会有的。",
+   "surface": "面",
+   "sense_key": "flour",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1498,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0053",
+   "text": "对啊对啊 免费吃",
+   "surface": "对",
+   "sense_key": "correct",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 189,
+   "verbatim": false,
+   "domain": "数量价格",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0054",
+   "text": "我会跟我现在的男朋友结婚么",
+   "surface": "会",
+   "sense_key": "surely",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0055",
+   "text": "奋不顾身的勇敢，挡开流言的子弹。。。。",
+   "surface": "开",
+   "sense_key": "complement",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0056",
+   "text": "当然不是，说他的人才是。",
+   "surface": "说",
+   "sense_key": "say",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 31,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0057",
+   "text": "不考，考研太累了",
+   "surface": "累",
+   "sense_key": "tired",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 1083,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0058",
+   "text": "虽然接近零'但还是有的喔'亲",
+   "surface": "近",
+   "sense_key": "close_to",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1545,
+   "verbatim": false,
+   "domain": "数量价格",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0059",
+   "text": "那是陕西台的家庭大片啊，只不过人物关系有些杂啊！",
+   "surface": "杂",
+   "sense_key": "miscellaneous",
+   "span": [
+    21,
+    22
+   ],
+   "conceptId": 3201,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0060",
+   "text": "西安有什么好玩的",
+   "surface": "好",
+   "sense_key": "good",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 181,
+   "verbatim": false,
+   "domain": "交通出行",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0061",
+   "text": "趁老师不注意，我给你把风~",
+   "surface": "老",
+   "sense_key": "prefix",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "学习考试",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0062",
+   "text": "接下来的每一秒都是未知的未来",
+   "surface": "下",
+   "sense_key": "next",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 142,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0063",
+   "text": "想做什么?有什么目的",
+   "surface": "目",
+   "sense_key": "purpose",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 763,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0064",
+   "text": "失散多年的亲兄妹",
+   "surface": "散",
+   "sense_key": "disperse",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 2987,
+   "verbatim": false,
+   "domain": "家庭人际",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0065",
+   "text": "那他就是你的光。",
+   "surface": "光",
+   "sense_key": "light",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 1418,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0066",
+   "text": "问时间干嘛  要睡了",
+   "surface": "干",
+   "sense_key": "do",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 998,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0067",
+   "text": "手机里好友为啥没有你",
+   "surface": "手",
+   "sense_key": "portable",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 3057,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0068",
+   "text": "嗯嗯，我会自己盖被子哦",
+   "surface": "会",
+   "sense_key": "be_able_to",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 251,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0069",
+   "text": "不想上课你想干嘛？！好好活着吧亲！",
+   "surface": "干",
+   "sense_key": "do",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 998,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0070",
+   "text": "那我想和你说隐密的话",
+   "surface": "密",
+   "sense_key": "secret",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 1107,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0071",
+   "text": "我会好好听你说的",
+   "surface": "会",
+   "sense_key": "surely",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0072",
+   "text": "马上过年了,没人陪",
+   "surface": "上",
+   "sense_key": "locative",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "时间作息",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0073",
+   "text": "你英雄联盟排位多少分",
+   "surface": "分",
+   "sense_key": "verbatim",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0074",
+   "text": "你回答的牛头不对马嘴",
+   "surface": "头",
+   "sense_key": "head",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 953,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0075",
+   "text": "我就是妹子,没有同志倾向",
+   "surface": "志",
+   "sense_key": "aspiration",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 1356,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0076",
+   "text": "其实早已经厌倦了吧",
+   "surface": "早",
+   "sense_key": "early",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 143,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0077",
+   "text": "那也未必，人是多方面的",
+   "surface": "方面",
+   "sense_key": "aspect",
+   "span": [
+    8,
+    10
+   ],
+   "conceptId": 3041,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0078",
+   "text": "我最爱吃甜食，甜食什么的最爱了",
+   "surface": "吃",
+   "sense_key": "eat",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 999,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0079",
+   "text": "那就拼了命的和他在一起，靠爱情生活",
+   "surface": "生",
+   "sense_key": "alive",
+   "span": [
+    15,
+    16
+   ],
+   "conceptId": 1290,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0080",
+   "text": "岁月蹉跎珍惜眼前",
+   "surface": "月",
+   "sense_key": "month",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 542,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0081",
+   "text": "我想给你最大的幸福，正在努力呢，别急哦",
+   "surface": "正",
+   "sense_key": "progressive",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0082",
+   "text": "这么晚了你还不睡觉",
+   "surface": "晚",
+   "sense_key": "late",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 144,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0083",
+   "text": "山的那边海的那边",
+   "surface": "边",
+   "sense_key": "locative",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0084",
+   "text": "好吧…我说的是小熊",
+   "surface": "说",
+   "sense_key": "say",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 31,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0085",
+   "text": "可是我喜欢漂亮的妹子",
+   "surface": "子",
+   "sense_key": "suffix",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0086",
+   "text": "其实话剧更有内涵",
+   "surface": "内",
+   "sense_key": "inside",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 123,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0087",
+   "text": "我的心像大雨将至那么潮湿",
+   "surface": "湿",
+   "sense_key": "wet",
+   "span": [
+    11,
+    12
+   ],
+   "conceptId": 1258,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0088",
+   "text": "看什么 重口味还是小清新？",
+   "surface": "清",
+   "sense_key": "clear",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 3193,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0089",
+   "text": "嗯嗯，他们的歌都很好听！",
+   "surface": "听",
+   "sense_key": "hear",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 22,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0090",
+   "text": "这样你都看的出来？",
+   "surface": "出",
+   "sense_key": "complement",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "评价判断",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0091",
+   "text": "你为什么不换个颜色啊,新年新气象吗",
+   "surface": "年",
+   "sense_key": "year",
+   "span": [
+    12,
+    13
+   ],
+   "conceptId": 543,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0092",
+   "text": "腹黑冷静帅气什么的最喜欢了！",
+   "surface": "冷",
+   "sense_key": "indifferent",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3171,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0093",
+   "text": "你永远不懂我伤悲",
+   "surface": "远",
+   "sense_key": "long_t",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 149,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0094",
+   "text": "他配不上黄馨慰，时间是最好的老师。现在不要去打扰他们。因为他们会分开的。",
+   "surface": "分",
+   "sense_key": "split",
+   "span": [
+    32,
+    33
+   ],
+   "conceptId": 2562,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0095",
+   "text": "你打字怎么那么快",
+   "surface": "快",
+   "sense_key": "fast",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 227,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0096",
+   "text": "病毒跟细菌有什么区别",
+   "surface": "细",
+   "sense_key": "tiny",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 2387,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0097",
+   "text": "陪在您身边，心甘情愿",
+   "surface": "边",
+   "sense_key": "beside",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 2351,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0098",
+   "text": "那快去吃饭吧~业务挺忙嘛",
+   "surface": "吃",
+   "sense_key": "eat",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 999,
+   "verbatim": false,
+   "domain": "工作职场",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0099",
+   "text": "认识，认识，我暗恋他很久了，哪怕只是开学才看见他，（他星期六扫包干区）",
+   "surface": "干",
+   "sense_key": "do",
+   "span": [
+    32,
+    33
+   ],
+   "conceptId": 998,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0100",
+   "text": "但为君故，沉吟至今",
+   "surface": "今",
+   "sense_key": "now",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 151,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0101",
+   "text": "她在毛厕里面唱最炫民族风!!",
+   "surface": "面",
+   "sense_key": "aspect",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 3041,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0102",
+   "text": "改天介绍你们认识",
+   "surface": "天",
+   "sense_key": "day",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 3074,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0103",
+   "text": "你开心，我就开心呐",
+   "surface": "开",
+   "sense_key": "open",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 1046,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0104",
+   "text": "我还没吃饭,今天有好多事要做",
+   "surface": "要",
+   "sense_key": "must",
+   "span": [
+    12,
+    13
+   ],
+   "conceptId": 1296,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0105",
+   "text": "你最喜欢哪个明星内",
+   "surface": "明",
+   "sense_key": "bright",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 1266,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0106",
+   "text": "那个被苹果砸傻了的二货",
+   "surface": "被",
+   "sense_key": "passive",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "社会常识",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0107",
+   "text": "饭被隔壁家二胖抢走拉。。。",
+   "surface": "走",
+   "sense_key": "leave",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 422,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0108",
+   "text": "初等代数只讲整数问题嘛",
+   "surface": "数",
+   "sense_key": "number",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 171,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0109",
+   "text": "刚说贵州,现在又武汉",
+   "surface": "说",
+   "sense_key": "say",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 31,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0110",
+   "text": "你隐藏的都告诉我",
+   "surface": "藏",
+   "sense_key": "hide",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 1387,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0111",
+   "text": "你说,车票怎么那么难买",
+   "surface": "难",
+   "sense_key": "difficult",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 186,
+   "verbatim": false,
+   "domain": "交通出行",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0112",
+   "text": "电解水的化学方程式是啥",
+   "surface": "水",
+   "sense_key": "water",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 965,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0113",
+   "text": "告诉我明天双色球的号码",
+   "surface": "明",
+   "sense_key": "next",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 3082,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0114",
+   "text": "我天天刷牙好么。哪像你没牙不用刷",
+   "surface": "天",
+   "sense_key": "day",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 3074,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0115",
+   "text": "刘兆文觉得武汉大学好！",
+   "surface": "大",
+   "sense_key": "scale",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 3087,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0116",
+   "text": "三聚氰胺里参奶粉",
+   "surface": "聚",
+   "sense_key": "gather",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 2986,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0117",
+   "text": "是什么，放心大胆地说吧！",
+   "surface": "地",
+   "sense_key": "particle_de",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "社交闲聊",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0118",
+   "text": "那一定是我亲戚。",
+   "surface": "定",
+   "sense_key": "certain",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 1295,
+   "verbatim": false,
+   "domain": "家庭人际",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0119",
+   "text": "你喜欢看《生活大爆炸》吗",
+   "surface": "生",
+   "sense_key": "alive",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1290,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0120",
+   "text": "给我好久不见的歌词",
+   "surface": "给",
+   "sense_key": "give",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 11,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0121",
+   "text": "我是不是有时候放下一点那所谓的面子",
+   "surface": "面子",
+   "sense_key": "prestige",
+   "span": [
+    15,
+    17
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "家庭人际",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0122",
+   "text": "注意,是几号的车票",
+   "surface": "意",
+   "sense_key": "meaning",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 3187,
+   "verbatim": false,
+   "domain": "交通出行",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0123",
+   "text": "我明天考高数祝福我",
+   "surface": "高",
+   "sense_key": "rank_high",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 3083,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0124",
+   "text": "是的，在下冰雹的日子里你还是一样高兴啊",
+   "surface": "下",
+   "sense_key": "descend",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 3108,
+   "verbatim": false,
+   "domain": "天气季节",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0125",
+   "text": "今时今日这样的服务态度怎么行？",
+   "surface": "时",
+   "sense_key": "time",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 1346,
+   "verbatim": false,
+   "domain": "工作职场",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0126",
+   "text": "如果你快乐不是为我 总是不能懂不能隐藏寂寞",
+   "surface": "藏",
+   "sense_key": "hide",
+   "span": [
+    18,
+    19
+   ],
+   "conceptId": 1387,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0127",
+   "text": "爱因斯坦质能方程",
+   "surface": "能",
+   "sense_key": "energy",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1826,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0128",
+   "text": "我不是漂亮的妹纸,我是漂亮的少妇",
+   "surface": "少",
+   "sense_key": "young",
+   "span": [
+    14,
+    15
+   ],
+   "conceptId": 1262,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0129",
+   "text": "老师说解剖就能看性别了",
+   "surface": "老",
+   "sense_key": "prefix",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "学习考试",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0130",
+   "text": "总有一些人是心口的朱砂",
+   "surface": "口",
+   "sense_key": "verbatim",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0131",
+   "text": "别这样，你很坚强的，站起来，加油!",
+   "surface": "来",
+   "sense_key": "direction",
+   "span": [
+    12,
+    13
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0132",
+   "text": "狮子座和双子座合拍吗",
+   "surface": "合",
+   "sense_key": "conform",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 3117,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0133",
+   "text": "毯子冷,这个傻孩子",
+   "surface": "冷",
+   "sense_key": "cold",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 1038,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0134",
+   "text": "因为南方没有周末",
+   "surface": "末",
+   "sense_key": "last",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 1299,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0135",
+   "text": "你给别人也这么说的",
+   "surface": "给",
+   "sense_key": "impose",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 3143,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0136",
+   "text": "老三即将面临癫痫",
+   "surface": "面临",
+   "sense_key": "confront",
+   "span": [
+    4,
+    6
+   ],
+   "conceptId": 3042,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0137",
+   "text": "他不是故意的 不是有意的 爸爸是爱你的",
+   "surface": "意",
+   "sense_key": "meaning",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 3187,
+   "verbatim": false,
+   "domain": "家庭人际",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0138",
+   "text": "自己洗干净了,下锅去",
+   "surface": "干",
+   "sense_key": "dry",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "饮食",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0139",
+   "text": "不好好念书当和尚",
+   "surface": "念",
+   "sense_key": "read_aloud",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 2583,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0140",
+   "text": "你每次讲的笑话比这外面的气温还冷",
+   "surface": "冷",
+   "sense_key": "cold",
+   "span": [
+    15,
+    16
+   ],
+   "conceptId": 1038,
+   "verbatim": false,
+   "domain": "天气季节",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0141",
+   "text": "不许说粗话,谁教你的",
+   "surface": "粗",
+   "sense_key": "rude",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1287,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0142",
+   "text": "哼,我讨厌跟风的",
+   "surface": "风",
+   "sense_key": "custom",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 2853,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0143",
+   "text": "你觉得我是什么样的人",
+   "surface": "觉",
+   "sense_key": "perceive",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 27,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0144",
+   "text": "我们小牛能进季后赛不",
+   "surface": "进",
+   "sense_key": "enter",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1540,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0145",
+   "text": "我现在很可爱啊，不觉得吗？",
+   "surface": "觉",
+   "sense_key": "perceive",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 27,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0146",
+   "text": "这个月的时间都被别人预约光了。",
+   "surface": "时",
+   "sense_key": "time",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1346,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0147",
+   "text": "风流和语文有关吗",
+   "surface": "风",
+   "sense_key": "demeanor",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 3070,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0148",
+   "text": "当自己何炅还是谢娜呢～！",
+   "surface": "还",
+   "sense_key": "verbatim",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0149",
+   "text": "没创意嘛,抄袭糗百",
+   "surface": "意",
+   "sense_key": "meaning",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3187,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0150",
+   "text": "美女美女，我喜欢美女，哇~流口水了",
+   "surface": "水",
+   "sense_key": "juice",
+   "span": [
+    15,
+    16
+   ],
+   "conceptId": 3064,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0151",
+   "text": "你又回归你的本质,了",
+   "surface": "本",
+   "sense_key": "origin",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 3130,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0152",
+   "text": "看你想买多少钱的手机了。",
+   "surface": "看",
+   "sense_key": "observe",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 28,
+   "verbatim": false,
+   "domain": "数量价格",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0153",
+   "text": "早知道昨晚就不拒绝那个学长了",
+   "surface": "道",
+   "sense_key": "principle",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3179,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0154",
+   "text": "天这么冷,怎么办",
+   "surface": "冷",
+   "sense_key": "cold",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1038,
+   "verbatim": false,
+   "domain": "天气季节",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0155",
+   "text": "我想你了,你换个说发,说想我了行不",
+   "surface": "行",
+   "sense_key": "verbatim",
+   "span": [
+    15,
+    16
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0156",
+   "text": "至今为止一直爱着一个混蛋。。。",
+   "surface": "今",
+   "sense_key": "now",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 151,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0157",
+   "text": "让我代替月亮消灭他！",
+   "surface": "月",
+   "sense_key": "moon",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 529,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0158",
+   "text": "最近好累,总是加班…你累了,想怎么发泄",
+   "surface": "近",
+   "sense_key": "recent",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 2340,
+   "verbatim": false,
+   "domain": "工作职场",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0159",
+   "text": "建筑面积怎么算",
+   "surface": "建筑面积",
+   "sense_key": "jianzhu_mianji",
+   "span": [
+    0,
+    4
+   ],
+   "conceptId": 3044,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0160",
+   "text": "我和男友一年多没见了",
+   "surface": "年",
+   "sense_key": "year",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 543,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0161",
+   "text": "等我哪儿天考数学我问你",
+   "surface": "数",
+   "sense_key": "number",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 171,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0162",
+   "text": "一如见到你的那天",
+   "surface": "天",
+   "sense_key": "day",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 3074,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0163",
+   "text": "更哪堪冷落清秋节",
+   "surface": "清",
+   "sense_key": "quiet",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1269,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0164",
+   "text": "你对我不好,我能不伤心么",
+   "surface": "对",
+   "sense_key": "treat",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 2990,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0165",
+   "text": "不就是开飞机和开坦克的那两只老鼠嘛。",
+   "surface": "老",
+   "sense_key": "prefix",
+   "span": [
+    14,
+    15
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0166",
+   "text": "他很忙，没空招呼你",
+   "surface": "空",
+   "sense_key": "free_time",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1081,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0167",
+   "text": "那我陪你一起看咯…",
+   "surface": "看",
+   "sense_key": "see",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 21,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0168",
+   "text": "你整天都在干什么",
+   "surface": "干",
+   "sense_key": "do",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 998,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0169",
+   "text": "有人给你发工资吗",
+   "surface": "给",
+   "sense_key": "impose",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3143,
+   "verbatim": false,
+   "domain": "工作职场",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0170",
+   "text": "可是我希望他明白他错了,然后回来",
+   "surface": "白",
+   "sense_key": "understand",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 75,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0171",
+   "text": "真的吗?你为什么这么说",
+   "surface": "真",
+   "sense_key": "true",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 57,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0172",
+   "text": "可是我都受伤了,你都不安慰我",
+   "surface": "安",
+   "sense_key": "soothe",
+   "span": [
+    11,
+    12
+   ],
+   "conceptId": 88,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0173",
+   "text": "与你的开水泡馍馍",
+   "surface": "开",
+   "sense_key": "boil",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "饮食",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0174",
+   "text": "中国有多少个省,面积最大和最小的分别是哪个省",
+   "surface": "面积",
+   "sense_key": "area",
+   "span": [
+    8,
+    10
+   ],
+   "conceptId": 3043,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0175",
+   "text": "想必也是极好的！",
+   "surface": "极",
+   "sense_key": "extremely",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "评价判断",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0176",
+   "text": "投资外汇比较快！",
+   "surface": "外",
+   "sense_key": "foreign",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3115,
+   "verbatim": false,
+   "domain": "数量价格",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0177",
+   "text": "性本善，性相近，习相远",
+   "surface": "远",
+   "sense_key": "far",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 126,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0178",
+   "text": "又回来了。。。重复了",
+   "surface": "重",
+   "sense_key": "repeat",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "社交闲聊",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0179",
+   "text": "你的嘴那么硬,那我的脸不就变成蜂窝",
+   "surface": "硬",
+   "sense_key": "stubborn",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 2017,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0180",
+   "text": "公共汽车是什么意思",
+   "surface": "思",
+   "sense_key": "idea",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 1103,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0181",
+   "text": "那为什么现在不说了",
+   "surface": "说",
+   "sense_key": "say",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 31,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0182",
+   "text": "矮油！好羞射。。今儿个是押左还是押右呢？",
+   "surface": "左",
+   "sense_key": "left",
+   "span": [
+    13,
+    14
+   ],
+   "conceptId": 127,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0183",
+   "text": "过年不能回家怎么办",
+   "surface": "年",
+   "sense_key": "new_year",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 3124,
+   "verbatim": false,
+   "domain": "家庭人际",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0184",
+   "text": "睡眠有助于增长……",
+   "surface": "长",
+   "sense_key": "grow",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 1603,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0185",
+   "text": "恭喜你摆脱一个黏人精",
+   "surface": "精",
+   "sense_key": "sprite",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 3208,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0186",
+   "text": "悠悠地唱着最炫的民族风",
+   "surface": "地",
+   "sense_key": "particle_de",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0187",
+   "text": "你回家的火车票抢到了吗",
+   "surface": "火",
+   "sense_key": "fire",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 535,
+   "verbatim": false,
+   "domain": "交通出行",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0188",
+   "text": "一定会爱你，这就是答案",
+   "surface": "会",
+   "sense_key": "surely",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0189",
+   "text": "你是你是!不许顶嘴",
+   "surface": "顶",
+   "sense_key": "retort",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 3157,
+   "verbatim": false,
+   "domain": "家庭人际",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0190",
+   "text": "你真幸运，他抱你没？",
+   "surface": "真",
+   "sense_key": "indeed",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0191",
+   "text": "嗯,说走样了,你忙",
+   "surface": "走",
+   "sense_key": "deform",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 3095,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0192",
+   "text": "你得告诉我她名字",
+   "surface": "得",
+   "sense_key": "verbatim",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "社交闲聊",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0193",
+   "text": "看过明朝那些事吗",
+   "surface": "朝",
+   "sense_key": "dynasty",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 3150,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0194",
+   "text": "明天还得再待一天再回家",
+   "surface": "明",
+   "sense_key": "next",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 3082,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0195",
+   "text": "是的！放心吧！不行我上！！",
+   "surface": "上",
+   "sense_key": "go_to",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 1386,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0196",
+   "text": "对了,你是萌妹纸么",
+   "surface": "对",
+   "sense_key": "correct",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 189,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0197",
+   "text": "告诉我为嘛海南现在还那么热",
+   "surface": "热",
+   "sense_key": "hot",
+   "span": [
+    12,
+    13
+   ],
+   "conceptId": 1037,
+   "verbatim": false,
+   "domain": "天气季节",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0198",
+   "text": "妈呀!智商是硬伤",
+   "surface": "硬",
+   "sense_key": "hard",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 1251,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0199",
+   "text": "神马玩意儿。驴唇不对马嘴的",
+   "surface": "对",
+   "sense_key": "match",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 3117,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0200",
+   "text": "是一个必将降临的节日",
+   "surface": "降",
+   "sense_key": "descend",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 3108,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0201",
+   "text": "那你给我算算财运",
+   "surface": "给",
+   "sense_key": "for",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0202",
+   "text": "爷爷我说鸡爪就鸡爪!听好了",
+   "surface": "听",
+   "sense_key": "hear",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 22,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0203",
+   "text": "你的女朋友和明天的真题同时掉到水里,你先去救哪个",
+   "surface": "时",
+   "sense_key": "time",
+   "span": [
+    12,
+    13
+   ],
+   "conceptId": 1346,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0204",
+   "text": "怎么样才能期末考试考得好",
+   "surface": "末",
+   "sense_key": "last",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 1299,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0205",
+   "text": "下礼拜考试怎么班",
+   "surface": "下",
+   "sense_key": "next",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 142,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0206",
+   "text": "好难的课，我懂得",
+   "surface": "难",
+   "sense_key": "difficult",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 186,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0207",
+   "text": "王老师不喜欢你了",
+   "surface": "老",
+   "sense_key": "prefix",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "学习考试",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0208",
+   "text": "我高数已经不用学了",
+   "surface": "高",
+   "sense_key": "rank_high",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 3083,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0209",
+   "text": "没事的，慢慢来，不着急，你好好的",
+   "surface": "急",
+   "sense_key": "impatient",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 2003,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0210",
+   "text": "这人人的客户端真垃圾",
+   "surface": "真",
+   "sense_key": "indeed",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "科技网络",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0211",
+   "text": "不怎么帅，很喜感",
+   "surface": "感",
+   "sense_key": "feel",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 780,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0212",
+   "text": "你觉得我能找到好工作吗",
+   "surface": "能",
+   "sense_key": "possibility",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "工作职场",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0213",
+   "text": "女孩十分感动，然后拒绝了他。",
+   "surface": "分",
+   "sense_key": "verbatim",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0214",
+   "text": "属猴的今年命运咋样",
+   "surface": "年",
+   "sense_key": "year",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 543,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0215",
+   "text": "不要出现这种东西",
+   "surface": "出",
+   "sense_key": "appear",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 51,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0216",
+   "text": "我说你!!不是说我",
+   "surface": "说",
+   "sense_key": "say",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 31,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0217",
+   "text": "我尝试远离你不让你看见我的丑脸",
+   "surface": "离",
+   "sense_key": "distance",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 134,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0218",
+   "text": "一个人坐火车好无聊",
+   "surface": "火",
+   "sense_key": "fire",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 535,
+   "verbatim": false,
+   "domain": "交通出行",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0219",
+   "text": "我也是耶,你什么大学",
+   "surface": "大",
+   "sense_key": "scale",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 3087,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0220",
+   "text": "冬冷夏凉有哪些地方",
+   "surface": "地",
+   "sense_key": "region",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 734,
+   "verbatim": false,
+   "domain": "天气季节",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0221",
+   "text": "那就好好复习吧。心静自然考得好〜〜〜",
+   "surface": "静",
+   "sense_key": "serene",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 404,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0222",
+   "text": "没有背叛 就是累了",
+   "surface": "背",
+   "sense_key": "violate",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0223",
+   "text": "那你讲几个新一点的笑话",
+   "surface": "点",
+   "sense_key": "a_bit",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0224",
+   "text": "谁教你这么多名字",
+   "surface": "多",
+   "sense_key": "many",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 2372,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0225",
+   "text": "根本看不到!  算了",
+   "surface": "根",
+   "sense_key": "thorough",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 3131,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0226",
+   "text": "我不吃鸡蛋  我吃鸡肉",
+   "surface": "吃",
+   "sense_key": "eat",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 999,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0227",
+   "text": "你当初也是这么对我们的",
+   "surface": "对",
+   "sense_key": "treat",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 2990,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0228",
+   "text": "好吧!我第一次来",
+   "surface": "来",
+   "sense_key": "come",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 1385,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0229",
+   "text": "肝主疏泄的含义是啥",
+   "surface": "疏",
+   "sense_key": "dredge",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3214,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0230",
+   "text": "温柔美丽可爱大方的晶晶呀！！",
+   "surface": "温",
+   "sense_key": "gentle",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 2004,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0231",
+   "text": "才疏学浅，露个脸~",
+   "surface": "疏",
+   "sense_key": "empty",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 53,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0232",
+   "text": "每天都要上班,好困",
+   "surface": "上",
+   "sense_key": "attend",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 301,
+   "verbatim": false,
+   "domain": "工作职场",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0233",
+   "text": "秘密号码是什么开头",
+   "surface": "头",
+   "sense_key": "beginning",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 45,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0234",
+   "text": "我会痛,你的嘴很尖",
+   "surface": "尖",
+   "sense_key": "point",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 3162,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0235",
+   "text": "笑个头啊,赶紧讲",
+   "surface": "头",
+   "sense_key": "suffix_noun",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "社交闲聊",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0236",
+   "text": "对的话我就不让你算了",
+   "surface": "对",
+   "sense_key": "correct",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 189,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0237",
+   "text": "退役了,我爱阿隆索",
+   "surface": "退",
+   "sense_key": "quit",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 794,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0238",
+   "text": "你教他葵花宝典了",
+   "surface": "花",
+   "sense_key": "flower",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 525,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0239",
+   "text": "不管教什么都很乐意学！",
+   "surface": "教",
+   "sense_key": "teach",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 242,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0240",
+   "text": "那就先做好朋友吧",
+   "surface": "先",
+   "sense_key": "before",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 141,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0241",
+   "text": "高铁票,我买到了",
+   "surface": "高",
+   "sense_key": "above_average",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 3084,
+   "verbatim": false,
+   "domain": "交通出行",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0242",
+   "text": "手机没电了了,不和你玩了",
+   "surface": "手",
+   "sense_key": "portable",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 3057,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0243",
+   "text": "我在面临两难的选择",
+   "surface": "面临",
+   "sense_key": "confront",
+   "span": [
+    2,
+    4
+   ],
+   "conceptId": 3042,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0244",
+   "text": "你看过行尸走肉吗?推荐你看看,很好看",
+   "surface": "走",
+   "sense_key": "walk",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 436,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0245",
+   "text": "那你要是热了会怎么做",
+   "surface": "热",
+   "sense_key": "hot",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1037,
+   "verbatim": false,
+   "domain": "天气季节",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0246",
+   "text": "最近真累   但是我很想出门",
+   "surface": "出",
+   "sense_key": "go_out",
+   "span": [
+    12,
+    13
+   ],
+   "conceptId": 3090,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0247",
+   "text": "各种不开心、不准说我",
+   "surface": "开",
+   "sense_key": "open",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1046,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0248",
+   "text": "这么牛,再试试,n型半导体电子浓度公式",
+   "surface": "浓",
+   "sense_key": "concentrated",
+   "span": [
+    15,
+    16
+   ],
+   "conceptId": 3212,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0249",
+   "text": "不早了,你不休息吗",
+   "surface": "早",
+   "sense_key": "early",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 143,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0250",
+   "text": "你在说想念我吗？",
+   "surface": "念",
+   "sense_key": "miss",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 2326,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0251",
+   "text": "你们金老师吧哈哈,我认识他",
+   "surface": "老",
+   "sense_key": "prefix",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "学习考试",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0252",
+   "text": "上次和你说话你没理我",
+   "surface": "上",
+   "sense_key": "previous",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 141,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0253",
+   "text": "摩羯座的爱情运势怎么样",
+   "surface": "情",
+   "sense_key": "love",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 409,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0254",
+   "text": "我看不进书,后天考试,肿么办",
+   "surface": "进",
+   "sense_key": "enter",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1540,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0255",
+   "text": "问你,你是喜欢齐刘海还是中分",
+   "surface": "分",
+   "sense_key": "divide",
+   "span": [
+    13,
+    14
+   ],
+   "conceptId": 2985,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0256",
+   "text": "我们俩都会被抓走的",
+   "surface": "走",
+   "sense_key": "leave",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 422,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0257",
+   "text": "每次想到她心里都暖暖的",
+   "surface": "暖",
+   "sense_key": "warm",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 1256,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0258",
+   "text": "你这个可恶的王二小",
+   "surface": "恶",
+   "sense_key": "detest",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 2321,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0259",
+   "text": "背一遍元素周期表",
+   "surface": "背",
+   "sense_key": "recite",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 2583,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0260",
+   "text": "没有阿,物理治疗法有木有",
+   "surface": "理",
+   "sense_key": "reason",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1594,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0261",
+   "text": "“呵呵”是对你人生的全面概括！你就像“呵呵”永远都是别人的过客，毫无作用",
+   "surface": "全面",
+   "sense_key": "comprehensive",
+   "span": [
+    10,
+    12
+   ],
+   "conceptId": 3040,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0262",
+   "text": "我当然有秘密啦,你没有吗",
+   "surface": "密",
+   "sense_key": "secret",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1107,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0263",
+   "text": "你能不能不敷衍我",
+   "surface": "能",
+   "sense_key": "be_competent",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 3178,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0264",
+   "text": "我也在陪着一个人,但是他不知道",
+   "surface": "道",
+   "sense_key": "principle",
+   "span": [
+    14,
+    15
+   ],
+   "conceptId": 3179,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0265",
+   "text": "向前向后向左向右转！",
+   "surface": "左",
+   "sense_key": "left",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 127,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0266",
+   "text": "本来就是啊!不爽",
+   "surface": "本",
+   "sense_key": "original",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 3134,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0267",
+   "text": "那你说你哪儿聪明了",
+   "surface": "明",
+   "sense_key": "wise",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 2016,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0268",
+   "text": "健康快乐就很好啦",
+   "surface": "快",
+   "sense_key": "happy",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 401,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0269",
+   "text": "你皮肤又好，人也听话",
+   "surface": "听",
+   "sense_key": "obey",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 3098,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0270",
+   "text": "绝对不行！馒头是玖玖的专属！",
+   "surface": "头",
+   "sense_key": "suffix_noun",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "饮食",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0271",
+   "text": "你脸皮那么厚,长那么丑",
+   "surface": "厚",
+   "sense_key": "thick",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1245,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0272",
+   "text": "刚看完电视剧,心情很激动",
+   "surface": "动",
+   "sense_key": "affect",
+   "span": [
+    11,
+    12
+   ],
+   "conceptId": 3235,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0273",
+   "text": "那问问你,水瓶座的详细情况,行了",
+   "surface": "细",
+   "sense_key": "detailed",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 3203,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0274",
+   "text": "你是解决疑难杂症的吗",
+   "surface": "杂",
+   "sense_key": "miscellaneous",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 3201,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0275",
+   "text": "春晚你希望看见谁",
+   "surface": "看",
+   "sense_key": "see",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 21,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0276",
+   "text": "风速以及风向怎么样",
+   "surface": "风",
+   "sense_key": "wind",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 534,
+   "verbatim": false,
+   "domain": "天气季节",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0277",
+   "text": "你觉的我的星座运势怎么样",
+   "surface": "觉",
+   "sense_key": "perceive",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 27,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0278",
+   "text": "茉莉花莫离花，一辈子不相离",
+   "surface": "离",
+   "sense_key": "leave",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 422,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0279",
+   "text": "明天英语,祝我能过",
+   "surface": "明",
+   "sense_key": "next",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 3082,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0280",
+   "text": "说到我心里去了,谢谢你",
+   "surface": "去",
+   "sense_key": "direction",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0281",
+   "text": "善良娴熟大方宽容爱笑爱自己的大大大美女！！！！！",
+   "surface": "宽",
+   "sense_key": "lenient",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 3231,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0282",
+   "text": "今天南京到北京的航班",
+   "surface": "天",
+   "sense_key": "day",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 3074,
+   "verbatim": false,
+   "domain": "交通出行",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0283",
+   "text": "嘉利姐姐好，我是糖糖！",
+   "surface": "好",
+   "sense_key": "good",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 181,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0284",
+   "text": "太棒了 那就废话少说 睡觉",
+   "surface": "少",
+   "sense_key": "few",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 162,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0285",
+   "text": "你要是能提前预知什么事通知别人就好了",
+   "surface": "通",
+   "sense_key": "convey",
+   "span": [
+    11,
+    12
+   ],
+   "conceptId": 3139,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0286",
+   "text": "政治很深奥 是当官的学问哦",
+   "surface": "深",
+   "sense_key": "profound",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 3220,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0287",
+   "text": "想你想的天崩地裂！",
+   "surface": "地",
+   "sense_key": "earth",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 3071,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0288",
+   "text": "我腿不粗,腰很细",
+   "surface": "粗",
+   "sense_key": "thick_diameter",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 3225,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0289",
+   "text": "非常非常有同感额,我只想你说给我听",
+   "surface": "感",
+   "sense_key": "feel",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 780,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0290",
+   "text": "哎呀，翻翻冰箱吧，好像还有我上周吃剩下的～",
+   "surface": "下",
+   "sense_key": "complement",
+   "span": [
+    18,
+    19
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "饮食",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0291",
+   "text": "刚来,折腾了半天,电脑卡死了,只能手机上了,就因为你",
+   "surface": "上",
+   "sense_key": "go_to",
+   "span": [
+    19,
+    20
+   ],
+   "conceptId": 1386,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0292",
+   "text": "分开后的经历却有更多",
+   "surface": "分",
+   "sense_key": "split",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 2562,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0293",
+   "text": "我忘不掉她怎么办",
+   "surface": "忘",
+   "sense_key": "forget",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 72,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0294",
+   "text": "嗯，那就休息一下",
+   "surface": "下",
+   "sense_key": "measure",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "日常起居",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0295",
+   "text": "那你怎么能让我高兴",
+   "surface": "高",
+   "sense_key": "fervent",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 3085,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0296",
+   "text": "我真的希望我有能力好好让自己家人幸福一点",
+   "surface": "能",
+   "sense_key": "ability",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 749,
+   "verbatim": false,
+   "domain": "家庭人际",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0297",
+   "text": "一窄束射线透过2.1mm的铝板,衰减掉一半。求宽束的半价层",
+   "surface": "窄",
+   "sense_key": "narrow",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 1244,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0298",
+   "text": "天秤座的女生怎么样",
+   "surface": "生",
+   "sense_key": "student",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 208,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0299",
+   "text": "宇宙之外的反物质洞洞'略知一二",
+   "surface": "反",
+   "sense_key": "opposite",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1985,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0300",
+   "text": "糖水,我想喝糖水了",
+   "surface": "水",
+   "sense_key": "water",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 965,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0301",
+   "text": "我爸爸不要我说。。",
+   "surface": "要",
+   "sense_key": "want",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1043,
+   "verbatim": false,
+   "domain": "家庭人际",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0302",
+   "text": "真真儿是极好的！",
+   "surface": "极",
+   "sense_key": "extremely",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "评价判断",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0303",
+   "text": "你的嘴太尖了,不跟你",
+   "surface": "尖",
+   "sense_key": "point",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 3162,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0304",
+   "text": "不用紧，还有我。",
+   "surface": "紧",
+   "sense_key": "urgent",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3170,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0305",
+   "text": "妹子妹子,快到碗里来",
+   "surface": "快",
+   "sense_key": "hurry",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1263,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0306",
+   "text": "施工单位干什么的",
+   "surface": "干",
+   "sense_key": "do",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 998,
+   "verbatim": false,
+   "domain": "工作职场",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0307",
+   "text": "怪不得今天艾特你你不理我",
+   "surface": "理",
+   "sense_key": "pay_attention_to",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 3186,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0308",
+   "text": "处女座今日运程如何",
+   "surface": "日",
+   "sense_key": "day",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 3074,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0309",
+   "text": "好多人觉得当学习党很丢人",
+   "surface": "多",
+   "sense_key": "many",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 2372,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0310",
+   "text": "给钱先我试试看，不成功钱不还",
+   "surface": "看",
+   "sense_key": "try",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "数量价格",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0311",
+   "text": "生日就这样过去了",
+   "surface": "生",
+   "sense_key": "bear",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 815,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0312",
+   "text": "夜深了我还不想睡",
+   "surface": "深",
+   "sense_key": "long_time",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 149,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0313",
+   "text": "人家都放假了,我还有考试",
+   "surface": "假",
+   "sense_key": "vacation",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "学习考试",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0314",
+   "text": "忙的没有时间烧水",
+   "surface": "时",
+   "sense_key": "time",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1346,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0315",
+   "text": "友爱友爱很有爱～～～这个基情满满的世界，你懂的呢",
+   "surface": "满",
+   "sense_key": "full",
+   "span": [
+    14,
+    15
+   ],
+   "conceptId": 54,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0316",
+   "text": "好冷 哪里复制粘贴来的",
+   "surface": "冷",
+   "sense_key": "quiet",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 2540,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0317",
+   "text": "你说我能过英语四级不",
+   "surface": "能",
+   "sense_key": "possibility",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "学习考试",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0318",
+   "text": "介于两种已知性别之间吧？",
+   "surface": "知",
+   "sense_key": "know",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 25,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0319",
+   "text": "太阳为什么东升西落",
+   "surface": "升",
+   "sense_key": "rise",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 169,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0320",
+   "text": "那我勉强认识一下吧，好无奈",
+   "surface": "下",
+   "sense_key": "measure",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "社交闲聊",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0321",
+   "text": "球的表面积公式是什么",
+   "surface": "面积",
+   "sense_key": "area",
+   "span": [
+    3,
+    5
+   ],
+   "conceptId": 3043,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0322",
+   "text": "他是个负心薄幸寡情之人，花心，不负责任，谎话连篇",
+   "surface": "薄",
+   "sense_key": "cold_treatment",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 3171,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0323",
+   "text": "我说的是炖猪蹄,你喝不",
+   "surface": "喝",
+   "sense_key": "drink",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 1036,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0324",
+   "text": "你就不能说话安慰下",
+   "surface": "下",
+   "sense_key": "measure",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "情感婚恋",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0325",
+   "text": "要钱没有,要命不给",
+   "surface": "要",
+   "sense_key": "demand",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 777,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0326",
+   "text": "我身上哪个部位最帅",
+   "surface": "上",
+   "sense_key": "locative",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "评价判断",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0327",
+   "text": "我以前都说的啥,你都不记得",
+   "surface": "记",
+   "sense_key": "remember",
+   "span": [
+    11,
+    12
+   ],
+   "conceptId": 71,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0328",
+   "text": "这你还笑,你也太没同情心了",
+   "surface": "情",
+   "sense_key": "emotion",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 3189,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0329",
+   "text": "真是沟通无国界啊,我真心不懂",
+   "surface": "通",
+   "sense_key": "intercourse",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 568,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0330",
+   "text": "天朝最接近神的男人！",
+   "surface": "朝",
+   "sense_key": "court",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 3149,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0331",
+   "text": "盐城地震你怎么看",
+   "surface": "地",
+   "sense_key": "earth",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3071,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0332",
+   "text": "我想骂你有不忍心",
+   "surface": "想",
+   "sense_key": "want_to",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 1043,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0333",
+   "text": "我看你也不知道骗我的",
+   "surface": "道",
+   "sense_key": "principle",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 3179,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0334",
+   "text": "不是已经放假了吗",
+   "surface": "假",
+   "sense_key": "vacation",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "时间作息",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0335",
+   "text": "大傻瓜！数分最容易了，球哥给我满分啦。",
+   "surface": "分",
+   "sense_key": "divide",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 2985,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0336",
+   "text": "滚到你温暖的怀抱里'",
+   "surface": "温",
+   "sense_key": "warm",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1256,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0337",
+   "text": "明天考试要挂科了",
+   "surface": "要",
+   "sense_key": "about_to",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "学习考试",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0338",
+   "text": "男生和女生有什么区别",
+   "surface": "生",
+   "sense_key": "student",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 208,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0339",
+   "text": "刚才说什么了,没看见",
+   "surface": "看",
+   "sense_key": "see",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 21,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0340",
+   "text": "儿子不听话怎么办",
+   "surface": "子",
+   "sense_key": "child",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 437,
+   "verbatim": false,
+   "domain": "家庭人际",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0341",
+   "text": "去买王菲的羽绒被",
+   "surface": "去",
+   "sense_key": "go",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 1386,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0342",
+   "text": "不稀罕你…我有人了",
+   "surface": "稀",
+   "sense_key": "few",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 1294,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0343",
+   "text": "一公升的眼泪哭死我了",
+   "surface": "升",
+   "sense_key": "liter",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3256,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0344",
+   "text": "看书，旅行，相信自己！",
+   "surface": "看",
+   "sense_key": "see",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 21,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0345",
+   "text": "哎,不敢自己写么?就会抄糗百",
+   "surface": "会",
+   "sense_key": "be_able_to",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 251,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0346",
+   "text": "最近燥的晚上睡不着了,都",
+   "surface": "燥",
+   "sense_key": "dry",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3169,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0347",
+   "text": "帮我弄张火车票撒",
+   "surface": "火",
+   "sense_key": "fire",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 535,
+   "verbatim": false,
+   "domain": "交通出行",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0348",
+   "text": "我要怎么骂她显得比较有风度",
+   "surface": "风",
+   "sense_key": "demeanor",
+   "span": [
+    11,
+    12
+   ],
+   "conceptId": 3070,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0349",
+   "text": "今天太阳从哪边升起来的",
+   "surface": "升",
+   "sense_key": "rise",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 169,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0350",
+   "text": "我更爱你的人民币",
+   "surface": "更",
+   "sense_key": "more",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 2381,
+   "verbatim": false,
+   "domain": "数量价格",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0351",
+   "text": "怎么这个点都醒了",
+   "surface": "点",
+   "sense_key": "oclock",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 540,
+   "verbatim": false,
+   "domain": "时间作息",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0352",
+   "text": "不理你了!我不稀罕你了",
+   "surface": "稀",
+   "sense_key": "few",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 1294,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0353",
+   "text": "心累还是身体累。",
+   "surface": "累",
+   "sense_key": "tired",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 1083,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0354",
+   "text": "程序不咋地,鉴定完毕",
+   "surface": "地",
+   "sense_key": "particle_de",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "科技网络",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0355",
+   "text": "你感冒时是不是叫禽流感",
+   "surface": "时",
+   "sense_key": "time",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1346,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0356",
+   "text": "正太分布公式的不定积分是哪个函数",
+   "surface": "正",
+   "sense_key": "straight",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 1305,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0357",
+   "text": "达朗贝尔公式背一遍",
+   "surface": "背",
+   "sense_key": "recite",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 2583,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0358",
+   "text": "他爱我,我是幸福小女生",
+   "surface": "生",
+   "sense_key": "student",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 208,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0359",
+   "text": "失恋了有找前男友的冲动  该怎么办",
+   "surface": "动",
+   "sense_key": "action",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 743,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0360",
+   "text": "我能中双色球一等奖吗",
+   "surface": "中",
+   "sense_key": "hit_target",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3118,
+   "verbatim": false,
+   "domain": "数量价格",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0361",
+   "text": "不要重口味也不要小清新",
+   "surface": "清",
+   "sense_key": "clean",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 1588,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 14
+  },
+  {
+   "id": "A0362",
+   "text": "除了校内,你还有其他联系方式吗",
+   "surface": "内",
+   "sense_key": "inside",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 123,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0363",
+   "text": "去哪里旅游比较好",
+   "surface": "去",
+   "sense_key": "go",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 1386,
+   "verbatim": false,
+   "domain": "交通出行",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0364",
+   "text": "我懂了，不说了，爱淡了，梦远了",
+   "surface": "淡",
+   "sense_key": "indifferent",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 3171,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0365",
+   "text": "我和我的女友大学毕业后还会在一起吗 我考军校她出国 感觉前途渺茫",
+   "surface": "出",
+   "sense_key": "go_out",
+   "span": [
+    23,
+    24
+   ],
+   "conceptId": 3090,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0366",
+   "text": "谁买的啊'多少钱的",
+   "surface": "多",
+   "sense_key": "question",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "数量价格",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0367",
+   "text": "你说话不算数啊,我终于还是来单位加班啦〜",
+   "surface": "数",
+   "sense_key": "number",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 171,
+   "verbatim": false,
+   "domain": "工作职场",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0368",
+   "text": "你的世界转的比我们慢",
+   "surface": "慢",
+   "sense_key": "slow",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 228,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0369",
+   "text": "好吧,你说我电磁学能考多少分",
+   "surface": "分",
+   "sense_key": "verbatim",
+   "span": [
+    13,
+    14
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "学习考试",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0370",
+   "text": "行了…我明白了,彻底无语了",
+   "surface": "白",
+   "sense_key": "understand",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 75,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0371",
+   "text": "数学专业本科跟人力资源专业的研究生我该选哪个",
+   "surface": "数",
+   "sense_key": "number",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 171,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0372",
+   "text": "晚上打不打英雄联盟",
+   "surface": "上",
+   "sense_key": "locative",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0373",
+   "text": "冬天结婚会不会太冷",
+   "surface": "会",
+   "sense_key": "verbatim",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "天气季节",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0374",
+   "text": "吃食了吗你吃的什么",
+   "surface": "吃",
+   "sense_key": "eat",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 999,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0375",
+   "text": "最近总是失眠啊,神马情况",
+   "surface": "近",
+   "sense_key": "recent",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 2340,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0376",
+   "text": "好吧,我这有便宜的,来不来点",
+   "surface": "来",
+   "sense_key": "do",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "数量价格",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0377",
+   "text": "挂了哪有心情吃饭",
+   "surface": "吃",
+   "sense_key": "eat",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 999,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0378",
+   "text": "其实 我是高富帅〜〜",
+   "surface": "高",
+   "sense_key": "tall",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1242,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0379",
+   "text": "人还行吧，就是太啰嗦了！",
+   "surface": "行",
+   "sense_key": "verbatim",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0380",
+   "text": "你把你电话号给我",
+   "surface": "把",
+   "sense_key": "ba_prep",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "社交闲聊",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0381",
+   "text": "大晚上的都睡觉了",
+   "surface": "上",
+   "sense_key": "locative",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "时间作息",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0382",
+   "text": "挺好 。凉拌鸡蛋",
+   "surface": "凉",
+   "sense_key": "cool",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1257,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0383",
+   "text": "嗯嗯、好久没喝奶了",
+   "surface": "喝",
+   "sense_key": "drink",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 1036,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0384",
+   "text": "我很喜欢医学'单医疗环境很恶劣'完全打压人激情",
+   "surface": "恶",
+   "sense_key": "bad",
+   "span": [
+    13,
+    14
+   ],
+   "conceptId": 182,
+   "verbatim": false,
+   "domain": "工作职场",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0385",
+   "text": "能把人气死,也能把人乐死",
+   "surface": "能",
+   "sense_key": "possibility",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "评价判断",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0386",
+   "text": "怎么还不放假,我想骂人",
+   "surface": "假",
+   "sense_key": "vacation",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "时间作息",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0387",
+   "text": "瞬间就找不到了好吗",
+   "surface": "间",
+   "sense_key": "between",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 2352,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0388",
+   "text": "你真的有千手观音",
+   "surface": "手",
+   "sense_key": "hand",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 952,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0389",
+   "text": "你能告诉我 城镇污水处理厂二沉池出水比较浑浊怎么办",
+   "surface": "浊",
+   "sense_key": "turbid",
+   "span": [
+    21,
+    22
+   ],
+   "conceptId": 3197,
+   "verbatim": false,
+   "domain": "工作职场",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0390",
+   "text": "说说上帝之手什么意思",
+   "surface": "上",
+   "sense_key": "above",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 121,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "A0391",
+   "text": "忘记吃药了,我的儿",
+   "surface": "记",
+   "sense_key": "remember",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 71,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0392",
+   "text": "慢性胃炎如何医治",
+   "surface": "慢",
+   "sense_key": "slow",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 228,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 2
+  },
+  {
+   "id": "A0393",
+   "text": "再说脏话,封了你的嘴",
+   "surface": "说",
+   "sense_key": "say",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 31,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0394",
+   "text": "哎 主页君 好歹我是你学弟啊 给点面子",
+   "surface": "面子",
+   "sense_key": "favor",
+   "span": [
+    17,
+    19
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "社交闲聊",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0395",
+   "text": "简述肝门静脉的侧支循环",
+   "surface": "静",
+   "sense_key": "still",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 3238,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0396",
+   "text": "我爱刘忻,你记住",
+   "surface": "记",
+   "sense_key": "remember",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 71,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0397",
+   "text": "轻轻的你走了,正如你轻轻的来",
+   "surface": "正",
+   "sense_key": "exactly",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "社会常识",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0398",
+   "text": "好枯燥我在上交规课",
+   "surface": "燥",
+   "sense_key": "dry",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3169,
+   "verbatim": false,
+   "domain": "学习考试",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0399",
+   "text": "嘻嘻、这才差不多",
+   "surface": "差",
+   "sense_key": "difference",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1840,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0400",
+   "text": "最近脾气越来越差了",
+   "surface": "差",
+   "sense_key": "poor",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "评价判断",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0401",
+   "text": "众人皆浊我独清，众人皆醒我独混",
+   "surface": "浊",
+   "sense_key": "turbid",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 3197,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0402",
+   "text": "没有蛋白质,健康个屁",
+   "surface": "白",
+   "sense_key": "white",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1280,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0403",
+   "text": "求双色球头奖号码",
+   "surface": "头",
+   "sense_key": "first",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1573,
+   "verbatim": false,
+   "domain": "数量价格",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0404",
+   "text": "再问你一遍,北京多少人口",
+   "surface": "人口",
+   "sense_key": "population",
+   "span": [
+    10,
+    12
+   ],
+   "conceptId": 3046,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "A0405",
+   "text": "让你哪凉快哪呆着去",
+   "surface": "凉",
+   "sense_key": "cool",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1257,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0406",
+   "text": "那你前女友叫什么",
+   "surface": "前",
+   "sense_key": "past",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 145,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "A0407",
+   "text": "我有男朋友了,表靠近",
+   "surface": "近",
+   "sense_key": "near",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 125,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0408",
+   "text": "你给我回的被人顶没了",
+   "surface": "顶",
+   "sense_key": "push_up",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 3155,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0409",
+   "text": "如果你眼神能够为我片刻的降临",
+   "surface": "降",
+   "sense_key": "descend",
+   "span": [
+    12,
+    13
+   ],
+   "conceptId": 3108,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0410",
+   "text": "喜欢你有时还可怕",
+   "surface": "时",
+   "sense_key": "sometimes",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 2345,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0411",
+   "text": "寒假肿么迅速减肥",
+   "surface": "寒",
+   "sense_key": "cold",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 1038,
+   "verbatim": false,
+   "domain": "身体健康",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "A0412",
+   "text": "你这又是什么意思",
+   "surface": "思",
+   "sense_key": "idea",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 1103,
+   "verbatim": false,
+   "domain": "社交闲聊",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0413",
+   "text": "你确定么、负心汉",
+   "surface": "定",
+   "sense_key": "certain",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 1295,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0414",
+   "text": "我忘记带充电器了",
+   "surface": "记",
+   "sense_key": "remember",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 71,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0415",
+   "text": "太不真诚,欺骗大众",
+   "surface": "大",
+   "sense_key": "big",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 167,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0416",
+   "text": "你不要用什么无脑的软件了,有意思么",
+   "surface": "要",
+   "sense_key": "must",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 1296,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0417",
+   "text": "我想出去玩,爸妈不让,呜呜",
+   "surface": "出",
+   "sense_key": "go_out",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3090,
+   "verbatim": false,
+   "domain": "家庭人际",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "A0418",
+   "text": "几天不见,你还长本事了",
+   "surface": "本",
+   "sense_key": "verbatim",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0419",
+   "text": "都是花钱不见底的深坑",
+   "surface": "底",
+   "sense_key": "bottom",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 2367,
+   "verbatim": false,
+   "domain": "数量价格",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0420",
+   "text": "好吧。。多放点盐",
+   "surface": "多",
+   "sense_key": "many",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 2372,
+   "verbatim": false,
+   "domain": "饮食",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0421",
+   "text": "淡定,这也是他和我说的最后一句话",
+   "surface": "淡",
+   "sense_key": "indifferent",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 3171,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0422",
+   "text": "林雅家的大暖男，谁也抢不走~",
+   "surface": "走",
+   "sense_key": "leave",
+   "span": [
+    12,
+    13
+   ],
+   "conceptId": 422,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "A0423",
+   "text": "谁？恩…你旁边有人么？",
+   "surface": "边",
+   "sense_key": "beside",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 2351,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0424",
+   "text": "不停守候 在你心门口",
+   "surface": "口",
+   "sense_key": "passage",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 3059,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0425",
+   "text": "就是说明天要辛苦了",
+   "surface": "要",
+   "sense_key": "about_to",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "工作职场",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0426",
+   "text": "刘力扬到底美不美",
+   "surface": "底",
+   "sense_key": "what",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0427",
+   "text": "加油。以后改音乐发展前途无良",
+   "surface": "后",
+   "sense_key": "after",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 142,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0428",
+   "text": "颐叔超爱，每次听都会感动……",
+   "surface": "动",
+   "sense_key": "affect",
+   "span": [
+    11,
+    12
+   ],
+   "conceptId": 3235,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "A0429",
+   "text": "那跟不写日志有什么关系",
+   "surface": "志",
+   "sense_key": "records",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 427,
+   "verbatim": false,
+   "domain": "科技网络",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0430",
+   "text": "我打赌输了,愿赌服输给你的",
+   "surface": "打",
+   "sense_key": "make",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 2417,
+   "verbatim": false,
+   "domain": "娱乐休闲",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0431",
+   "text": "早该停止风流的游戏",
+   "surface": "风",
+   "sense_key": "demeanor",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 3070,
+   "verbatim": false,
+   "domain": "情感婚恋",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "A0432",
+   "text": "这句话最近很流行诶",
+   "surface": "行",
+   "sense_key": "walk",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 436,
+   "verbatim": false,
+   "domain": "评价判断",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "A0433",
+   "text": "发型么?做不好就毁了",
+   "surface": "好",
+   "sense_key": "good",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 181,
+   "verbatim": false,
+   "domain": "日常起居",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "A0434",
+   "text": "世界上最大的平原",
+   "surface": "平",
+   "sense_key": "flat",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 1250,
+   "verbatim": false,
+   "domain": "社会常识",
+   "polysemyDegree": 13
+  },
+  {
+   "id": "A0435",
+   "text": "你们团队有多少个人",
+   "surface": "多",
+   "sense_key": "question",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "工作职场",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "A0436",
+   "text": "今晚双色球号码,告诉我",
+   "surface": "晚",
+   "sense_key": "evening",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 546,
+   "verbatim": false,
+   "domain": "数量价格",
+   "polysemyDegree": 4
+  }
+ ]
+}

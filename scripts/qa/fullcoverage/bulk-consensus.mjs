@@ -16,6 +16,7 @@ const senseById = new Map();
 for (const e of bulk.entries) for (const s of e.senses || []) { if (!s.verbatim && s.concept != null) senseById.set(e.surface + '#' + s.sense_key, { entry: e, sense: s }); }
 // 读标签
 const labelFiles = fs.existsSync(BR) ? fs.readdirSync(BR).filter((f) => /^label-.*\.json$/.test(f)) : [];
+labelFiles.sort((a, b) => fs.statSync(new URL(a, BR)).mtimeMs - fs.statSync(new URL(b, BR)).mtimeMs); // 旧→新：复审(rr)覆盖原判(rem)，最新裁定优先
 const models = [];
 for (const f of labelFiles) { const j = JSON.parse(fs.readFileSync(new URL(f, BR), 'utf8')); models.push({ name: j.model || f, family: j.family || 'unknown', labels: j.labels || {} }); }
 const families = [...new Set(models.map((m) => m.family))];
@@ -23,10 +24,8 @@ console.log('bulk-review models:', models.map((m) => m.name + '(' + m.family + '
 function consensus(id) {
   const votes = models.map((m) => ({ family: m.family, v: m.labels[id] })).filter((x) => x.v !== undefined);
   if (!votes.length) return { status: 'no-label' };
-  const byFam = {};
-  for (const { family, v } of votes) (byFam[family] = byFam[family] || []).push(v.verdict);
   const famKey = {};
-  for (const [fam, arr] of Object.entries(byFam)) { const cnt = {}; for (const v of arr) cnt[v] = (cnt[v] || 0) + 1; famKey[fam] = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0]; }
+  for (const { family, v } of votes) famKey[family] = v.verdict; // 最新优先（models 按 mtime 升序，后覆盖前）
   const vals = Object.values(famKey);
   if (vals.every((v) => v === vals[0])) return { status: Object.keys(famKey).length >= 2 ? 'confirmed' : 'tentative', verdict: vals[0], famKey };
   return { status: 'pending', famKey };
