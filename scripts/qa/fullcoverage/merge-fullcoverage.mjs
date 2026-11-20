@@ -16,7 +16,7 @@ const LIMIT = arg('limit') ? parseInt(arg('limit'), 10) : Infinity;
 const dry = process.argv.includes('--dry');
 // 读草案
 const fcDir = path.join(ROOT, 'tmp', 'fullcoverage');
-const draftFiles = fs.readdirSync(fcDir).filter((f) => /^(drafts-shard-\d+|main-drafts-\d+)\.json$/.test(f));
+const draftFiles = fs.readdirSync(fcDir).filter((f) => /^(drafts-shard-\d+|main-drafts-\d+|mech-proper)\.json$/.test(f));
 const drafts = [];
 for (const f of draftFiles) { const j = JSON.parse(fs.readFileSync(path.join(fcDir, f), 'utf8')); for (const [k, v] of Object.entries(j.results || {})) { if (v && !v.word) v.word = k; drafts.push(v); } }
 const lex = loadLexicon(undefined, { noCache: true });

@@ -51,7 +51,7 @@ async function callBatch(batch) {
   const cfg = resolveProvider({ name: 'fullcov', baseURL: base, model: MODEL, schemaMode: 'strict', think: false, apiKeyEnv: null });
   cfg.apiKey = keys['1-D']; cfg.hasKey = true;
   let lastErr = '';
-  for (let a = 0; a < 3; a++) {
+  for (let a = 0; a < 2; a++) {
     try {
       const raw = await withTimeout(openAICompatibleTransport(buildPrompt(batch), schema, cfg), TIMEOUT);
       const parsed = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
