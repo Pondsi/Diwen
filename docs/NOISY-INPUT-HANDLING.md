@@ -119,3 +119,50 @@ CSC/GEC：[pycorrector](https://github.com/shibing624/pycorrector)·[MacBERT4CSC
 误用/矛盾：[Chengyu-Bench](https://arxiv.org/abs/2506.18105)·[何亮等 JOS2025](https://jos.org.cn/jos/article/abstract/7373)·[Erlangshen-NLI](https://github.com/IDEA-CCNL/Fengshenbang-LM)·[OCNLI](https://github.com/CLUEbenchmark/OCNLI)·[SummaC](https://github.com/tingofurro/summac)·[ContraDoc](https://github.com/ddhruvkr/CONTRADOC)
 
 > 两研究子代理联网核实（GitHub API/arXiv/ACL/JOS/ModelScope；HF 经镜像核许可）。本方案为设计文档，实施按需立项（P0 符号门可先落地）。semanticApproval=false。
+
+## 8. 2025–2026 前沿优化（round186-续 两研究子代理核实）
+
+> 基线（§2 pycorrector/MacBERT4CSC/MuCGEC/Erlangshen/SummaC）之上的最新进展。许可纪律同前：Apache/MIT 优先，无 LICENSE/CC-BY-SA/AGPL 排除或仅借鉴。
+
+### 8.1 L1 纠正层优化（CSC/GEC）
+| 项目 | 许可 | 年份 | 核心 advance | Diwen 用途 |
+|---|---|---|---|---|
+| **simple-csc / C2EC** (Jacob-Zhou) | Apache-2.0 | ACL2025/EMNLP2024 | **Training-free**：LLM 纯 LM+拼音/字形失真模型+Levenshtein 对齐；**支持增/删/替换三类字错误**（MacBERT4CSC 仅等长替换）；Qwen2.5-7/14B **base**；金山办公2024中文校对冠军（F0.5 领先亚军2.02）；逐字打分 | **首选替换件**：开放域+增删字；逐字分数直接做 L1 置信门控 |
+| **MSLLM** (zhqiao-nlp) | ⚠️README Apache 但无 LICENSE 文件（引入前确认） | ACL2025 | BERT/ReLM 概率分布熵加权混入 LLM beam search，无需微调；rSIGHAN15 F1 75.2→79.6，**FPR 8.3→4.1（误纠减半）**；LEMON 七域+10.4 | **降误纠保原文最佳**：现有 MacBERT 检测器当小模型接入 |
+| **EARM** (GoldenLinlin) | **MIT** | ACL2026 | 编辑感知奖励模型（句级+token级加权 BT）+GRPO；FCGEC/NaCGEC F0.5 61.29/63.08，best-of-16 重排 65.04/64.59（超前SOTA）；FastAPI 打分+best-of-N 重排 | **L1 置信门控/重排器现成件**：「何时信任纠错」裁决器，覆盖语序 GEC 编辑 |
+| **ACI**（上交） | 无公开代码 | EMNLP2025 | LLM verifier 无标注迭代优化 BERT corrector，逼近人工标注 | L1 迪文语料**离线自进化闭环**（思路） |
+| FgCSC / ScholarGEC / minimal-edit | 无许可/借鉴 | 2025 | top-k+细粒度置信重排抑制次优纠错；检测-纠错分离+自反思抑制过度纠错 | 与 L1 门控同构（仅借鉴思路） |
+
+- **字词颠倒/语序**：无更新且宽松许可的专用重排器；实用路线＝**MuCGEC seq2edit + EARM 重排**。新基准 **MECGEC**（Sci. Data 2026，多参考+可解释）适合迪文验收。
+- **纠错→WSD 下游**：2025–26 无直接证明「纠错助义项消歧」论文（**研究空白**）；MSLLM/C2EC 忠实度奖励支持 L2「原文+纠错双变体」，**建议自做 A/B 量化**。
+- 基线升级：pycorrector 1.1.4（2025-07）已内置 Qwen2.5 纠错（廉价升级）；**CNMBERT AGPL-3.0 排除**。
+- **L1 落地**：① 双候选 MacBERT4CSC（快/域内）+ simple-csc Qwen2.5-7B-base（开放域/增删字），GPU 允许按 MSLLM 融合打分；② EARM（MIT）/FgCSC 式置信门控，低置信→保留原文交 L2 双变体；③ **验收以 FPR（误纠率）为保原文首指标**（rSIGHAN15/LEMON/C2EC/FCGEC/NaCGEC）；④ ACI 思路无标注迭代小模型。
+
+### 8.2 L3 误用门 + L4 矛盾门优化（NLI/神经符号）
+| 项目 | 许可 | 年份 | 核心 advance | Diwen 用途 |
+|---|---|---|---|---|
+| **MiniCheck + LLM-AggreFact** (Liyan06) | Apache-2.0（Bespoke-7B 需商用许可） | EMNLP2024 Findings | **C2D/D2C 合成数据**配方（语言无关）：GPT-4 级接地检查 400× 低成本；`MiniCheck(doc,sentence)→[0,1]`；AggreFact 11 数据集（SummaC 后继基准） | **L3+L4 最佳**：用迪文每义定义生成**中文合成对**（前提=上下文/假设=义项定义）训练定义感知检查器替代 Erlangshen |
+| **DocChecker** (Wenfei Fan 系) | PDF CC-BY 4.0，**代码未公开** | SIGMOD2027(online2026) | **知识增强属性图 + PTIME 顶点/边规则统一逻辑推理与 ML/NLP 信号**；0.935 F1，并行规则发现 | **L4 神经符号蓝图**：概念坐标=图节点，BFO/NSM clash=符号规则，NLI=ML 信号（采纳模式，Rock ML-in-logic-rules 系） |
+| **RRC-DSCD** (MINE-USTC) | **MIT** | EMNLP2025 | SFT+RL **参考覆盖奖励**修复不完整 CoT 漏检矛盾句；ContraDoc acc 38.5→51.1%，consistency 59.6→76.2%（Llama3.1-8B） | **L4 长程召回**：治 SummaC 句对长程漏检；Qwen3+中文 ContraDoc 式数据重训 |
+| **Qwen3 + GRPO-NLI** | Qwen3 Apache-2.0（code CC-BY-SA） | 2025 | GRPO CoT-NLI（无需 rationale 标签）→7/11 对抗集 SOTA；32B-AWQ 22GB | L3/L4 **推理 backbone**：Qwen3(0.6B–8B) 微调 OCNLI/CMNLI+迪文合成对 |
+| **OWL + HermiT 神经符号** | CC-BY 4.0 | 2025 | OWL+HermiT 推理机一致性检查+ML 映射 NL→逻辑形式，带解释反馈 | **L4 硬门**：BFO 类型+NSM 原语序列化 OWL，义项定义→逻辑形式，推理机硬 clash+NLI 软分融合 |
+| EXCGEC (THUKElab) | **无 LICENSE（核实前勿用）** | AAAI2025 | 中文原生 edit-wise 可解释 GEC，显式**词语误用**类别+metrics | L3 中文误用 gold 集+定义感知错误解释（taxonomy/eval） |
+| GraphCheck | **无 LICENSE** | ACL2025 | KG 三元组→GNN soft-prompt→LLM 单调用多跳（+7.1%） | L4 替代 SummaC 句对（英文/医学，需中文重训） |
+
+- **关键发现**：2025–26 无新**专用中文 NLI encoder** 超越 Erlangshen/StructBERT；前沿转向 (a) LLM 推理-NLI（Qwen3+GRPO）+ (b) 紧凑合成数据接地检查器（MiniCheck）。新矛盾工作多英文→经中文 backbone+迪文定义接地合成数据迁移。
+- **L3/L4 融合推荐**：**MiniCheck 式中文定义接地 NLI（L3）** + **DocChecker/OWL-HermiT 符号 BFO/NSM 规则（L4 硬门）** + **RRC 参考覆盖 RL（L4 长程召回）**。Erlangshen/SummaC 保留兜底。优先 Apache/MIT（MiniCheck/RRC-DSCD/Qwen3/ContraDoc），排除无许可 EXCGEC/GraphCheck 与未公开 DocChecker 代码。
+
+### 8.3 优化后实施路线图（修订）
+- **P0 符号矛盾门**（零模型，最快落地）：BFO/NSM clash 检测器（OWL-HermiT 模式简化版）+测试。
+- **P1 CSC 纠正假设层**：双候选 MacBERT4CSC + simple-csc Qwen2.5-7B-base；EARM（MIT）置信门控；**FPR 首指标**保原文；provenance。
+- **P2 误用门**：MiniCheck C2D/D2C 配方生成迪文定义接地中文合成对→训练定义感知检查器（替代/增强 Erlangshen）；EXCGEC taxonomy 建中文误用 gold；Chengyu-Bench 评测。
+- **P3 GEC 调序**：MuCGEC seq2edit + EARM 重排；MECGEC 基准验收。
+- **P4 篇章矛盾门**：DocChecker 属性图+PTIME 规则（神经符号）+ RRC 参考覆盖 RL 长程召回 + SummaC 兜底。
+- **P5 自进化**：ACI corrector-verifier 无标注迭代（迪文语料离线闭环）；纠错→WSD A/B 量化（研究空白填补）。
+- 每阶段独立测试门禁+零回归+许可留痕；模型权重本地化（Apache/MIT 可商用）。
+
+### 8.4 优化核实来源
+L1：[simple-csc](https://github.com/Jacob-Zhou/simple-csc)·[C2EC ACL2025](https://arxiv.org/abs/2502.15266)·[MSLLM ACL2025](https://aclanthology.org/2025.acl-long.1372/)·[EARM ACL2026](https://aclanthology.org/2026.acl-long.1900/)·[ACI EMNLP2025](https://aclanthology.org/2025.emnlp-main.1477/)·[MECGEC Sci.Data2026](https://www.nature.com/articles/s41597-026-08469-5_reference.pdf)
+L3/L4：[MiniCheck](https://github.com/Liyan06/MiniCheck)·[DocChecker SIGMOD](https://dl.acm.org/doi/10.1145/3837105)·[RRC-DSCD EMNLP2025](https://aclanthology.org/2025.emnlp-main.67/)·[GRPO-NLI](https://arxiv.org/abs/2504.18376)·[OWL神经符号](https://arxiv.org/abs/2504.07640)·[EXCGEC AAAI2025](https://arxiv.org/abs/2407.00924)·[GraphCheck ACL2025](https://arxiv.org/abs/2502.16514)
+
+> 两优化研究子代理联网核实（2025–2026 前沿，GitHub API/arXiv/ACL/EMNLP/SIGMOD）。许可未明项（MSLLM/EXCGEC/GraphCheck/FgCSC）引入前须确认；DocChecker 代码未公开仅采纳模式。semanticApproval=false。

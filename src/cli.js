@@ -18,6 +18,7 @@ import { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSn
 import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 import { evaluateMapping, formatMappingReport } from './mapping/index.js';
 import { mapChinese, describeConcept, fillContractToDoc } from './mapping/pipeline.js';
+import { mapChineseNoise } from './mapping/noise-gate.js';
 import { auditSchemaKeywords } from './gcd/index.js';
 import { runPerfSuite, formatPerfReport } from './bench/perf.js';
 import { slotAccuracy, ROBUST_SLOTS } from './glyph/robustness.js';
@@ -47,7 +48,7 @@ function usage() {
                                                 目录监视（mtime+size 轮询，变更即重渲染）
   node src/cli.js mapping-eval <cases.json> [--lang zh|legacy] [--out report.md]
                                                 显式中文预测；历史gold兼容，非独立中文验收
-  node src/cli.js map <text|--file f> [--model auto|deterministic|off] [--provider p] [--svg out.svg] [--json]
+  node src/cli.js map <text|--file f> [--model auto|deterministic|off] [--provider p] [--noise] [--svg out.svg] [--json]
                                                 中文文本 → 迪文§5填空契约（模型理解→填空，机械保规范；公理②）
   node src/cli.js concept <id> [--svg out.svg]  迪文概念 → 中文唯一释义 + 可选渲染（公理①）
   node src/cli.js private template [-o f]      生成私有迪文模板（用户自定义概念，id≥524288）
@@ -398,6 +399,20 @@ export async function run(argv = process.argv.slice(2)) {
       const provider = argOf(rest, '--provider');
       const opts = { model };
       if (provider) opts.providers = [provider];
+      if (rest.includes('--noise')) {
+        // 抗噪声路径（round186-续 #103）：correct-as-hypothesis never overwrite，原文保留+噪声 flag。
+        const r = await mapChineseNoise(text, opts);
+        console.log(`状态: ${r.contract.status}  抗噪声: 开  semanticApproval=false`);
+        console.log(`概念(${r.contract.words.length}): ` + (r.contract.words.map((w) => `${w.surface}→${w.root.id}:${w.root.lemma_zh}[${w.root.field}]`).join('  ') || '无'));
+        if (r.contract.uncovered.length) console.log(`verbatim缺口(${r.contract.uncovered.length}): ` + r.contract.uncovered.map((u) => u.surface).join('  '));
+        console.log(`覆盖率: ${(r.contract.coverage.ratio * 100).toFixed(1)}%`);
+        if (r.noise.flags.length) {
+          console.log(`噪声标记(${r.noise.flags.length}):`);
+          r.noise.flags.forEach((f) => console.log(`  - [${f.type}] ${f.surface || (f.a + '↔' + f.b)}: ${f.reason}`));
+        } else console.log('噪声标记: 无（未检出矛盾/误用/纠正假设）');
+        if (rest.includes('--json')) console.log(JSON.stringify({ contract: r.contract, noise: r.noise }, null, 2));
+        return r.contract.status === 'REJECT' ? 1 : 0;
+      }
       const r = await mapChinese(text, opts);
       const svgOut = argOf(rest, '--svg');
       console.log(`状态: ${r.contract.status}  模型: ${r.modelUsed ? (r.selection.provider + '/' + r.selection.model) : '未用（' + r.fallbackReason + '）'}  规范校验: ${r.validation.valid ? '通过' : '失败'}`);

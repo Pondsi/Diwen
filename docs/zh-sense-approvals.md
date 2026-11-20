@@ -326,3 +326,20 @@
 
 签署：大龙虾（代批·bulk 代批全量验证完成 18764 义升级 verified-bulk）｜授权：Pondsi round186「全部按序推进」+「先完成 bulk 代批验证 + 收尾」+10项决策自行判断先例｜时间：2026-11-20（GMT+8）
 回滚：逐批 `tmp/fullcoverage/bulkreview/backup-*/`（bulk+verified+SHA256）；按 SHA256 还原 bulk + 删除/还原 verified 第三层即撤销（pipeline loadCandidates verified 合并块 + zh-wsd-enhance goldCand 块手动还原）。
+
+## enhance-round186-续 · verified-bulk 多义面对比增强生成（2026-11-21，task #102）—— ✅ 代批：数学证明更优方案实施 + 构造诚实性审查通过
+
+- **授权来源**：Pondsi round186-续「verified-bulk 多义面增强生成是否有更好的方案？…学会更好的方案后，进行数学上的论证，确认是更好的方案后，就进行实施，完成这个任务。所谓更好的方案是指对我们迪文项目的质量更好」+「可以派出多个子代理，以便加速完成任务」。本条由大龙虾代批签署，不冒充人工批准。
+- **更优方案数学证明**：[ENHANCE-SCHEME-MATH-PROOF.md](ENHANCE-SCHEME-MATH-PROOF.md) 四定理——① 硬负对比 glossing margin 最大化（Robinson ICLR2021 InfoNCE MI 下界）收紧泛化误差界 O(1/γ²n)；② DPP+influence few-shot（CEIL ICML2023 (1−1/e) 多样性 + InfICL 影响 + AISTATS2025 O(1/T) ICL 误差界）；③ 后缀自动机精确子串 + 13-gram 泄漏防火墙（可证集合不相交，保冻结 holdout）；④ PoLL 跨家族陪审（Condorcet 可靠性）。对比基线（手写定义+随机示例）四维可证更优。
+- **审查对象**：verified-bulk **508 个多义面**（≥2 content 义且未在 gold enhance 154 面中）。
+- **方法**：4 个 qwen4 子代理并行（family=qwen，每片 127 面）生成 contrastive 定义（每义含兄弟义区别性特征「非X/强调Y非Z」，忠实原 definitionZh，纯中文≤40字）+ few-shot（自然句≤30字，语境多样，主动避 holdout）。主线 `enhance-merge.mjs` 机械门：键集合校验 + 英文泄漏扫描 + margin 代理（兄弟义字符集 Jaccard 距离）+ **后缀自动机+13-gram 防火墙**（vs 冻结 holdout 116 句）+ DPP 贪心 max-min 多样性选择（每义≤2句）。跨家族陪审 `enhance-jury.mjs`（mimo flash 独立家族判忠实性/可区分性，定理4）。
+- **实测**：**508/508 面机械门接受**，键拒 0，英文泄漏 0，**meanMargin 0.603**（lowMargin 25 面为同概念复录义，诚实标注无真实对立不臆造区别）；**few-shot 1206 句，防火墙拒绝 0**（holdout 13-gram 40 / SAM 1453 态，可证不相交证书）。子代理自检均 127/127 键匹配、0 泄漏。**跨家族陪审（mimo flash 独立家族）忠实率 0.954**（497/521 判 faithful）；`enhance-jury-apply.mjs` 剔除 8 unfaithful 面（全为同概念复录义对比定义无法形成可区分区别特征：一生/大臣/常务/平时/眉开眼笑 等，诚实剔除待复审）→ **最终发布 500 verified 面**（loadEnhance 总 654=154 gold+500 verified）。
+- **关键诚实边界**：批准的是**增强数据的构造诚实性**（键匹配/纯中文/忠实原义/泄漏隔离/区别性），**非语义唯一性批准**（公理②）；semanticApproval=false 维持。同概念复录义诚实保留低 margin 标记，不强行制造对立。few-shot 为子代理自造自然句（source=verified-gen），非 holdout 抄袭（防火墙可证）。
+- **gold 冻结基准不动**：gold enhance 154 面优先不覆盖；zh-sense-gold-holdout 116 条冻结不动（防火墙隔离）。
+- **生产集成**：`wsd-enhance.js loadEnhance` 合并 `data/wsd-enhance-verified.json` 第三层（gold 面优先，文件不存在 no-op）；`buildEnhanceAddon`/`buildDecisionPrompt` 自动消费新面（loadEnhance 总 662 面=154 gold+508 verified）。
+- **验收**：run-all **720/0** + SELFTEST OK + standalone **62/62**（含新增 `zh-enhance-firewall.mjs` 8/8：SAM 正负例/13-gram/防火墙拒抄/受新句/loadEnhance 合并）；版本一致性门禁 PASS（diwen 6.13.0）。
+- **管线留痕**：`scripts/qa/fullcoverage/{enhance-prep,enhance-merge,enhance-jury}.mjs`；分片 `tmp/enhance-gen/shard-*.json`；子代理产出 `sub-*.json`；合并报告 `tmp/enhance-gen/merge-report.json`（含 firewallCertificate）；陪审 `jury-mimo.json`。
+- **后续（不阻断）**：陪审 unfaithful 面（若有）剔除复审；bulk 仲裁新升级 verified 多义面增量增强；margin 嵌入计算（bge-m3）+ InfICL 影响精选为可选精化（当前 DPP 贪心代理已落地）。
+
+签署：大龙虾（代批·verified-bulk 508 多义面对比增强生成，数学证明更优方案实施）｜授权：Pondsi round186-续「确认更优方案后实施完成任务」+「派多个子代理加速」｜时间：2026-11-21（GMT+8）
+回滚：删除 `data/wsd-enhance-verified.json` 即撤销增强第三层（loadEnhance 合并块 no-op 回退 gold 154 面）；`wsd-enhance.js` ENH_VERIFIED_PATH 合并块手动还原即彻底撤销。

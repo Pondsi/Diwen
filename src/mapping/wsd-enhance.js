@@ -4,10 +4,19 @@ import fs from 'node:fs';
 import { join } from 'node:path';
 import { dataDir } from '../data-dir.js';
 const ENH_PATH = join(dataDir(), 'wsd-enhance.json');
+const ENH_VERIFIED_PATH = join(dataDir(), 'wsd-enhance-verified.json');
 let _cache = null;
 export function loadEnhance() {
   if (_cache) return _cache;
-  try { _cache = JSON.parse(fs.readFileSync(ENH_PATH, 'utf8')); } catch { _cache = {}; }
+  let base = {};
+  try { base = JSON.parse(fs.readFileSync(ENH_PATH, 'utf8')); } catch { base = {}; }
+  // verified-bulk 增强第三层（round186-续 #102，对比定义+防火墙 few-shot）：存在则合并新面，gold 冻结面优先不覆盖。
+  try {
+    const v = JSON.parse(fs.readFileSync(ENH_VERIFIED_PATH, 'utf8'));
+    const ve = v.entries || v;
+    for (const [sf, e] of Object.entries(ve)) if (!base[sf]) base[sf] = e;
+  } catch { /* 无 verified 增强层则 no-op */ }
+  _cache = base;
   return _cache;
 }
 // 按域阈值表（data/wsd-thresholds.json：curated/real 全局 + perDomain 41 域，#59 真实域校准）。
