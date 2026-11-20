@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 const D = new URL('../../../', import.meta.url);
 const readJ = (p) => JSON.parse(fs.readFileSync(new URL(p, D), 'utf8'));
 const apply = process.argv.includes('--apply');
+const majority = process.argv.includes('--majority'); // 方案B（主人裁定）：第四家族补票后超多数（≥3/4）解 pending（Condorcet 陪审）
 const BR = new URL('tmp/fullcoverage/bulkreview/', D);
 const bulk = readJ('data/zh-sense-candidates-bulk.json');
 const lex = readJ('data/roots.json');
@@ -28,6 +29,11 @@ function consensus(id) {
   for (const { family, v } of votes) famKey[family] = v.verdict; // 最新优先（models 按 mtime 升序，后覆盖前）
   const vals = Object.values(famKey);
   if (vals.every((v) => v === vals[0])) return { status: Object.keys(famKey).length >= 2 ? 'confirmed' : 'tentative', verdict: vals[0], famKey };
+  if (majority && vals.length >= 3) {
+    const tally = {}; for (const v of vals) tally[v] = (tally[v] || 0) + 1;
+    const best = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
+    if (tally[best] >= Math.max(3, Math.ceil(vals.length * 0.75))) return { status: 'confirmed', verdict: best, famKey, majority: true };
+  }
   return { status: 'pending', famKey };
 }
 let accurate = 0, needsFix = 0, reject = 0, pending = 0, noLabel = 0, tentative = 0;
@@ -40,7 +46,7 @@ for (const [id, { entry, sense }] of senseById) {
   if (c.verdict === 'accurate') {
     accurate++;
     if (!verifiedEntries.has(entry.surface)) verifiedEntries.set(entry.surface, { surface: entry.surface, senses: [] });
-    verifiedEntries.get(entry.surface).senses.push({ ...sense, source: 'consensus:' + families.join('+') + '@round186', verified: true, verifiedBy: c.famKey });
+    verifiedEntries.get(entry.surface).senses.push({ ...sense, source: 'consensus:' + families.join('+') + '@round186', verified: true, verifiedBy: c.famKey, ...(c.majority ? { majority: true } : {}) });
   } else if (c.verdict === 'needs-fix') { needsFix++; fixList.push({ id, surface: entry.surface, sense_key: sense.sense_key }); }
   else { reject++; rejectList.push({ id, surface: entry.surface, sense_key: sense.sense_key }); }
 }
