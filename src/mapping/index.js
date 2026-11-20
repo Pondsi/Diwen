@@ -14,6 +14,7 @@ import { segmentWithBounds, alignToTokens, segmenterAvailable } from '../lexicon
 import { splitRuns, contentScripts, buildSegments, hasPausedLanguageIndicator } from './mixed.js';
 import { dataDir } from '../data-dir.js';
 import { isLanguageActive } from './lang/enable-switch.js';
+import { DEG_INTERVALS, DEG_MIDPOINT, degreeToLabel } from '../core/constants.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const LEXICON_ALIASES_PATH = join(dataDir(), 'lexicon-aliases.json');
@@ -305,7 +306,47 @@ function slotsOfRoot(root) {
     s5: 'LG',
     s6: p.role === 'C' ? 'PRED' : 'ARG',
     s7: 'N',
+    degree: typeof root.degree === 'number' ? root.degree : null,
   }));
+}
+
+/**
+ * D1：从匹配 spans 消费程度副词（DEG）→ 连续 degree float64。
+ * 程度副词（很/非常/极…）紧邻其后的内容词时，取该副词区间中值作为内容词的 degree。
+ * 返回 { annotations:[{adverb,degree,label,target,targetStart}], byRoot:{rootId:degree} }。
+ * additive：不改动 S7 序数槽，degree 为独立连续字段（公理④延伸：主体确定地标注程度）。
+ */
+export function degreeFromSpans(spans, text = '') {
+  const annotations = [];
+  const byRoot = {};
+  const sorted = [...(spans || [])].sort((a, b) => a.start - b.start);
+  const advByLen = Object.keys(DEG_INTERVALS).sort((a, b) => b.length - a.length);
+  const seen = new Set();
+  const record = (adv, nxt) => {
+    const degree = DEG_MIDPOINT[adv];
+    annotations.push({ adverb: adv, degree, label: degreeToLabel(degree), target: nxt.lemma, targetStart: nxt.start });
+    if (nxt.root && nxt.root.id != null) byRoot[nxt.root.id] = degree;
+  };
+  for (let i = 0; i < sorted.length; i++) {
+    const sp = sorted[i];
+    const adv = sp.lemma;
+    if (!(adv in DEG_INTERVALS)) continue;
+    const nxt = sorted[i + 1];
+    if (!nxt || nxt.start < sp.end) continue;
+    if (nxt.lemma in DEG_INTERVALS) continue;
+    record(adv, nxt); seen.add(nxt.start);
+  }
+  // 文本前缀检测：程度副词未被匹配为独立 span 时（非常/极其…），检查内容词 span 紧前文本是否以 DEG 副词结尾。
+  if (text) {
+    for (const sp of sorted) {
+      if (sp.lemma in DEG_INTERVALS || seen.has(sp.start)) continue;
+      const before = text.slice(0, sp.start);
+      for (const adv of advByLen) {
+        if (before.endsWith(adv)) { record(adv, sp); seen.add(sp.start); break; }
+      }
+    }
+  }
+  return { annotations, byRoot };
 }
 
 /**
@@ -354,7 +395,8 @@ export function mapText(text, lex = loadLexicon(), opts = {}) {
   if (mixedRuns === null) {
     ({ roots, coverage, spans } = matchRoots(text, lex, undefined, inner));
   }
-  const words = roots.flatMap(slotsOfRoot);
+  const { byRoot: degreeByRoot } = degreeFromSpans(spans, text);
+  const words = roots.flatMap((r) => slotsOfRoot(r).map((s) => (degreeByRoot[r.id] != null ? { ...s, degree: degreeByRoot[r.id] } : s)));
   let status;
   // 三态口径（可校准）：锚点数量与覆盖率同时达标才算结构化
   // 历史校准曾试验0.2；现行默认仍为0.4，本轮未调整阈值。
