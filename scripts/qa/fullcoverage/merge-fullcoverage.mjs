@@ -22,11 +22,15 @@ for (const f of draftFiles) { let j; try { j = JSON.parse(fs.readFileSync(path.j
 const lex = loadLexicon(undefined, { noCache: true });
 const roots = JSON.parse(fs.readFileSync(D('roots.json'), 'utf8'));
 const cand = JSON.parse(fs.readFileSync(D('zh-sense-candidates.json'), 'utf8'));
+// 方案A 金/bulk 分离：cand=gold 认证库（verified，冻结纯净）；bulkCand=待验扩容库（semanticApproval=false）。
+let bulkCand;
+try { bulkCand = JSON.parse(fs.readFileSync(D('zh-sense-candidates-bulk.json'), 'utf8')); } catch (e) { bulkCand = { format: 'diwen-zh-sense-candidates-bulk/1', sourceLanguage: 'zh', semanticApproval: false, entries: [] }; }
 const zh = JSON.parse(fs.readFileSync(D('surfaces/zh.json'), 'utf8'));
 const tw = JSON.parse(fs.readFileSync(D('surfaces/zh-TW.json'), 'utf8'));
 const lemmaToId = new Map(roots.map((r) => [r.lemma_zh, r.id]));
-const candBySurface = new Map(cand.entries.map((e) => [e.surface, e]));
-// holdout 保护：冻结认证基准的 36 面不可被扩容修改（防 polysemyDegree 漂移）。
+const candBySurface = new Map([...cand.entries, ...bulkCand.entries].map((e) => [e.surface, e]));
+// gold 保护：全部 gold 面（verified 认证基准）冻结，扩容不得修改（含 holdout 36 面）；bulk 面可追加。
+const goldSurfaces = new Set(cand.entries.map((e) => e.surface));
 const holdoutSurfaces = new Set();
 try { for (const e of JSON.parse(fs.readFileSync(D('zh-sense-gold-holdout.json'), 'utf8')).entries || []) holdoutSurfaces.add(e.surface); } catch (e) {}
 let maxId = roots.reduce((a, r) => Math.max(a, r.id), 0);
@@ -54,7 +58,7 @@ for (const d of drafts) {
   if (!d || !d.word) continue;
   if (d.type === 'function' || d.type === 'proper') {
     // verbatim 候选义（公理④）
-    if (holdoutSurfaces.has(d.word)) continue; // holdout 保护面冻结
+    if (goldSurfaces.has(d.word)) continue; // gold 认证面冻结（含 holdout），扩容不改
     if (!candBySurface.has(d.word)) {
       const entry = { surface: d.word, senses: [{ sense_key: 'verbatim', pinyin: '', concept: null, definitionZh: '', example: '', source: '1-D-curated', verbatim: true, verbatimNote: '公理④：' + (d.type === 'function' ? '语法化虚词' : '专有名词') + '（' + (d.reason || '').slice(0, 40) + '）' }] };
       newCandidateEntries.push(entry); candBySurface.set(d.word, entry); verbatimWords++;
@@ -81,7 +85,7 @@ for (const d of drafts) {
     senses.push({ sense_key: s.sense_key, pinyin: Array.isArray(s.pinyin) ? s.pinyin.join(' ') : '', concept: cid, definitionZh: s.definitionZh || '', example: '', source: '1-D-curated', verbatim: false });
   }
   if (senses.length === 0) continue;
-  if (holdoutSurfaces.has(d.word)) continue; // holdout 保护面：候选条目冻结，不追加义（概念仍可立）
+  if (goldSurfaces.has(d.word)) continue; // gold 认证面冻结：候选条目不追加义（概念仍可立，bulk 另库）
   if (candBySurface.has(d.word)) {
     const entry = candBySurface.get(d.word);
     for (const ns of senses) if (!entry.senses.some((x) => x.sense_key === ns.sense_key)) { entry.senses.push(ns); upgradedSenses.push(d.word + '/' + ns.sense_key); }
@@ -149,14 +153,14 @@ for (const f of FILES) { const buf = fs.readFileSync(D(f)); sha[f] = crypto.crea
 fs.writeFileSync(path.join(backupDir, 'SHA256.json'), JSON.stringify(sha, null, 2));
 // 写
 fs.writeFileSync(D('roots.json'), JSON.stringify(newRoots, null, 1) + '\n');
-cand.entries.push(...newCandidateEntries);
-// 候选义字段补全（pinyin ISO7098 / example 中文 / definitionZh 中文 / sense_key 稳定标识符），防格式门禁漂移。
+bulkCand.entries.push(...newCandidateEntries);
+// 候选义字段补全（pinyin ISO7098 / example 中文 / definitionZh 中文 / sense_key 稳定标识符），防格式门禁漂移。仅 bulk 待验库（gold 已 verified）。
 {
   const rootById = new Map(newRoots.map((r) => [r.id, r]));
   const stripTone = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const hasZh = (s) => /[\u4e00-\u9fff]/.test(s || '');
   const pyOfWord = (w) => { const cs = [...(w || '')]; return cs.length && cs.every((c) => charMandarin.has(c)) ? cs.map((c) => charMandarin.get(c)).join(' ') : null; };
-  for (const entry of cand.entries) {
+  for (const entry of bulkCand.entries) {
     const usedKeys = new Set(entry.senses.map((s) => s.sense_key).filter((k) => /^[a-z][a-z0-9_]*$/.test(k || '')));
     for (const s of entry.senses) {
       if (!/^[a-z][a-z0-9_]*$/.test(s.sense_key || '')) {
@@ -185,6 +189,7 @@ cand.entries.push(...newCandidateEntries);
   }
 }
 fs.writeFileSync(D('zh-sense-candidates.json'), JSON.stringify(cand, null, 1) + '\n');
+fs.writeFileSync(D('zh-sense-candidates-bulk.json'), JSON.stringify(bulkCand, null, 1) + '\n');
 fs.writeFileSync(D('surfaces/zh.json'), JSON.stringify(zh, null, 1) + '\n');
 fs.writeFileSync(D('surfaces/zh-TW.json'), JSON.stringify(tw, null, 1) + '\n');
 // 重生成导出（保 EXPORT 同步 pin）
