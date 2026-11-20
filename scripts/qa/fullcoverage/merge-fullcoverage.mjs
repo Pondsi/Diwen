@@ -89,6 +89,27 @@ for (const d of drafts) {
 for (const c of newConcepts) { zh.concepts[c.lemma_zh] = c.id; tw.concepts[toTW(c.lemma_zh)] = c.id; }
 zh.size = Object.keys(zh.concepts).length; tw.size = Object.keys(tw.concepts).length;
 const newRoots = [...roots, ...newConcepts];
+// Unihan 机械补全拼音（零模型）：为空 pinyin 的概念按 lemma_zh 逐字取 kMandarin 默认读音（纯中文词才填）。
+const readingsPath = path.join(ROOT, 'tmp/research-20261116/round98-pinyin-data-shadow-guard/unihan/Unihan_Readings.txt');
+const charMandarin = new Map();
+if (fs.existsSync(readingsPath)) {
+  for (const line of fs.readFileSync(readingsPath, 'utf8').split('\n')) {
+    if (line.startsWith('#') || !line.trim()) continue;
+    const [cp, field, val] = line.split('\t');
+    if (!cp || !cp.startsWith('U+') || field !== 'kMandarin' || !val) continue;
+    const ch = String.fromCodePoint(parseInt(cp.slice(2), 16));
+    if (!charMandarin.has(ch)) charMandarin.set(ch, val.split(/\s+/)[0].toLowerCase());
+  }
+}
+let pyFilled = 0;
+for (const r of newRoots) {
+  if (r.pinyin && r.pinyin.length) continue;
+  const chars = [...(r.lemma_zh || '')];
+  if (!chars.length || !chars.every((c) => charMandarin.has(c))) continue;
+  r.pinyin = chars.map((c) => charMandarin.get(c));
+  r.pinyin_source = 'unihan@15.1'; delete r.pinyin_note; pyFilled++;
+}
+console.log('pinyinFilled', pyFilled);
 const oldCount = roots.length;
 const oldLemmaUnique = new Set(roots.map((r) => r.lemma_zh)).size;
 const { valid, errors } = validateLexicon(newRoots);
