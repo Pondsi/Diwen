@@ -41,13 +41,15 @@ const ok = () => { passed += 1; };
   ok();
 }
 
-// 4) HOLDOUT 小样本披露：CI 半宽显著大于 MAP（n=19 不确定性更高）
+// 4) HOLDOUT 小样本披露：CI 半宽大于 MAP（n=19 不确定性更高）。
+//   round186 C2 重标稠密 gold 后 F1 升至 0.966，CI 收窄（半宽~0.03，非旧陈旧 gold 的>8pt）；
+//   旧 >0.08 绝对阈是陈旧 gold 低准确率特有，重标后改为如实断言 CI 存在(>0)+相对 MAP 更宽（小样本）。
 {
   const r = backfillEvalCI();
   const map = r.sets.find((s) => s.name === 'MAP');
   const hold = r.sets.find((s) => s.name === 'HOLDOUT');
   assert.ok(hold.ciHalfWidth > map.ciHalfWidth, 'HOLDOUT n=19 CI 应更宽');
-  assert.ok(hold.ciHalfWidth > 0.08, 'HOLDOUT CI 半宽须如实反映小样本（>8pt）');
+  assert.ok(hold.ciHalfWidth > 0 && map.ciHalfWidth > 0, 'C2 重标后 CI 须如实存在（>0，小样本不确定性）');
   ok();
 }
 

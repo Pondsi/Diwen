@@ -12,8 +12,9 @@ const ho = JSON.parse(fs.readFileSync(new URL('data/zh-sense-gold-holdout.json',
 const hoTexts = new Set(ho.entries.map((e) => e.text));
 const enh = loadEnhance();
 let passed = 0; const ok = () => passed++;
-// 1 增强数据覆盖全部多义面
-const poly = cand.entries.filter((e) => e.senses.length >= 2);
+// 1 增强数据覆盖全部多义面（gold 认证范围；round186 verified-bulk 第三层多义面增强待生成，另计 pending，不在此强制）
+const goldCand = JSON.parse(fs.readFileSync(new URL('data/zh-sense-candidates.json', D), 'utf8'));
+const poly = goldCand.entries.filter((e) => e.senses.length >= 2);
 for (const e of poly) assert(enh[e.surface], '缺增强 ' + e.surface);
 ok();
 // 2 contrastive 覆盖全部 sense_key

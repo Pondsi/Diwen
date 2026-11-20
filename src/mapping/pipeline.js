@@ -29,6 +29,28 @@ export const CANDIDATES_PATH = join(dataDir(), 'zh-sense-candidates.json');
  *  私有候选（DIWEN_PRIVATE_CANDIDATES）存在时按 surface 合并私有义项（标 private:true，sense_key 去重）。 */
 export function loadCandidates(path = CANDIDATES_PATH) {
   const base = JSON.parse(readFileSync(path, 'utf8'));
+  // verified-bulk 第三层（round186 Phase 2 代批跨家族共识升级，D-2）：存在则按 surface 合并（标 verified:true，sense_key 去重）。
+  // gold 冻结基准不动；verified-bulk 供生产候选值域扩容。文件不存在时为 no-op。
+  const verifiedPath = join(dataDir(), 'zh-sense-candidates-verified.json');
+  if (existsSync(verifiedPath)) {
+    const verified = JSON.parse(readFileSync(verifiedPath, 'utf8'));
+    const vEntries = Array.isArray(verified) ? verified : (verified.entries || []);
+    if (!Array.isArray(base.entries)) base.entries = [];
+    const bySurface = new Map(base.entries.map((e) => [e.surface, e]));
+    for (const ve of vEntries) {
+      if (!ve || !ve.surface || !Array.isArray(ve.senses)) continue;
+      const senses = ve.senses.map((s) => ({ ...s, verified: true }));
+      const existing = bySurface.get(ve.surface);
+      if (existing) {
+        const keys = new Set((existing.senses || []).map((s) => s.sense_key));
+        for (const s of senses) if (!keys.has(s.sense_key)) { existing.senses.push(s); keys.add(s.sense_key); }
+      } else {
+        const entry = { ...ve, senses, verified: true };
+        base.entries.push(entry);
+        bySurface.set(ve.surface, entry);
+      }
+    }
+  }
   const privPath = process.env.DIWEN_PRIVATE_CANDIDATES;
   if (privPath && existsSync(privPath)) {
     const priv = JSON.parse(readFileSync(privPath, 'utf8'));

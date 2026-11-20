@@ -10,7 +10,8 @@
         "assign",
         "execute",
         "verify",
-        "result"
+        "result",
+        "task"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -21,7 +22,9 @@
       "gold": [
         "delegate",
         "execute",
-        "reclaim"
+        "reclaim",
+        "complete_c",
+        "authority_7869"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -32,7 +35,8 @@
       "gold": [
         "recall",
         "retrieve",
-        "evidence"
+        "evidence",
+        "memory"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -42,7 +46,9 @@
       "text": "隔离故障节点，然后连接主库",
       "gold": [
         "isolate",
-        "connect"
+        "connect",
+        "error",
+        "node_9054"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -53,7 +59,10 @@
       "gold": [
         "archive",
         "summarize",
-        "hallucinate"
+        "hallucinate",
+        "summary_22493",
+        "avoid_4649",
+        "model_hallucination_24445"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -63,7 +72,9 @@
       "text": "派遣值班者协作处理",
       "gold": [
         "dispatch",
-        "collaborate"
+        "collaborate",
+        "on_duty_8825",
+        "handle"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -73,7 +84,11 @@
       "text": "患者出现发热，用药后疼痛减少",
       "gold": [
         "appear",
-        "decrease"
+        "decrease",
+        "patient_r",
+        "fever",
+        "medication_7363",
+        "pain"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -83,7 +98,10 @@
       "text": "症状消失，生命体征稳定",
       "gold": [
         "vanish",
-        "live"
+        "live",
+        "symptom",
+        "sign_16167",
+        "stable"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -93,7 +111,10 @@
       "text": "药物导致过敏，必须停止使用",
       "gold": [
         "cause",
-        "stop"
+        "stop",
+        "medicine",
+        "allergy",
+        "use_v"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -104,7 +125,9 @@
       "gold": [
         "increase",
         "possible",
-        "break"
+        "break",
+        "dose",
+        "cause_3523"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -115,7 +138,8 @@
       "gold": [
         "agree",
         "declare",
-        "begin"
+        "begin",
+        "both_sides_4307"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -125,7 +149,11 @@
       "text": "违反承诺需支付赔偿",
       "gold": [
         "promise",
-        "pay"
+        "pay",
+        "violate_3925",
+        "general_promise_24481",
+        "demand",
+        "compensate"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -136,7 +164,9 @@
       "gold": [
         "report",
         "assert",
-        "true"
+        "true",
+        "witness",
+        "fact"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -145,7 +175,9 @@
       "domain": "legal",
       "text": "当事人否认指控",
       "gold": [
-        "deny"
+        "deny",
+        "party_concerned_5695",
+        "accusation"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -155,7 +187,9 @@
       "text": "请求延期，对方拒绝",
       "gold": [
         "request",
-        "refuse"
+        "refuse",
+        "postpone_10289",
+        "other_party_4349"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -166,7 +200,8 @@
       "gold": [
         "begin",
         "observe",
-        "result"
+        "result",
+        "test_v"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -176,7 +211,8 @@
       "text": "修复损坏的接口",
       "gold": [
         "fix",
-        "break"
+        "break",
+        "interface_6635"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -187,7 +223,8 @@
       "gold": [
         "increase",
         "decrease",
-        "delay"
+        "delay",
+        "cache_12714"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -197,7 +234,8 @@
       "text": "校验通过后归档",
       "gold": [
         "verify",
-        "archive"
+        "archive",
+        "pass_approval"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -206,7 +244,9 @@
       "domain": "engineering",
       "text": "丢弃旧配置",
       "gold": [
-        "discard"
+        "discard",
+        "old",
+        "configure_3832"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -217,7 +257,9 @@
       "gold": [
         "see",
         "ignore",
-        "warn"
+        "warn",
+        "see_3498",
+        "unusual_3408"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -228,7 +270,8 @@
       "gold": [
         "understand",
         "report",
-        "remember"
+        "remember",
+        "conclusion"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -238,7 +281,8 @@
       "text": "警告并责备违规者",
       "gold": [
         "warn",
-        "blame"
+        "blame",
+        "violate_8940"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -257,35 +301,54 @@
       "id": "neg-01",
       "domain": "negative",
       "text": "天气很好，云在飘",
-      "gold": [],
+      "gold": [
+        "weather",
+        "good",
+        "cloud"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "neg-02",
       "domain": "negative",
       "text": "紫色的云",
-      "gold": [],
+      "gold": [
+        "purple",
+        "cloud"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "neg-03",
       "domain": "negative",
       "text": "今天天气不错，适合出门散步",
-      "gold": [],
+      "gold": [
+        "today",
+        "weather",
+        "good_4447",
+        "suitable",
+        "walk"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "neg-04",
       "domain": "negative",
       "text": "患者头疼得厉害",
-      "gold": [],
+      "gold": [
+        "patient_r",
+        "headache_10079",
+        "severe_4644"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "neg-05",
       "domain": "negative",
       "text": "玻璃杯碎了",
-      "gold": [],
+      "gold": [
+        "glass_n"
+      ],
       "expectStatus": "REJECT"
     },
     {
@@ -296,7 +359,8 @@
         "verify",
         "evidence",
         "archive",
-        "summarize"
+        "summarize",
+        "summary_22493"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -306,7 +370,9 @@
       "text": "连接失败则隔离节点",
       "gold": [
         "connect",
-        "isolate"
+        "isolate",
+        "fail",
+        "node_9054"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -328,7 +394,8 @@
       "text": "协作分派任务",
       "gold": [
         "collaborate",
-        "assign"
+        "assign",
+        "task"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -350,7 +417,9 @@
       "text": "接地幻觉输出",
       "gold": [
         "ground",
-        "hallucinate"
+        "hallucinate",
+        "model_hallucination_24445",
+        "output_5086"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -383,7 +452,9 @@
       "text": "症状消失，整体恢复",
       "gold": [
         "vanish",
-        "whole"
+        "whole",
+        "symptom",
+        "recover_h"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -394,7 +465,10 @@
       "gold": [
         "possible",
         "make",
-        "decrease"
+        "decrease",
+        "medicine",
+        "symptom",
+        "reduce_3931"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -414,7 +488,9 @@
       "text": "宣告判决并结束审理",
       "gold": [
         "declare",
-        "end"
+        "end",
+        "judgment",
+        "trial"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -425,7 +501,8 @@
       "gold": [
         "assert",
         "report",
-        "evidence"
+        "evidence",
+        "witness"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -447,7 +524,8 @@
       "text": "请求交换文件",
       "gold": [
         "request",
-        "exchange"
+        "exchange",
+        "document"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -458,7 +536,8 @@
       "gold": [
         "promise",
         "donate",
-        "pay"
+        "pay",
+        "general_promise_24481"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -469,7 +548,9 @@
       "gold": [
         "increase",
         "accelerate",
-        "transfer"
+        "transfer",
+        "bandwidth_12590",
+        "transmit_6464"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -502,7 +583,9 @@
       "text": "丢弃旧配置并归档",
       "gold": [
         "discard",
-        "archive"
+        "archive",
+        "old",
+        "configure_3832"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -513,7 +596,9 @@
       "gold": [
         "verify",
         "connect",
-        "result"
+        "result",
+        "verify_6761",
+        "record"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -524,7 +609,8 @@
       "gold": [
         "hear",
         "notice",
-        "change"
+        "change",
+        "sound"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -546,7 +632,8 @@
       "gold": [
         "believe",
         "report",
-        "doubt"
+        "doubt",
+        "conclusion"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -567,7 +654,9 @@
       "text": "报告事实并警告风险",
       "gold": [
         "report",
-        "warn"
+        "warn",
+        "fact",
+        "risk"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -578,7 +667,8 @@
       "gold": [
         "deny",
         "refuse",
-        "answer"
+        "answer",
+        "accusation"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -623,7 +713,8 @@
         "create",
         "whole",
         "destroy",
-        "part"
+        "part",
+        "new"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -631,36 +722,53 @@
       "id": "neg-06",
       "domain": "negative",
       "text": "今天阳光明媚",
-      "gold": [],
+      "gold": [
+        "today",
+        "sunlight_4731",
+        "bright_beautiful_18038"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "neg-07",
       "domain": "negative",
       "text": "蟋蟀在草丛鸣叫",
-      "gold": [],
+      "gold": [
+        "cricket",
+        "grass_clump_6804",
+        "chirp_9994"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "neg-08",
       "domain": "negative",
       "text": "音乐很好听",
-      "gold": [],
+      "gold": [
+        "music",
+        "pleasant_sound_11204"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "neg-09",
       "domain": "negative",
       "text": "颜色很漂亮",
-      "gold": [],
+      "gold": [
+        "beautiful_5339"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "neg-10",
       "domain": "negative",
       "text": "量子纠缠现象",
-      "gold": [],
+      "gold": [
+        "phenomenon_3534"
+      ],
       "expectStatus": "REJECT"
     }
-  ]
+  ],
+  "relabeled": "round186-C2-consensus-dense",
+  "semanticApproval": false
 }

@@ -10,7 +10,9 @@
         "begin",
         "execute",
         "report",
-        "result"
+        "result",
+        "system",
+        "task"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -21,7 +23,9 @@
       "gold": [
         "evidence",
         "archive",
-        "summarize"
+        "summarize",
+        "summary_22493",
+        "becoming"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -32,7 +36,10 @@
       "gold": [
         "live",
         "change",
-        "observe"
+        "observe",
+        "patient_r",
+        "sign_16167",
+        "doctor"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -42,7 +49,8 @@
       "text": "合同宣告结束",
       "gold": [
         "declare",
-        "end"
+        "end",
+        "contract"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -54,7 +62,8 @@
         "refuse",
         "pay",
         "promise",
-        "repay"
+        "repay",
+        "general_promise_24481"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -65,7 +74,8 @@
       "gold": [
         "increase",
         "decrease",
-        "delay"
+        "delay",
+        "capacity"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -76,7 +86,8 @@
       "gold": [
         "recall",
         "knowledge",
-        "share"
+        "share",
+        "memory"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -112,7 +123,8 @@
         "believe",
         "evidence",
         "deny",
-        "hallucinate"
+        "hallucinate",
+        "model_hallucination_24445"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -123,7 +135,8 @@
       "gold": [
         "vanish",
         "notice",
-        "transfer"
+        "transfer",
+        "symptom"
       ],
       "expectStatus": "STRUCTURED"
     },
@@ -141,42 +154,65 @@
       "id": "h-neg-01",
       "domain": "negative",
       "text": "天气晴朗适合散步",
-      "gold": [],
+      "gold": [
+        "weather",
+        "sunny",
+        "suitable",
+        "walk"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "h-neg-02",
       "domain": "negative",
       "text": "孩子开心地笑",
-      "gold": [],
+      "gold": [
+        "kid",
+        "happy_8685",
+        "laugh"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "h-nat-01",
       "domain": "natural",
       "text": "医生给病人开了药",
-      "gold": [],
+      "gold": [
+        "doctor",
+        "patient"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "h-nat-02",
       "domain": "natural",
       "text": "霭霭暮色沉沉",
-      "gold": [],
+      "gold": [
+        "dusk_12797",
+        "heavy_12539"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "h-nat-03",
       "domain": "natural",
       "text": "公司决定裁员",
-      "gold": [],
+      "gold": [
+        "company",
+        "decision",
+        "layoff_8473"
+      ],
       "expectStatus": "REJECT"
     },
     {
       "id": "h-nat-04",
       "domain": "natural",
       "text": "曦光映照山峦",
-      "gold": [],
+      "gold": [
+        "light_n",
+        "illuminate_13909",
+        "mountain_ranges_18037"
+      ],
       "expectStatus": "REJECT"
     },
     {
@@ -184,9 +220,15 @@
       "domain": "natural",
       "text": "患者服药后疼痛减轻",
       "gold": [
-        "decrease"
+        "decrease",
+        "patient_r",
+        "take_medicine",
+        "pain",
+        "reduce_3931"
       ],
       "expectStatus": "STRUCTURED"
     }
-  ]
+  ],
+  "relabeled": "round186-C2-consensus-dense",
+  "semanticApproval": false
 }

@@ -51,8 +51,8 @@ export function bootstrapF1CI(contribs, opts = {}) {
 
 export function backfillEvalCI(opts = {}) {
   const specs = [
-    { name: 'MAP', file: '../../data/mapping-eval.json', redline: 0.5 },
-    { name: 'HOLDOUT', file: '../../data/mapping-holdout.json', redline: 0.5 },
+    { name: 'MAP', file: '../../data/mapping-eval.json', redline: 0.79 },
+    { name: 'HOLDOUT', file: '../../data/mapping-holdout.json', redline: 0.74 },
   ];
   const out = { semanticApproval: false, role: 'CI 诚实披露（决策8），不动阈值红线', sets: [] };
   for (const s of specs) {
@@ -65,7 +65,7 @@ export function backfillEvalCI(opts = {}) {
       f1CI95: [ci.lo, ci.hi], ciHalfWidth: Number(((ci.hi - ci.lo) / 2).toFixed(4)),
       redline: s.redline, redlineHeld: res.f1 >= s.redline,
       recall: Number(res.recall.toFixed(4)), precision: Number(res.precision.toFixed(4)),
-      note: s.name === 'HOLDOUT' ? 'n=19 样本极小，CI 宽，点估计仅供参考；红线为历史口径，重标前暂缓。' : 'n=65，gold 未随词表扩至3039重标，精度结构性下降已计入红线放宽。',
+      note: s.name === 'HOLDOUT' ? 'n=19 样本极小；round186 C2 跨家族共识重标稠密 gold 后 F1=0.966/CI[0.933,0.993]，紧门 0.74 恢复（CI 下界支撑）。' : 'n=65；round186 C2 重标稠密 gold（原策展∪共识内容概念）后 F1=0.955/CI[0.937,0.972]，紧门 0.79 恢复；recall 0.951≥0.95 真实门。',
     });
   }
   return out;
