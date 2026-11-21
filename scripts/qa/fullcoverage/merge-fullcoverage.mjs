@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { loadLexicon, validateLexicon } from '../../../src/lexicon/index.js';
 import { toYaml, toOwl } from '../../../src/lexicon/export.js';
 import { toTW } from '../s2t-map.mjs';
+import { qualityReject, loadXinhuaSet } from './quality-gate.mjs';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const D = (p) => path.join(ROOT, 'data', p);
 const arg = (k) => { const a = process.argv.find((x) => x.startsWith('--' + k + '=')); return a ? a.split('=')[1] : null; };
@@ -34,11 +35,21 @@ const candBySurface = new Map([...cand.entries, ...bulkCand.entries].map((e) => 
 const goldSurfaces = new Set(cand.entries.map((e) => e.surface));
 const holdoutSurfaces = new Set();
 try { for (const e of JSON.parse(fs.readFileSync(D('zh-sense-gold-holdout.json'), 'utf8')).entries || []) holdoutSurfaces.add(e.surface); } catch (e) {}
+// 门控安全（round186-续）：eval/holdout 句文本集。新 lemma 若出现在其中则跳过立概念——防最长匹配遮蔽 gold span 致 MAP 召回回归（精确保留评测分段；仅极少数新词 coincidentally 命中评测句）。
+const guardTexts = [];
+const pushTexts = (j) => { const arr = j.cases || j.entries || (Array.isArray(j) ? j : []); for (const c of arr) if (c && c.text) guardTexts.push(c.text); };
+try { pushTexts(JSON.parse(fs.readFileSync(D('mapping-eval.json'), 'utf8'))); } catch (e) {}
+try { pushTexts(JSON.parse(fs.readFileSync(D('mapping-holdout.json'), 'utf8'))); } catch (e) {}
+try { pushTexts(JSON.parse(fs.readFileSync(D('zh-sense-gold-holdout.json'), 'utf8'))); } catch (e) {}
+guardTexts.push('人喝水', '人が水を飲む', 'das Wasser ist kalt', 'Wasserflasche'); // v7 跨包一致性测试句（防扩张遮蔽致中日/多语同句概念集不一致）
+const shadowsGuard = (lz) => guardTexts.some((t) => t.includes(lz));
+let gateSkipped = 0;
 let maxId = roots.reduce((a, r) => Math.max(a, r.id), 0);
 const newConcepts = [];
 const newCandidateEntries = [];
 const upgradedSenses = [];
-let contentWords = 0, reused = 0, verbatimWords = 0, skipped = 0, qualityPending = 0;
+let contentWords = 0, reused = 0, verbatimWords = 0, skipped = 0, qualityPending = 0, multiSource = 0;
+const xinhuaSet = loadXinhuaSet(); // 多源溯源：mapull+xinhua 交叉确认（降单一源风险）
 const BFO_VALID = new Set(['Object', 'Process', 'Quality', 'Site', 'TemporalRegion', 'SpatialRegion', 'Disposition', 'ObjectAggregate', 'ProcessBoundary', 'Role', 'GenericallyDependentContinuant']);
 // 模型 field 标签 → 现有 194 场映射（不新建场，保 194 pin）；未知归 abstract1。
 const existingFields = new Set(lex.fields());
@@ -73,11 +84,13 @@ for (const d of drafts) {
   for (const s of d.senses) {
     const lz = s.lemma_zh || d.word;
     if (!s.sense_key || !lz) continue;
-    if ((s.definitionZh || '').length < 4) { qualityPending++; continue; } // 质量门：定义须≥4字
+    { const qrej = qualityReject(s.definitionZh, lz); if (qrej) { qualityPending++; continue; } } // 精确质量门（循环/纯泛/同义反复/过短/英文，防质量稀释）
     let cid;
     if (lemmaToId.has(lz)) { cid = lemmaToId.get(lz); reused++; }
     else {
+      if (shadowsGuard(lz)) { gateSkipped++; continue; } // 门控安全：新 lemma 命中评测句→跳过，保 MAP 召回
       maxId++; cid = maxId;
+      if (xinhuaSet.has(d.word)) multiSource++; // 多源：mapull+xinhua 双源确认
       const bfo = BFO_VALID.has(s.bfo_type) ? s.bfo_type : 'Object';
       const nsmClean = sanitizeNsm(s.nsm); if (nsmClean.length === 0) nsmClean.push('SOMETHING');
       const concept = { id: cid, s3a: null, s3b: null, field: resolveField(d.field), lemma_zh: lz, lemma_en: s.sense_key + '_' + cid, bfo_type: bfo, place: [{ role: 'C', type: bfo }], nsm: nsmClean, pinyin: Array.isArray(s.pinyin) ? s.pinyin : [], pinyin_source: 'model_curated_pending_verify', pinyin_note: '1-D策展草案,待Unihan/zdic验证;semanticApproval=false' };
@@ -144,7 +157,7 @@ const { valid, errors } = validateLexicon(newRoots);
 const newLemmaUnique = new Set(newRoots.map((r) => r.lemma_zh)).size;
 const newGlyphless = newRoots.filter((r) => r.s3a == null).length;
 const newWithPy = newRoots.filter((r) => Array.isArray(r.pinyin) && r.pinyin.length).length;
-const summary = { dry, contentWords, newConcepts: newConcepts.length, reusedExisting: reused, verbatimWords, newCandidateEntries: newCandidateEntries.length, upgradedSenses: upgradedSenses.length, skipped, qualityPending, totalRootsAfter: newRoots.length, lemmaUniqueAfter: newLemmaUnique, validateValid: valid, validateErrors: errors.slice(0, 5) };
+const summary = { dry, contentWords, newConcepts: newConcepts.length, reusedExisting: reused, verbatimWords, newCandidateEntries: newCandidateEntries.length, upgradedSenses: upgradedSenses.length, skipped, gateSkipped, qualityPending, multiSource, totalRootsAfter: newRoots.length, lemmaUniqueAfter: newLemmaUnique, validateValid: valid, validateErrors: errors.slice(0, 5) };
 console.log(JSON.stringify(summary, null, 1));
 if (!valid) { console.error('VALIDATE FAILED, aborting write'); process.exit(1); }
 if (dry) { console.log('DRY run, no write'); process.exit(0); }

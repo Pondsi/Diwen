@@ -37,7 +37,7 @@ function normalize(r, word) {
     let nsm = [...new Set((Array.isArray(s.nsm) ? s.nsm : []).map((x) => String(x).toUpperCase()).filter((x) => NSM.has(x)))].slice(0, 4);
     if (nsm.length === 0) nsm = ['SOMETHING'];
     const bfo = BFO.has(s.bfo_type) ? s.bfo_type : 'Quality';
-    const lz = /[\u4e00-\u9fff]/.test(s.lemma_zh || '') ? s.lemma_zh : word;
+    const lz = word; // lemma_zh 锚定输入词（防模型错配幻觉污染词库；验证100%匹配，门控兜底）
     clean.push({ sense_key: key, lemma_zh: lz, definitionZh: def, bfo_type: bfo, nsm });
   }
   if (clean.length === 0) return { word, type: 'error', field: r.field || 'abstract', senses: [], reason: 'quality-gate-rejected' };

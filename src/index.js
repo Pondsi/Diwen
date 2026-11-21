@@ -70,6 +70,7 @@ export { measureCoverage, formatCoverageReport } from './mapping/coverage.js';
 export { evaluatePredicted, formatModelReport } from './mapping/model-eval.js';
 export { mapChinese, describeConcept, fillContractToDoc, loadCandidates, CANDIDATES_PATH } from './mapping/pipeline.js';
 export { mapChineseNoise, symbolicContradiction, correctHypothesis, misuseCheck } from './mapping/noise-gate.js';
+export { renderConcept, renderDoc, dispatch, registerOf } from './mapping/render-expr.js';
 export { loadEnhance, buildEnhanceAddon, buildDecisionPrompt, abstain, ABSTAIN_THRESHOLD, calibrateThreshold, loadThresholds, domainOfSense, resolveDomainThreshold } from './mapping/wsd-enhance.js';
 export { decisionSelect, clearDecisionCache } from './mapping/decision-provider.js';
 export { loadCaps, requiredChoices, checkModelCapacity, modelAllowed, classifyModelError, CAPS_PATH } from './mapping/model-capacity.js';

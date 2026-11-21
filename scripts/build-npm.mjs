@@ -3,6 +3,7 @@
 // 诚实说明：客户端加密/混淆只提高提取成本，非不可破；真保密需服务端化（见 docs/IMPROVEMENT-ROADMAP.md §6）。
 import esbuild from 'esbuild';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,10 +27,13 @@ fs.copyFileSync(path.join(ROOT, 'src', 'schema', 'diwen.schema.json'), path.join
 const key = crypto.randomBytes(32);
 const DATA = path.join(ROOT, 'data');
 const enc = {};
+// 发行版排除：待验 bulk（semanticApproval=false dev-only，核心只用 gold+verified）+ 派生 gold-draft（防 data.enc 超 GitHub blob 50MB 限）。
+const EXCLUDE = new Set(['zh-sense-candidates-bulk.json', 'zh-sense-gold-draft.json']);
 const walk = (d, rel = '') => {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const r = rel ? rel + '/' + e.name : e.name;
     if (/(^|\/)_[^/]*backup/.test(r) || /\.bak/.test(e.name)) continue; // 排除备份目录/文件（与私有发布白名单一致；备份不入公开加密包）
+    if (EXCLUDE.has(e.name)) continue; // 排除待验 bulk + 派生 draft
     if (e.isDirectory()) walk(path.join(d, e.name), r);
     else if (e.name.endsWith('.json')) {
       const iv = crypto.randomBytes(12);
@@ -42,18 +46,18 @@ const walk = (d, rel = '') => {
   }
 };
 walk(DATA);
-fs.writeFileSync(path.join(DIST, 'data.enc'), JSON.stringify(enc));
+fs.writeFileSync(path.join(DIST, 'data.enc'), zlib.gzipSync(Buffer.from(JSON.stringify(enc)))); // gzip 压缩（JSON+base64 高压缩）防 GitHub blob 50MB base64 限制；env.cjs 解压
 
 // 3) 开源 loader 壳：解密数据→临时目录→设 DIWEN_DATA_DIR→require 闭源核心。key 以掩码数组内嵌（混淆级）。
 const mask = crypto.randomBytes(32);
 const masked = Buffer.from(key.map((b, i) => b ^ mask[i]));
 const env = `// 迪文 open-core 环境壳（开源）：解密 data.enc→临时目录→设 DIWEN_DATA_DIR。核心(core.mjs)与数据闭源。
 // 许可：允许商用、不可再分发、必须署名作者 Pondsi（见 LICENSE）。
-const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto');
+const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
 const MASK = Buffer.from('${mask.toString('base64')}', 'base64');
 const MASKED = Buffer.from('${masked.toString('base64')}', 'base64');
 const key = Buffer.from(MASKED.map((b, i) => b ^ MASK[i]));
-const enc = JSON.parse(fs.readFileSync(path.join(__dirname, 'dist', 'data.enc'), 'utf8'));
+const enc = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(__dirname, 'dist', 'data.enc'))).toString('utf8'));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'diwen-data-'));
 for (const [rel, o] of Object.entries(enc)) {
   const d = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(o.iv, 'base64'));
