@@ -51,7 +51,7 @@ function usage() {
   node src/cli.js map <text|--file f> [--model auto|deterministic|off] [--provider p] [--noise] [--svg out.svg] [--json]
                                                 中文文本 → 迪文§5填空契约（模型理解→填空，机械保规范；公理②）
   node src/cli.js concept <id> [--svg out.svg]  迪文概念 → 中文唯一释义 + 可选渲染（公理①）
-  node src/cli.js private template [-o f]      生成私有迪文模板（用户自定义概念，id≥524288）
+  node src/cli.js private template [-o f]      生成私有迪文模板（用户自定义概念，id≥699051）
   node src/cli.js private free-coords [N]      列出空闲字形坐标（供私有概念挑选 s3a,s3b）
   node src/cli.js private validate [path]      校验私有迪文文件（id 分区/坐标碰撞/ schema）
   node src/cli.js private list                 列出已加载私有概念（需设 DIWEN_PRIVATE_LEXICON）

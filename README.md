@@ -1,6 +1,6 @@
 # dsh-diwen — Diwen (迪文) Concept Coordinate System
 
-> Release **6.15.0** (repo). npm publication is tracked separately — check the registry (`npm view diwen version`) for the latest published build.
+> Release **6.15.1** — published to npm as `diwen@6.15.1` (registry API verified; tarball install smoke-tested). The registry remains authoritative: `npm view diwen version`.
 >
 > 中文概要见 [说明.md](说明.md)。
 
@@ -29,9 +29,9 @@ Benefits are **measured**, not advertised: token counts use real `cl100k_base` B
 
 | Scenario | What Diwen adds | Measured benefit |
 |---|---|---|
-| **Multi-agent collaboration** | Agents exchange concept coordinates instead of re-describing meanings in ambiguous NL | A concept reference costs **3 tokens (coordinate) vs 13.75 (NL definition) = −78.2%**; by id **1.62 tokens = −88.2%**. Sense alignment: model WSD **0.9923** (qwen4) / **0.9933** (deepseek) concept accuracy (frozen round136 subset) |
+| **Multi-agent collaboration** | Agents exchange concept coordinates instead of re-describing meanings in ambiguous NL | A concept reference costs **2.86 tokens (coordinate) vs 10.98 (NL definition) = −73.9%**; by id **1.71 tokens = −84.5%** (852 mapped senses, real cl100k_base BPE). Sense alignment: model WSD **0.9923** (qwen4) / **0.9933** (deepseek) concept accuracy (frozen round136 subset) |
 | **Sub-agent communication** | Lead ↔ sub-agents exchange tasks/results as deterministic concepts | Same compact reference; rendering **100% deterministic** (full round-trip over the whole inventory, **0 identity / 0 determinism failures**) |
-| **Deterministic knowledge base** | Knowledge anchored to machine-verifiable concepts, not fuzzy text | Canonical concept index: id vs lemma **−12.8%** tokens; coordinate vs definition **−78.2%** |
+| **Deterministic knowledge base** | Knowledge anchored to machine-verifiable concepts, not fuzzy text | Canonical concept index: id vs lemma **−35.3%** tokens; coordinate vs definition **−73.9%** |
 | **Context summaries / prompts** | Compressed meaning carried as concept coordinates, stable across models | Compact concept references (**−78–88%** vs definitions); stable canonical rendering across turns/models |
 | **Error correction (any NL→Diwen)** | Model WSD picks the right sense; honest abstention otherwise | Polysemous mapped words: mechanical **0.192 → ~0.99** with WSD (**≈+80pp**); verbatim abstention recall **0.9931** / precision **0.9983** → no fabrication |
 | **Real-time / local** | Local decision models, sub-second; deterministic render instant | d3:4b **0.09s**, clef-flash **0.16s**, clef **0.45s** per example; cloud cascade routes easy cases to a small model |
@@ -57,10 +57,10 @@ Benefits are **measured**, not advertised: token counts use real `cl100k_base` B
 
 | Tier | Count | Meaning |
 |---|---|---|
-| T1 two-family agreement (written) | 28,209 | local curator family + independent cloud family agreed (unambiguous) |
+| T1 two-family agreement (written) | 28,208 | local curator family + independent cloud family agreed (unambiguous) |
 | T2 self-label confirmed by cloud | 9,606 | curation-time label confirmed by an independent cloud family re-check — **measured agreement 64.3%** |
 | 2-of-3 majority (third-family vote) | 2,295 | two families disagreed, third vote broke the tie |
-| `abstract1` = two families say abstract | ~7.8k | “verified abstract” (kept in the pool, provenance known) |
+| `abstract1` = two families say abstract | 8,174 | “verified abstract” (kept in the pool, provenance known) |
 | `abstract1` = families disagree / no second opinion | ~81k total pool | honestly marked unverified; not silently promoted |
 
 **Regression**: `run-all` **720/0 + SELFTEST OK**; standalone suites **62/62**; MCP selftest **45/45**; dsh selftest ALL PASS; Diwen→Chinese round-trip over the full inventory, `identityFailures=0 / determinismFailures=0`.
@@ -69,7 +69,7 @@ Axiom ① (Diwen → unique Chinese definition) is 100% deterministic. When no c
 
 ## Quick start
 
-This repo is Diwen's **open-core public distribution**: open loader shell + closed core (minified bundle) + encrypted concept data (AES-256-GCM). See the registry for the published npm version.
+This repo is Diwen's **open-core public distribution**: open loader shell + closed core (minified bundle) + encrypted concept data (AES-256-GCM). `npm install diwen` pulls the published version — currently **6.15.1**.
 
 ### npm package
 ```bash
@@ -90,7 +90,7 @@ Or use from this repo: `cd packages/diwen && npm install`, then import locally.
 - The runtime segmentation dependency `@node-rs/jieba` is installed automatically.
 
 ### Private Diwen (add your own concepts)
-You can **add your own private concepts** without touching the public core; they merge into the lexicon and work across mapping / WSD / describe / render. Private concept IDs must be ≥ **524288**; glyph coordinates `(s3a,s3b)` must avoid base concepts (collision-checked at load).
+You can **add your own private concepts** without touching the public core; they merge into the lexicon and work across mapping / WSD / describe / render. Private concept IDs must be ≥ **699051**; glyph coordinates `(s3a,s3b)` must avoid base concepts (collision-checked at load).
 ```bash
 diwen private template -o my-private.json    # scaffold
 diwen private free-coords 20                 # list free coordinates
