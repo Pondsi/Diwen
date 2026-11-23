@@ -9,13 +9,20 @@ import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadLexicon, validateLexicon } from '../../../src/lexicon/index.js';
 import { toYaml, toOwl } from '../../../src/lexicon/export.js';
-import { toTW } from '../s2t-map.mjs';
+import { S2T, toTW } from '../s2t-map.mjs';
+const T2S = (() => { const m = {}; for (const [k, v] of Object.entries(S2T)) if (!m[v]) m[v] = k; return m; })();
+const toCN = (x) => [...String(x)].map((c) => T2S[c] || c).join('');
 import { qualityReject, loadXinhuaSet } from './quality-gate.mjs';
+// Windows 偶发 UNKNOWN/EPERM 瞬时锁 + 并发读者会读到半截文件 → 原子落盘（tmp+rename）带重试
+import { writeAtomic } from './safe-io.mjs';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const D = (p) => path.join(ROOT, 'data', p);
 const arg = (k) => { const a = process.argv.find((x) => x.startsWith('--' + k + '=')); return a ? a.split('=')[1] : null; };
 const LIMIT = arg('limit') ? parseInt(arg('limit'), 10) : Infinity;
 const dry = process.argv.includes('--dry');
+// Windows 偶发 "UNKNOWN: unknown error, write"（AV/文件锁瞬时）→ 写盘重试，防部分写入中断合并。
+const sleepMs = (ms) => { try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); } catch (e) { const t = Date.now(); while (Date.now() - t < ms); } };
+function writeRetry(fp, data) { writeAtomic(fp, data, { tries: 6, waitMs: 1200 }); }
 // 读草案
 const fcDir = path.join(ROOT, 'tmp', 'fullcoverage');
 const draftFiles = fs.readdirSync(fcDir).filter((f) => /^(drafts-shard-\d+|main-drafts-\d+|mech-proper|sub-drafts-[A-Z]|drafts-local(-[a-z0-9]+)?)\.json$/.test(f));
@@ -48,7 +55,7 @@ let maxId = roots.reduce((a, r) => Math.max(a, r.id), 0);
 const newConcepts = [];
 const newCandidateEntries = [];
 const upgradedSenses = [];
-let contentWords = 0, reused = 0, verbatimWords = 0, skipped = 0, qualityPending = 0, multiSource = 0;
+let contentWords = 0, reused = 0, verbatimWords = 0, skipped = 0, qualityPending = 0, multiSource = 0, variantReused = 0;
 const xinhuaSet = loadXinhuaSet(); // 多源溯源：mapull+xinhua 交叉确认（降单一源风险）
 const BFO_VALID = new Set(['Object', 'Process', 'Quality', 'Site', 'TemporalRegion', 'SpatialRegion', 'Disposition', 'ObjectAggregate', 'ProcessBoundary', 'Role', 'GenericallyDependentContinuant']);
 // 模型 field 标签 → 现有 194 场映射（不新建场，保 194 pin）；未知归 abstract1。
@@ -86,7 +93,15 @@ for (const d of drafts) {
     if (!s.sense_key || !lz) continue;
     { const qrej = qualityReject(s.definitionZh, lz); if (qrej) { qualityPending++; continue; } } // 精确质量门（循环/纯泛/同义反复/过短/英文，防质量稀释）
     let cid;
+    // 异写族守卫（2026-11-23 #111）：同一词的繁体/异形写法已有概念时不另立坐标（公理③/⑤：词形差异不产生新概念）。
+    // 缺此守卫时，删除重复概念后下一轮 merge 会从草案把它们重建回来（实测 22 个全部复活、产生 42 次词形冲突）。
+    const variantHit = (() => {
+      if (lemmaToId.has(lz)) return undefined;
+      for (const v of [toTW(lz), toCN(lz)]) if (v !== lz && lemmaToId.has(v)) return lemmaToId.get(v);
+      return undefined;
+    })();
     if (lemmaToId.has(lz)) { cid = lemmaToId.get(lz); reused++; }
+    else if (variantHit !== undefined) { cid = variantHit; variantReused++; }
     else {
       if (shadowsGuard(lz)) { gateSkipped++; continue; } // 门控安全：新 lemma 命中评测句→跳过，保 MAP 召回
       maxId++; cid = maxId;
@@ -108,8 +123,30 @@ for (const d of drafts) {
     newCandidateEntries.push(entry); candBySurface.set(d.word, entry);
   }
 }
+// 防复发门（2026-11-22 field 塌缩缺陷）：草案若不带 field，全部概念会堆进 abstract1 并污染覆盖率/增强/私有包语义键。
+{
+  const nf = new Map();
+  for (const c of newConcepts) nf.set(c.field, (nf.get(c.field) || 0) + 1);
+  const top = [...nf].sort((a, b) => b[1] - a[1])[0];
+  if (newConcepts.length >= 200 && top && top[0] === 'abstract1' && top[1] / newConcepts.length > 0.9) {
+    console.error('COLLAPSE GUARD: ' + Math.round(100 * top[1] / newConcepts.length) + '% 新概念落 abstract1（草案缺 field 标签？）中止合并，防语义场塌缩');
+    process.exit(1);
+  }
+}
 // 表层镜像（新概念 lemma_zh）
-for (const c of newConcepts) { zh.concepts[c.lemma_zh] = c.id; tw.concepts[toTW(c.lemma_zh)] = c.id; }
+// 词形冲突不得静默改指：扩张概念若其词形（简体形或繁体形）已被既有映射占用，保留旧映射并把冲突登记为待链接（T2）。
+// 根因（2026-11-23 验收捕获）：原实现无条件 `concepts[form]=id`，扩张以繁体/异形词立概念后重导出表层，
+// 把 54 个已审定且被测试钉住的 zh-TW 词形改指到新概念（網路 233→157947、湯匙 2748→122061 …），步行 1 例同理。
+let formCollisions = 0;
+const collisionLog = [];
+for (const c of newConcepts) {
+  for (const [pack, form] of [[zh, c.lemma_zh], [tw, toTW(c.lemma_zh)]]) {
+    const prev = pack.concepts[form];
+    if (prev !== undefined && prev !== c.id) { formCollisions++; collisionLog.push({ form, kept: prev, rejected: c.id, keptLemma: pack === zh ? c.lemma_zh : toTW(c.lemma_zh) }); continue; }
+    pack.concepts[form] = c.id;
+  }
+}
+if (collisionLog.length) fs.writeFileSync(path.join(ROOT, 'tmp/fullcoverage/surface-form-collisions.json'), JSON.stringify(collisionLog));
 zh.size = Object.keys(zh.concepts).length; tw.size = Object.keys(tw.concepts).length;
 const newRoots = [...roots, ...newConcepts];
 // Unihan 机械补全拼音（零模型）：为空 pinyin 的概念按 lemma_zh 逐字取 kMandarin 默认读音（纯中文词才填）。
@@ -157,7 +194,7 @@ const { valid, errors } = validateLexicon(newRoots);
 const newLemmaUnique = new Set(newRoots.map((r) => r.lemma_zh)).size;
 const newGlyphless = newRoots.filter((r) => r.s3a == null).length;
 const newWithPy = newRoots.filter((r) => Array.isArray(r.pinyin) && r.pinyin.length).length;
-const summary = { dry, contentWords, newConcepts: newConcepts.length, reusedExisting: reused, verbatimWords, newCandidateEntries: newCandidateEntries.length, upgradedSenses: upgradedSenses.length, skipped, gateSkipped, qualityPending, multiSource, totalRootsAfter: newRoots.length, lemmaUniqueAfter: newLemmaUnique, validateValid: valid, validateErrors: errors.slice(0, 5) };
+const summary = { dry, contentWords, newConcepts: newConcepts.length, reusedExisting: reused, verbatimWords, newCandidateEntries: newCandidateEntries.length, upgradedSenses: upgradedSenses.length, skipped, gateSkipped, qualityPending, formCollisions, variantReused, multiSource, totalRootsAfter: newRoots.length, lemmaUniqueAfter: newLemmaUnique, validateValid: valid, validateErrors: errors.slice(0, 5) };
 console.log(JSON.stringify(summary, null, 1));
 if (!valid) { console.error('VALIDATE FAILED, aborting write'); process.exit(1); }
 if (dry) { console.log('DRY run, no write'); process.exit(0); }
@@ -170,7 +207,7 @@ const sha = {};
 for (const f of FILES) { const buf = fs.readFileSync(D(f)); sha[f] = crypto.createHash('sha256').update(buf).digest('hex'); fs.writeFileSync(path.join(backupDir, f.replace(/\//g, '__')), buf); }
 fs.writeFileSync(path.join(backupDir, 'SHA256.json'), JSON.stringify(sha, null, 2));
 // 写
-fs.writeFileSync(D('roots.json'), JSON.stringify(newRoots, null, 1) + '\n');
+console.log('WRITE roots.json'); writeRetry(D('roots.json'), JSON.stringify(newRoots, null, 1) + '\n');
 bulkCand.entries.push(...newCandidateEntries);
 // 候选义字段补全（pinyin ISO7098 / example 中文 / definitionZh 中文 / sense_key 稳定标识符），防格式门禁漂移。仅 bulk 待验库（gold 已 verified）。
 {
@@ -206,21 +243,40 @@ bulkCand.entries.push(...newCandidateEntries);
     }
   }
 }
-fs.writeFileSync(D('zh-sense-candidates.json'), JSON.stringify(cand, null, 1) + '\n');
-fs.writeFileSync(D('zh-sense-candidates-bulk.json'), JSON.stringify(bulkCand, null, 1) + '\n');
-fs.writeFileSync(D('surfaces/zh.json'), JSON.stringify(zh, null, 1) + '\n');
-fs.writeFileSync(D('surfaces/zh-TW.json'), JSON.stringify(tw, null, 1) + '\n');
+console.log('WRITE candidates+surfaces');
+writeRetry(D('zh-sense-candidates.json'), JSON.stringify(cand, null, 1) + '\n');
+writeRetry(D('zh-sense-candidates-bulk.json'), JSON.stringify(bulkCand, null, 1) + '\n');
+writeRetry(D('surfaces/zh.json'), JSON.stringify(zh, null, 1) + '\n');
+writeRetry(D('surfaces/zh-TW.json'), JSON.stringify(tw, null, 1) + '\n');
 // 重生成导出（保 EXPORT 同步 pin）
-fs.writeFileSync(D('roots.yaml'), toYaml(newRoots));
-fs.writeFileSync(D('diwen-ontology.owl'), toOwl(newRoots));
-// 更新计数 pin（3317→newRoots.length, 3316→newLemmaUnique）
+console.log('WRITE roots.yaml+owl');
+writeRetry(D('roots.yaml'), toYaml(newRoots));
+writeRetry(D('diwen-ontology.owl'), toOwl(newRoots));
+// 更新计数 pin —— 绝对 pattern 同步（根治 delta 替换在多文件多值分歧/手动改数据时的漏替换）
 const pinFiles = ['tests/selftest.js', 'tests/run-all.js', 'tests/zh-coverage-kpi.mjs', 'tests/zh-natural-entry-fixes.mjs', 'tests/zh-regional-surfaces.mjs', 'tests/zh-sense-gold.mjs'];
+const _count = newRoots.length;
+const _uZh = new Set(newRoots.map((r) => r.lemma_zh)).size;
+const _uEn = new Set(newRoots.map((r) => r.lemma_en)).size;
+const _gl = newRoots.filter((r) => r.s3a == null).length;
+const _py = newRoots.filter((r) => Array.isArray(r.pinyin) && r.pinyin.length).length;
+const pinSubs = [
+  [/(词根 )\d+( 条)/g, '$1' + _count + '$2'],
+  [/(lex\.size === )\d+/g, '$1' + _count],
+  [/(totalRoots[,:]?\s*(?:===)?\s*)\d+/g, '$1' + _count],
+  [/(roundtrip\.total[,:]?\s*)\d+/g, '$1' + _count],
+  [/(rt\.total[,:]?\s*)\d+/g, '$1' + _count],
+  [/(cov\.inventory\.roots === )\d+/g, '$1' + _count],
+  [/(glyphlessRoots[,:]?\s*)\d+/g, '$1' + _gl],
+  [/(withPinyin[,:]?\s*)\d+/g, '$1' + _py],
+  [/(lemma_en\)\)\.size === )\d+/g, '$1' + _uEn],
+  [/(lemma_zh\)\)\.size === )\d+/g, '$1' + _uZh],
+];
 let pinUpdates = 0;
 for (const pf of pinFiles) {
   const fp = path.join(ROOT, pf);
   let txt = fs.readFileSync(fp, 'utf8');
   const before = txt;
-  txt = txt.replace(new RegExp('\\b' + oldCount + '\\b', 'g'), String(newRoots.length)).replace(new RegExp('\\b' + oldLemmaUnique + '\\b', 'g'), String(newLemmaUnique)).replace(new RegExp('\\b' + oldGlyphless + '\\b', 'g'), String(newGlyphless)).replace(new RegExp('\\b' + oldWithPy + '\\b', 'g'), String(newWithPy));
+  for (const [re, rep] of pinSubs) txt = txt.replace(re, rep);
   if (txt !== before) { fs.writeFileSync(fp, txt); pinUpdates++; }
 }
 console.log('WROTE concepts', newConcepts.length, 'candidates', newCandidateEntries.length, 'pinFilesUpdated', pinUpdates, 'backup', backupDir);

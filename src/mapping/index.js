@@ -213,6 +213,15 @@ export function matchSpans(text, lex = loadLexicon(), aliases, opts = {}) {
   const mode = mappingMode(opts);
   const matchers = buildMatchers(lex, aliases === undefined ? loadLexiconAliases() : aliases, mode);
   const degraded = zhDegraded(text, opts);
+  // 事后过滤（复合词守卫 + 分词边界）原本发生在贪心选中之后：被选中但随后删掉的词形已经把文本消费掉，
+  // 于是盖在它下面的正确词再也没有机会（扩张新增大量「不成词」词形后暴露：不退/我身/小女 吞掉 退票/身上/女生）。
+  // 修法=把这两道判据前移进候选循环：不合格就换同一位置上的更短候选，而不是让位置白白作废。
+  const boundsEarly = (!degraded && opts.segmentZh !== false && CJK.test(text) && segmenterAvailable()) ? segmentWithBounds(text) : null;
+  const survives = (start, end, lemma) => {
+    if (lemma.length >= 2 && CJK.test(lemma) && insideCompoundGuard(text, start, end)) return false;
+    if (boundsEarly && !alignToTokens({ start, end }, boundsEarly)) return false;
+    return true;
+  };
   const spans = [];
   let i = 0;
   while (i < text.length) {
@@ -220,6 +229,7 @@ export function matchSpans(text, lex = loadLexicon(), aliases, opts = {}) {
     for (const m of matchers) {
       if (!text.startsWith(m.lemma, i)) continue;
       if (m.ascii && !isAsciiBoundary(text, i, i + m.lemma.length)) continue;
+      if (!survives(i, i + m.lemma.length, m.lemma)) continue;
       hit = m;
       break;
     }

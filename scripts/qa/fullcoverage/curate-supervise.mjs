@@ -1,14 +1,15 @@
 // 逼近~10⁵ 自主监督循环（主人令：节约token/完全交给模型；执行中抽查确保胜任）。
 // 每周期：快照 live 草案→merge-fullcoverage（幂等去重）→抽查新草案质量→run-all 零回归验证。失败即停报警。
-// 用法：node curate-supervise.mjs [cycles=6] [intervalMs=600000]
+// 用法：node curate-supervise.mjs [cycles=6] [interval=600000]  # 纯数字>180=毫秒，≤180=分钟；支持 90s/10m/1h
 import fs from 'node:fs';
 import { execSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { parseInterval } from './parse-interval.mjs';
 const D = new URL('../../../', import.meta.url);
 const P = (p) => new URL(p, D);
 const ROOT = fileURLToPath(D);
+const INTERVAL = parseInterval(process.argv[3]);
 const CYCLES = parseInt(process.argv[2] || '6', 10);
-const INTERVAL = parseInt(process.argv[3] || '600000', 10);
 // node 脚本用 execFileSync(process.execPath) 直跑（避 git-bash 环境 cmd.exe ENOENT）；其余用 bash。
 const sh = (c) => {
   const m = c.match(/^node\s+(.*)$/);
@@ -18,13 +19,14 @@ const sh = (c) => {
 const log = (m) => { const line = '[' + new Date().toISOString() + '] ' + m; console.log(line); fs.appendFileSync(P('tmp/fullcoverage/supervise.log'), line + '\n'); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function spotCheck() {
-  const d = JSON.parse(fs.readFileSync(P('tmp/fullcoverage/drafts-mapull.json'), 'utf8'));
+  const d = readJsonRetry(P('tmp/fullcoverage/drafts-mapull.json'));
   const r = d.results || {}; const keys = Object.keys(r);
   let content = 0, lzBad = 0, defBad = 0, err = 0;
   for (const w of keys) { const x = r[w]; if (x.type === 'content') { content++; for (const s of x.senses || []) { if (s.lemma_zh !== w) lzBad++; if (/[A-Za-z]/.test(s.definitionZh) || s.definitionZh.length < 4) defBad++; } } else if (x.type !== 'function' && x.type !== 'proper') err++; }
   return { total: keys.length, content, lzBad, defBad, err };
 }
 (async () => {
+  log(`启动: cycles=${CYCLES} 间隔=${INTERVAL}ms（每 ${(INTERVAL / 60000).toFixed(1)} 分钟）总覆盖 ${(CYCLES * INTERVAL / 3600000).toFixed(1)} 小时`);
   for (let c = 1; c <= CYCLES; c++) {
     await sleep(INTERVAL);
     try {

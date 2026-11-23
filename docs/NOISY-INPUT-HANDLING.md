@@ -166,3 +166,35 @@ L1：[simple-csc](https://github.com/Jacob-Zhou/simple-csc)·[C2EC ACL2025](http
 L3/L4：[MiniCheck](https://github.com/Liyan06/MiniCheck)·[DocChecker SIGMOD](https://dl.acm.org/doi/10.1145/3837105)·[RRC-DSCD EMNLP2025](https://aclanthology.org/2025.emnlp-main.67/)·[GRPO-NLI](https://arxiv.org/abs/2504.18376)·[OWL神经符号](https://arxiv.org/abs/2504.07640)·[EXCGEC AAAI2025](https://arxiv.org/abs/2407.00924)·[GraphCheck ACL2025](https://arxiv.org/abs/2502.16514)
 
 > 两优化研究子代理联网核实（2025–2026 前沿，GitHub API/arXiv/ACL/EMNLP/SIGMOD）。许可未明项（MSLLM/EXCGEC/GraphCheck/FgCSC）引入前须确认；DocChecker 代码未公开仅采纳模式。semanticApproval=false。
+
+## 9. 为什么完整模型层（P1/P2/P4/P5）尚未集成（2026-11-21 决策说明）
+
+### 9.1 当前实现边界
+
+| 层 | 状态 | 说明 |
+|---|---|---|
+| P0 符号矛盾门 | ✅ 已实现 | `symbolicContradiction`，零模型、零假阳性（curated 反义对 + NSM EXIST/NOT） |
+| L1 纠正假设 | ✅ LLM 版 | 仅对**词库外**中文词；置信≥0.8 + 纠正词在词库 + 编辑距离≤2；保原文 |
+| L2 采纳规则 | ✅ 已实现 | 仅当纠正产生**新增概念命中**才采纳（单调可加） |
+| L3 误用门 | ✅ LLM 版 | 定义-语境 NLI 式判断，标 `MISUSE` |
+| P1 CSC 模型层（pycorrector/MacBERT4CSC/simple-csc） | ❌ 未集成（设计） | 模型权重与推理栈 |
+| P2 误用 NLI 模型（MiniCheck/Erlangshen） | ❌ 未集成（设计） | 需要域内校准与合成对训练 |
+| P3 GEC 调序（MuCGEC + EARM 重排） | ❌ 未集成（设计） | 模型依赖 |
+| P4 篇章矛盾（SummaC/ContraDoc/RRC） | ❌ 未集成（设计） | 长文与句对推理 |
+| P5 自进化（ACI 式） | ❌ 未集成（设计） | 需离线闭环基础设施 |
+
+### 9.2 为什么暂缓：五个实际原因
+
+1. **优先级与边际收益不确定**。当前主线瓶颈是词表覆盖与质量（逼近 ~10⁵）；噪声层是增益项。2025–26 仍无证据表明"CSC/GEC 纠错稳定提升下游 WSD"（研究空白），必须先做 A/B；在全量策展完成前投入重型模型，边际收益低。
+2. **部署与包体约束**。MacBERT4CSC/MuCGEC/Erlangshen/MiniCheck 需要模型权重、GPU/CPU 推理与额外依赖；本机本地模型单线程不可并发；open-core npm 包（加密数据、无 ML 依赖）不适合携带数百 MB–GB 权重。强行内置会显著放大安装体积、启动时间与故障面。
+3. **过度纠正风险，且必须校准**。EMNLP 2025 的 ASR-EC 基准发现"单纯 prompting 效果有限"；2026 的 Selective Gating 工作专门处理中文 ASR 后处理中的 over-correction。未经冻结 holdout 校准的自动纠正会抬高误改率（FPR），与公理④"保原文"冲突。先上线 = 先制造风险。
+4. **许可不确定性**。部分 2025–26 新件（MSLLM/EXCGEC/GraphCheck/FgCSC 等）许可未明或不可商用；只能 Apache-2.0/MIT 优先。逐项法务确认前不应进入产品依赖。
+5. **架构上已预留，不是放弃**。noise-gate 的 L1/L3 通过 `transport` 可注入任意后端，P0-P4 分层接口保留；等目标部署具备"真实数据 + GPU + 许可确认 + 校准集 + A/B 增益"五个条件时再接入。
+
+### 9.3 结论口径
+
+**不是"没必要"，也不主要是"实现后会错"**：是当前排序与风险约束下的**暂缓**。已实现的 LLM 版 L1/L3 + 符号门 + 单调采纳，用低依赖方式拿到了主要收益；全模型层是可插拔的下一阶段。
+
+### 9.4 已知真实缺口
+
+现有 L1 只纠"词库外"词，而中文同音错多数发生在词库内（在/再、做/作）。该缺口对迪文映射影响有限，但对 ASR 转写清理是核心问题——独立项目已按"全词混淆集扫描 + 选择性门控 + 检索/N-best"重新设计，见 [ASR-CLEANUP-PROJECT.md](ASR-CLEANUP-PROJECT.md)（与迪文解耦）。

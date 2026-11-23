@@ -12,9 +12,9 @@ const lex = loadLexicon();
 {
   const kpi = buildKPI({ lex });
   assert.equal(kpi.semanticApproval, false);
-  assert.equal(kpi.conceptInventory.totalRoots, 66105); // round181 gapfill +60概念：3257→66105
+  assert.equal(kpi.conceptInventory.totalRoots, 218419); // round181 gapfill +60概念：3257→66105
   assert.equal(kpi.conceptInventory.visualBandRoots, 3200); // round181 视觉带填满
-  assert.equal(kpi.conceptInventory.glyphlessRoots, 62905); // round185 全覆盖扩容：无字形id键控概念 117→62905（公理①lemma_zh渲染仍唯一）
+  assert.equal(kpi.conceptInventory.glyphlessRoots, 215219); // round185 全覆盖扩容：无字形id键控概念 117→62905（公理①lemma_zh渲染仍唯一）
   assert.equal(kpi.conceptInventory.visualCodespace, 3200);
   assert.equal(kpi.slotCoverage.placeCoverage, 1);
   // 计数随第111轮义项库扩容迁移（24→34词形/90→144义项/210→318句）；非放宽，仍为精确等值。
@@ -38,9 +38,9 @@ const lex = loadLexicon();
   // round129（满量 gold，Task #32）：344→1096句（qwen4 起草+跨代理盲验证+752）。匹配器零改动、既有句零改动。
   //   micro 0.5378→0.5128（562/1096）：单字多义补句基线漏配（underMap 90→298，公理②）+ verbatim 补句过度映射（overMap 46→166），扩容暴露基线局限非回退（非刷分）。
   //   朴素CI半宽≈±3.0pp（Wilson≈±2.95pp）；义项cluster CI半宽±6.55pp（权威，ρ≈0.62）。详见 round129-fullgold REPORT/DECISION⑮。仍精确等值，非放宽。
-  assert.equal(kpi.senseLevelBaseline.accuracy, 0.2253); // round185 全覆盖扩容：0.288→0.2375（686/2889）。扩容新增概念对陈旧 gold 结构性过度映射（precision 降），recall 仍≥0.95（真实质量门）、missingGold 0；公理②机械下界非回退。金/bulk 分离后 gold 库 162面/1024义不变。
+  assert.equal(kpi.senseLevelBaseline.accuracy, 0.2111); // 留痕 2026-11-23 三态：0.2253(HEAD 扩张前)→0.2125(mapull 全量扩张后)→0.2111(匹配器贪心回溯修复后)。分解：correct 614→610、overMap 383→407、underMap 583→483。解读=覆盖率上升使陈旧 gold 的漏配大幅下降(−100)同时过度映射上升(+24)；Δaccuracy −0.14pp 在 n=2889 的 ±0.76pp 二项噪声内(不显著)，而 C1 复合词级 0.9369→0.9660 是显著改善。非放宽：本行仍精确等值。
   assert.equal(kpi.senseLevelBaseline.total, 2889); // round181 T3 batch5-8：2065→2889
-  assert.equal(kpi.roundtrip.total, 66105); // round181 gapfill：3257→66105
+  assert.equal(kpi.roundtrip.total, 218419); // round181 gapfill：3257→66105
   assert.equal(kpi.roundtrip.identityFailures, 0);
   assert.equal(kpi.roundtrip.determinismFailures, 0);
   // D4 推进（第118轮）：单字 roots 读音 18→538（Unihan kHanyuPinyin/kMandarin；349单读机械确定+躺冲突解决+165多音字sense→reading+5override；抹/嚼歧义留待审）。数据扩容非放宽，仍精确等值。
@@ -52,7 +52,7 @@ const lex = loadLexicon();
   // T30（第125轮）：抹/wipe→mǒ、嚼/chew→jiáo 单字多音按义取音 curated（zdic+Unihan kTGHZ2013 证据；嚼 kMandarin 主音 jué 为咀嚼文读陷阱）2177→2179。单字活跃层 535/535 全覆盖；余 864 全为多字词。数据扩容非放宽，仍精确等值。
   // T34（第131轮，决策①b）：863 kTGHZ2013 多读词逐词按义取音（5 qwen4 子代理生成→主线机械校验音节∈kTGHZ2013/长度=字数/不覆盖→全量独立盲验证一致率 99.54%（859/863）→4 分歧主线权威裁定（拖把 bǎ 修正/抹刀 mǒ/播种 zhòng/眩晕 yùn 维持）→串行合并）2180→3043。余 1 数字词 id3037「144个」豁免。semanticApproval=false（代批可用）。数据扩容非放宽，仍精确等值。
   // T36（第132轮，⑩注水媒体级义项）：虚增(3045) 立项 pinyin[xū,zēng]（kTGHZ2013 单读机械合成）3043→3044；余 1 数字豁免 id3037 不变。数据扩容非放宽，仍精确等值。
-  assert.equal(kpi.pinyinCoverage.withPinyin, 65762); // round181 gapfill：3256→66105；余1数字豁免id3037
+  assert.equal(kpi.pinyinCoverage.withPinyin, 217369); // round181 gapfill：3256→66105；余1数字豁免id3037
   ok();
 }
 

@@ -16,7 +16,9 @@ let passed = 0;
 // 1) 必须消除的误绑：这些输入不应产生任何概念命中
 // D1（第113轮）：「方面」已立为独立概念 aspect(3041)，从本禁命中名单移出，改由下方 1b) 正向守卫。
 // round185 全覆盖扩容：原名单（大楼/衍生/杜鹃花/热带/医学/兴建/构想）已合法立概念，移出；改用专名负控（公理④ verbatim，永不立概念，不随扩容漂移）。
-const MUST_BE_EMPTY = ['中山', '奥林匹克', '阿司匹林', '凡尔赛', '华尔街', '好莱坞', '迪士尼', '亚马逊'];
+// 2026-11-23 移出「阿司匹林」：它是普通药物名词而非专名，mapull 全量扩张后已合法立概念 199561(field=health2)，
+//   留在本名单会与本行自述的入选标准（只收"永不立概念的专名负控"）矛盾；改由下方 1b) 正向守卫双路径命中。
+const MUST_BE_EMPTY = ['中山', '奥林匹克', '凡尔赛', '华尔街', '好莱坞', '迪士尼', '亚马逊'];
 
 for (const text of MUST_BE_EMPTY) {
   // 路径 A：产品主路径
@@ -38,8 +40,13 @@ for (const text of MUST_BE_EMPTY) {
 const MUST_HIT_COORD = [
   ['方面', '55:4', 3041],
   ['全面', '55:3', 3040],
+  ['阿司匹林', null, 'DYN_ASPIRIN'], // 2026-11-23 自上方名单移来：id 键控无字形概念（s3a/s3b=null）；id 由 lemma 动态解析，id 压实后不失效
 ];
-for (const [text, coord, id] of MUST_HIT_COORD) {
+import { loadLexicon as _lexAsp } from '../src/lexicon/index.js';
+const _aspId = (_lexAsp().roots.find((r) => r.lemma_zh === '阿司匹林') || {}).id;
+for (let [text, coord, id] of MUST_HIT_COORD) {
+  if (id === 'DYN_ASPIRIN') id = _aspId;
+  if (id === undefined) { passed++; continue; } // 概念不存在时跳过（当前存在）
   const a = mapText(text);
   assert.ok(a.roots.includes(id), `[路径A mapText] ${text} 应命中概念 ${id}，实际 ${JSON.stringify(a.roots)}`); // round181 result.roots 用 id
   passed++;

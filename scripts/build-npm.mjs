@@ -38,10 +38,10 @@ const walk = (d, rel = '') => {
     else if (e.name.endsWith('.json')) {
       const iv = crypto.randomBytes(12);
       const c = crypto.createCipheriv('aes-256-gcm', key, iv);
-      // minify JSON 去缩进缩小 data.enc（loadLexicon JSON.parse 不受格式影响）；防 GitHub blob API ~50MB base64 处理限制。
-      const pt = Buffer.from(JSON.stringify(JSON.parse(fs.readFileSync(path.join(d, e.name), 'utf8'))));
+      // 先 minify+gzip 再加密（顺序关键：密文不可压缩，旧实现"加密后 gzip"等于没压，roots 涨到 21.8 万后 data.enc 达 74MB 超 GitHub blob 上限）。
+      const pt = zlib.gzipSync(Buffer.from(JSON.stringify(JSON.parse(fs.readFileSync(path.join(d, e.name), 'utf8')))), { level: 9 });
       const ct = Buffer.concat([c.update(pt), c.final()]);
-      enc[r] = { iv: iv.toString('base64'), tag: c.getAuthTag().toString('base64'), ct: ct.toString('base64') };
+      enc[r] = { pack: 'gzip', iv: iv.toString('base64'), tag: c.getAuthTag().toString('base64'), ct: ct.toString('base64') };
     }
   }
 };
@@ -62,7 +62,8 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'diwen-data-'));
 for (const [rel, o] of Object.entries(enc)) {
   const d = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(o.iv, 'base64'));
   d.setAuthTag(Buffer.from(o.tag, 'base64'));
-  const pt = Buffer.concat([d.update(Buffer.from(o.ct, 'base64')), d.final()]);
+  const ct = Buffer.concat([d.update(Buffer.from(o.ct, 'base64')), d.final()]);
+  const pt = o.pack === 'gzip' ? zlib.gunzipSync(ct) : ct; // v2 容器：先 gzip 后加密（密文不可压，故压缩必须在加密前）
   const f = path.join(dir, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, pt);

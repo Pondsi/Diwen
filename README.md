@@ -1,114 +1,145 @@
-# Diwen（迪文）
+# dsh-diwen — Diwen (迪文) Concept Coordinate System
 
-**人工可机器校验的概念坐标系统**，位于自然语言之上。它**不是翻译器**，而是把自然语言词语映射到一组离散、可渲染、可往返校验的**概念坐标**，供下游 NLP / 知识表示 / 语义索引使用。
-
-严谨性不来自「绝对无歧义」（哲学上不可达），而来自**分层可验证**：每一层只承诺它实际能保证的东西，任何失败都可定位到具体层与位置。
-
-> 本仓库为**私有开发仓**（明文 src/data/docs，dev 视角）。面向使用者的公开分发见 [Pondsi/dsh-diwen](https://github.com/Pondsi/dsh-diwen)（open-core：开源壳 + 闭源核心 + 加密数据）与 npm 三包（见下「分发形态」）。
-
-## 五条公理
-
-1. **迪文 → 自然语言：唯一。** 确定性渲染，机器可校验（往返零失败）。
-2. **自然语言 → 迪文：非唯一 / 非机械。** 须模型理解填空（词义消歧 WSD）。
-3. **多义枚举。** 一词多义分立义项，不强行合并。
-4. **无证不立。** 迪文无对应概念时如实 `verbatim` 指向原文，不伪造概念。
-5. **语言独立映射。** 每种语言以自身语义为锚点独立映射，禁枢轴 / 禁英文中介；不强行统一义项或共享 ID。
-
-## 当前状态（v6.3，中文完整）
-
-| 指标 | 值 |
-|---|---|
-| 概念数 | **3055**（194 语义场） |
-| 码本空间 | machine 3750 / visual 3200（最小汉明距离 ≥6） |
-| 中文表层词形 | 3119 → 3055 唯一概念（**全部 3055 概念已入中文表层包**，含 T2 新概念 3051-3055；表层 id 集与 roots 完全相等） |
-| 读音层覆盖 | 3054/3055（99.97%，余 1 数字词 id3037 豁免） |
-| 字形读音层 | 3055 全覆盖，24 活跃音节，与义无关、无多音字 |
-| 义项候选库 | 42 词形 / 211 义项条目（211 唯一 sense_key；映射 102 / verbatim 109 / 近似 0） |
-| 满量 gold | 1258 句 / 覆盖 211 唯一义项；D6 holdout 116 句冻结 |
-| 活跃语言 | **中文**（zh/zh-TW）；共 27 个语言包，其余暂停（见公理⑤） |
-
-## 两条映射路径与可用性（实测）
-
-- **迪文 → 中文（公理①）**：确定性渲染唯一，3055 概念往返 `identityFailures=0 / determinismFailures=0`。**生产可用。**
-- **中文 → 迪文（公理②）**：须模型 WSD。实测概念准确率（模型行为 round136 gold 多义压力子集历史实测，盲选；确定性行为 round175 当前 1258 全量复算）：
-
-| 模型 | 接口 | 准确率 | 95% CI | 速度 |
-|---|---|---|---|---|
-| deepseek（云端） | chat | **0.9933** | [0.9827, 0.9990] | — |
-| Qwen3.6-35B-A3B（本地 MoE） | chat | 0.9667 | [0.9174, 0.9870] | ~2s/例 |
-| clef（27B 本地决策） | `--ask --choice` | 0.96 | [0.9155, 0.9815] | 0.45s/例 |
-| clef-flash（9.1B 决策） | `--ask --choice` | 0.9467 | [0.8983, 0.9727] | 0.16s/例 |
-| d3:4b（决策） | `--ask --choice` | 0.9267 | [0.8735, 0.9586] | 0.09s/例 |
-| 确定性机械（下界，无 WSD） | 最长匹配 | 0.5072 | [0.449, 0.5668]（cluster） | 即时 |
-
-**增强层 / 级联 / 集成实测**（round141-clean 之后；holdout / 真实域口径，勿与上表 gold 压力集基线混用）：
-
-| 路径 | 准确率 | 口径 |
-|---|---|---|
-| d3:4b 增强（decision+enhance） | 0.9636 | holdout110（round141-clean） |
-| d3:4b 增强+按域校准 curated t40 | **0.9828**（114/116） | curated holdout（round163 独立复测，verbatim recall 0.9839） |
-| qwen3:8b chat 增强 | 0.9727 | holdout110（round141-clean） |
-| 云端 deepseek 增强 | 1.0 | holdout110（round141-clean） |
-| 跨家族 ensemble（C3 加权投票） | 0.9636 | holdout110（round144） |
-| d3:4b 增强 真实域 real t50 | 0.8056 | 真实域 36 例（round145，样本小 CI 宽） |
-
-> 决策模型（`ollama run <model> --ask --choice label="定义"`）与迪文「选义=决策」本质高度契合，是**本地实时最优路径**（亚秒级、0.93–0.96）。确定性机械 alone 多义有概念仅 0.192，是下界而非生产路径。
+> Release **6.15.0** (repo). npm publication is tracked separately — check the registry (`npm view diwen version`) for the latest published build.
 >
-> 完整数学证明与模型对比见 [docs/DIWEN-ZH-USABILITY-PROOF.md](docs/DIWEN-ZH-USABILITY-PROOF.md)；进度与现状权威见 [docs/IMPROVEMENT-ROADMAP.md](docs/IMPROVEMENT-ROADMAP.md) §0/§4。
+> 中文概要见 [说明.md](说明.md)。
 
-**生产定位**：概念标注 / 索引 / 语义坐标组件，架构 = 机械候选 + 模型 WSD + verbatim 诚实保底 + 规范校验。**不是端到端翻译器**。`semanticApproval=false`（机器可校验 + 多模型背书，非人工语义唯一性批准）；覆盖率非 100% 属公理④设计。
+## What Diwen is: a communication language for machines
 
-## 架构
+Diwen is a **machine-verifiable concept coordinate system** for agent-to-agent exchange: the deterministic content in natural-language↔machine interaction, and machine-to-machine interaction.
 
-- **本体 = 抽象结构规范**（槽位 / 构建 / 解读 / 语义）。
-- **9 格图像 / JSON / GCF / 发音 = 可替换的表现形式**（同一本体的不同渲染）。
-- 字形读音：每概念由 (s3a,s3b) 几何决定一个 CV 音节（7×4=28 候选，24 活跃），与意义无关、无多音字。
+Natural language is ambiguous and drifts; Diwen anchors meaning to discrete concept coordinates (S3a semantic field × S3b construction), so machines can **align precisely**, and each concept renders back to a unique canonical Chinese definition. Diwen is **not a translator** and does not generate prose; it is a verifiable semantic intermediate representation above natural language.
 
-## 分发形态（open-core，npm 三包）
+## The two mapping directions (asymmetric by design)
 
-| 包 | 版本 | 形态 |
+- **Natural language → Diwen is NOT unique, and may be unreachable.** A word can carry several senses (polysemy), so mapping needs model word-sense disambiguation (WSD) — it is not mechanical (Axiom ②). When no concept fits, Diwen **does not guess or force a nearby concept**: the original text is preserved **verbatim** (Axiom ④). *Unreachable is a first-class, honest outcome.*
+- **Diwen → natural language IS unique and deterministic.** Each concept renders to exactly one canonical Chinese definition (Axiom ①), machine-verifiable, zero drift. Determinism is the invariant.
+
+## What's new in 6.15.0 (2026-11-23)
+
+- **Full-lexicon curation completed**: 264,723 source words curated; concept inventory grew from 64,166 → **218,419** across **194** semantic fields. All growth enters the **bulk / `semanticApproval=false`** tier — *passing mechanical validation ≠ semantically approved*.
+- **Matcher defect fixed (greedy consumption without backtracking)**: newly added non-word surfaces (e.g. 不退/我身/小女) could consume text, be dropped by the segmentation filter afterwards, and leave the covered word unreachable (worst case: a whole sentence mapping to nothing). Fixed by moving the compound/boundary checks into candidate selection so a rejected candidate falls back to shorter ones. Compound-level accuracy **0.9369 → 0.9660** (same original gold).
+- **Simplified/Traditional surface ownership fixed**: 22 duplicate concepts created from variant spellings (進入/进入, 歡呼/欢呼, 以微知著/以微知着 …) were removed (Axiom ⑤: spelling variants do not create new concepts); 10 regionally distinct words (社群/社区, 影片/视频, 月台/站台 …) keep two concepts, with surface forms owned by the word itself. Regression invariants now enforce *“a newer concept may never take over an existing form”* and *“simplified/traditional packs must agree”*.
+- **Field gate tightened** from `max(100000, 70%)` to `max(2000, 45%)` (documented re-specification, not a silent loosening). `abstract1` (the explicit *unverified field* pool) is **40.5%**.
+- **Field-provenance tiers are published** (see Status) instead of a single “unverified” number.
+
+## Use cases — and the measured benefit in each
+
+Benefits are **measured**, not advertised: token counts use real `cl100k_base` BPE (`npm run benefits`); accuracy comes from blind WSD evaluation; `semanticApproval=false` throughout. **Token savings are relative to natural-language definitions / disambiguation, not bare Chinese words.**
+
+| Scenario | What Diwen adds | Measured benefit |
 |---|---|---|
-| [diwen](https://www.npmjs.com/package/diwen) | **6.6.1** | 核心：开源加载壳 + 闭源核心 + 加密概念数据 + 私有迪文扩展 |
-| [diwen-mcp](https://www.npmjs.com/package/diwen-mcp) | **6.3.1** | MCP server（3 工具 diwen_map/diwen_describe/diwen_select），依赖 npm diwen |
-| [diwen-dsh](https://www.npmjs.com/package/diwen-dsh) | **0.3.1** | DeepSeek Harness 插件（开源 Cordis 壳 + 确定性强制层 + 设置开关），依赖 npm diwen |
+| **Multi-agent collaboration** | Agents exchange concept coordinates instead of re-describing meanings in ambiguous NL | A concept reference costs **3 tokens (coordinate) vs 13.75 (NL definition) = −78.2%**; by id **1.62 tokens = −88.2%**. Sense alignment: model WSD **0.9923** (qwen4) / **0.9933** (deepseek) concept accuracy (frozen round136 subset) |
+| **Sub-agent communication** | Lead ↔ sub-agents exchange tasks/results as deterministic concepts | Same compact reference; rendering **100% deterministic** (full round-trip over the whole inventory, **0 identity / 0 determinism failures**) |
+| **Deterministic knowledge base** | Knowledge anchored to machine-verifiable concepts, not fuzzy text | Canonical concept index: id vs lemma **−12.8%** tokens; coordinate vs definition **−78.2%** |
+| **Context summaries / prompts** | Compressed meaning carried as concept coordinates, stable across models | Compact concept references (**−78–88%** vs definitions); stable canonical rendering across turns/models |
+| **Error correction (any NL→Diwen)** | Model WSD picks the right sense; honest abstention otherwise | Polysemous mapped words: mechanical **0.192 → ~0.99** with WSD (**≈+80pp**); verbatim abstention recall **0.9931** / precision **0.9983** → no fabrication |
+| **Real-time / local** | Local decision models, sub-second; deterministic render instant | d3:4b **0.09s**, clef-flash **0.16s**, clef **0.45s** per example; cloud cascade routes easy cases to a small model |
 
-- 公开分发仓：[Pondsi/dsh-diwen](https://github.com/Pondsi/dsh-diwen)（clone + `npm install` 离线即用）。
-- 集成说明见 [docs/PACKAGE-USAGE.md](docs/PACKAGE-USAGE.md)；dsh 强制层见 [docs/DSH-FORCE-USAGE.md](docs/DSH-FORCE-USAGE.md)。
-- 本私有仓含明文 src/data/docs，仅供开发；发布走 `scripts/build-npm.mjs` → packages/*（根 manifest `private:true`，不直接 publish）。
+**Honest caveats**: token savings are vs NL *definitions*, not raw sentences; coverage is <100% by design (Axiom ④); model accuracies are measured on frozen holdout / pressure subsets, not arbitrary real-world text; most of the 218k inventory is machine-curated and **not** semantically approved.
 
-## 快速开始
+## Status: Chinese is deliverable (zh + zh-TW)
+
+**Scale**: **218,419 concepts** / 194 fields; surface packs **zh 218,512 forms** and **zh-TW 218,595 forms**, each covering **all 218,419 concepts** (every concept reachable; simplified/traditional packs agree on every shared form). Frozen gold: **2889 sentences / 1024 senses**; frozen holdout 116. Private Diwen extension supported (user concepts, id ≥ 699051).
+
+**Evaluation, stated at its proper strength**:
+
+| Metric | Value | Basis |
+|---|---|---|
+| Compound-word mapping accuracy (C1) | **0.9660** | 206 real-domain compound cases, mechanical longest-match, original gold |
+| Single-character baseline | below 0.766 | same cases; gate requires compound − single > 20pp and passes |
+| Full-gold mechanical lower bound | 0.2111 (610 correct / 407 overMap / 483 underMap) | 2889-sentence gold; this is the **disclosed mechanical lower bound, not the production path**; it moved 0.2253 → 0.2125 → 0.2111 across the expansion and the matcher fix (Δ within the ±0.76pp binomial noise; the C1 gain is significant) |
+| Blind WSD (qwen4 / deepseek) | 0.9923 / 0.9933 | frozen round136 polysemy subset, zero leakage; **unchanged lexicon-independent measurement** |
+| Local decision models (d3 / clef-flash / clef) | 0.9267 / 0.9467 / 0.96 | same subset, `--ask --choice` |
+| Dual-source confirmation | 82.4% | curated words ∩ chinese-xinhua dictionary |
+
+**Field-tag provenance (published instead of a single “unverified” figure)** — `abstract1` pool = **88,515 (40.5%)** of the inventory:
+
+| Tier | Count | Meaning |
+|---|---|---|
+| T1 two-family agreement (written) | 28,209 | local curator family + independent cloud family agreed (unambiguous) |
+| T2 self-label confirmed by cloud | 9,606 | curation-time label confirmed by an independent cloud family re-check — **measured agreement 64.3%** |
+| 2-of-3 majority (third-family vote) | 2,295 | two families disagreed, third vote broke the tie |
+| `abstract1` = two families say abstract | ~7.8k | “verified abstract” (kept in the pool, provenance known) |
+| `abstract1` = families disagree / no second opinion | ~81k total pool | honestly marked unverified; not silently promoted |
+
+**Regression**: `run-all` **720/0 + SELFTEST OK**; standalone suites **62/62**; MCP selftest **45/45**; dsh selftest ALL PASS; Diwen→Chinese round-trip over the full inventory, `identityFailures=0 / determinismFailures=0`.
+
+Axiom ① (Diwen → unique Chinese definition) is 100% deterministic. When no concept exists, the original text is preserved verbatim (Axiom ④) — nothing is fabricated. **`semanticApproval=false` always holds.**
+
+## Quick start
+
+This repo is Diwen's **open-core public distribution**: open loader shell + closed core (minified bundle) + encrypted concept data (AES-256-GCM). See the registry for the published npm version.
+
+### npm package
+```bash
+npm install diwen
+```
+```js
+import { mapChinese, describeConcept } from 'diwen';
+
+// Natural language → Diwen fill contract (Axiom ②: model sense selection; Axiom ④: no concept → verbatim)
+const r = await mapChinese('我吃饭', { model: 'deterministic' }); // 'auto'|'decision'|'off'
+console.log(r.contract.status, r.contract.words, r.semanticApproval); // semanticApproval always false
+
+// Diwen → unique Chinese definition (Axiom ①)
+console.log(describeConcept(1223).lemma_zh); // 折
+```
+Or use from this repo: `cd packages/diwen && npm install`, then import locally.
+- `model:'decision'` uses a local ollama decision model + calibrated abstention; `enhance:true` enables the enhancement layer.
+- The runtime segmentation dependency `@node-rs/jieba` is installed automatically.
+
+### Private Diwen (add your own concepts)
+You can **add your own private concepts** without touching the public core; they merge into the lexicon and work across mapping / WSD / describe / render. Private concept IDs must be ≥ **524288**; glyph coordinates `(s3a,s3b)` must avoid base concepts (collision-checked at load).
+```bash
+diwen private template -o my-private.json    # scaffold
+diwen private free-coords 20                 # list free coordinates
+diwen private validate my-private.json       # validate partition / collisions / schema
+export DIWEN_PRIVATE_LEXICON=my-private.json  # load
+```
+Set `DIWEN_PRIVATE_CANDIDATES` for private WSD senses. Your private file is your own data (plain JSON, not uploaded/redistributed). See [docs/PACKAGE-USAGE.md](docs/PACKAGE-USAGE.md) §5.
+
+### MCP server (core via npm `diwen`)
+```bash
+npm install diwen-mcp
+npx diwen-mcp
+```
+Configure your MCP client with `command=node, args=[<absolute path>/diwen-mcp/server.mjs]`; **3 tools**: `diwen_map`, `diwen_describe`, `diwen_select`. Self-test: `node packages/diwen-mcp/selftest.mjs` (**45/45**).
+
+### DeepSeek Harness (dsh) plugin
+Cordis shell + npm `diwen` core + deterministic force layer (diwen-dsh@0.3.2): registers `diwen_map`/`diwen_describe` + skill `diwen`; force-layer seams each have settings toggles (`forceSystemPrompt`/`forcePreStep`/`forcePostExecute`). See docs/DSH-FORCE-USAGE.md.
+
+## Data artifacts in the private repo
+
+Large data files (ontology OWL, YAML export, roots, bulk candidates — each ≥ 40 MB) exceed GitHub's per-blob API limit, so they are published **gzipped** with a SHA256 manifest. After cloning the source repo:
 
 ```bash
-npm install
-npm test          # run-all 718 项 + standalone 55 项；tsc --strict 在 typescript 可用时执行（当前 devDeps 未含 typescript，自动跳过）
-node src/cli.js map "他的脸上露出了笑容。" --model auto   # 中文→迪文（模型WSD）
-node src/cli.js concept 958                            # 迪文→中文释义 + 渲染
+node scripts/unpack-data.mjs     # verifies SHA256 and restores data/roots.json etc.
 ```
 
-本地模型 WSD（ollama）：`--model auto` 默认本地 qwen3:8b 保底；决策模型经 `--ask --choice` 接口（见可用性文档）。
+The npm package ships its own encrypted `data.enc` and needs none of this.
 
-## 文档
+## Manuals
+- [docs/USAGE-MANUAL.md](docs/USAGE-MANUAL.md): non-technical usage manual.
+- [docs/PACKAGE-USAGE.md](docs/PACKAGE-USAGE.md): npm / MCP / dsh integration guide.
+- [说明.md](说明.md): Chinese overview.
 
-- [**使用手册**（私有开发仓 CLI 取向）](docs/USAGE-MANUAL.md)
-- [**技术集成指南**（给其他项目/开发者）](docs/INTEGRATION-GUIDE.md)
-- [**集成使用说明**（npm / MCP / dsh 插件）](docs/PACKAGE-USAGE.md)
-- [**dsh 强制层与设置开关**](docs/DSH-FORCE-USAGE.md)
-- [中文可用性数学证明与模型对比](docs/DIWEN-ZH-USABILITY-PROOF.md)
-- [语言独立映射规范](docs/LANGUAGE-INDEPENDENT-MAPPING.md)
-- [跨语言概念合并决定（默认不合并 / 义项级 / 后置）](docs/CONCEPT-MERGE-DECISION.md)
-- [字形读音层](docs/DIWEN-FORM-READING.md)
-- [渲染规范](docs/RENDER-SPEC.md)
-- [义项库清单](docs/SENSE-INVENTORY.md)
-- [表层规范](docs/surface-spec.md)
-- [**完善路线图与进度台账（当前权威，§0/§4）**](docs/IMPROVEMENT-ROADMAP.md)
-- [**当前交接文档（新会话入口，round180）**](docs/HANDOVER-CURRENT.md)
-- [项目状态与交接（历史快照，止于 round128；权威见当前交接/路线图）](docs/PROJECT-HANDOVER.md)
-- [义项审定记录](docs/zh-sense-approvals.md)
+## Repository layout
+```
+packages/diwen/       npm package: index.mjs/env.cjs open shell + dist/core.mjs closed core + dist/data.enc encrypted data
+packages/diwen-mcp/   MCP server (open shell, reuses closed core)
+packages/diwen-dsh/   dsh plugin (Cordis shell + npm diwen core + force layer)
+docs/                 usage manual, integration guide, dsh force layer
+说明.md               Chinese overview
+LICENSE               license
+```
 
-## 许可
+## License
+**Commercial use permitted (free, no separate authorization), no redistribution, attribution required**: credit Diwen / 迪文 + author **Pondsi** + repository link. Full terms in [LICENSE](LICENSE).
 
-自定义许可（见 [LICENSE](LICENSE)），作者 **Pondsi**：
-- **允许商用**：个人与商业目的均**免费、无需另行授权**；可集成进你自己的程序（组件/依赖/插件/MCP 服务）并销售你的程序。
-- **不可再分发**：不得把本项目本身（源码/闭源核心/加密数据）单独或随程序再分发/转售/镜像/上传他库；你的程序只能以依赖/引用形式包含它，且接收者不能提取为独立项目。
-- **必须署名**：注明使用 Diwen/迪文 + 作者 **Pondsi** + 仓库链接。
-- 无担保，其余权利保留。
+## Limitations
+- Deliverable scripts: **Simplified Chinese (zh) + Traditional Chinese (zh-TW)** sharing the same concept coordinates. The other 25 languages remain roadmap (Axiom ⑤: language-independent mapping, no pivot).
+- Coverage is not 100% (by Axiom ④ design); words without a concept are preserved verbatim, never fabricated.
+- Most of the 218k concepts are **machine-curated (`semanticApproval=false`)**: the mechanically enforced invariants (id contiguity, form ownership, cross-pack agreement, field-share gate, round-trip determinism) bound the data’s *consistency*, not its *semantic truth*. Semantic approval is a separate, slower process.
+
+Author: Pondsi · https://github.com/Pondsi/dsh-diwen
