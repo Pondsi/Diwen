@@ -1,6 +1,6 @@
 # dsh-diwen — Diwen (迪文) Concept Coordinate System
 
-> Release **6.15.1** — published to npm as `diwen@6.15.1` (registry API verified; tarball install smoke-tested). The registry remains authoritative: `npm view diwen version`.
+> Release **6.15.2** — published to npm as `diwen@6.15.2` (registry API verified; tarball install smoke-tested). The registry remains authoritative: `npm view diwen version`.
 >
 > 中文概要见 [说明.md](说明.md)。
 
@@ -69,7 +69,7 @@ Axiom ① (Diwen → unique Chinese definition) is 100% deterministic. When no c
 
 ## Quick start
 
-This repo is Diwen's **open-core public distribution**: open loader shell + closed core (minified bundle) + encrypted concept data (AES-256-GCM). `npm install diwen` pulls the published version — currently **6.15.1**.
+This repo is Diwen's **open-core public distribution**: open loader shell + closed core (minified bundle) + encrypted concept data (AES-256-GCM). `npm install diwen` pulls the published version — currently **6.15.2**.
 
 ### npm package
 ```bash

@@ -86,5 +86,14 @@ fs.writeFileSync(path.join(OUT, 'package.json'), JSON.stringify({
 }, null, 2));
 fs.copyFileSync(path.join(ROOT, 'types', 'index.d.ts'), path.join(OUT, 'index.d.ts'));
 fs.copyFileSync(path.join(ROOT, 'LICENSE'), path.join(OUT, 'LICENSE'));
-if (!fs.existsSync(path.join(OUT, 'README.md'))) fs.writeFileSync(path.join(OUT, 'README.md'), '# diwen\n\n迪文概念坐标系统 open-core 包。详见仓库 docs/PACKAGE-USAGE.md。允许商用、不可再分发、须署名 Pondsi。\n');
+// 包页 README 每次构建都从仓库 README 生成（单一真相）：相对链接转 GitHub 绝对地址，npm 页不出现 404 链接。
+// 旧实现只在缺失时写占位符，导致 npm 包页长期停在 1.6KB 的过时样例（2026-11-23 复核发现）。
+{
+  const GH = 'https://github.com/Pondsi/dsh-diwen/blob/main/';
+  let rdm = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  rdm = rdm.replace(/\]\((docs\/[^)]+)\)/g, '](' + GH + '$1)')
+    .replace(/\]\((LICENSE|说明\.md|SPONSORS\.md)\)/g, '](' + GH + '$1)');
+  rdm = '> npm 包页。完整说明与当前状态以仓库 README 为准：https://github.com/Pondsi/dsh-diwen\n\n' + rdm;
+  fs.writeFileSync(path.join(OUT, 'README.md'), rdm);
+}
 console.log('npm package built:', OUT, 'data files encrypted:', Object.keys(enc).length);
