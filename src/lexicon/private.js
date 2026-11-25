@@ -1,5 +1,5 @@
 // 私有迪文（用户自定义概念）扩展机制。
-// 设计：概念 ID 分区沿用 codespace-policy —— 基础概念 id < CUSTOM_START(524288)，
+// 设计：概念 ID 分区沿用 codespace-policy —— 基础概念 id < CUSTOM_START(699051)，
 //   私有概念 id ∈ [CUSTOM_START, ROOT_SPACE)。私有数据由使用者自备（DIWEN_PRIVATE_LEXICON 指向 JSON），
 //   不入库、不加密、不再分发（使用者自己的数据）；加载时与基础词库合并，全链路（map/WSD/describe/render）可用。
 // 字形坐标 (s3a,s3b) 须避开基础概念已占用的组合（加载期碰撞检测），可用 freeCoordinates 查询空闲坐标。

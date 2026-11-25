@@ -1,0 +1,11 @@
+{
+ "note": "≥40MB 工件以 .gz 发布（GitHub 单 blob 上限）；克隆后运行 node scripts/unpack-data.mjs 还原并校验 sha256",
+ "thresholdBytes": 41943040,
+ "files": {
+  "data/diwen-ontology.owl": "5be72ada019f00b4461da9d744303cd3ac6ecfa8a728524ca8f3ae4cbb232879",
+  "data/roots.json": "728080c94d3d63deabf8a557ea4d3577ef95d01e49746501805edd25e0750387",
+  "data/roots.yaml": "dc6c787b6446ae90e283151c789e1860c35a66b1ea0efe5cdd0b24937e21140b",
+  "data/zh-sense-candidates-bulk.json": "d6448984f19c11a0678fbd44d8040f588ba6c5b1011568d87a7da3b607d3e440",
+  "data/zh-sense-candidates-verified.json": "86b200238665b116750d760c43decf515a6d2c370d7cf0ca597ac9cffaed1ec5"
+ }
+}

@@ -10,4 +10,10 @@ data/particles.bak-*/
 data/surfaces.bak-*/
 data/_*backup*
 !data/_ru-tr-backup-20261115/
-!data/_ru-tr-backup-20261115/*
+!data/_ru-tr-backup-20261115/*# 大数据以 .gz 分发（见 data/GZ-MANIFEST.json，node scripts/unpack-data.mjs 还原）
+data/diwen-ontology.owl
+data/roots.json
+data/roots.yaml
+data/zh-sense-candidates-bulk.json
+data/zh-sense-candidates-verified.json
+data/*.gz.tmp

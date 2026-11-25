@@ -1,0 +1,2152 @@
+{
+ "format": "diwen-rejected-ledger/1",
+ "semanticApproval": false,
+ "note": "判定非真实词义/污染词的义项台账，仅 dev，不入包",
+ "entries": [
+  {
+   "id": "拟寇#pretend_bandit",
+   "surface": "拟寇",
+   "sense_key": "pretend_bandit",
+   "definitionZh": "假装成为盗寇或模仿强盗的行为与装束",
+   "concept": 98336,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "拟水#qi_shui",
+   "surface": "拟水",
+   "sense_key": "qi_shui",
+   "definitionZh": "模拟水的形态或性质",
+   "concept": 98339,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "拟貌#simulated_appearance",
+   "surface": "拟貌",
+   "sense_key": "simulated_appearance",
+   "definitionZh": "模仿或模拟出来的外貌与形态",
+   "concept": 98352,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "拳果#fruit_of_fist",
+   "surface": "拳果",
+   "sense_key": "fruit_of_fist",
+   "definitionZh": "拳击运动中的果实或成果",
+   "concept": 98646,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "摽虔#biao_qian",
+   "surface": "摽虔",
+   "sense_key": "biao_qian",
+   "definitionZh": "表现出虔诚或恭敬的态度",
+   "concept": 102046,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "摽说#biao_shuo",
+   "surface": "摽说",
+   "sense_key": "biao_shuo",
+   "definitionZh": "用力击打并解说",
+   "concept": 102047,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "摽货#biao_huo",
+   "surface": "摽货",
+   "sense_key": "biao_huo",
+   "definitionZh": "被击打或抛掷的货物",
+   "concept": 102048,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "摽身#biao_shen",
+   "surface": "摽身",
+   "sense_key": "biao_shen",
+   "definitionZh": "自身遭受击打或抛掷",
+   "concept": 102049,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "攒三#gather_three",
+   "surface": "攒三",
+   "sense_key": "gather_three",
+   "definitionZh": "聚集三个物体",
+   "concept": 102699,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "攒布#gather_cloth",
+   "surface": "攒布",
+   "sense_key": "gather_cloth",
+   "definitionZh": "聚集布料或拼凑成布",
+   "concept": 102713,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "攒帐#gather_tent",
+   "surface": "攒帐",
+   "sense_key": "gather_tent",
+   "definitionZh": "聚集帐篷或设置帐幕",
+   "concept": 102714,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "攒犀#accumulate_rhino_horn",
+   "surface": "攒犀",
+   "sense_key": "accumulate_rhino_horn",
+   "definitionZh": "积聚犀牛角或犀角制品",
+   "concept": 102739,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "攒茶#zan_cha_gather_tea",
+   "surface": "攒茶",
+   "sense_key": "zan_cha_gather_tea",
+   "definitionZh": "聚集茶叶或烹煮茶水",
+   "concept": 102754,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "攒运#accumulate_fortune",
+   "surface": "攒运",
+   "sense_key": "accumulate_fortune",
+   "definitionZh": "积聚运气或财富",
+   "concept": 102759,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "攒风#gather_wind",
+   "surface": "攒风",
+   "sense_key": "gather_wind",
+   "definitionZh": "该组合非通行词语，无固定辞书义",
+   "concept": 102766,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "支仰#zhi_yang",
+   "surface": "支仰",
+   "sense_key": "zhi_yang",
+   "definitionZh": "支持并仰慕或依赖",
+   "concept": 102855,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "支任#zhi_ren",
+   "surface": "支任",
+   "sense_key": "zhi_ren",
+   "definitionZh": "支撑并担任或托付",
+   "concept": 102856,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "支情#zhi_qing",
+   "surface": "支情",
+   "sense_key": "zhi_qing",
+   "definitionZh": "支撑起某种情感或情绪状态",
+   "concept": 102888,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "支拟#support_and_mimic",
+   "surface": "支拟",
+   "sense_key": "support_and_mimic",
+   "definitionZh": "支撑物体并模仿其形态",
+   "concept": 102893,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "敝躥#worn_jump",
+   "surface": "敝躥",
+   "sense_key": "worn_jump",
+   "definitionZh": "因破旧而跳跃或奔走的样子",
+   "concept": 103944,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "散叛发#san_pan_fa",
+   "surface": "散叛发",
+   "sense_key": "san_pan_fa",
+   "definitionZh": "该组合非通行词语，无固定辞书义",
+   "concept": 104011,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "数迹#number_trace",
+   "surface": "数迹",
+   "sense_key": "number_trace",
+   "definitionZh": "数字或数列在空间中留下的痕迹或路径",
+   "concept": 104322,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "文物声明#wen_wu_sheng_ming",
+   "surface": "文物声明",
+   "sense_key": "wen_wu_sheng_ming",
+   "definitionZh": "关于文物归属或真伪的正式宣告",
+   "concept": 104715,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "文算#wen_suan",
+   "surface": "文算",
+   "sense_key": "wen_suan",
+   "definitionZh": "该组合非通行词语，无固定辞书义",
+   "concept": 104762,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "文组#wen_zu_group",
+   "surface": "文组",
+   "sense_key": "wen_zu_group",
+   "definitionZh": "文学研究小组或团体",
+   "concept": 104773,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "文背#wen_beijing_jingji",
+   "surface": "文背",
+   "sense_key": "wen_beijing_jingji",
+   "definitionZh": "指文章背后的经济价值或市场背景，常指作品的商业潜力。",
+   "concept": 104792,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "文计#wen_ji",
+   "surface": "文计",
+   "sense_key": "wen_ji",
+   "definitionZh": "该组合非通行词语，无固定辞书义",
+   "concept": 104816,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "斋速#fasting_speed",
+   "surface": "斋速",
+   "sense_key": "fasting_speed",
+   "definitionZh": "斋戒期间行走或行动的速度",
+   "concept": 104951,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "斗分子#dou_fen_zi",
+   "surface": "斗分子",
+   "sense_key": "dou_fen_zi",
+   "definitionZh": "指斗中分离出的特定部分或微粒",
+   "concept": 105032,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "斗炒#dou_chao_1",
+   "surface": "斗炒",
+   "sense_key": "dou_chao_1",
+   "definitionZh": "一种将食材放入斗中快速翻炒的烹饪工艺",
+   "concept": 105112,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "施属#shi_shu",
+   "surface": "施属",
+   "sense_key": "shi_shu",
+   "definitionZh": "施加归属或施予所属关系的行为或状态",
+   "concept": 105965,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "施服#shi_fu",
+   "surface": "施服",
+   "sense_key": "shi_fu",
+   "definitionZh": "该组合非通行词语，无固定辞书义",
+   "concept": 105987,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "旅幕#travel_curtain",
+   "surface": "旅幕",
+   "sense_key": "travel_curtain",
+   "definitionZh": "该组合非通行词语，无固定辞书义",
+   "concept": 106201,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "旋药#spin_medicine",
+   "surface": "旋药",
+   "sense_key": "spin_medicine",
+   "definitionZh": "通过旋转方式施用的药物或药剂",
+   "concept": 106303,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "旋葬#burial_with_rotation",
+   "surface": "旋葬",
+   "sense_key": "burial_with_rotation",
+   "definitionZh": "一种将死者遗体或棺椁以旋转方式放入墓穴的丧葬习俗",
+   "concept": 106304,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "旋锅#rotary_cooking_vessel",
+   "surface": "旋锅",
+   "sense_key": "rotary_cooking_vessel",
+   "definitionZh": "一种带有旋转加热或搅拌功能的烹饪器具",
+   "concept": 106321,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "无面饼#flatbread_no_noodle",
+   "surface": "无面饼",
+   "sense_key": "flatbread_no_noodle",
+   "definitionZh": "一种由面粉制成且不含面条成分的扁平食物",
+   "concept": 107328,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "旧落#old_fallen",
+   "surface": "旧落",
+   "sense_key": "old_fallen",
+   "definitionZh": "陈旧且衰败或落下的状态",
+   "concept": 107735,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "旧雷#old_thunder",
+   "surface": "旧雷",
+   "sense_key": "old_thunder",
+   "definitionZh": "过去的雷声",
+   "concept": 107758,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "早墙#early_wall",
+   "surface": "早墙",
+   "sense_key": "early_wall",
+   "definitionZh": "指早期建造或具有历史意义的墙体结构",
+   "concept": 107796,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "早尖#early_spear",
+   "surface": "早尖",
+   "sense_key": "early_spear",
+   "definitionZh": "植物生长初期形成的嫩尖或初生的穗状物",
+   "concept": 107802,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "早漏#early_leak",
+   "surface": "早漏",
+   "sense_key": "early_leak",
+   "definitionZh": "该组合非通行词语，无固定辞书义",
+   "concept": 107816,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "时激#time_excite",
+   "surface": "时激",
+   "sense_key": "time_excite",
+   "definitionZh": "因时间推移或特定时刻引发的强烈情感或生理反应",
+   "concept": 107942,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "欧脱#ou_tuo",
+   "surface": "欧脱",
+   "sense_key": "ou_tuo",
+   "definitionZh": "欧洲脱产或欧化脱离",
+   "concept": 118807,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "欧詈#ou_li",
+   "surface": "欧詈",
+   "sense_key": "ou_li",
+   "definitionZh": "用欧语进行辱骂",
+   "concept": 118808,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "欧诟#ou_gou",
+   "surface": "欧诟",
+   "sense_key": "ou_gou",
+   "definitionZh": "用欧语进行诟病",
+   "concept": 118809,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "省脉#provincial_artery",
+   "surface": "省脉",
+   "sense_key": "provincial_artery",
+   "definitionZh": "该组合非通行词语，无固定辞书义",
+   "concept": 143010,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "科格#scientific_character",
+   "surface": "科格",
+   "sense_key": "scientific_character",
+   "definitionZh": "科学领域特有的属性或规格",
+   "concept": 149138,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "科案#scientific_case",
+   "surface": "科案",
+   "sense_key": "scientific_case",
+   "definitionZh": "科学研究或分类中的具体案例",
+   "concept": 149139,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "科椭#scientific_ellipse",
+   "surface": "科椭",
+   "sense_key": "scientific_ellipse",
+   "definitionZh": "科学语境下的椭圆形态或轨道",
+   "concept": 149140,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "科段#scientific_segment",
+   "surface": "科段",
+   "sense_key": "scientific_segment",
+   "definitionZh": "科学流程或学科中的特定阶段",
+   "concept": 149141,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "酷偿#cool_repay",
+   "surface": "酷偿",
+   "sense_key": "cool_repay",
+   "definitionZh": "该组合非通行词语，无固定辞书义",
+   "concept": 193958,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "酷拟#cool_simulate",
+   "surface": "酷拟",
+   "sense_key": "cool_simulate",
+   "definitionZh": "以独特或前卫方式进行的模拟或模仿行为",
+   "concept": 193970,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "酷掠#cool_plunder",
+   "surface": "酷掠",
+   "sense_key": "cool_plunder",
+   "definitionZh": "迅速、强势且带有风格地夺取或掠夺",
+   "concept": 193971,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "霞绷#xia_beng_stretch",
+   "surface": "霞绷",
+   "sense_key": "xia_beng_stretch",
+   "definitionZh": "形容霞光如绷带般拉伸或绷紧的状态",
+   "concept": 202931,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "霹雳斧#thunder_axe",
+   "surface": "霹雳斧",
+   "sense_key": "thunder_axe",
+   "definitionZh": "一种利用高压气体或爆炸力产生巨大冲击力，用于劈裂或破碎岩石的专用重型工具。",
+   "concept": 203132,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "霹雳楔#thunder_wedge",
+   "surface": "霹雳楔",
+   "sense_key": "thunder_wedge",
+   "definitionZh": "一种利用高压气体或爆炸力将楔形物体打入岩石或混凝土裂缝中，从而实现劈裂的专用工具。",
+   "concept": 203134,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "静搒#quiet_beating",
+   "surface": "静搒",
+   "sense_key": "quiet_beating",
+   "definitionZh": "一种传统制茶工艺，指茶叶在杀青后，通过静置摊晾使水分均匀散失，再进行揉捻或捣碎的过程。",
+   "concept": 203673,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "静算#quiet_calculation",
+   "surface": "静算",
+   "sense_key": "quiet_calculation",
+   "definitionZh": "在静止或低能耗状态下进行的数据计算过程",
+   "concept": 203714,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "面里#inside_of_face_or_surface",
+   "surface": "面里",
+   "sense_key": "inside_of_face_or_surface",
+   "definitionZh": "指某个表面或脸部的内部空间",
+   "concept": 204177,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "面颜#face_and_complexion",
+   "surface": "面颜",
+   "sense_key": "face_and_complexion",
+   "definitionZh": "该组合非通行词语，无固定辞书义",
+   "concept": 204202,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "韑韏#bow_case",
+   "surface": "韑韏",
+   "sense_key": "bow_case",
+   "definitionZh": "古代盛放弓的袋子或弓套",
+   "concept": 204445,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "韑韛#bow_case",
+   "surface": "韑韛",
+   "sense_key": "bow_case",
+   "definitionZh": "古代盛放弓的袋子或弓套",
+   "concept": 204446,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "骄肠#proud_intestine",
+   "surface": "骄肠",
+   "sense_key": "proud_intestine",
+   "definitionZh": "骄傲自大的内心或肠肚",
+   "concept": 209248,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "骄胡#proud_beard",
+   "surface": "骄胡",
+   "sense_key": "proud_beard",
+   "definitionZh": "骄傲的胡须或指代骄傲的胡须形象",
+   "concept": 209250,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "骇沐#wash_hair",
+   "surface": "骇沐",
+   "sense_key": "wash_hair",
+   "definitionZh": "洗头或沐浴的行为动作",
+   "concept": 209317,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "骚携#sao_xie",
+   "surface": "骚携",
+   "sense_key": "sao_xie",
+   "definitionZh": "指一同出行或结伴而行（多含贬义或指轻浮之态）",
+   "concept": 209671,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "骨化风成#ossification_wind_formation",
+   "surface": "骨化风成",
+   "sense_key": "ossification_wind_formation",
+   "definitionZh": "骨骼因长期受风力侵蚀或沉积作用而形成的石化现象",
+   "concept": 209808,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "髀秋#autumn_thigh",
+   "surface": "髀秋",
+   "sense_key": "autumn_thigh",
+   "definitionZh": "指大腿肌肉萎缩，形容久卧或久坐之秋",
+   "concept": 209929,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "鬼入#gui_ru",
+   "surface": "鬼入",
+   "sense_key": "gui_ru",
+   "definitionZh": "指电流或信号进入鬼门或特定通道",
+   "concept": 210475,
+   "votes": {
+    "ollama-local": "accurate",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "鬼关#guan_guan",
+   "surface": "鬼关",
+   "sense_key": "guan_guan",
+   "definitionZh": "指控制或连接鬼门的关键节点或关卡",
+   "concept": 210476,
+   "votes": {
+    "ollama-local": "accurate",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "鬼参#ghost_ginseng",
+   "surface": "鬼参",
+   "sense_key": "ghost_ginseng",
+   "definitionZh": "传说中长在阴间或深山中的奇异人参",
+   "concept": 210486,
+   "votes": {
+    "ollama-local": "accurate",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "reject",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "鱼兵#fish_soldier",
+   "surface": "鱼兵",
+   "sense_key": "fish_soldier",
+   "definitionZh": "指代鱼类或鱼群中具有特定角色或特征的个体",
+   "concept": 210882,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "鱼插#fish_insertion",
+   "surface": "鱼插",
+   "sense_key": "fish_insertion",
+   "definitionZh": "将鱼插入容器或固定位置的静态动作或状态",
+   "concept": 210921,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "鵬齝#peng_cai",
+   "surface": "鵬齝",
+   "sense_key": "peng_cai",
+   "definitionZh": "传说中的一种美味菜肴，即鵬鸟的粪便",
+   "concept": 211506,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "鸟背#bird_flee",
+   "surface": "鸟背",
+   "sense_key": "bird_flee",
+   "definitionZh": "鸟类背离某处飞走",
+   "concept": 211603,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "鸟贼#bird_tiger",
+   "surface": "鸟贼",
+   "sense_key": "bird_tiger",
+   "definitionZh": "一种虚构或特定语境下的鸟类与虎类特征结合的生物",
+   "concept": 211609,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "reject"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "麒麟手#qilin_hand_tool",
+   "surface": "麒麟手",
+   "sense_key": "qilin_hand_tool",
+   "definitionZh": "迪文屏专用图形化编程软件或硬件调试工具",
+   "concept": 212772,
+   "votes": {
+    "ollama-local": "accurate",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "麒麟斗#qilin_dou",
+   "surface": "麒麟斗",
+   "sense_key": "qilin_dou",
+   "definitionZh": "迪文屏配套的开发板或实验模块",
+   "concept": 212773,
+   "votes": {
+    "ollama-local": "needs-fix",
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "needs-fix",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "拟抵#propose_offset",
+   "surface": "拟抵",
+   "sense_key": "propose_offset",
+   "definitionZh": "打算用某物来抵偿或抵消债务或责任",
+   "concept": 216017,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "拟质#simulated_quality",
+   "surface": "拟质",
+   "sense_key": "simulated_quality",
+   "definitionZh": "模拟或仿造事物的性质特征",
+   "concept": 216021,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "拟足#simulated_foot",
+   "surface": "拟足",
+   "sense_key": "simulated_foot",
+   "definitionZh": "模仿生物足部形态的结构或部件",
+   "concept": 216022,
+   "votes": {
+    "mimo-agent": "needs-fix",
+    "ollama-qwen8b": "accurate",
+    "mimo": "needs-fix"
+   },
+   "reason": "agent:非通行词语 / 双族reject"
+  },
+  {
+   "id": "柴毁灭性#chai_destruction",
+   "surface": "柴毁灭性",
+   "sense_key": "chai_destruction",
+   "definitionZh": "柴窑瓷器具有毁灭性的特质或属性",
+   "concept": 115471,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "宣宾夺主#misplace_emphasis",
+   "surface": "宣宾夺主",
+   "sense_key": "misplace_emphasis",
+   "definitionZh": "比喻主次不分，次要的事物占据了主要地位",
+   "concept": 22028,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "土司#toast_bread",
+   "surface": "土司",
+   "sense_key": "toast_bread",
+   "definitionZh": "一种将面包切片烘烤至金黄后食用的食品，常作为早餐。",
+   "concept": 27352,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "一窝风#sudden_change",
+   "surface": "一窝风",
+   "sense_key": "sudden_change",
+   "definitionZh": "形容变化快或势头猛",
+   "concept": 27560,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "三睘#san_yuan",
+   "surface": "三睘",
+   "sense_key": "san_yuan",
+   "definitionZh": "指天空或广阔空间",
+   "concept": 29013,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "上停#upper_stop",
+   "surface": "上停",
+   "sense_key": "upper_stop",
+   "definitionZh": "指古代车马或建筑中位于上方的停止位置或部件",
+   "concept": 29311,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "两脚野狐#human_like_animal",
+   "surface": "两脚野狐",
+   "sense_key": "human_like_animal",
+   "definitionZh": "形似狐狸且具人性之人类",
+   "concept": 31961,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "丧宰#sacrificial_animal",
+   "surface": "丧宰",
+   "sense_key": "sacrificial_animal",
+   "definitionZh": "供祭祀用的牲畜",
+   "concept": 32164,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "中川#zhong_chuan_river",
+   "surface": "中川",
+   "sense_key": "zhong_chuan_river",
+   "definitionZh": "河流中间的水流",
+   "concept": 32357,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "中蠹#bookworm",
+   "surface": "中蠹",
+   "sense_key": "bookworm",
+   "definitionZh": "蛀蚀书籍衣物的害虫",
+   "concept": 32537,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "乳兽#mammal",
+   "surface": "乳兽",
+   "sense_key": "mammal",
+   "definitionZh": "用乳汁哺育幼崽的兽类动物",
+   "concept": 35091,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "予知#yu_zhi_knowing",
+   "surface": "予知",
+   "sense_key": "yu_zhi_knowing",
+   "definitionZh": "自以为聪明或智巧",
+   "concept": 35225,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "人亲骨肉香#human_flesh_fragrance",
+   "surface": "人亲骨肉香",
+   "sense_key": "human_flesh_fragrance",
+   "definitionZh": "人类亲属血肉散发的气味",
+   "concept": 37390,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "公丁#gong_ding_male",
+   "surface": "公丁",
+   "sense_key": "gong_ding_male",
+   "definitionZh": "指成年男性或男性劳动力",
+   "concept": 46218,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "内兄弟#maternal_cousins",
+   "surface": "内兄弟",
+   "sense_key": "maternal_cousins",
+   "definitionZh": "指姑母、姊妹、女儿所生的儿子，即母系或妻系的男性同辈亲属。",
+   "concept": 47623,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "厮帮#si_bang",
+   "surface": "厮帮",
+   "sense_key": "si_bang",
+   "definitionZh": "互相帮助或彼此支援",
+   "concept": 56815,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "夫男#husband_male",
+   "surface": "夫男",
+   "sense_key": "husband_male",
+   "definitionZh": "丈夫与儿子或成年男子",
+   "concept": 69996,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "姑嘬#gu_cuo",
+   "surface": "姑嘬",
+   "sense_key": "gu_cuo",
+   "definitionZh": "古代对公婆的称谓",
+   "concept": 72232,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "户版#door_board",
+   "surface": "户版",
+   "sense_key": "door_board",
+   "definitionZh": "门上的木板或门板",
+   "concept": 94641,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "扬败#reveal_defect",
+   "surface": "扬败",
+   "sense_key": "reveal_defect",
+   "definitionZh": "显露出缺点或败坏的状态",
+   "concept": 96073,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "抒厕#shu_ce_mix",
+   "surface": "抒厕",
+   "sense_key": "shu_ce_mix",
+   "definitionZh": "混杂在中间或参与其中",
+   "concept": 96514,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "抗圹#kang_kuang",
+   "surface": "抗圹",
+   "sense_key": "kang_kuang",
+   "definitionZh": "抗拒世俗的坟墓或归宿",
+   "concept": 96738,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "抗横#anti_lateral_force",
+   "surface": "抗横",
+   "sense_key": "anti_lateral_force",
+   "definitionZh": "抵抗横向施加的力或压力",
+   "concept": 96755,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "抚舆#comfort_soul",
+   "surface": "抚舆",
+   "sense_key": "comfort_soul",
+   "definitionZh": "抚慰心灵或精神",
+   "concept": 96964,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "拓弛#relax_tension",
+   "surface": "拓弛",
+   "sense_key": "relax_tension",
+   "definitionZh": "解除紧张状态使身心放松舒缓",
+   "concept": 97947,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "拘木#wooden_stake",
+   "surface": "拘木",
+   "sense_key": "wooden_stake",
+   "definitionZh": "古代刑具或刑架，用于拘系犯人",
+   "concept": 98099,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "拘板#wooden_board",
+   "surface": "拘板",
+   "sense_key": "wooden_board",
+   "definitionZh": "拘系犯人用的木板或刑具",
+   "concept": 98100,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "拥众#lead_people",
+   "surface": "拥众",
+   "sense_key": "lead_people",
+   "definitionZh": "率领众人或拥有众多部属",
+   "concept": 98375,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "拳党#quan_dang",
+   "surface": "拳党",
+   "sense_key": "quan_dang",
+   "definitionZh": "指拳术爱好者或拳师群体",
+   "concept": 98622,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "指象#referent_symbol",
+   "surface": "指象",
+   "sense_key": "referent_symbol",
+   "definitionZh": "指代事物的符号或形象",
+   "concept": 99009,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "挜靶#ya_ba",
+   "surface": "挜靶",
+   "sense_key": "ya_ba",
+   "definitionZh": "强行指定或树立目标",
+   "concept": 99184,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "挼舞#rub_dance",
+   "surface": "挼舞",
+   "sense_key": "rub_dance",
+   "definitionZh": "揉搓身体以舞蹈",
+   "concept": 99517,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "掌功#zhang_gong_achievement",
+   "surface": "掌功",
+   "sense_key": "zhang_gong_achievement",
+   "definitionZh": "掌管考核功绩或指代所掌管的功劳业绩",
+   "concept": 100088,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "掠考#plunder_test",
+   "surface": "掠考",
+   "sense_key": "plunder_test",
+   "definitionZh": "掠夺并加以考核或检验",
+   "concept": 100317,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "控鲤#control_carp",
+   "surface": "控鲤",
+   "sense_key": "control_carp",
+   "definitionZh": "控制鲤鱼或操控鲤鱼形象的事物",
+   "concept": 100537,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "推敌#push_opponent",
+   "surface": "推敌",
+   "sense_key": "push_opponent",
+   "definitionZh": "向前用力将对手推开或击退",
+   "concept": 100618,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "提偶#ti_ou",
+   "surface": "提偶",
+   "sense_key": "ti_ou",
+   "definitionZh": "提出或提取偶数或配偶",
+   "concept": 100972,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "援噬#yuan_shi",
+   "surface": "援噬",
+   "sense_key": "yuan_shi",
+   "definitionZh": "引用比喻如噬咬",
+   "concept": 101175,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "摇悦#shake_please",
+   "surface": "摇悦",
+   "sense_key": "shake_please",
+   "definitionZh": "通过摇动或动作使人心悦诚服或欢喜",
+   "concept": 101736,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "摘语#quotation",
+   "surface": "摘语",
+   "sense_key": "quotation",
+   "definitionZh": "从文本中选取的语句片段",
+   "concept": 101854,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "撞蠓子#hit_gnat",
+   "surface": "撞蠓子",
+   "sense_key": "hit_gnat",
+   "definitionZh": "比喻事情偶然发生或误打误撞",
+   "concept": 102231,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "攀送#climb_deliver",
+   "surface": "攀送",
+   "sense_key": "climb_deliver",
+   "definitionZh": "通过攀爬动作将物品送达某处",
+   "concept": 102675,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "攮业#dao_ye",
+   "surface": "攮业",
+   "sense_key": "dao_ye",
+   "definitionZh": "指擅长用刀或性格凶狠的人",
+   "concept": 102845,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "支拆#support_and_remove",
+   "surface": "支拆",
+   "sense_key": "support_and_remove",
+   "definitionZh": "先支撑固定然后拆卸分离",
+   "concept": 102892,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "放缺#fang_que_release_defect",
+   "surface": "放缺",
+   "sense_key": "fang_que_release_defect",
+   "definitionZh": "释放缺陷或漏洞，指暴露出不足之处",
+   "concept": 103341,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "数墨#count_ink",
+   "surface": "数墨",
+   "sense_key": "count_ink",
+   "definitionZh": "计算墨汁的数量",
+   "concept": 104275,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "斫胥#zhuo_xu",
+   "surface": "斫胥",
+   "sense_key": "zhuo_xu",
+   "definitionZh": "砍伐胥木或指砍断胥骨",
+   "concept": 105445,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "方具#square_tool",
+   "surface": "方具",
+   "sense_key": "square_tool",
+   "definitionZh": "方形或用于测量方形的器具",
+   "concept": 105821,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "无漏帐#wulou",
+   "surface": "无漏帐",
+   "sense_key": "wulou",
+   "definitionZh": "佛教术语指没有烦恼漏失的帐幕或境界",
+   "concept": 107031,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "旧醳#unfiltered_wine",
+   "surface": "旧醳",
+   "sense_key": "unfiltered_wine",
+   "definitionZh": "未过滤的浊酒",
+   "concept": 107750,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "曲业#qu_ye",
+   "surface": "曲业",
+   "sense_key": "qu_ye",
+   "definitionZh": "弯曲的业力或行为",
+   "concept": 110397,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "望悬#hope_hanging_uncertain",
+   "surface": "望悬",
+   "sense_key": "hope_hanging_uncertain",
+   "definitionZh": "希望悬挂在半空，形容期待而不确定",
+   "concept": 111413,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "机勇#mechanical_bravery",
+   "surface": "机勇",
+   "sense_key": "mechanical_bravery",
+   "definitionZh": "机械或机器表现出的勇敢特质",
+   "concept": 112492,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "机妙#ji_miao",
+   "surface": "机妙",
+   "sense_key": "ji_miao",
+   "definitionZh": "机械或机器精妙绝伦的构造与功能",
+   "concept": 112499,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "机格#mechanism_pattern",
+   "surface": "机格",
+   "sense_key": "mechanism_pattern",
+   "definitionZh": "机械的结构规律或机器的格律法则",
+   "concept": 112523,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "杀害障#killing_obstacle",
+   "surface": "杀害障",
+   "sense_key": "killing_obstacle",
+   "definitionZh": "阻碍杀害或导致被杀的因素或状态",
+   "concept": 112679,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "杕栗#di_li",
+   "surface": "杕栗",
+   "sense_key": "di_li",
+   "definitionZh": "形容树木孤立生长或因恐惧而颤抖的样子",
+   "concept": 113058,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "杖钱#zhang_qian",
+   "surface": "杖钱",
+   "sense_key": "zhang_qian",
+   "definitionZh": "古代投壶游戏所用的筹码",
+   "concept": 113096,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "杝朦#zhi_meng",
+   "surface": "杝朦",
+   "sense_key": "zhi_meng",
+   "definitionZh": "模糊不清的样子，指视线不明",
+   "concept": 113139,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "来体#coming_body",
+   "surface": "来体",
+   "sense_key": "coming_body",
+   "definitionZh": "未来存在或到来的实体本体",
+   "concept": 113359,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "构死#gou_si",
+   "surface": "构死",
+   "sense_key": "gou_si",
+   "definitionZh": "通过构建或构造导致死亡",
+   "concept": 114025,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "构赏#appreciate_structure",
+   "surface": "构赏",
+   "sense_key": "appreciate_structure",
+   "definitionZh": "对事物结构或构造进行欣赏与品味",
+   "concept": 114048,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "析窣#rustle",
+   "surface": "析窣",
+   "sense_key": "rustle",
+   "definitionZh": "物体摩擦发出的细微声响",
+   "concept": 114184,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "析耕#analyze_plow",
+   "surface": "析耕",
+   "sense_key": "analyze_plow",
+   "definitionZh": "剖析并从事耕作",
+   "concept": 114189,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "果足#fruit_fruit",
+   "surface": "果足",
+   "sense_key": "fruit_fruit",
+   "definitionZh": "植物开花授粉后发育而成的成熟器官",
+   "concept": 114435,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "枭裂#xiao_lie",
+   "surface": "枭裂",
+   "sense_key": "xiao_lie",
+   "definitionZh": "像枭鸟一样撕裂猎物",
+   "concept": 114665,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "架羊#jia_yang_sheep",
+   "surface": "架羊",
+   "sense_key": "jia_yang_sheep",
+   "definitionZh": "一种以羊为主要食材或特征的烹饪方式或菜肴",
+   "concept": 114917,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "枷研#jia_yan",
+   "surface": "枷研",
+   "sense_key": "jia_yan",
+   "definitionZh": "古代一种酷刑，将犯人枷锁固定后研磨或重压",
+   "concept": 114938,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "标季#biao_ji_shi_jian",
+   "surface": "标季",
+   "sense_key": "biao_ji_shi_jian",
+   "definitionZh": "一年中分成的四个主要时段之一",
+   "concept": 115548,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "标态#standard_state",
+   "surface": "标态",
+   "sense_key": "standard_state",
+   "definitionZh": "标准状态下物质的物理状态",
+   "concept": 115564,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "标悟#standard_enlightenment",
+   "surface": "标悟",
+   "sense_key": "standard_enlightenment",
+   "definitionZh": "标准或标志性的领悟与觉悟",
+   "concept": 115565,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "核产#nuclear_production",
+   "surface": "核产",
+   "sense_key": "nuclear_production",
+   "definitionZh": "利用原子核反应产生能量或物质的过程",
+   "concept": 116011,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "桑经#mulberry_branch",
+   "surface": "桑经",
+   "sense_key": "mulberry_branch",
+   "definitionZh": "桑树的枝条部分",
+   "concept": 116456,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "梓器#zither_case",
+   "surface": "梓器",
+   "sense_key": "zither_case",
+   "definitionZh": "梓木制成的琴匣或乐器盒",
+   "concept": 116670,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "梯祸#ladder_accident",
+   "surface": "梯祸",
+   "sense_key": "ladder_accident",
+   "definitionZh": "因梯子倒塌或滑落造成的灾祸",
+   "concept": 116866,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "棋槊#chess_spear",
+   "surface": "棋槊",
+   "sense_key": "chess_spear",
+   "definitionZh": "古代仪仗队所持长矛",
+   "concept": 117046,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "棋羖#black_chess_piece",
+   "surface": "棋羖",
+   "sense_key": "black_chess_piece",
+   "definitionZh": "围棋中黑色的棋子，代表一方势力",
+   "concept": 117054,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "棘下生#jia_ju",
+   "surface": "棘下生",
+   "sense_key": "jia_ju",
+   "definitionZh": "古代套在犯人颈上的木制刑具",
+   "concept": 117095,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "森鲜#forest_freshness",
+   "surface": "森鲜",
+   "sense_key": "forest_freshness",
+   "definitionZh": "源自森林般清新自然的品质或状态",
+   "concept": 117222,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "楚望#chao_wang",
+   "surface": "楚望",
+   "sense_key": "chao_wang",
+   "definitionZh": "农历每月的十五日和三十日",
+   "concept": 117570,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "楦麒麟#xian_qi_lin",
+   "surface": "楦麒麟",
+   "sense_key": "xian_qi_lin",
+   "definitionZh": "在鞋内填充物使鞋定型",
+   "concept": 117684,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "榷网#monopoly_network",
+   "surface": "榷网",
+   "sense_key": "monopoly_network",
+   "definitionZh": "专卖制度形成的控制网络",
+   "concept": 117929,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "樿傍#shan_bang",
+   "surface": "樿傍",
+   "sense_key": "shan_bang",
+   "definitionZh": "樿树旁边的位置",
+   "concept": 118425,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "檀蘥#tan_yu",
+   "surface": "檀蘥",
+   "sense_key": "tan_yu",
+   "definitionZh": "檀木的嫩芽或初生枝叶",
+   "concept": 118513,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "欧击#ou_ji_strike",
+   "surface": "欧击",
+   "sense_key": "ou_ji_strike",
+   "definitionZh": "向欧洲风格或方向进行的击打动作",
+   "concept": 118796,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "殊庸#shu_yong_extraordinary",
+   "surface": "殊庸",
+   "sense_key": "shu_yong_extraordinary",
+   "definitionZh": "指卓越不凡的功业或才能，亦指不同寻常的庸常状态。",
+   "concept": 119858,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "灼钻#burning_diamond",
+   "surface": "灼钻",
+   "sense_key": "burning_diamond",
+   "definitionZh": "像火一样灼热的钻石",
+   "concept": 130540,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "犀分#xi_fen_division",
+   "surface": "犀分",
+   "sense_key": "xi_fen_division",
+   "definitionZh": "比喻情义深厚，如犀角有灵，感应相通",
+   "concept": 133966,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "环锢#ring_lock",
+   "surface": "环锢",
+   "sense_key": "ring_lock",
+   "definitionZh": "像环一样紧紧锁住或禁锢某物",
+   "concept": 136101,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "用灵#effective_result",
+   "surface": "用灵",
+   "sense_key": "effective_result",
+   "definitionZh": "指方法或药物产生预期的良好效果",
+   "concept": 138005,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "界乘#boundary_multiplication",
+   "surface": "界乘",
+   "sense_key": "boundary_multiplication",
+   "definitionZh": "通过边界划分产生的乘法关系或结果",
+   "concept": 138612,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "疏斥#repulsion",
+   "surface": "疏斥",
+   "sense_key": "repulsion",
+   "definitionZh": "相互排斥或远离的力或性质",
+   "concept": 139101,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "离构#li_gou_disassembly",
+   "surface": "离构",
+   "sense_key": "li_gou_disassembly",
+   "definitionZh": "结构分离或解体",
+   "concept": 148166,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "科虫体#insect_body",
+   "surface": "科虫体",
+   "sense_key": "insect_body",
+   "definitionZh": "昆虫或节肢动物的整体躯体结构",
+   "concept": 149159,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "粃宿#bad_governance",
+   "surface": "粃宿",
+   "sense_key": "bad_governance",
+   "definitionZh": "指代政令败坏或政治混乱的状态",
+   "concept": 153682,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "羐碍#sheep_obstacle",
+   "surface": "羐碍",
+   "sense_key": "sheep_obstacle",
+   "definitionZh": "羊受到的阻碍或障碍",
+   "concept": 158442,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "肤公#superficial_judgment",
+   "surface": "肤公",
+   "sense_key": "superficial_judgment",
+   "definitionZh": "指肤浅、不深刻的公论或见解。",
+   "concept": 160736,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "节正#jie_zheng",
+   "surface": "节正",
+   "sense_key": "jie_zheng",
+   "definitionZh": "竹节或关节处向上突起的部分",
+   "concept": 163967,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "蚁驹#small_horse",
+   "surface": "蚁驹",
+   "sense_key": "small_horse",
+   "definitionZh": "比喻极小的马或微小的事物",
+   "concept": 168029,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "蟹形字#crab_shape_character",
+   "surface": "蟹形字",
+   "sense_key": "crab_shape_character",
+   "definitionZh": "形状类似螃蟹的汉字或符号",
+   "concept": 169305,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "蟺绪#eel_thread",
+   "surface": "蟺绪",
+   "sense_key": "eel_thread",
+   "definitionZh": "鳗鱼般的思绪或连绵的情意",
+   "concept": 169332,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "蠢迪#foolish_enlightenment",
+   "surface": "蠢迪",
+   "sense_key": "foolish_enlightenment",
+   "definitionZh": "指愚钝中的开悟或大智若愚的境界",
+   "concept": 169428,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "行果#xing_guo",
+   "surface": "行果",
+   "sense_key": "xing_guo",
+   "definitionZh": "行为果断坚决",
+   "concept": 169880,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "行档#row_format",
+   "surface": "行档",
+   "sense_key": "row_format",
+   "definitionZh": "排列成行的档次或规格等级",
+   "concept": 169882,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "解政#liberate_politics",
+   "surface": "解政",
+   "sense_key": "liberate_politics",
+   "definitionZh": "解除政治束缚或解放政体",
+   "concept": 172612,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "谕然#yuran_state",
+   "surface": "谕然",
+   "sense_key": "yuran_state",
+   "definitionZh": "明白知晓后呈现的状态",
+   "concept": 177363,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "趣利#interest_profit",
+   "surface": "趣利",
+   "sense_key": "interest_profit",
+   "definitionZh": "因兴趣而产生的利益或收益",
+   "concept": 182335,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "趣役#interest_service",
+   "surface": "趣役",
+   "sense_key": "interest_service",
+   "definitionZh": "志趣役使或心意驱使",
+   "concept": 182341,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "躁剽#rash_thief",
+   "surface": "躁剽",
+   "sense_key": "rash_thief",
+   "definitionZh": "行动轻率且剽悍勇猛",
+   "concept": 183825,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "转魄#zhuan_po_soul_move",
+   "surface": "转魄",
+   "sense_key": "zhuan_po_soul_move",
+   "definitionZh": "魂魄动摇或精神恍惚不定",
+   "concept": 184566,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "轲思#deep_thought",
+   "surface": "轲思",
+   "sense_key": "deep_thought",
+   "definitionZh": "指深邃或独特的思考与思绪",
+   "concept": 184813,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "边果#lateral_fruit",
+   "surface": "边果",
+   "sense_key": "lateral_fruit",
+   "definitionZh": "植物学中指侧生或侧膜胎座发育而成的果实",
+   "concept": 186059,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "迁迷#disoriented_migration",
+   "surface": "迁迷",
+   "sense_key": "disoriented_migration",
+   "definitionZh": "在迁移或变动过程中迷失方向或状态",
+   "concept": 186370,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "过索#guo_suo",
+   "surface": "过索",
+   "sense_key": "guo_suo",
+   "definitionZh": "通过绳索或线索进行跨越或联系",
+   "concept": 186676,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "追坐#follow_seat",
+   "surface": "追坐",
+   "sense_key": "follow_seat",
+   "definitionZh": "追随座位或就座次序",
+   "concept": 188836,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "逆定#inverse_definition",
+   "surface": "逆定",
+   "sense_key": "inverse_definition",
+   "definitionZh": "由结果反推原因或条件的定义方式",
+   "concept": 189557,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "选流#selected_flow",
+   "surface": "选流",
+   "sense_key": "selected_flow",
+   "definitionZh": "经过选择后的流动或流向",
+   "concept": 189730,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "通候#general_waiting",
+   "surface": "通候",
+   "sense_key": "general_waiting",
+   "definitionZh": "普遍地等待或候见的情境",
+   "concept": 190070,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "邻菌#neighbor_bacterium",
+   "surface": "邻菌",
+   "sense_key": "neighbor_bacterium",
+   "definitionZh": "居住在邻近位置或具有邻近关系的细菌生物体",
+   "concept": 193103,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "铁牡#iron_male",
+   "surface": "铁牡",
+   "sense_key": "iron_male",
+   "definitionZh": "指代雄性铁器或具有阳刚特质的金属实体",
+   "concept": 196428,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "闲粹#pure_leisure",
+   "surface": "闲粹",
+   "sense_key": "pure_leisure",
+   "definitionZh": "纯粹而无杂念的闲暇状态",
+   "concept": 198378,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "陆溺#land_and_sea",
+   "surface": "陆溺",
+   "sense_key": "land_and_sea",
+   "definitionZh": "陆地与海洋，泛指天下或世间万物",
+   "concept": 199726,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "革新变旧#change_new_to_old",
+   "surface": "革新变旧",
+   "sense_key": "change_new_to_old",
+   "definitionZh": "将新的状态或事物转变为旧的状态或事物",
+   "concept": 204238,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "靳故#jin_gu",
+   "surface": "靳故",
+   "sense_key": "jin_gu",
+   "definitionZh": "吝惜旧事或故意保留过往的缘由不示人",
+   "concept": 204259,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "馈转#feed_forward",
+   "surface": "馈转",
+   "sense_key": "feed_forward",
+   "definitionZh": "将信号或能量传递并转换至另一处",
+   "concept": 207830,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "馋鱼#greedy_fish",
+   "surface": "馋鱼",
+   "sense_key": "greedy_fish",
+   "definitionZh": "贪吃食物的鱼类生物",
+   "concept": 207871,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "驾盐#add_salt",
+   "surface": "驾盐",
+   "sense_key": "add_salt",
+   "definitionZh": "在烹饪过程中加入食盐作为调味",
+   "concept": 208987,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "鬵甲#turtle_shell",
+   "surface": "鬵甲",
+   "sense_key": "turtle_shell",
+   "definitionZh": "乌龟背部的坚硬外壳",
+   "concept": 210412,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "鲜腊#dried_meat",
+   "surface": "鲜腊",
+   "sense_key": "dried_meat",
+   "definitionZh": "经过风干或熏制处理的肉类制品",
+   "concept": 211270,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "鲵鲋#axolotl_frog",
+   "surface": "鲵鲋",
+   "sense_key": "axolotl_frog",
+   "definitionZh": "一种两栖动物，外形似鲵，常栖息于水中",
+   "concept": 211360,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "鸥鸦#gull_and_crow",
+   "surface": "鸥鸦",
+   "sense_key": "gull_and_crow",
+   "definitionZh": "鸥与鸦两种水鸟与陆鸟的合称",
+   "concept": 211888,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  },
+  {
+   "id": "遮抜#zhe_ba_cover_exceed",
+   "surface": "遮抜",
+   "sense_key": "zhe_ba_cover_exceed",
+   "definitionZh": "遮盖超过限度或范围",
+   "concept": 217863,
+   "reason": "agent裁定:定义不成立(双族reject)"
+  }
+ ],
+ "n": 214
+}

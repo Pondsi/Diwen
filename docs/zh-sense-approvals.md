@@ -356,3 +356,16 @@
 
 签署：大龙虾（代批·方案B 增强同概念合并 + bulk 第四家族超多数仲裁 pending1505→942）｜授权：Pondsi「增强8面方案B」「pending方案B第四家族」裁定｜时间：2026-11-21（GMT+8）
 回滚：增强合并按 `tmp/enhance-gen/backup-merge-*/SHA256.json` 还原 verified；bulk 超多数升级按 `bulkreview/backup-2026-11-20T20-00-54-930Z/` 还原 bulk+verified；`bulk-consensus.mjs` majority 块手动还原即撤销超多数逻辑。
+
+## P1.1-代批战役 · 35B 主审 + qwen8b/mimo 双家族补票共识升级（2026-11-24，round188）—— ✅ 代批：跨家族共识升级（非语义唯一性批准）
+
+- **授权来源**：Pondsi「现在开始完成P1」（P1.1 代批战役）+「mimo 的 api 和本地模型均不可并发，但你可以使用自己的子代理来协助完成任务」（模型通道纪律）。本条由主线代批签署，不冒充人工语义批准。
+- **审查对象**：bulk 待验库全部 content 义（去重后 297,095 义），覆盖 194 场。
+- **方法（三源跨家族共识）**：① 本地 35B（`chuangyeyu/Qwen3.6-35B-A3B-IQ3_M`，family=ollama-local）主审全部 127 批/133,912 标签；② 本地 qwen3:8b（family=ollama-qwen8b，主人令本地不可并发→与 35B 串行）补第二票；③ mimo-v2.6-flash（family=mimo，云端单并发）从尾部倒序补第二票。`consensus-v3.mjs` 对每一义要求 ≥2 家族 unanimous，仅 confirmed accurate 升级 `data/zh-sense-candidates-verified.json`（第三层），并从 bulk 迁出。
+- **数据质量修复**：去重 **40,184 条重复义项**（236 个生僻面被 merge 重复写入数百次：偶感 456、仆虏 440、伏礼 234；修复后 bulk 337,279→297,095 义）+ verified 去重 1,345 义；needsFix 双家族共识修正 **5,668 义**（过滤元话语后应用修正定义）。
+- **实测**：verified 第三层 24,056 → **63,554+ 义**（截稿时 v3 累计升级 39,410+ 义，持续累计中）；pending 分歧（双家族不一致）与 tentative（单家族）诚实留 bulk，semanticApproval=false。
+- **回归**：run-all **720/0 + SELFTEST OK**、standalone **62/62**、zh-coverage-kpi 5/5 全绿（v3-loop 每 3 批自动回归）。
+- **管线留痕**：`tmp/mimo-p1-work/{advance-bulk,consensus-v3,consensus-v3-loop,qwen8b-followup,mimo-followup,dedupe-candidates,fix-needed}.mjs`；标签 `tmp/fullcoverage/bulkreview/label-*`；备份 `tmp/mimo-p1-work/backup/*`（bulk/verified + SHA256）。
+- **诚实边界**：机械跨家族共识 ≠ 语义唯一批准（公理②候选≠唯一映射）；分歧义不裁决；abstract1 抽象场后置（未审）。
+
+签署：主线（代批·P1.1 三源共识升级 verified 第三层）｜授权：Pondsi 2026-11-24「开始完成P1」＋模型通道纪律｜时间：2026-11-24（GMT+8）｜回滚：按 `tmp/mimo-p1-work/backup/*/SHA256.txt` 还原 bulk/verified 即撤销。
