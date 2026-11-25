@@ -1,0 +1,10 @@
+{
+ "licenseId": "DW-0D138134",
+ "licensee": "Pondsi-厂商自用",
+ "mode": "machine",
+ "machine": "1df7ec14d58e5c235d4aad1d1d59f547",
+ "expires": "2036-11-22",
+ "passphrase": "cx1pAxfce2vuaD2u",
+ "note": "所有者自用；与 .lic 配套使用。本文件含明文口令，仅存私人仓，勿外发。",
+ "uses": "把 <licenseId>.lic 命名为 diwen.lic 放项目根，设置 DIWEN_LICENSE_KEY=<passphrase>"
+}

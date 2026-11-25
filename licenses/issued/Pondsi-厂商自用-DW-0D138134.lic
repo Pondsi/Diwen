@@ -1,0 +1,24 @@
+{
+ "v": 1,
+ "id": "DW-0D138134",
+ "kid": "53d7d12030a5e482",
+ "licensee": "Pondsi-厂商自用",
+ "mode": "machine",
+ "machine": "1df7ec14d58e5c235d4aad1d1d59f547",
+ "issuedAt": "2026-11-25T14:10:29.499Z",
+ "expires": "2036-11-22T14:10:29.500Z",
+ "salt": "mjYtU8N20ZeWIUOMi/yKhA==",
+ "scrypt": {
+  "N": 32768,
+  "r": 8,
+  "p": 1
+ },
+ "wrapped": {
+  "iv": "MSSJJ4yaAEpuRqeA",
+  "tag": "6oroHHhCSqj0y4aVaWaojA==",
+  "ct": "TGGCiPBE3gVu4qh2WN8XDMIzK7mE4obafpAg3kgtsuI="
+ },
+ "watermark": "2314f5982d55",
+ "note": "所有者自用（绑定控制机）",
+ "sig": "8hkvg+J4d4n2pYCfnYDv8HVt+pdN5qBc/aRa9/lu4RXKD/6KD5QyJqgMwGezG89hdavHPxYE/WAuPnxoWX8kDw=="
+}
