@@ -19,7 +19,8 @@ for (const [rel, o] of Object.entries(container.files)) {
   const d = crypto.createDecipheriv('aes-256-gcm', cek, Buffer.from(o.iv, 'base64'));
   d.setAuthTag(Buffer.from(o.tag, 'base64'));
   const ct = Buffer.concat([d.update(Buffer.from(o.ct, 'base64')), d.final()]);
-  const pt = o.pack === 'gzip' ? zlib.gunzipSync(ct) : ct;
+  let pt = o.pack === 'gzip' ? zlib.gunzipSync(ct) : ct;
+  while (pt.length > 2 && pt[0] === 0x1f && pt[1] === 0x8b) pt = zlib.gunzipSync(pt); // 兼容历史双层 gzip
   files[rel] = { pack: 'gzip', sha256: crypto.createHash('sha256').update(pt).digest('hex'), data: zlib.gzipSync(pt, { level: 9 }).toString('base64') };
   n++;
 }
