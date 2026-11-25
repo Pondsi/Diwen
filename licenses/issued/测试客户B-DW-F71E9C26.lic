@@ -1,0 +1,24 @@
+{
+ "v": 1,
+ "id": "DW-F71E9C26",
+ "kid": "53d7d12030a5e482",
+ "licensee": "测试客户B",
+ "mode": "machine",
+ "machine": "1df7ec14d58e5c235d4aad1d1d59f547",
+ "issuedAt": "2026-11-25T13:21:19.688Z",
+ "expires": "2026-12-25T13:21:19.689Z",
+ "salt": "QUFBV1AYnlmrSlfXse5+og==",
+ "scrypt": {
+  "N": 32768,
+  "r": 8,
+  "p": 1
+ },
+ "wrapped": {
+  "iv": "hD1rf7slzZpSbFS9",
+  "tag": "qWyBiDT5WFD974nH0lgwIg==",
+  "ct": "6hg0nScEQwGkKtVR+D5XbxhRrdtt6vgdBh8/HqQJB9o="
+ },
+ "watermark": "8e06c604b9ab",
+ "note": "",
+ "sig": "7SUAHWQ1Y63+XKeW5ySNd1fdCYnduFEn2oGzZ9wofZ6YSofTt+EJiivxH79NCCValoTMBkbFqSTwhww2O6mXAw=="
+}

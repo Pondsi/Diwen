@@ -1,0 +1,24 @@
+{
+ "v": 1,
+ "id": "DW-DA5A8123",
+ "kid": "53d7d12030a5e482",
+ "licensee": "测试客户A",
+ "mode": "pass",
+ "machine": "",
+ "issuedAt": "2026-11-25T13:20:58.278Z",
+ "expires": "2026-12-25T13:20:58.279Z",
+ "salt": "JMQBEalYf2HkifUDI2dz4Q==",
+ "scrypt": {
+  "N": 32768,
+  "r": 8,
+  "p": 1
+ },
+ "wrapped": {
+  "iv": "+SKqFR+41uAgWv6J",
+  "tag": "s6igckbY41M3uC1Awl1Lpw==",
+  "ct": "Qp+7aT35IndIo+9ucIWRqFariMkEQg/Ir5i1CJtJ4Ww="
+ },
+ "watermark": "250887dacac0",
+ "note": "",
+ "sig": "0zWa6DlADAhqmNBicxV7xn9DHLZa8uHAxrfLBvbflji5bLKK5DpbA60SshqJNhjJTBEOr84FOQWR4Gv/jL33Dw=="
+}

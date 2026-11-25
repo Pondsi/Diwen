@@ -1,0 +1,5 @@
+{
+ "kid": "53d7d12030a5e482",
+ "cek": "Ymgx4rmrv8ygZYjsitDFJ1jMDVAJQs2iXiRXDvpn9S4=",
+ "note": "内容密钥；仅存私人仓。轮换后需重建 data.enc 并重发许可"
+}
