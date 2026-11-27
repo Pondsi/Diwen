@@ -71,12 +71,12 @@ const goldById = new Map(gold.entries.map((e) => [e.id, e]));
   const text = JSON.stringify({ results });
   const ev = evaluateSenseSelection(cases, text, candidates, gold);
   assert.equal(ev.ok, true);
-  assert.equal(ev.senseKeyTotal, 3791); // round181 T3 batch5-8：2065→3791
-  assert.equal(ev.senseKeyCorrect, 3791); // round181：2065→3791（完美选择器）
+  assert.equal(ev.senseKeyTotal, 3291); // round181 T3 batch5-8：2065→3291
+  assert.equal(ev.senseKeyCorrect, 3291); // round181：2065→3291（完美选择器）
   assert.equal(ev.senseKeyAccuracy, 1);
   assert.equal(ev.invalidSelections, 0);
   assert.equal(ev.conceptScore.accuracy, 1);
-  assert.equal(ev.conceptScore.correct, 3791); // round181：2065→3791（完美选择器概念级）
+  assert.equal(ev.conceptScore.correct, 3291); // round181：2065→3291（完美选择器概念级）
   assert.equal(ev.semanticApproval, false);
   ok();
 }
@@ -87,7 +87,7 @@ const goldById = new Map(gold.entries.map((e) => [e.id, e]));
   const ev = evaluateSenseSelection(cases, text, candidates, gold);
   const vCount = gold.entries.filter((e) => e.verbatim).length;
   assert.equal(ev.conceptScore.correct, vCount);
-  assert.equal(ev.conceptScore.underMapMissed, 3791 - vCount); // round181：2065→3791（vCount 动态）
+  assert.equal(ev.conceptScore.underMapMissed, 3291 - vCount); // round181：2065→3291（vCount 动态）
   assert.equal(ev.conceptScore.overMapVerbatim, 0);
   // sense_key 命中率 = gold 中 sense_key 为 null 的比例（verbatim 义项仍带 sense_key，故通常 0）
   assert.equal(ev.senseKeyCorrect, gold.entries.filter((e) => e.sense_key === null).length);
@@ -135,7 +135,7 @@ const goldById = new Map(gold.entries.map((e) => [e.id, e]));
 // 9) candidateIndex 与候选库自洽
 {
   const idx = candidateIndex(candidates);
-  assert.equal(idx.size, 479); // round213：gold 重建并入 317 个词形 → 162→479。 // round181 T3 batch5-8 +64词形：98→162
+  assert.equal(idx.size, 363); // round213b：gold 重建改为「只并入单义面」（多义面需先有 enhance 对照数据）→ 2889→3291。 // round181 T3 batch5-8 +64词形：98→162
   assert.equal(idx.get('面').get('face').concept, 958);
   // D1（第113轮）：面/aspect 已立概念 aspect(3041)，由 verbatim 转为精确映射（更强：断言具体概念）。
   assert.equal(idx.get('面').get('aspect').verbatim, false);
