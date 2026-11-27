@@ -2,10 +2,10 @@
  "note": "≥40MB 工件以 .gz 发布（GitHub 单 blob 上限）；克隆后运行 node scripts/unpack-data.mjs 还原并校验 sha256",
  "thresholdBytes": 41943040,
  "files": {
-  "data/diwen-ontology.owl": "03a357473ec69cb8aa51322eb11ba20c1fbdb67149699b89b9d682928060d54f",
-  "data/roots.json": "6c5a8883720ea1dbcb48015ef31d6d3b90451e77b5ae0b0af2e9979b703fc021",
-  "data/roots.yaml": "bd372bc0d5c8958ae3b0c1ed287c6835d0aaf31b54b2430daae1f82e84c61a2b",
-  "data/zh-sense-candidates-bulk.json": "9236d696e138d3bacbf27e3b167125814d3c21b934fb8e7faf5a20617e7e761a",
-  "data/zh-sense-candidates-verified.json": "f83c683771e27f09484ad5a6b662df05fc4739b97d30880fddade49cb3c987f4"
+  "data/diwen-ontology.owl": "b72f3969900c78dcc20ba69a81bd37223037bbf3b3113d8f25e243021df6a561",
+  "data/roots.json": "84c5016a648f8dd69b960051fb0b3a2a2fa8fa9c2f7b6ce0a055156d970f6990",
+  "data/roots.yaml": "92e8e5406f986be9ef0d6ac0b31e024a2bf8ea6a10270f97a8df32406c640f91",
+  "data/zh-sense-candidates-bulk.json": "b557df7dd3a11cfe1a66f9875269d507d18d848bbdd8b5874d64b78659d51c6a",
+  "data/zh-sense-candidates-verified.json": "1ca1b14073ef291fec463996e46f2636079de9baeb1b76b1ebb3d56c5e76f373"
  }
 }
