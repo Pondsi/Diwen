@@ -6,7 +6,7 @@
 
 > 能力边界：dsh 侧当前 **2 工具**（无 `diwen_select`）；云端级联/集成选义（C14/C3）经 MCP `diwen_select`（diwen-mcp@6.3.2）或直接调用核心 `cascadeSelect`/`ensembleSelect`。
 
-许可：**允许商用、不可再分发、必须署名作者 Pondsi**（见 [LICENSE](./LICENSE)）。
+许可：**允许商用、允许再分发、必须署名作者 Pondsi**（见 [LICENSE](./LICENSE)）。
 
 ## 安装
 ```bash

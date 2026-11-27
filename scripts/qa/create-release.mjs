@@ -50,7 +50,7 @@ const body = [
   '- 读音有 **2,414** 概念仍为 `model_curated_pending_verify` 待复核；C1 有 7 例陈旧 gold 有意保留（避免用重建 gold 掩盖信号）。',
   '- 其余 **25 语言**未开始（主人令暂停，框架与规范已就绪）；优美渲染、ASR 清理项目为设计存档、未实现。',
   '',
-  '许可：**允许商用（免费、无需另行授权）、禁止再分发、必须署名** —— Diwen / 迪文 · 作者 **Pondsi** · https://github.com/Pondsi/dsh-diwen',
+  '许可：**允许商用（免费、无需另行授权）、允许再分发、必须署名** —— Diwen / 迪文 · 作者 **Pondsi** · https://github.com/Pondsi/dsh-diwen',
 ].join('\n');
 
 for (const repo of ['Pondsi/dsh-diwen', 'Pondsi/Diwen']) {

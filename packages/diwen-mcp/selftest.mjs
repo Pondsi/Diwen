@@ -4,7 +4,7 @@
 // 流程：spawn server.mjs → initialize → notifications/initialized → tools/list
 //      → tools/call(diwen_map text='我吃饭' model='deterministic') → tools/call(diwen_describe id=1223)
 //      → 错误路径（isError / -32601 / -32700）→ 关闭 stdin 断言退出码 0。
-// 许可：允许商用、不可再分发、必须署名作者 Pondsi。
+// 许可：允许商用、可再分发、必须署名作者 Pondsi。
 
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';

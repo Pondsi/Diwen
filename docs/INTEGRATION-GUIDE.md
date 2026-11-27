@@ -1,7 +1,7 @@
 # Diwen（迪文）技术集成指南
 
 面向**其他项目/开发者**：如何把迪文作为组件集成、调用其 API、理解其数据与校验模型。
-版本：v6.3（中文完整）。许可：自定义 source-available（见 [LICENSE](../LICENSE)），允许商用（无需授权）、不可再分发、集成须署名 Pondsi。
+版本：v6.3（中文完整）。许可：自定义 source-available（见 [LICENSE](../LICENSE)），允许商用（无需授权）、允许再分发、集成须署名 Pondsi。
 
 ---
 
@@ -257,7 +257,7 @@ node src/cli.js lexicon
 - [ ] 决策模型 provider 带 `__none__` 选项。
 - [ ] 决策模型选项容量：`checkModelCapacity` 给建议性提示（不禁止模型）；使用出错时 `classifyModelError` 反馈是否为模型上限问题，由使用者自行调整。
 - [ ] 署名：注明使用 Diwen/迪文 + 作者 Pondsi + 仓库链接（LICENSE 要求）。
-- [ ] 商业使用免费、无需另行授权；不可再分发本项目（见 LICENSE）。
+- [ ] 商业使用免费、无需另行授权；再分发本项目须保留署名（见 LICENSE）。
 - [ ] 不改动 gold/holdout（评测冻结）。
 - [ ] `semanticApproval=false`：机器可校验≠人工语义批准；关键域自行复核。
 
@@ -266,7 +266,7 @@ node src/cli.js lexicon
 - 仅中文活跃；其他语言暂停（公理⑤）。
 - 覆盖率非 100%（公理④设计）；无概念词如实 verbatim。
 - 非翻译器；不做自然语言生成。
-- 自定义许可：允许商用（无需授权）、不可再分发、必须署名 Pondsi。
+- 自定义许可：允许商用（无需授权）、允许再分发、必须署名 Pondsi。
 
 ## 10. 决策模型选项容量：提示 + 错误反馈（round147/148）
 

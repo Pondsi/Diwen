@@ -135,7 +135,7 @@ LICENSE               license
 ```
 
 ## License
-**Commercial use permitted (free, no separate authorization), no redistribution, attribution required**: credit Diwen / 迪文 + author **Pondsi** + repository link. Full terms in [LICENSE](LICENSE).
+**Commercial use permitted (free, no separate authorization), redistribution permitted, attribution required**: credit Diwen / 迪文 + author **Pondsi** + repository link. Full terms in [LICENSE](LICENSE).
 
 ## Limitations
 - Deliverable scripts: **Simplified Chinese (zh) + Traditional Chinese (zh-TW)** sharing the same concept coordinates. The other 25 languages remain roadmap (Axiom ⑤: language-independent mapping, no pivot).

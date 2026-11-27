@@ -1,7 +1,7 @@
 // 迪文（Diwen）DeepSeek Harness（dsh）Cordis 插件 —— 开源壳（open-core）。
 // 核心与概念数据闭源，经依赖已发布的 diwen 核心包（npm diwen，含闭源 core + 加密 data.enc）引入；
 // 本文件不含闭源实现。注册 diwen_map/diwen_describe 工具 + 运行时 skill + 确定性强制层。
-// 许可：允许商用、不可再分发、必须署名作者 Pondsi（见 LICENSE）。
+// 许可：允许商用、可再分发、必须署名作者 Pondsi（见 LICENSE）。
 // 插件规范（官方教程）：https://deepseek-harness.github.io/deepseek-harness/develop/basic/tool
 import { readFileSync } from 'node:fs'
 import { defineTool } from '@deepseek-ai/dsh-tools'

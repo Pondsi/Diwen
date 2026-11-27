@@ -52,7 +52,7 @@ fs.writeFileSync(path.join(DIST, 'data.enc'), zlib.gzipSync(Buffer.from(JSON.str
 const mask = crypto.randomBytes(32);
 const masked = Buffer.from(key.map((b, i) => b ^ mask[i]));
 const env = `// 迪文 open-core 环境壳（开源）：解密 data.enc→临时目录→设 DIWEN_DATA_DIR。核心(core.mjs)与数据闭源。
-// 许可：允许商用、不可再分发、必须署名作者 Pondsi（见 LICENSE）。
+// 许可：允许商用、可再分发、必须署名作者 Pondsi（见 LICENSE）。
 const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
 const MASK = Buffer.from('${mask.toString('base64')}', 'base64');
 const MASKED = Buffer.from('${masked.toString('base64')}', 'base64');
@@ -77,7 +77,7 @@ fs.writeFileSync(path.join(OUT, 'index.mjs'), `import './env.cjs';\nexport * fro
 // 4) 包元数据：package.json / README / LICENSE / types。
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 fs.writeFileSync(path.join(OUT, 'package.json'), JSON.stringify({
-  name: 'diwen', version: pkg.version, description: '迪文（Diwen）概念坐标系统 open-core 包：开源加载壳 + 闭源核心 + 加密概念数据。允许商用、不可再分发、须署名 Pondsi。',
+  name: 'diwen', version: pkg.version, description: '迪文（Diwen）概念坐标系统 open-core 包：开源加载壳 + 闭源核心 + 加密概念数据。允许商用、可再分发、须署名 Pondsi。',
   type: 'module', main: 'index.mjs', types: 'index.d.ts',
   files: ['index.mjs', 'env.cjs', 'dist', 'index.d.ts', 'README.md', 'LICENSE'],
   dependencies: { '@node-rs/jieba': pkg.dependencies['@node-rs/jieba'] },
