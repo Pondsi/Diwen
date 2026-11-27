@@ -5,7 +5,7 @@
   "data/diwen-ontology.owl": "5be72ada019f00b4461da9d744303cd3ac6ecfa8a728524ca8f3ae4cbb232879",
   "data/roots.json": "728080c94d3d63deabf8a557ea4d3577ef95d01e49746501805edd25e0750387",
   "data/roots.yaml": "dc6c787b6446ae90e283151c789e1860c35a66b1ea0efe5cdd0b24937e21140b",
-  "data/zh-sense-candidates-bulk.json": "66e563f1572f19f151eeada90e0fa6985b2c44ec8f9603d40e3352409973459b",
-  "data/zh-sense-candidates-verified.json": "12f1e7c2f7db1fbe284df5aac0ae55028eb425ee8bdcfbc004dd8b716fdf5776"
+  "data/zh-sense-candidates-bulk.json": "660f286c8170a58860958988b85944abacfb3c146e5d48aebaad3ddff8962911",
+  "data/zh-sense-candidates-verified.json": "cadfd993817e9afb6258d7f4c737860218309f1ed4f05013c3af0a50f3bf60ed"
  }
 }
