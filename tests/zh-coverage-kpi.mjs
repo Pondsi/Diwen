@@ -12,9 +12,9 @@ const lex = loadLexicon();
 {
   const kpi = buildKPI({ lex });
   assert.equal(kpi.semanticApproval, false);
-  assert.equal(kpi.conceptInventory.totalRoots, 218521); // round209：概念合并 8 对（义项重指、同义重复义项合一，用「最大 id 回填空位」保 id 连续，冻结集未触碰）→ 218529→218521。 // round181 gapfill +60概念：3257→66105 // round181 gapfill +60概念：3257→66105
+  assert.equal(kpi.conceptInventory.totalRoots, 218470); // round209b：逐条判定批 1 —— 合并 51 对（同义概念）+ 指针修复 3 处，218521→218470（保留 id 连续、冻结集未碰）。 // round209：概念合并 8 对（义项重指、同义重复义项合一，用「最大 id 回填空位」保 id 连续，冻结集未触碰）→ 218529→218521。 // round181 gapfill +60概念：3257→66105 // round181 gapfill +60概念：3257→66105
   assert.equal(kpi.conceptInventory.visualBandRoots, 3200); // round181 视觉带填满
-  assert.equal(kpi.conceptInventory.glyphlessRoots, 215321); // round209：概念合并 8 对（义项重指、同义重复义项合一，用「最大 id 回填空位」保 id 连续，冻结集未触碰）→ 218529→218521。 // round185 全覆盖扩容：无字形id键控概念 117→62905（公理①lemma_zh渲染仍唯一）
+  assert.equal(kpi.conceptInventory.glyphlessRoots, 215270); // round209b：逐条判定批 1 —— 合并 51 对（同义概念）+ 指针修复 3 处，218521→218470（保留 id 连续、冻结集未碰）。 // round209：概念合并 8 对（义项重指、同义重复义项合一，用「最大 id 回填空位」保 id 连续，冻结集未触碰）→ 218529→218521。 // round185 全覆盖扩容：无字形id键控概念 117→62905（公理①lemma_zh渲染仍唯一）
   assert.equal(kpi.conceptInventory.visualCodespace, 3200);
   assert.equal(kpi.slotCoverage.placeCoverage, 1);
   // 计数随第111轮义项库扩容迁移（24→34词形/90→144义项/210→318句）；非放宽，仍为精确等值。
@@ -40,7 +40,7 @@ const lex = loadLexicon();
   //   朴素CI半宽≈±3.0pp（Wilson≈±2.95pp）；义项cluster CI半宽±6.55pp（权威，ρ≈0.62）。详见 round129-fullgold REPORT/DECISION⑮。仍精确等值，非放宽。
   assert.equal(kpi.senseLevelBaseline.accuracy, 0.2111); // 留痕 2026-11-23 三态：0.2253(HEAD 扩张前)→0.2125(mapull 全量扩张后)→0.2111(匹配器贪心回溯修复后)。分解：correct 614→610、overMap 383→407、underMap 583→483。解读=覆盖率上升使陈旧 gold 的漏配大幅下降(−100)同时过度映射上升(+24)；Δaccuracy −0.14pp 在 n=2889 的 ±0.76pp 二项噪声内(不显著)，而 C1 复合词级 0.9369→0.9660 是显著改善。非放宽：本行仍精确等值。
   assert.equal(kpi.senseLevelBaseline.total, 2889); // round181 T3 batch5-8：2065→2889
-  assert.equal(kpi.roundtrip.total, 218521); // round209：概念合并 8 对（义项重指、同义重复义项合一，用「最大 id 回填空位」保 id 连续，冻结集未触碰）→ 218529→218521。 // round181 gapfill：3257→66105 // round181 gapfill：3257→66105
+  assert.equal(kpi.roundtrip.total, 218470); // round209b：逐条判定批 1 —— 合并 51 对（同义概念）+ 指针修复 3 处，218521→218470（保留 id 连续、冻结集未碰）。 // round209：概念合并 8 对（义项重指、同义重复义项合一，用「最大 id 回填空位」保 id 连续，冻结集未触碰）→ 218529→218521。 // round181 gapfill：3257→66105 // round181 gapfill：3257→66105
   assert.equal(kpi.roundtrip.identityFailures, 0);
   assert.equal(kpi.roundtrip.determinismFailures, 0);
   // D4 推进（第118轮）：单字 roots 读音 18→538（Unihan kHanyuPinyin/kMandarin；349单读机械确定+躺冲突解决+165多音字sense→reading+5override；抹/嚼歧义留待审）。数据扩容非放宽，仍精确等值。
@@ -55,7 +55,7 @@ const lex = loadLexicon();
   // P1.3b（2026-11-27 round204）：余 2 条 1-D 策展草案按辞书读音补齐——「道古稽今，言远合近」dào gǔ jī jīn…、
   //   「重打鼓，另开张」chóng dǎ gǔ…（"重"取 chóng＝再一次），来源 manual_verified 并在 pinyin_note 写明依据。
   //   218504→218506；pending 读音归零，余 22 条拉丁/希腊开头按 id3037 先例豁免、1 条数字词豁免。数据改进非放宽，仍精确等值。
-  assert.equal(kpi.pinyinCoverage.withPinyin, 218498); // round209：概念合并 8 对后少 8 个有读音概念（218506→218498）；余 23 为设计豁免（22 外文 + 1 数字词）。 // round181 gapfill：3256→66105；余1数字豁免id3037
+  assert.equal(kpi.pinyinCoverage.withPinyin, 218447); // round209b：逐条判定批 1 —— 合并 51 对（同义概念）+ 指针修复 3 处，218521→218470（保留 id 连续、冻结集未碰）。 // round209：概念合并 8 对后少 8 个有读音概念（218506→218498）；余 23 为设计豁免（22 外文 + 1 数字词）。 // round181 gapfill：3256→66105；余1数字豁免id3037
   // P1.3（2026-11-23）：2414 model_curated_pending_verify 读音复核——A/B/REBUILD 1365 条升 unihan@15.1 + D 类 1027 条含标点长词逐字合成入音（217369→218396），22 条拉丁/希腊开头豁免（同 id3037 先例）。变更归类：适配（数据改进，非放宽）。备份 tmp/mimo-p1-work/backup/roots-before-pinyin-*。仍精确等值。
   ok();
 }
