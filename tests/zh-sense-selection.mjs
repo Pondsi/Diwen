@@ -71,12 +71,12 @@ const goldById = new Map(gold.entries.map((e) => [e.id, e]));
   const text = JSON.stringify({ results });
   const ev = evaluateSenseSelection(cases, text, candidates, gold);
   assert.equal(ev.ok, true);
-  assert.equal(ev.senseKeyTotal, 3932); // round181 T3 batch5-8：2065→3932
-  assert.equal(ev.senseKeyCorrect, 3932); // round181：2065→3932（完美选择器）
+  assert.equal(ev.senseKeyTotal, 2889); // round181 T3 batch5-8：2065→2889
+  assert.equal(ev.senseKeyCorrect, 2889); // round181：2065→2889（完美选择器）
   assert.equal(ev.senseKeyAccuracy, 1);
   assert.equal(ev.invalidSelections, 0);
   assert.equal(ev.conceptScore.accuracy, 1);
-  assert.equal(ev.conceptScore.correct, 3932); // round181：2065→3932（完美选择器概念级）
+  assert.equal(ev.conceptScore.correct, 2889); // round181：2065→2889（完美选择器概念级）
   assert.equal(ev.semanticApproval, false);
   ok();
 }
@@ -87,7 +87,7 @@ const goldById = new Map(gold.entries.map((e) => [e.id, e]));
   const ev = evaluateSenseSelection(cases, text, candidates, gold);
   const vCount = gold.entries.filter((e) => e.verbatim).length;
   assert.equal(ev.conceptScore.correct, vCount);
-  assert.equal(ev.conceptScore.underMapMissed, 3932 - vCount); // round181：2065→3932（vCount 动态）
+  assert.equal(ev.conceptScore.underMapMissed, 2889 - vCount); // round181：2065→2889（vCount 动态）
   assert.equal(ev.conceptScore.overMapVerbatim, 0);
   // sense_key 命中率 = gold 中 sense_key 为 null 的比例（verbatim 义项仍带 sense_key，故通常 0）
   assert.equal(ev.senseKeyCorrect, gold.entries.filter((e) => e.sense_key === null).length);

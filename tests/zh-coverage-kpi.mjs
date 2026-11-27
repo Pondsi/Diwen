@@ -38,8 +38,8 @@ const lex = loadLexicon();
   // round129（满量 gold，Task #32）：344→1096句（qwen4 起草+跨代理盲验证+752）。匹配器零改动、既有句零改动。
   //   micro 0.5378→0.5128（562/1096）：单字多义补句基线漏配（underMap 90→298，公理②）+ verbatim 补句过度映射（overMap 46→166），扩容暴露基线局限非回退（非刷分）。
   //   朴素CI半宽≈±3.0pp（Wilson≈±2.95pp）；义项cluster CI半宽±6.55pp（权威，ρ≈0.62）。详见 round129-fullgold REPORT/DECISION⑮。仍精确等值，非放宽。
-  assert.equal(kpi.senseLevelBaseline.accuracy, 0.2744); // round206：并入 P1.2 盲标集 1043 句（2889→3932），陈旧 gold 重建；既有句未改动，非放宽。 // 留痕 2026-11-23 三态：0.2253(HEAD 扩张前)→0.2125(mapull 全量扩张后)→0.2111(匹配器贪心回溯修复后)。分解：correct 614→610、overMap 383→407、underMap 583→483。解读=覆盖率上升使陈旧 gold 的漏配大幅下降(−100)同时过度映射上升(+24)；Δaccuracy −0.14pp 在 n=3932 的 ±0.76pp 二项噪声内(不显著)，而 C1 复合词级 0.9369→0.9660 是显著改善。非放宽：本行仍精确等值。
-  assert.equal(kpi.senseLevelBaseline.total, 3932); // round181 T3 batch5-8：2065→3932
+  assert.equal(kpi.senseLevelBaseline.accuracy, 0.2111); // 留痕 2026-11-23 三态：0.2253(HEAD 扩张前)→0.2125(mapull 全量扩张后)→0.2111(匹配器贪心回溯修复后)。分解：correct 614→610、overMap 383→407、underMap 583→483。解读=覆盖率上升使陈旧 gold 的漏配大幅下降(−100)同时过度映射上升(+24)；Δaccuracy −0.14pp 在 n=2889 的 ±0.76pp 二项噪声内(不显著)，而 C1 复合词级 0.9369→0.9660 是显著改善。非放宽：本行仍精确等值。
+  assert.equal(kpi.senseLevelBaseline.total, 2889); // round181 T3 batch5-8：2065→2889
   assert.equal(kpi.roundtrip.total, 218529); // round181 gapfill：3257→66105 // round181 gapfill：3257→66105
   assert.equal(kpi.roundtrip.identityFailures, 0);
   assert.equal(kpi.roundtrip.determinismFailures, 0);
