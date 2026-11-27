@@ -9696,5 +9696,3631 @@
    }
   ],
   "notes": ""
+ },
+ "实在": {
+  "contrastive": {
+   "indeed_really": "用于强调，表示确凿无疑；确实如此。",
+   "solid_sturdy": "（工作、物品等）踏实、结实、可靠。",
+   "honest_sincere": "（人）真诚老实，不虚伪。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这次考试的题目实在超出我们的复习范围。",
+    "sense_key": "indeed_really",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他连续加班一个月，工作态度实在令人敬佩。",
+    "sense_key": "indeed_really",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这张桌子用料实在，用了十年还纹丝不动。",
+    "sense_key": "solid_sturdy",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他的手艺实在，做出来的家具经久耐用。",
+    "sense_key": "solid_sturdy",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他是个实在人，答应的事从不敷衍。",
+    "sense_key": "honest_sincere",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "小王为人实在，从不背后说人坏话。",
+    "sense_key": "honest_sincere",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "东西": {
+  "contrastive": {
+   "abstract_matter": "泛指话语、事项、想法等非具体的事物。",
+   "person": "指人，多用于轻蔑、嗔怪或亲昵的称呼。",
+   "east_west": "从东到西的方位或范围。",
+   "physical_thing": "泛指具体可感知的物件、物品。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这本书里讲的东西，大多是作者的个人见解。",
+    "sense_key": "abstract_matter",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "老师提到的那些东西，需要课后慢慢消化。",
+    "sense_key": "abstract_matter",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "那个老东西又在背后说人坏话，真没教养。",
+    "sense_key": "person",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这小东西，整天缠着我要糖吃，拿他没办法。",
+    "sense_key": "person",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这条公路东西贯穿整座城市。",
+    "sense_key": "east_west",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "房子东西长十二米，南北宽八米。",
+    "sense_key": "east_west",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他把桌上的东西收拾干净后便离开了办公室。",
+    "sense_key": "physical_thing",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这些来自东方的东西深受西方收藏家的喜爱。",
+    "sense_key": "physical_thing",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "上面": {
+  "contrastive": {
+   "preceding_text": "位置或次序在前的地方，常指前文所述内容。",
+   "upper_surface": "物体位置较高或靠近顶部的部分；物体的表面。",
+   "superior": "组织或人际关系中地位较高者。",
+   "aspect": "指事物的某个方面或范围。"
+  },
+  "fewshot": [
+   {
+    "sentence": "结合上面的分析，我们可以得出一个重要结论。",
+    "sense_key": "preceding_text",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "关于上面提到的几个要点，还需要进一步落实。",
+    "sense_key": "preceding_text",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "书桌上面放着一盏台灯和几本摊开的书。",
+    "sense_key": "upper_surface",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "屋顶上面覆盖着一层薄薄的白雪。",
+    "sense_key": "upper_surface",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "遇到重大问题，他总是先向上面请示再执行。",
+    "sense_key": "superior",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "新来的经理很受上面器重，很快得到提拔。",
+    "sense_key": "superior",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这位老师在教学上面投入了大量精力。",
+    "sense_key": "aspect",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "我们在售后服务上面还需要改进。",
+    "sense_key": "aspect",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "分别": {
+  "contrastive": {
+   "difference": "事物之间不相同之处。",
+   "separate": "人相互离开，不再在一起。",
+   "distinguish": "在认识上区分不同的事物或特征。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这两份合同的主要分别在于付款周期的长短。",
+    "sense_key": "difference",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "老师逐一讲清了这两种解法的分别。",
+    "sense_key": "difference",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他与恋人分别后，再未收到对方的消息。",
+    "sense_key": "separate",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "战乱中家人分别，音信断绝已有十余年。",
+    "sense_key": "separate",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这两种花很相似，需要仔细分别它们的花瓣形状。",
+    "sense_key": "distinguish",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "初学者往往难以分别语法与修辞之间的细微差别。",
+    "sense_key": "distinguish",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "判断": {
+  "contrastive": {
+   "judge_act": "分析、辨别事物情况后作出裁决或认定。",
+   "discernment": "分析辨别事物的能力。"
+  },
+  "fewshot": [
+   {
+    "sentence": "法官依据现场证据对案件性质作出判断。",
+    "sense_key": "judge_act",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "经验丰富的医生能迅速判断患者的病因。",
+    "sense_key": "judge_act",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他的判断力在复杂局势中发挥了关键作用。",
+    "sense_key": "discernment",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "经验丰富的法官凭借敏锐的判断做出裁决。",
+    "sense_key": "discernment",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "一般": {
+  "contrastive": {
+   "ordinary": "平常的；不特别的。",
+   "generally": "就一般情形而言；大多数情况下如此。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他衣着一般，走在人群中并不起眼。",
+    "sense_key": "ordinary",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "她的相貌虽然一般，性格却十分讨人喜欢。",
+    "sense_key": "ordinary",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这种植物一般生长在潮湿的山谷中。",
+    "sense_key": "generally",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "城里的年轻人一般喜欢在周末聚餐。",
+    "sense_key": "generally",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "儿女": {
+  "contrastive": {
+   "zi_nv": "儿子和女儿的合称；子女。",
+   "young_people": "泛指年轻一代的人。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他膝下只有一双儿女，如今都在外地工作。",
+    "sense_key": "zi_nv",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "老两口把毕生积蓄留给了唯一的儿女。",
+    "sense_key": "zi_nv",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "当代儿女应勇于担当，为社会进步贡献力量。",
+    "sense_key": "young_people",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "天下儿女志在四方，不畏艰难奔赴理想之地。",
+    "sense_key": "young_people",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "发射": {
+  "contrastive": {
+   "transmit": "发出无线电波、信号等。",
+   "fire": "射出枪炮弹丸，使其击中目标。"
+  },
+  "fewshot": [
+   {
+    "sentence": "卫星向地面持续发射加密信号，供接收站分析数据。",
+    "sense_key": "transmit",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "基站每隔十分钟向覆盖区发射一次定位信标。",
+    "sense_key": "transmit",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "炮兵按命令向敌方阵地发射了三发炮弹。",
+    "sense_key": "fire",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "机枪手瞄准来犯之敌，连续发射了数十发子弹。",
+    "sense_key": "fire",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "当年": {
+  "contrastive": {
+   "tong_yi_nian": "就在本年；同一个年份。",
+   "zhuang_nian": "指身强力壮的年纪。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他九月入学，当年便以优异成绩完成学业。",
+    "sense_key": "tong_yi_nian",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "工程于三月开工，当年年底便全线通车。",
+    "sense_key": "tong_yi_nian",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他虽已年迈，回想当年仍觉精力充沛。",
+    "sense_key": "zhuang_nian",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "莫叹如今体弱，谁无意气风发的当年。",
+    "sense_key": "zhuang_nian",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "恢复": {
+  "contrastive": {
+   "recover": "身体或机能回到正常健康状态。",
+   "resume": "中断后继续进行某种活动或状态。"
+  },
+  "fewshot": [
+   {
+    "sentence": "经过一个月的休养，他的身体已经完全恢复。",
+    "sense_key": "recover",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "手术很成功，他的肝功能正在逐步恢复。",
+    "sense_key": "recover",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "因暴雨中断的高铁线路已于次日凌晨恢复运行。",
+    "sense_key": "resume",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "经过多方协商，中断两年的双边会谈终于恢复举行。",
+    "sense_key": "resume",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "机关": {
+  "contrastive": {
+   "organ": "办理事务的部门或机构。",
+   "scheme": "秘密而周密的计策，或做事的关键门道。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他拿着介绍信到机关报到上班。",
+    "sense_key": "organ",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这件事需要经过上级机关批准才能执行。",
+    "sense_key": "organ",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他一眼就看穿了对手设下的机关。",
+    "sense_key": "scheme",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "要办好这件事，得先找到其中的机关。",
+    "sense_key": "scheme",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "斗争": {
+  "contrastive": {
+   "resist": "对不公、压迫或不合理的事物进行反抗。",
+   "strive": "为克服困难或实现目标而持续努力。"
+  },
+  "fewshot": [
+   {
+    "sentence": "工人们奋起斗争，要求废除苛刻的劳动制度。",
+    "sense_key": "resist",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "她为争取女性平等权益坚持了数年的斗争。",
+    "sense_key": "resist",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "科学家们与恶劣环境展开顽强斗争，终于培育出新品种。",
+    "sense_key": "strive",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他通过不懈斗争战胜病魔，重新回到了工作岗位。",
+    "sense_key": "strive",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "机械": {
+  "contrastive": {
+   "mechanical": "形容行为或思维僵硬、缺乏变化，像机器一样。",
+   "machine": "利用力学原理组成的各种装置。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他机械地重复每天相同的作息，完全不愿尝试新的生活方式。",
+    "sense_key": "mechanical",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他对问题的思考过于机械，不懂得从多角度灵活分析。",
+    "sense_key": "mechanical",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "工厂里的机械日夜运转，生产效率很高。",
+    "sense_key": "machine",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他正在检修一台大型机械，以确保正常运行。",
+    "sense_key": "machine",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "样子": {
+  "contrastive": {
+   "tendency": "事物发展变化的趋向。",
+   "outward_appearance": "物体外在的形状或轮廓。",
+   "facial_expression": "面部或姿态中流露出来的情态。"
+  },
+  "fewshot": [
+   {
+    "sentence": "从目前的经济数据看，市场明显呈现出好转的样子。",
+    "sense_key": "tendency",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这项工程已进行过半，看样子能在年底前完工。",
+    "sense_key": "tendency",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "那尊石像历经风雨，依然保持着古朴庄重的样子。",
+    "sense_key": "outward_appearance",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "透过云层，隐约可见远处山峰起伏的轮廓样子。",
+    "sense_key": "outward_appearance",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他眉头紧锁，脸上写满了焦急的样子。",
+    "sense_key": "facial_expression",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "听到好消息，她脸上浮现出喜悦的样子。",
+    "sense_key": "facial_expression",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "代表": {
+  "contrastive": {
+   "symbolize": "作为某类事物的象征或典型例子。",
+   "act_on_behalf": "代替他人或集体办事、发言或行使职权。",
+   "representative": "受委托或经选举而代替他人办事、发言的人。"
+  },
+  "fewshot": [
+   {
+    "sentence": "梅花常被视作中国人坚韧不屈精神的代表。",
+    "sense_key": "symbolize",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "长江流域的水乡古镇是江南文化的代表。",
+    "sense_key": "symbolize",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "王教授代表课题组在大会上作了学术报告。",
+    "sense_key": "act_on_behalf",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "张经理代表公司与外商进行了合同谈判。",
+    "sense_key": "act_on_behalf",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他是全班同学选举的代表，将在会上发言。",
+    "sense_key": "representative",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公司派代表参加明天的商务洽谈会。",
+    "sense_key": "representative",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "实际": {
+  "contrastive": {
+   "objective_reality": "客观存在的事物；真实的情况。",
+   "actual_real": "确实存在或发生的；并非虚假或想象的。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他深入基层，亲眼看到了普通工人的实际。",
+    "sense_key": "objective_reality",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "很多人只看到表面现象，未去探究事情的实际。",
+    "sense_key": "objective_reality",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "我们先去现场看看实际施工进度再做决定。",
+    "sense_key": "actual_real",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这些数据反映了灾区人民的实际生活状况。",
+    "sense_key": "actual_real",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "实力": {
+  "contrastive": {
+   "shili_strength": "实际的物质力量或综合力量",
+   "shili_ability": "个人或组织具备的做事才能"
+  },
+  "fewshot": [
+   {
+    "sentence": "经过多年发展，这家企业的经济实力已跻身行业前列。",
+    "sense_key": "shili_strength",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "对方实力雄厚，我们需谨慎应对。",
+    "sense_key": "shili_strength",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他凭借扎实的专业实力，竞聘到了项目负责人。",
+    "sense_key": "shili_ability",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "评委一致认为该选手实力出众，值得重点培养。",
+    "sense_key": "shili_ability",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "打击": {
+  "contrastive": {
+   "strike_beat": "用器物或手重重地敲打物体。",
+   "attack_combat": "主动用武力或强力手段对付敌方、犯罪等目标。",
+   "dampen_frustrate": "使人的信心、热情、积极性等受到损伤。"
+  },
+  "fewshot": [
+   {
+    "sentence": "汽修工用橡胶锤打击车身凹陷处，耐心将其慢慢敲平。",
+    "sense_key": "strike_beat",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "石匠挥动铁凿打击花岗岩，细碎的石屑随之四散。",
+    "sense_key": "strike_beat",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "警方近日展开专项行动，严厉打击跨境电信诈骗团伙。",
+    "sense_key": "attack_combat",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "驻边部队部署重兵，集中打击盘踞山林的武装叛乱组织。",
+    "sense_key": "attack_combat",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "连续的失败严重打击了他的创作热情。",
+    "sense_key": "dampen_frustrate",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "不公正的评价一度打击了团队的士气。",
+    "sense_key": "dampen_frustrate",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "根本": {
+  "contrastive": {
+   "root": "事物的根源或基础。",
+   "utterly": "彻底；完全，多用于否定。"
+  },
+  "fewshot": [
+   {
+    "sentence": "要解决这一难题，必须先找到问题的根本所在。",
+    "sense_key": "root",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "没有稳固的地基，再高的大楼也失去了根本。",
+    "sense_key": "root",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他根本不知道这件事的来龙去脉。",
+    "sense_key": "utterly",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这道难题根本不需要任何提示。",
+    "sense_key": "utterly",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "行动": {
+  "contrastive": {
+   "walk_around": "移动身体或改变所在位置。",
+   "measure_taken": "为处理事情或达成目标而采取的具体做法。"
+  },
+  "fewshot": [
+   {
+    "sentence": "老人步履蹒跚，行动迟缓地穿过走廊。",
+    "sense_key": "walk_around",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "受惊的羚羊迅速行动，逃离了捕食者。",
+    "sense_key": "walk_around",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "面对突发状况，他迅速采取果断行动化解了危机。",
+    "sense_key": "measure_taken",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公司决定采取具体行动来改善员工的福利待遇。",
+    "sense_key": "measure_taken",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "维护": {
+  "contrastive": {
+   "maintain_equipment": "对机器、设备、设施等采取养护措施，使其保持正常可用状态。",
+   "uphold_rights_interest": "保护权益、尊严、正义等，使其不受侵害或破坏。",
+   "sustain_state": "使某种关系、秩序、局面等持续存在或延续。"
+  },
+  "fewshot": [
+   {
+    "sentence": "工程师定期维护服务器，确保数据稳定运行。",
+    "sense_key": "maintain_equipment",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "物业人员每日维护小区设施，保障居民生活。",
+    "sense_key": "maintain_equipment",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他挺身而出维护了弱者的尊严。",
+    "sense_key": "uphold_rights_interest",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "法律致力于维护社会的公平正义。",
+    "sense_key": "uphold_rights_interest",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "双方通过定期会晤维护双边关系的稳定。",
+    "sense_key": "sustain_state",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "警方迅速行动维护了市场的交易秩序。",
+    "sense_key": "sustain_state",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "集中": {
+  "contrastive": {
+   "concentrate": "把分散的人事物或力量等聚集起来。",
+   "focus_on": "使思想、注意力集中于某一对象或活动。"
+  },
+  "fewshot": [
+   {
+    "sentence": "指挥部迅速集中了周边三个营的兵力准备反攻。",
+    "sense_key": "concentrate",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公司决定集中优势资源攻克这项核心技术难题。",
+    "sense_key": "concentrate",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他深吸一口气，努力集中注意力完成最后的冲刺。",
+    "sense_key": "focus_on",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "为了通过考试，她集中全部精力复习核心考点。",
+    "sense_key": "focus_on",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "中学": {
+  "contrastive": {
+   "middle_school": "实施中等教育的学校。",
+   "chinese_traditional_learning": "中国传统的学术文化，与西学相对。"
+  },
+  "fewshot": [
+   {
+    "sentence": "那所重点中学的升学率常年位居全市前列。",
+    "sense_key": "middle_school",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "放学后，许多中学生选择在图书馆自习。",
+    "sense_key": "middle_school",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他致力于弘扬中学，以抵御西学的冲击。",
+    "sense_key": "chinese_traditional_learning",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "书院讲习中学，注重经史子集的研读。",
+    "sense_key": "chinese_traditional_learning",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "先生": {
+  "contrastive": {
+   "mister": "对成年男性的礼貌尊称。",
+   "teacher": "旧时对有学问或有教学身份者的尊称。",
+   "husband": "女子称自己的丈夫，多用于方言或旧时。"
+  },
+  "fewshot": [
+   {
+    "sentence": "那位先生穿着深色西装，正站在门口等候。",
+    "sense_key": "mister",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "麻烦那位先生把窗户关一下，外面风大。",
+    "sense_key": "mister",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "村里德高望重的老学者，被乡亲们尊称为先生。",
+    "sense_key": "teacher",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "民国时期的私塾里，学生们恭敬地称呼老师为先生。",
+    "sense_key": "teacher",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "她提起先生时，眼角总漾着温柔的笑意。",
+    "sense_key": "husband",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "那封家书里，先生叮嘱她添衣保暖。",
+    "sense_key": "husband",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "先后": {
+  "contrastive": {
+   "order": "先与后；事物发生的时间次序。",
+   "successively": "表示动作或事件一个接一个地发生。"
+  },
+  "fewshot": [
+   {
+    "sentence": "会议记录需严格遵循发言先后，确保逻辑清晰。",
+    "sense_key": "order",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "请按照报名先后顺序发放入场券，避免混乱。",
+    "sense_key": "order",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "宾客们陆续抵达，先后步入宴会厅。",
+    "sense_key": "successively",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他先后担任过经理和总监等职务。",
+    "sense_key": "successively",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "供奉": {
+  "contrastive": {
+   "offering_worship": "恭敬地献上供品，祭祀或礼拜神佛、祖先。",
+   "support_dependents": "供给食物、财物等以赡养长辈或父母。"
+  },
+  "fewshot": [
+   {
+    "sentence": "信众在殿前供奉鲜花，祈求神明庇佑平安。",
+    "sense_key": "offering_worship",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "每逢初一，子孙便供奉祭品以缅怀先祖。",
+    "sense_key": "offering_worship",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "长子每年定期供奉父母，确保二老衣食无忧。",
+    "sense_key": "support_dependents",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "弟子悉心供奉恩师，每日备妥茶饭以示敬意。",
+    "sense_key": "support_dependents",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "创作": {
+  "contrastive": {
+   "create": "创造文学艺术作品。",
+   "creative_work": "创作活动所产生的文学、艺术作品或成果。"
+  },
+  "fewshot": [
+   {
+    "sentence": "作家深夜伏案，潜心创作一部悬疑小说。",
+    "sense_key": "create",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "画家在画布上挥洒笔墨，创作出这幅山水。",
+    "sense_key": "create",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "美术馆展出了这位青年画家的最新创作。",
+    "sense_key": "creative_work",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这部小说是他多年心血凝结成的创作。",
+    "sense_key": "creative_work",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "发出": {
+  "contrastive": {
+   "issue": "发布（命令、指示、文件等）。",
+   "send": "发出（信号、消息等）并传递出去。"
+  },
+  "fewshot": [
+   {
+    "sentence": "总部已发出紧急通知，要求全员即刻集合。",
+    "sense_key": "issue",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "委员会正式发出指示，规定下周起执行新规。",
+    "sense_key": "issue",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "指挥中心向全舰队发出紧急集结信号。",
+    "sense_key": "send",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "气象台于清晨发出暴雨红色预警信号。",
+    "sense_key": "send",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "发达": {
+  "contrastive": {
+   "developed": "事物已有充分发展；兴盛。",
+   "muscular": "（身体某部位）发育充分，粗壮有力。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这座沿海城市凭借优越的地理位置，经济迅速发达起来。",
+    "sense_key": "developed",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "经过多年培育，该地区的农业基础设施已相当发达。",
+    "sense_key": "developed",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "经过长期锻炼，他的臂肌发达，握力惊人。",
+    "sense_key": "muscular",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这位举重运动员腿部肌肉发达，爆发力极强。",
+    "sense_key": "muscular",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "左右": {
+  "contrastive": {
+   "left_right": "左方与右方；泛指两旁或附近。",
+   "approximately": "用于数量词之后，表示接近该数量或约略。",
+   "control": "影响或支配某事物的发展方向。"
+  },
+  "fewshot": [
+   {
+    "sentence": "大厅左右两侧排列着高大的立柱。",
+    "sense_key": "left_right",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他在门口左右徘徊，迟迟未进。",
+    "sense_key": "left_right",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他大概三十左右，看起来十分年轻。",
+    "sense_key": "approximately",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这场会议预计持续两个小时左右。",
+    "sense_key": "approximately",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "舆论的走向往往能左右企业的生死存亡。",
+    "sense_key": "control",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "关键的一票足以左右这场选举的最终结果。",
+    "sense_key": "control",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "地方": {
+  "contrastive": {
+   "aspect": "事物相对独立的某一侧面或部分。",
+   "local": "本地；当地（与中央相对）。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这篇文章在逻辑地方存在明显漏洞。",
+    "sense_key": "aspect",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他在细节地方处理得非常严谨。",
+    "sense_key": "aspect",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "地方财政需统筹兼顾民生支出与基础设施建设。",
+    "sense_key": "local",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "地方政府依据本地资源禀赋制定了特色产业规划。",
+    "sense_key": "local",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "地理": {
+  "contrastive": {
+   "geography_discipline": "研究地球表面自然环境与人文现象的空间分布及其相互关系的学科。",
+   "geographical_conditions": "某一地域内地形、气候、水文、植被等自然要素与人口、聚落、产业等人文要素的总称"
+  },
+  "fewshot": [
+   {
+    "sentence": "地理课重点讲解气候与地形的空间分布规律。",
+    "sense_key": "geography_discipline",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他报考地理专业以探索人地关系的演变机制。",
+    "sense_key": "geography_discipline",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "该省地理环境复杂，兼具高原山地与平原盆地。",
+    "sense_key": "geographical_conditions",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "当地地理条件优越，适宜发展特色农业产业。",
+    "sense_key": "geographical_conditions",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "对象": {
+  "contrastive": {
+   "object": "行动或思考时作为目标的人或事物。",
+   "romantic_partner": "恋爱中的一方",
+   "instance": "面向对象编程中由类创建的实体"
+  },
+  "fewshot": [
+   {
+    "sentence": "经过反复筛选，他终于确定了论文的研究对象。",
+    "sense_key": "object",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "狙击手屏住呼吸，紧紧锁定远处的射击对象。",
+    "sense_key": "object",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他向暗恋多年的对象送出了精心准备的礼物。",
+    "sense_key": "romantic_partner",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这对恋人终于确定了彼此作为终身对象的关系。",
+    "sense_key": "romantic_partner",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "实例化类后，生成的对象便拥有了独立的属性。",
+    "sense_key": "instance",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "通过调用对象的方法，程序得以执行具体操作。",
+    "sense_key": "instance",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "形象": {
+  "contrastive": {
+   "appearance": "人或事物的具体形状、外貌。",
+   "character": "文艺作品中创造出来的具体生动的人物形象。"
+  },
+  "fewshot": [
+   {
+    "sentence": "雕塑家精心打磨大理石，还原了人物原本的形象。",
+    "sense_key": "appearance",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "透过浑浊的河水，隐约可见水底石头的形象。",
+    "sense_key": "appearance",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这部小说塑造了一位坚韧不拔的女性形象。",
+    "sense_key": "character",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "导演通过细腻的表演确立了主角的鲜明形象。",
+    "sense_key": "character",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "志愿": {
+  "contrastive": {
+   "aspiration": "志向和愿望。",
+   "volunteer_for": "主动决定承担某项任务或参加某项活动。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他毅然放弃高薪，追随志愿投身偏远山区教育。",
+    "sense_key": "aspiration",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这份志愿书承载着他改变家乡面貌的坚定志向。",
+    "sense_key": "aspiration",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他主动志愿承担这次紧急救援任务。",
+    "sense_key": "volunteer_for",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "同学们纷纷志愿报名参加社区服务。",
+    "sense_key": "volunteer_for",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "时候": {
+  "contrastive": {
+   "time_span": "某一时刻或一段时间的统称。",
+   "occasion": "适合做某事的时机或节令。"
+  },
+  "fewshot": [
+   {
+    "sentence": "那个阳光明媚的下午，是我记忆中最美好的时候。",
+    "sense_key": "time_span",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "每当夜深人静，他总会想起那段奋斗的时候。",
+    "sense_key": "time_span",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "春暖花开，正是踏青的好时候。",
+    "sense_key": "occasion",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "秋高气爽，正是登高望远的好时候。",
+    "sense_key": "occasion",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "方便": {
+  "contrastive": {
+   "make_convenient": "为某人做事创造便利条件。",
+   "relieve_oneself": "婉称上厕所大小便。"
+  },
+  "fewshot": [
+   {
+    "sentence": "为了方便邻居出行，他在楼道里安装了感应灯。",
+    "sense_key": "make_convenient",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公司特意调整了班车路线，方便员工上下班。",
+    "sense_key": "make_convenient",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "我去洗手间方便一下，马上回来。",
+    "sense_key": "relieve_oneself",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "服务员，请问洗手间在方便处吗？",
+    "sense_key": "relieve_oneself",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "构成": {
+  "contrastive": {
+   "compose": "由若干部分或要素合成一个整体。",
+   "composition": "事物各组成部分之间的关系及整体组合情况。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这组数据由年龄、性别和收入三个维度构成。",
+    "sense_key": "compose",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "复杂的生态系统由生产者、消费者和分解者构成。",
+    "sense_key": "compose",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "分析该合金的化学构成，以确定其耐腐蚀性能。",
+    "sense_key": "composition",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这部小说的人物构成复杂，展现了丰富的社会关系。",
+    "sense_key": "composition",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "物质": {
+  "contrastive": {
+   "matter": "独立存在于人的意识之外的客观实在。",
+   "material_goods": "与精神相对，指金钱、用品、物资等实际存在的东西。"
+  },
+  "fewshot": [
+   {
+    "sentence": "物质是不依赖于人的意识而存在的客观实在。",
+    "sense_key": "matter",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "哲学认为物质是标志客观实在的哲学范畴。",
+    "sense_key": "matter",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他虽清贫，却从不为物质享受所累。",
+    "sense_key": "material_goods",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这场交易主要涉及物质利益的分配。",
+    "sense_key": "material_goods",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "电话": {
+  "contrastive": {
+   "telephone": "利用电信号传输声音的通信装置。",
+   "phone_call": "通过电话装置进行的交谈；一次电话联系。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他拿起桌上的电话，拨通了总机号码。",
+    "sense_key": "telephone",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "那部老式电话的听筒里传来沙沙声。",
+    "sense_key": "telephone",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "昨晚他打来电话，询问项目进度。",
+    "sense_key": "phone_call",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "我们通电话时信号突然中断了。",
+    "sense_key": "phone_call",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "科学": {
+  "contrastive": {
+   "scientific_knowledge": "反映客观世界规律的分科知识体系。",
+   "scientific_or_reasonable": "符合科学规律的；合乎理性的。"
+  },
+  "fewshot": [
+   {
+    "sentence": "物理学作为自然科学的基石，揭示了物质运动的基本规律。",
+    "sense_key": "scientific_knowledge",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "现代科学体系将知识细分为众多相互独立的学科分支。",
+    "sense_key": "scientific_knowledge",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "制定科学合理的计划能显著提升工作效率。",
+    "sense_key": "scientific_or_reasonable",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他的分析逻辑严密，结论十分科学合理。",
+    "sense_key": "scientific_or_reasonable",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "空间": {
+  "contrastive": {
+   "physical_space": "物体存在、运动及位置关系所依托的三维广延范围。",
+   "room_for_action": "可供活动、发展或选择的机会和回旋范围。"
+  },
+  "fewshot": [
+   {
+    "sentence": "飞船在浩瀚宇宙中自由穿梭，探索未知的三维空间。",
+    "sense_key": "physical_space",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "建筑师通过模型展示建筑内部的空间布局与层次。",
+    "sense_key": "physical_space",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "谈判陷入僵局，双方仍保留着最后的妥协空间。",
+    "sense_key": "room_for_action",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "市场饱和后，该企业急需拓展海外业务空间。",
+    "sense_key": "room_for_action",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "贡献": {
+  "contrastive": {
+   "contribution_result": "对国家、公众或某项事业所作的有益的事或成果。",
+   "devote_to": "把物资、力量、时间等主动献给国家、公众或某项事业。"
+  },
+  "fewshot": [
+   {
+    "sentence": "袁隆平院士为人类粮食安全作出了巨大贡献。",
+    "sense_key": "contribution_result",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这项技术突破为行业进步作出了重要贡献。",
+    "sense_key": "contribution_result",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "科学家们将毕生精力贡献给了人类航天事业。",
+    "sense_key": "devote_to",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他慷慨解囊，将全部积蓄贡献给灾区重建。",
+    "sense_key": "devote_to",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "功夫": {
+  "contrastive": {
+   "time_effort": "为做成某事而耗费的时间与精力。",
+   "martial_arts": "中国传统武术；以拳术、器械等攻防技法为核心的身体技艺。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这道名菜火候极准，厨师下了不少功夫。",
+    "sense_key": "time_effort",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他花了一年功夫，终于攻克了这个难题。",
+    "sense_key": "time_effort",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他自幼习武，精通少林功夫，拳脚间尽显刚劲。",
+    "sense_key": "martial_arts",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这位老艺人展示的太极拳功夫，行云流水，韵味十足。",
+    "sense_key": "martial_arts",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "南方": {
+  "contrastive": {
+   "south": "南边的地方；中国南部地区。",
+   "south_direction": "朝南的方向。"
+  },
+  "fewshot": [
+   {
+    "sentence": "南方气候温暖湿润，非常适合热带作物生长。",
+    "sense_key": "south",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "每年冬季，大量候鸟会迁徙至南方越冬。",
+    "sense_key": "south",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "推开窗，南方吹来一阵湿润的暖风。",
+    "sense_key": "south_direction",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "那座古宅坐北朝南，南方采光极佳。",
+    "sense_key": "south_direction",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "奴隶": {
+  "contrastive": {
+   "slave": "为奴隶主劳动而没有人身自由的人。",
+   "slave_figurative": "被欲望、习惯或外在力量支配而不能自主的人。"
+  },
+  "fewshot": [
+   {
+    "sentence": "古罗马的奴隶在矿山中终日劳作。",
+    "sense_key": "slave",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "庄园主鞭笞着偷懒的奴隶。",
+    "sense_key": "slave",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他沦为金钱的奴隶，终日忙碌却不知为何而活。",
+    "sense_key": "slave_figurative",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "旧习俗如无形的枷锁，将她束缚为传统的奴隶。",
+    "sense_key": "slave_figurative",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "报道": {
+  "contrastive": {
+   "report": "通过媒体把新闻告诉群众。",
+   "news_article": "新闻机构就新近发生的事实向公众发布的文字报道。"
+  },
+  "fewshot": [
+   {
+    "sentence": "记者深入灾区，第一时间报道了救援进展。",
+    "sense_key": "report",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "电视台连夜报道了这场突如其来的暴雨。",
+    "sense_key": "report",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "记者连夜赶写的报道刊登在头版头条。",
+    "sense_key": "news_article",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这篇深度报道引发了公众的广泛讨论。",
+    "sense_key": "news_article",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "掌握": {
+  "contrastive": {
+   "know_skill": "对知识、技能等有充分了解并能运用。",
+   "control_hold": "支配、控制事物或局面。"
+  },
+  "fewshot": [
+   {
+    "sentence": "经过三年苦练，他终于掌握了这门复杂的编程语言。",
+    "sense_key": "know_skill",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "掌握当地的风俗习惯有助于更好地融入异国生活。",
+    "sense_key": "know_skill",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他凭借丰富经验，牢牢掌握着公司的运营大局。",
+    "sense_key": "control_hold",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "通过反复演练，选手终于掌握了比赛节奏。",
+    "sense_key": "control_hold",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "武装": {
+  "contrastive": {
+   "equip_with_arms": "用武器装备人员或组织，使其具备作战或防卫能力。",
+   "armed_forces": "为进行军事或防卫活动而组织的武装人员及装备的总称。"
+  },
+  "fewshot": [
+   {
+    "sentence": "政府迅速武装了边防部队以应对边境冲突。",
+    "sense_key": "equip_with_arms",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公司决定武装安保人员以增强夜间巡逻能力。",
+    "sense_key": "equip_with_arms",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这支武装在边境线上构筑了坚固的防御工事。",
+    "sense_key": "armed_forces",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "敌方武装凭借地形优势对我军发起了猛烈进攻。",
+    "sense_key": "armed_forces",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "直接": {
+  "contrastive": {
+   "unmediated": "不经过中间环节或中介，径直发生或进行。",
+   "straightforward": "说话或待人坦率，不绕弯子。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这笔款项由财务部直接划拨至供应商账户。",
+    "sense_key": "unmediated",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他直接向董事会汇报了项目的最新进展。",
+    "sense_key": "unmediated",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他性格直率，说话向来直接，从不拐弯抹角。",
+    "sense_key": "straightforward",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "面对客户的质疑，经理直接指出了方案的核心缺陷。",
+    "sense_key": "straightforward",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "真正": {
+  "contrastive": {
+   "genuine_real": "真实的；名实相符的，不是虚假的。",
+   "truly_actually": "副词，强调所述情况属实。"
+  },
+  "fewshot": [
+   {
+    "sentence": "历经风雨考验，他们成为了真正的朋友。",
+    "sense_key": "genuine_real",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这件古董经过鉴定，确认为真正的明代瓷器。",
+    "sense_key": "genuine_real",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这杯茶入口微苦，回味却真正甘甜。",
+    "sense_key": "truly_actually",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "经过三年磨砺，他真正掌握了这门技艺。",
+    "sense_key": "truly_actually",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "看看": {
+  "contrastive": {
+   "look": "使视线接触人或物；观看、端详。",
+   "visit": "前去相见问候；看望。",
+   "check": "仔细观察或调查以了解情况。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他停下脚步，仔细看看墙上的老照片。",
+    "sense_key": "look",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "她透过车窗看看窗外熙攘的街道。",
+    "sense_key": "look",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "周末我打算去乡下看看年迈的祖父母。",
+    "sense_key": "visit",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "听说老友病愈，他立刻去医院看看。",
+    "sense_key": "visit",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "医生仔细看看伤口，确认没有异物残留。",
+    "sense_key": "check",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "记者深入看看现场，还原了事故真相。",
+    "sense_key": "check",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "行为": {
+  "contrastive": {
+   "behavior": "受思想支配而表现出来的活动。",
+   "action": "为达到某种目的而采取的具体动作或做法。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他见义勇为的行为赢得了众人的掌声。",
+    "sense_key": "behavior",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这种反常的行为引起了同事们的注意。",
+    "sense_key": "behavior",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他通过调整呼吸频率这一行为缓解了紧张情绪。",
+    "sense_key": "action",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "该行为旨在提高团队在紧急状况下的响应速度。",
+    "sense_key": "action",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "绝对": {
+  "contrastive": {
+   "absolute": "没有任何条件的；不受任何限制的。",
+   "definitely_certainly": "表示判断或态度十分肯定；一定。"
+  },
+  "fewshot": [
+   {
+    "sentence": "在真理面前，没有绝对的正确，只有相对的完善。",
+    "sense_key": "absolute",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他拥有绝对的权力，可以随意决定公司的未来走向。",
+    "sense_key": "absolute",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他对这次考试的结果绝对有信心。",
+    "sense_key": "definitely_certainly",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这绝对是我们团队最出色的作品。",
+    "sense_key": "definitely_certainly",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "西北": {
+  "contrastive": {
+   "xi_bei_fang": "指西与北之间的方向。",
+   "xi_bei_di_qu": "中国西部偏北的广大区域，通常包括陕西、甘肃、青海、宁夏、新疆等地区，也泛指西"
+  },
+  "fewshot": [
+   {
+    "sentence": "狂风从西北方向呼啸而来，卷起漫天黄沙。",
+    "sense_key": "xi_bei_fang",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他站在山顶，眺望着西北方连绵的群山。",
+    "sense_key": "xi_bei_fang",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "西北的戈壁滩上，狂风卷起黄沙，遮天蔽日。",
+    "sense_key": "xi_bei_di_qu",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "西北的瓜果因日照充足而格外甜美诱人。",
+    "sense_key": "xi_bei_di_qu",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "说话": {
+  "contrastive": {
+   "speak": "用语言表达意思。",
+   "chat": "闲谈，随意交谈。",
+   "criticize": "对人或事表示批评或不满。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他性格内向，平时不爱说话。",
+    "sense_key": "speak",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "她说话声音轻柔，令人舒适。",
+    "sense_key": "speak",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "饭后邻里常在巷口闲坐说话，消磨午后时光。",
+    "sense_key": "chat",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "老友重逢不必拘礼，只需坐下随意说话即可。",
+    "sense_key": "chat",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他因迟到被经理当众说话，脸色顿时涨红。",
+    "sense_key": "criticize",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "奶奶总爱对着孙子的粗心说话，却满是慈爱。",
+    "sense_key": "criticize",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "代理": {
+  "contrastive": {
+   "agent": "暂时代人担任某单位的负责职务。",
+   "proxy_server": "计算机网络中代替客户端向其他服务器转发请求并返回结果的中间服务器或程序"
+  },
+  "fewshot": [
+   {
+    "sentence": "总经理出差，由副总经理代理其职务。",
+    "sense_key": "agent",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他代理校长职务，主持全校工作会议。",
+    "sense_key": "agent",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "配置代理服务器后，内网用户可匿名访问外网资源。",
+    "sense_key": "proxy_server",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "该代理程序自动转发请求，有效提升了访问速度。",
+    "sense_key": "proxy_server",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "培养": {
+  "contrastive": {
+   "cultivate": "以适宜的条件使繁殖；按照一定目的长期地教育和训练。",
+   "education_development": "通过教育、训练或长期影响，使人在知识、能力或品格方面得到发展。"
+  },
+  "fewshot": [
+   {
+    "sentence": "实验室将细菌接种于培养基中，以观察其生长状况。",
+    "sense_key": "cultivate",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "研究人员在恒温箱内培养酵母菌，以便提取酶制剂。",
+    "sense_key": "cultivate",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "学校注重培养学生的创新思维与实践能力。",
+    "sense_key": "education_development",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "父母通过言传身教培养了孩子良好的品格。",
+    "sense_key": "education_development",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "主人": {
+  "contrastive": {
+   "owner": "对物品、财产等拥有所有权的人。",
+   "master": "旧时奴仆对家中男主人的称呼，亦指统治、支配他人的人。"
+  },
+  "fewshot": [
+   {
+    "sentence": "请通知主人，这辆自行车已停放在指定区域。",
+    "sense_key": "owner",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "新房主人正在装修，周末暂不接待访客。",
+    "sense_key": "owner",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "老仆跪地叩首，恭迎主人驾临正厅。",
+    "sense_key": "master",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "在这场权力博弈中，他终成幕后主人。",
+    "sense_key": "master",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "深度": {
+  "contrastive": {
+   "physical_depth": "由表面向下或由外向内的距离",
+   "market_depth": "市场在各价位可承接的委托数量，衡量承受大额交易的能力",
+   "profundity": "学识或理解达到事物本质的程度"
+  },
+  "fewshot": [
+   {
+    "sentence": "潜水员测量了井底的深度。",
+    "sense_key": "physical_depth",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这口井的深度令人惊叹。",
+    "sense_key": "physical_depth",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "该蓝筹股流动性充裕，深度足以消化机构的大额抛售。",
+    "sense_key": "market_depth",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "市场深度显示，千万元级别的买单能迅速成交而不显著压价。",
+    "sense_key": "market_depth",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他对量子物理的理解已触及深度。",
+    "sense_key": "profundity",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这篇论文展现了作者思想的深度。",
+    "sense_key": "profundity",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "武功": {
+  "contrastive": {
+   "wushu": "武术；武艺。",
+   "military_merit": "军事上的功绩。"
+  },
+  "fewshot": [
+   {
+    "sentence": "少年剑客仗剑天涯，凭一身绝世武功震慑群雄。",
+    "sense_key": "wushu",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "少林寺的武僧们日复一日苦练武功，强身健体。",
+    "sense_key": "wushu",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他一生戎马，凭借赫赫武功被封为异姓王。",
+    "sense_key": "military_merit",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "史书详细记载了将军平定叛乱的不世武功。",
+    "sense_key": "military_merit",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "公社": {
+  "contrastive": {
+   "people_commune": "中国20世纪50年代至80年代初在农村实行的政社合一的集体经济组织。",
+   "primitive_commune": "原始社会中人们共同占有生产资料、共同劳动并按平均原则分配产品的组织形态。"
+  },
+  "fewshot": [
+   {
+    "sentence": "公社的粮仓里堆满了丰收的玉米。",
+    "sense_key": "people_commune",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公社干部带领社员修筑了水库。",
+    "sense_key": "people_commune",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "考古学家在遗址中发现了公社成员共同居住的半地穴式房屋。",
+    "sense_key": "primitive_commune",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "随着私有制的出现，原始公社逐渐解体并演变为阶级社会。",
+    "sense_key": "primitive_commune",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "一定": {
+  "contrastive": {
+   "definite": "表示肯定的推断或必然如此。",
+   "fixed": "确定不变、往往带有规定性的。"
+  },
+  "fewshot": [
+   {
+    "sentence": "根据云层厚度，明天上午一定下雨。",
+    "sense_key": "definite",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他常年坚持锻炼，身体一定很健康。",
+    "sense_key": "definite",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "根据合同规定，这笔款项必须在月底前一定支付。",
+    "sense_key": "fixed",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "无论天气如何变化，明日的行程一定按计划进行。",
+    "sense_key": "fixed",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "中央": {
+  "contrastive": {
+   "center": "中心位置；与四周距离相等的地方。",
+   "central_authorities": "国家或政党的最高领导机构。"
+  },
+  "fewshot": [
+   {
+    "sentence": "广场中央矗立着一座宏伟的纪念碑。",
+    "sense_key": "center",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "圆桌中央摆放着一束鲜艳的玫瑰花。",
+    "sense_key": "center",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "中央决定将乡村振兴战略作为新时期的核心任务。",
+    "sense_key": "central_authorities",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "中央委员会全体会议审议通过了新的五年规划。",
+    "sense_key": "central_authorities",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "一道": {
+  "contrastive": {
+   "together": "一起；共同做某事。",
+   "course": "一份菜肴；一道菜。"
+  },
+  "fewshot": [
+   {
+    "sentence": "师生们一道完成了这项复杂的科研课题。",
+    "sense_key": "together",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "两位老友一道漫步在静谧的湖畔小径。",
+    "sense_key": "together",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这道清蒸鲈鱼色泽诱人，是一道地道的家常美味。",
+    "sense_key": "course",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "主厨精心烹制，确保每一道菜品都色香味俱全。",
+    "sense_key": "course",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "中天": {
+  "contrastive": {
+   "mid_sky": "天体运行到天空正中的位置",
+   "zenith": "比喻事物发展到最兴盛的阶段"
+  },
+  "fewshot": [
+   {
+    "sentence": "夜幕降临，一轮明月缓缓中天，清辉洒满庭院。",
+    "sense_key": "mid_sky",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "正午时分，烈日中天，大地被炙烤得热气腾腾。",
+    "sense_key": "mid_sky",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公司业绩屡创新高，业务正处中天，前景一片大好。",
+    "sense_key": "zenith",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这部经典著作历经百年仍畅销不衰，可谓立于中天。",
+    "sense_key": "zenith",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "中间人": {
+  "contrastive": {
+   "intermediary": "在双方之间居间联系撮合的人",
+   "man_in_the_middle_attack": "攻击者插入通信双方之间窃听或篡改数据的攻击方式"
+  },
+  "fewshot": [
+   {
+    "sentence": "他作为中间人，成功促成了两家公司签订合作协议。",
+    "sense_key": "intermediary",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这位中间人从中牵线搭桥，帮助买卖双方达成了交易。",
+    "sense_key": "intermediary",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "中间人成功截获了客户端与服务器之间的加密数据包。",
+    "sense_key": "man_in_the_middle_attack",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "中间人篡改了银行返回的交易金额导致用户损失。",
+    "sense_key": "man_in_the_middle_attack",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "先进": {
+  "contrastive": {
+   "advanced": "位于发展前列的；水平高、进步快的。",
+   "advanced_person": "在某一领域中成绩突出、可作为榜样的个人或集体。"
+  },
+  "fewshot": [
+   {
+    "sentence": "该工厂引进了国际先进设备，大幅提升了生产效率。",
+    "sense_key": "advanced",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他在学术领域见解独到，始终保持着先进的思想。",
+    "sense_key": "advanced",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公司表彰了年度先进员工，奖励其创新成果。",
+    "sense_key": "advanced_person",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "代表团参观了全国先进班集体，交流管理经验。",
+    "sense_key": "advanced_person",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "兄弟": {
+  "contrastive": {
+   "brothers": "哥哥和弟弟。",
+   "companions": "称呼关系亲密或志同道合的同辈男子。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这对兄弟自幼形影不离，感情深厚。",
+    "sense_key": "brothers",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "兄弟二人合力经营着家族企业。",
+    "sense_key": "brothers",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "两人虽无血缘，却如亲兄弟般情同手足。",
+    "sense_key": "companions",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这位大哥视我为兄弟，处处关照我的起居。",
+    "sense_key": "companions",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "光棍": {
+  "contrastive": {
+   "bachelor": "没有妻子的成年未婚男子",
+   "ruffian": "旧指地痞流氓之徒"
+  },
+  "fewshot": [
+   {
+    "sentence": "那光棍汉攒了半辈子钱，终于娶到了心仪的姑娘。",
+    "sense_key": "bachelor",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "村里那几位光棍常年独来独往，日子过得倒也清闲。",
+    "sense_key": "bachelor",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "那光棍在街角拦路，硬是搜走了行人的铜钱。",
+    "sense_key": "ruffian",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这光棍仗着人多势众，霸占了市井的摊位。",
+    "sense_key": "ruffian",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "依依": {
+  "contrastive": {
+   "reluctant_to_part": "形容留恋不忍分离",
+   "sway_gently": "轻轻地摆荡"
+  },
+  "fewshot": [
+   {
+    "sentence": "列车缓缓启动，站台上的亲友依依惜别。",
+    "sense_key": "reluctant_to_part",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "毕业之际，同窗好友依依话别，难舍难分。",
+    "sense_key": "reluctant_to_part",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "微风拂过，柳枝依依，轻拂着静谧的湖面。",
+    "sense_key": "sway_gently",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "烛火摇曳，灯影依依，映照着窗棂上的霜花。",
+    "sense_key": "sway_gently",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "伤情": {
+  "contrastive": {
+   "sorrow": "心中悲伤难过",
+   "injury_state": "身体受伤的状况"
+  },
+  "fewshot": [
+   {
+    "sentence": "秋风扫落叶，满目萧瑟伤情。",
+    "sense_key": "sorrow",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "旧地重游，往事如烟伤情。",
+    "sense_key": "sorrow",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "车祸后交警仔细查看了司机的伤情。",
+    "sense_key": "injury_state",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "医生根据伤情迅速制定了治疗方案。",
+    "sense_key": "injury_state",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "保证": {
+  "contrastive": {
+   "suretyship": "第三人与债权人约定在债务人不履行时由其承担责任的担保",
+   "ensure": "担保做到或确保某事实现"
+  },
+  "fewshot": [
+   {
+    "sentence": "银行要求借款人提供第三方保证以增强贷款信用。",
+    "sense_key": "suretyship",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他担任债务保证人，承诺在借款人违约时代为偿还。",
+    "sense_key": "suretyship",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公司承诺保证产品质量，确保用户无后顾之忧。",
+    "sense_key": "ensure",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他签字保证按时完成项目，绝不拖延工期。",
+    "sense_key": "ensure",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "共同": {
+  "contrastive": {
+   "common": "属于大家的；彼此都具有的。",
+   "shared": "为两个或两个以上主体共同拥有、使用或承担的。"
+  },
+  "fewshot": [
+   {
+    "sentence": "保护海洋生态是各国共同的责任。",
+    "sense_key": "common",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "诚信是维系人际关系的共同准则。",
+    "sense_key": "common",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这套房产由三人共同出资购买，产权登记在各自名下。",
+    "sense_key": "shared",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "双方共同承担此次项目的研发费用，确保资金及时到位。",
+    "sense_key": "shared",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "创新": {
+  "contrastive": {
+   "innovate": "抛开旧的创造新的。",
+   "innovation": "新形成并具有独创性的方法、理念、制度等成果。"
+  },
+  "fewshot": [
+   {
+    "sentence": "团队打破常规，创新出一种全新的管理模式。",
+    "sense_key": "innovate",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "艺术家摒弃旧技法，创新出独特的视觉语言。",
+    "sense_key": "innovate",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这项技术突破体现了团队在算法领域的创新。",
+    "sense_key": "innovation",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公司推行的扁平化管理制度是一项管理创新。",
+    "sense_key": "innovation",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "合理": {
+  "contrastive": {
+   "reasonable": "合乎道理或事理。",
+   "logical": "符合逻辑；理由充分、站得住。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这项收费定价合理，消费者普遍表示认可。",
+    "sense_key": "reasonable",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他的解释合情合理，大家终于消除了疑虑。",
+    "sense_key": "reasonable",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他的推论逻辑严密，结论十分合理。",
+    "sense_key": "logical",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这项提议考虑周全，理由相当合理。",
+    "sense_key": "logical",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "小龙": {
+  "contrastive": {
+   "small_dragon": "幼小的龙；神话传说中的龙形生物。",
+   "snake": "生肖语境中对蛇的俗称，婉称‘小龙’。"
+  },
+  "fewshot": [
+   {
+    "sentence": "庙宇屋檐上雕刻着栩栩如生的小龙，张口吐露祥云。",
+    "sense_key": "small_dragon",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "孩童们指着壁画中腾云驾雾的小龙，眼中满是惊奇。",
+    "sense_key": "small_dragon",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "属蛇的朋友常被亲切地称为小龙，寓意吉祥。",
+    "sense_key": "snake",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他在生肖运势中自谦为小龙，实则属蛇。",
+    "sense_key": "snake",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "封号": {
+  "contrastive": {
+   "title": "帝王授予的称号",
+   "account_ban": "查封停用网络账号"
+  },
+  "fewshot": [
+   {
+    "sentence": "皇帝册封他为楚王，正式确立了这一尊贵的封号。",
+    "sense_key": "title",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "史书详细记载了历代帝王赐予功臣的封号与爵位。",
+    "sense_key": "title",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "因发布违规广告，该账号被平台封号处理。",
+    "sense_key": "account_ban",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "系统检测到异常登录，随即对该账号封号。",
+    "sense_key": "account_ban",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "失足": {
+  "contrastive": {
+   "trip_fall": "走路时脚踩空或滑倒",
+   "go_astray": "比喻人思想行为变坏或犯严重错误"
+  },
+  "fewshot": [
+   {
+    "sentence": "他在结冰的石阶上失足，摔了个四脚朝天。",
+    "sense_key": "trip_fall",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "登山者不慎失足，从悬崖边滑落下去。",
+    "sense_key": "trip_fall",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "昔日名流因贪腐失足，沦为阶下囚。",
+    "sense_key": "go_astray",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他年少失足，历经磨难终成栋梁。",
+    "sense_key": "go_astray",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "基线": {
+  "contrastive": {
+   "measure_baseline": "测量计算所依据的基准线",
+   "principle_baseline": "作为基准的根本准则"
+  },
+  "fewshot": [
+   {
+    "sentence": "测绘员用经纬仪精确测定了基线长度。",
+    "sense_key": "measure_baseline",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "该图以海岸线为基线绘制了周边地形。",
+    "sense_key": "measure_baseline",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "诚信是维系商业合作不可动摇的基线。",
+    "sense_key": "principle_baseline",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "环保标准构成了该企业发展的核心基线。",
+    "sense_key": "principle_baseline",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "天数": {
+  "contrastive": {
+   "day_count": "日的数量",
+   "fate": "上天的命运安排"
+  },
+  "fewshot": [
+   {
+    "sentence": "这场暴雨持续了三天，天数虽短却影响深远。",
+    "sense_key": "day_count",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "项目工期仅剩最后五天，剩余的天数十分紧迫。",
+    "sense_key": "day_count",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这场突如其来的车祸，仿佛是注定的天数。",
+    "sense_key": "fate",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他虽才华横溢，却难逃英年早逝的天数。",
+    "sense_key": "fate",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "屈膝": {
+  "contrastive": {
+   "kneel": "弯膝下跪行礼",
+   "submit": "低头顺从放弃抵抗"
+  },
+  "fewshot": [
+   {
+    "sentence": "信徒们虔诚地屈膝，向神像献上最崇高的敬意。",
+    "sense_key": "kneel",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他在众目睽睽之下屈膝，以示对老者的尊重。",
+    "sense_key": "kneel",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "敌军在援军未到前被迫屈膝投降。",
+    "sense_key": "submit",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "面对强权，他始终不肯向命运屈膝。",
+    "sense_key": "submit",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "奇幻": {
+  "contrastive": {
+   "fantastic_unreal": "奇异虚幻而不切实际",
+   "fantasy_genre": "以奇异幻想世界为题材的文学类型"
+  },
+  "fewshot": [
+   {
+    "sentence": "那座城堡矗立在云端，宛如一个光怪陆离的奇幻世界。",
+    "sense_key": "fantastic_unreal",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "作者用奇幻的笔触描绘了一个充满魔法与奇迹的国度。",
+    "sense_key": "fantastic_unreal",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这部奇幻小说描绘了巨龙与魔法共存的架空世界。",
+    "sense_key": "fantasy_genre",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "图书馆的奇幻专区陈列着许多关于精灵的传说。",
+    "sense_key": "fantasy_genre",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "小调": {
+  "contrastive": {
+   "folk_ditty": "流行于民间的短小歌曲体裁",
+   "minor_key": "音乐中以主音上方小三度为特征的调式"
+  },
+  "fewshot": [
+   {
+    "sentence": "村口老艺人拉起二胡，悠扬的小调引来众人驻足聆听。",
+    "sense_key": "folk_ditty",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这首清新的小调旋律简单，却深深打动了年轻听众的心。",
+    "sense_key": "folk_ditty",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这首乐曲采用小调式，旋律略带忧郁色彩。",
+    "sense_key": "minor_key",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "作曲家巧妙运用小调式渲染出凄清的氛围。",
+    "sense_key": "minor_key",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "对子": {
+  "contrastive": {
+   "couplet": "成对的对偶语句多写在纸上或刻于竹木",
+   "pair": "成双的人或事物"
+  },
+  "fewshot": [
+   {
+    "sentence": "书房门楣高悬红纸对子，笔力遒劲。",
+    "sense_key": "couplet",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "庭院廊柱刻着木质对子，古意盎然。",
+    "sense_key": "couplet",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这对子摆件摆放在客厅中央，显得格外雅致。",
+    "sense_key": "pair",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他们俩配合默契，堪称最佳搭档对子。",
+    "sense_key": "pair",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "封装": {
+  "contrastive": {
+   "seal_pack": "把物品密封包装起来",
+   "chip_packaging": "把集成电路芯片包封起来加以保护"
+  },
+  "fewshot": [
+   {
+    "sentence": "工人将精密仪器封装在防震箱内，确保运输安全。",
+    "sense_key": "seal_pack",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "厂家采用真空技术将茶叶封装，以延长保鲜期。",
+    "sense_key": "seal_pack",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "工程师将硅芯片封装在陶瓷外壳中以隔绝湿气。",
+    "sense_key": "chip_packaging",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "晶圆厂采用先进封装技术提升芯片的散热性能。",
+    "sense_key": "chip_packaging",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "希腊字母": {
+  "contrastive": {
+   "greek_alphabet": "希腊语所使用的字母符号",
+   "option_greeks": "期权价格对各风险因素敏感度的指标统称"
+  },
+  "fewshot": [
+   {
+    "sentence": "黑板上密密麻麻地写满了希腊字母。",
+    "sense_key": "greek_alphabet",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他熟练地用希腊字母推导物理公式。",
+    "sense_key": "greek_alphabet",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "基金经理通过调整希腊字母优化投资组合的风险敞口。",
+    "sense_key": "option_greeks",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "量化团队利用希腊字母监控衍生品组合的市场风险。",
+    "sense_key": "option_greeks",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "复审": {
+  "contrastive": {
+   "reexamination": "对已经作出的决定再次进行审查",
+   "patent_reexamination": "对驳回专利申请的决定不服而请求再次审查的程序"
+  },
+  "fewshot": [
+   {
+    "sentence": "法院决定对这起疑难案件进行复审，以查明更多关键证据。",
+    "sense_key": "reexamination",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "董事会同意对高管的薪酬方案进行复审，确保符合行业标准。",
+    "sense_key": "reexamination",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "申请人对驳回决定不服，依法向专利局提出复审请求。",
+    "sense_key": "patent_reexamination",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "复审委员会经审理后，撤销了原驳回决定并责令重审。",
+    "sense_key": "patent_reexamination",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "得到": {
+  "contrastive": {
+   "obtain": "通过行动或机会取得具体或抽象事物。",
+   "receive": "接受外部给予的待遇、评价或结果。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他通过不懈努力，终于得到了梦寐以求的博士学位。",
+    "sense_key": "obtain",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这次意外的机遇让他得到了一份理想的工作。",
+    "sense_key": "obtain",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他的努力得到了同事们的广泛认可。",
+    "sense_key": "receive",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这项政策得到了社会各界的积极响应。",
+    "sense_key": "receive",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "当家的": {
+  "contrastive": {
+   "household_head": "主持一家事务的人",
+   "husband_address": "旧时妻子对人称自己的丈夫"
+  },
+  "fewshot": [
+   {
+    "sentence": "父亲退休后，母亲便成了家里的当家的。",
+    "sense_key": "household_head",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "家里的大事小情，如今都由这位当家的做主。",
+    "sense_key": "household_head",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "我家当家的在外地工作，常年不回家。",
+    "sense_key": "husband_address",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "当家的昨夜归来，带回了丰厚的年货。",
+    "sense_key": "husband_address",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "开刀": {
+  "contrastive": {
+   "perform_surgery": "医生用器械对病人身体施行手术治疗",
+   "crack_down_first": "比喻先拿某人某事下手加以惩处"
+  },
+  "fewshot": [
+   {
+    "sentence": "主刀医生为病人开刀，成功取出了体内的结石。",
+    "sense_key": "perform_surgery",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "经过专家会诊，决定下周为老人开刀治疗心脏。",
+    "sense_key": "perform_surgery",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "局长宣布将开刀整治食堂的浪费之风。",
+    "sense_key": "crack_down_first",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "新官上任第一把火便开刀了财务主管。",
+    "sense_key": "crack_down_first",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "明确": {
+  "contrastive": {
+   "clear": "清晰明白而确定不移。",
+   "clarify": "把意思、要求或事项说明得清楚明白。"
+  },
+  "fewshot": [
+   {
+    "sentence": "双方对合作细节达成了明确共识。",
+    "sense_key": "clear",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他在报告中提出了明确的改进方案。",
+    "sense_key": "clear",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "会议明确了下周的工作重点与分工。",
+    "sense_key": "clarify",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他在合同中明确了双方的权利义务。",
+    "sense_key": "clarify",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "摘要": {
+  "contrastive": {
+   "summary": "摘录文章或者讲话要点而成的简短文字",
+   "patent_abstract": "专利申请文件中对发明创造技术内容所作的简明概述"
+  },
+  "fewshot": [
+   {
+    "sentence": "会议结束后，秘书迅速整理了会议纪要的摘要。",
+    "sense_key": "summary",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这篇论文的摘要清晰地概括了研究的核心发现。",
+    "sense_key": "summary",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "阅读专利摘要可快速了解该发明的核心技术方案。",
+    "sense_key": "patent_abstract",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "专利摘要部分通常包含技术领域、问题及主要特征。",
+    "sense_key": "patent_abstract",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "有关": {
+  "contrastive": {
+   "you_guan_involve": "表示涉及、关系到；与…有联系。",
+   "you_guan_related": "属性词，指彼此有关联的。"
+  },
+  "fewshot": [
+   {
+    "sentence": "这份报告详细阐述了有关环保政策的最新调整。",
+    "sense_key": "you_guan_involve",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "我们需要尽快确认有关合同条款的具体细节。",
+    "sense_key": "you_guan_involve",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "双方就有关问题进行了深入探讨。",
+    "sense_key": "you_guan_related",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "请查阅有关的技术文档。",
+    "sense_key": "you_guan_related",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "朗朗": {
+  "contrastive": {
+   "resonant_sound": "形容读书声等清晰响亮",
+   "bright_clear": "形容光线充足明亮"
+  },
+  "fewshot": [
+   {
+    "sentence": "清晨的校园里传来朗朗的读书声。",
+    "sense_key": "resonant_sound",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "孩子们朗朗的诵读声传遍走廊。",
+    "sense_key": "resonant_sound",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "初升的朝阳透过窗棂，将室内照得朗朗如昼。",
+    "sense_key": "bright_clear",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "月光朗朗洒在静谧的湖面上，波光粼粼。",
+    "sense_key": "bright_clear",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "本业": {
+  "contrastive": {
+   "original_trade": "本来从事的职业或行业",
+   "agriculture": "古代以农为本指农业生产"
+  },
+  "fewshot": [
+   {
+    "sentence": "他虽经商致富，却未忘本业，常回母校任教。",
+    "sense_key": "original_trade",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "尽管外务繁忙，他仍坚持每晚钻研本业。",
+    "sense_key": "original_trade",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "朝廷推行重农抑商政策，以巩固本业。",
+    "sense_key": "agriculture",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "百姓恪守耕织传统，专心致志于本业。",
+    "sense_key": "agriculture",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "架空": {
+  "contrastive": {
+   "elevate_on_supports": "用支柱把建筑物或管道支撑离开地面",
+   "unfounded": "比喻脱离实际没有基础"
+  },
+  "fewshot": [
+   {
+    "sentence": "施工队用钢柱将天然气管道架空，以防冻土侵蚀。",
+    "sense_key": "elevate_on_supports",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这座变电站的变压器被支架架空，便于散热维护。",
+    "sense_key": "elevate_on_supports",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这套理论脱离现实，显得过于架空。",
+    "sense_key": "unfounded",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "剧情设定华丽却逻辑架空，难以信服。",
+    "sense_key": "unfounded",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "标兵": {
+  "contrastive": {
+   "parade_marker": "阅兵时用以标志界线的士兵",
+   "role_model": "比喻值得学习仿效的先进人物或集体"
+  },
+  "fewshot": [
+   {
+    "sentence": "阅兵式上，标兵伫立两端，精准标示出受阅方队的行进界线。",
+    "sense_key": "parade_marker",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "随着口令响起，标兵迅速就位，为受阅部队划定了清晰的受阅区域。",
+    "sense_key": "parade_marker",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这位老教师是全校青年教师学习的标兵。",
+    "sense_key": "role_model",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "该班组因业绩突出，被树立为全厂的标兵。",
+    "sense_key": "role_model",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "极限": {
+  "contrastive": {
+   "mathematical_limit": "变量在变化过程中无限趋近的确定数值",
+   "utmost_limit": "事物所能达到或容许的最高边界"
+  },
+  "fewshot": [
+   {
+    "sentence": "当n趋于无穷大时，该数列的极限为零。",
+    "sense_key": "mathematical_limit",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "函数在x趋近于一时，其极限值为一。",
+    "sense_key": "mathematical_limit",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "运动员挑战生理极限，刷新了百米短跑的世界纪录。",
+    "sense_key": "utmost_limit",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "设计师突破技术极限，制造出目前最轻薄的智能手机。",
+    "sense_key": "utmost_limit",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "木马": {
+  "contrastive": {
+   "trojan_malware": "伪装成有用软件、暗中为攻击者开启控制通道的恶意程序",
+   "wooden_horse": "供儿童骑坐摇动的木制马形玩具"
+  },
+  "fewshot": [
+   {
+    "sentence": "下载破解软件时，小心电脑潜伏木马窃取密码。",
+    "sense_key": "trojan_malware",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "杀毒软件扫描出木马，立即隔离并清除威胁。",
+    "sense_key": "trojan_malware",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "公园里的木马随着孩子前后摇晃发出吱呀声。",
+    "sense_key": "wooden_horse",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他精心雕刻的木马成为孩子最心爱的玩具。",
+    "sense_key": "wooden_horse",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "栈": {
+  "contrastive": {
+   "stack_data_structure": "只允许在同一端进行插入与删除运算因而后进先出的线性数据结构",
+   "warehouse_inn": "旧时供客商堆存货物或住宿的处所"
+  },
+  "fewshot": [
+   {
+    "sentence": "编译器利用栈结构保存函数调用时的局部变量与返回地址。",
+    "sense_key": "stack_data_structure",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "撤销操作的实现通常依赖栈来记录用户最近修改的历史状态。",
+    "sense_key": "stack_data_structure",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "商队将丝绸运至客栈，卸下货物后便匆匆离去。",
+    "sense_key": "warehouse_inn",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "那座古老的客栈如今已改建为展示民俗的博物馆。",
+    "sense_key": "warehouse_inn",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "没事儿": {
+  "contrastive": {
+   "no_problem": "没有问题或不要紧",
+   "idle": "没有事情可做，闲着"
+  },
+  "fewshot": [
+   {
+    "sentence": "他拍了拍肩膀上的灰尘，笑着说没事儿。",
+    "sense_key": "no_problem",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这点小伤对他来说根本算没事儿。",
+    "sense_key": "no_problem",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "周末午后，他躺在摇椅上没事儿，享受着难得的宁静。",
+    "sense_key": "idle",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "既然你此刻没事儿，不如帮我把这些文件整理一下。",
+    "sense_key": "idle",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "油条": {
+  "contrastive": {
+   "fried_dough_stick": "油炸的面食",
+   "slick_person": "圆滑世故的人"
+  },
+  "fewshot": [
+   {
+    "sentence": "他端着刚出锅的油条，香气扑鼻。",
+    "sense_key": "fried_dough_stick",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "早餐摊上，油条配豆浆是经典搭配。",
+    "sense_key": "fried_dough_stick",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他是个油条，在单位里八面玲珑。",
+    "sense_key": "slick_person",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "别看他是个油条，办事却挺靠谱。",
+    "sense_key": "slick_person",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "理想": {
+  "contrastive": {
+   "ideal": "对未来事物的想象或希望（多指有根据的合理的）。",
+   "ideal_satisfactory": "符合期望的；令人满意的。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他凭借坚韧毅力，终于将年少时的理想变为现实。",
+    "sense_key": "ideal",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这份理想虽远大，却因切合实际而备受推崇。",
+    "sense_key": "ideal",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "经过反复调试，这台机器的运行状态终于达到理想水平。",
+    "sense_key": "ideal_satisfactory",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "在理想的气候条件下，这批农作物的产量预计将大幅增长。",
+    "sense_key": "ideal_satisfactory",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "玩艺儿": {
+  "contrastive": {
+   "thing": "指具体的东西或事物",
+   "skill": "指技能本领或表演手艺"
+  },
+  "fewshot": [
+   {
+    "sentence": "桌上摆着几件精致的玩艺儿，引得众人驻足观赏。",
+    "sense_key": "thing",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他随手从抽屉里翻出一个旧玩艺儿，竟能发出清脆声响。",
+    "sense_key": "thing",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这位老艺人凭一手绝活玩艺儿，征服了满场观众。",
+    "sense_key": "skill",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他在街头耍弄这套玩艺儿，引得路人纷纷驻足喝彩。",
+    "sense_key": "skill",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "王道": {
+  "contrastive": {
+   "benevolent_rule": "儒家主张以仁义道德治理天下的政治主张",
+   "orthodox_way": "公认正确有效的途径或方法"
+  },
+  "fewshot": [
+   {
+    "sentence": "孟子推崇王道，主张以仁政安抚百姓。",
+    "sense_key": "benevolent_rule",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "汉初统治者摒弃霸道，转而施行王道。",
+    "sense_key": "benevolent_rule",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "诚信合作是赢得市场的王道。",
+    "sense_key": "orthodox_way",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "勤奋刻苦是通往成功的王道。",
+    "sense_key": "orthodox_way",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "白日": {
+  "contrastive": {
+   "daytime": "从日出到日落的这段时间",
+   "sun": "天上发光发热的恒星"
+  },
+  "fewshot": [
+   {
+    "sentence": "他利用白日的光线完成了户外摄影工作。",
+    "sense_key": "daytime",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "白日里喧嚣的集市在黄昏后渐渐冷清。",
+    "sense_key": "daytime",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "白日悬于中天，洒下万道金光。",
+    "sense_key": "sun",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "白日的光辉穿透云层，照亮大地。",
+    "sense_key": "sun",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "白话": {
+  "contrastive": {
+   "vernacular_chinese": "与文言相对的现代汉语口语及其书面形式",
+   "empty_talk": "没有实际内容不能兑现的话"
+  },
+  "fewshot": [
+   {
+    "sentence": "他主张用白话文写作，以方便大众阅读。",
+    "sense_key": "vernacular_chinese",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这篇论文摒弃了晦涩的文言，改用白话阐述。",
+    "sense_key": "vernacular_chinese",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他满口答应却迟迟未付，全是白话。",
+    "sense_key": "empty_talk",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "承诺若不兑现，便成了空洞的白话。",
+    "sense_key": "empty_talk",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "白金": {
+  "contrastive": {
+   "platinum": "一种银白色贵金属，即铂",
+   "silver_money": "旧时指银两或银质货币"
+  },
+  "fewshot": [
+   {
+    "sentence": "那枚戒指镶嵌着璀璨的白金，在灯光下熠熠生辉。",
+    "sense_key": "platinum",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "工厂利用白金催化剂加速了化工反应的过程。",
+    "sense_key": "platinum",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "掌柜的收起那锭沉甸甸的白金，递过一张银票。",
+    "sense_key": "silver_money",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "他掏出几块磨损的白金，在当铺柜台前换了些零钱。",
+    "sense_key": "silver_money",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "病毒": {
+  "contrastive": {
+   "virus": "无细胞结构、只能在活细胞内复制增殖的微小感染性因子",
+   "computer_virus": "能自我复制并破坏计算机系统或数据的恶意程序"
+  },
+  "fewshot": [
+   {
+    "sentence": "该病毒通过空气传播，侵入人体细胞后迅速复制。",
+    "sense_key": "virus",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "显微镜下可见病毒颗粒附着在宿主细胞表面。",
+    "sense_key": "virus",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "电脑屏幕突然弹出警告，提示系统感染了顽固病毒。",
+    "sense_key": "computer_virus",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "工程师扫描全盘，终于清除了潜伏已久的恶意病毒。",
+    "sense_key": "computer_virus",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "答应": {
+  "contrastive": {
+   "agree": "应允同意。",
+   "reply": "出声回答别人的呼唤或问话。"
+  },
+  "fewshot": [
+   {
+    "sentence": "他爽快地答应了客户的延期请求。",
+    "sense_key": "agree",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "父母最终答应了孩子去旅行的愿望。",
+    "sense_key": "agree",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "门外传来敲门声，他连忙起身去答应。",
+    "sense_key": "reply",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "老师点名提问，他立刻站起来答应。",
+    "sense_key": "reply",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "粗放": {
+  "contrastive": {
+   "rough_and_free": "粗率豪放不拘细节",
+   "extensive_farming": "单位面积投入较少靠扩大面积增产的经营方式"
+  },
+  "fewshot": [
+   {
+    "sentence": "他作画笔法粗放，却意外捕捉到了神韵。",
+    "sense_key": "rough_and_free",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这种粗放的管理模式在初创期颇具成效。",
+    "sense_key": "rough_and_free",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "当地农业仍采用粗放模式，依赖扩大耕地面积来提高总产量。",
+    "sense_key": "extensive_farming",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这种粗放的经营方式虽节省初期投入，但土地利用率较低。",
+    "sense_key": "extensive_farming",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "票房": {
+  "contrastive": {
+   "box_office": "戏院车站等出售票券的地方",
+   "box_office_revenue": "演出活动售票所得的收入金额"
+  },
+  "fewshot": [
+   {
+    "sentence": "售票员在票房窗口熟练地递出两张电影票。",
+    "sense_key": "box_office",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "清晨，票房前已排起长队等待购买早场票。",
+    "sense_key": "box_office",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这部科幻大片的票房突破五十亿，刷新了影史纪录。",
+    "sense_key": "box_office_revenue",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "话剧团队凭借精良制作，实现了首演即盈利的票房目标。",
+    "sense_key": "box_office_revenue",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "花被": {
+  "contrastive": {
+   "perianth": "花萼和花冠的总称",
+   "quilt": "有花纹的被子"
+  },
+  "fewshot": [
+   {
+    "sentence": "显微镜下，花被清晰包裹着娇嫩的花蕊。",
+    "sense_key": "perianth",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "这朵花的色彩全凭花被来展现其艳丽。",
+    "sense_key": "perianth",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "绣着牡丹的华丽花被盖在身上格外温暖。",
+    "sense_key": "quilt",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "她精心挑选了一床素雅的花被作为嫁妆。",
+    "sense_key": "quilt",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
+ },
+ "苏木": {
+  "contrastive": {
+   "sappanwood": "一种豆科乔木心材可入药或作红色染料",
+   "sumu_township": "内蒙古牧区相当于乡的基层行政区划"
+  },
+  "fewshot": [
+   {
+    "sentence": "药铺掌柜从柜中取出一块暗红色的苏木，用于配制跌打损伤的药膏。",
+    "sense_key": "sappanwood",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "染坊师傅将晒干的苏木投入沸水，熬出浓稠的红色染液以浸染棉布。",
+    "sense_key": "sappanwood",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "那匹老马属于苏木管辖的牧场。",
+    "sense_key": "sumu_township",
+    "source": "p12-blind-labeled"
+   },
+   {
+    "sentence": "苏木干部走访了牧民的家庭。",
+    "sense_key": "sumu_township",
+    "source": "p12-blind-labeled"
+   }
+  ],
+  "notes": "round214 对照定义由义项定义派生（未审定 semanticApproval=false）",
+  "verified": false
  }
 }
