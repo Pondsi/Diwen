@@ -8,3 +8,40 @@
 - 执行依据：[各语言独立映射与后置合并规范](docs/LANGUAGE-INDEPENDENT-MAPPING.md)（docs内文档使用同目录链接）。
 
 共享代码与数据仅主线串行写；不撤销其他已完成修改。不自行公开发布、推送或删除历史语言成果。
+
+## 远端仓库内容纪律（2026-11-27 主人指令，长期有效；每次动远端前先读这一节）
+
+- **本地仓库 = 完整内容**：全量数据、开发文档、测试、计划、台账、`tmp/`。单一真相在这里。
+- **所有远端仓库只放必要的东西**：运行时文件 + `说明.md`、`LICENSE`、`SPONSORS.md`、`issues.md`。
+- 远端**绝对禁止出现**：
+  - **任何 token / 密钥 / 账号 / 密码 / 凭据**（不写进任何文件，也不写进提交信息）；
+  - **计划说明与开发文档**（`docs/` 下的路线图、交接、改进计划、内部规范、测试说明等）；
+  - **测试内容**（`tests/`、`selftest.mjs`、`*.test.*`、E2E/门禁脚本）；
+  - `tmp/`、备份目录、原始大体积数据（`data/*.json` 等仅在本地）。
+- 远端文件白名单（现行；新增文件必须先加进白名单）：
+  - 运行：`index.js`、`index.mjs`、`env.cjs`、`server.mjs`、`package.json`、`package-lock.json`、
+    `cordis.patch.yml`、`index.d.ts`、`dist/core.mjs`、`dist/data.enc`、`dist/diwen.schema.json`、
+    `skills/diwen/SKILL.md`、`.gitignore`
+  - 交付说明与法务：`说明.md`、`README.md`、`LICENSE`、`NOTICE.md`、`SPONSORS.md`、`issues.md`、
+    `sponsors/*.png`
+- **数据不必保密**：客户端加密只提高提取成本，不是真保密。加密产物 `dist/data.enc` 可以随交付进远端；
+  要保密的是**开发过程与方法**（设计推导、策展/评审流水线、测试与门禁、计划），这些一律留在本地。
+- **流程**：本地改完 → 按白名单同步到各远端；推之前用白名单核对文件清单，白名单外的文件一律不进远端。
+- 远端不做开发，只做交付。测试与文档一律留在本地。
+
+### 同步三个远端的固定做法（2026-11-27 起；历史已重写、远端各只有 1 个提交）
+
+| 远端 | 对应本地分支 | 文件数 | 推送方式 |
+|---|---|---|---|
+| `gitee.com/pondsi/diwen`（私有） | `delivery` | 32 | `git push --force gitee delivery:main` |
+| `github.com/Pondsi/dsh-diwen`（公开） | `delivery` | 32 | `git push --force origin delivery:main`（在该交付树的工作副本里操作） |
+| `github.com/Pondsi/Diwen`（公开，展示仓） | `delivery-showcase` | 17 | 用 `delivery-showcase` 树强制推同名 main |
+
+- **本地 `main` = 全量**（全量数据、docs、tests、scripts、tmp 台账），**不再直接推任何远端**；
+  它和远端已无共同历史，误推会覆盖远端交付树。
+- 交付树的内容更新方法：在临时工作副本里按白名单增删文件 → `git checkout --orphan` 生成单提交
+  → 更新本地 `delivery` / `delivery-showcase` 分支 → 强制推各远端。
+- 远端历史已按主人指令重写（旧历史不可恢复地清除）；旧历史镜像备份在
+  `F:\gzuo\diwen-remote-backup\`（`dsh-diwen.git` 1.1G、`diwen-showcase.git`、Release 正文 JSON）。
+
+
