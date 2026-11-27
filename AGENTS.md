@@ -47,4 +47,33 @@
 - 远端历史已按主人指令重写（旧历史不可恢复地清除）；旧历史镜像备份在
   `F:\gzuo\diwen-remote-backup\`（`dsh-diwen.git` 1.1G、`diwen-showcase.git`、Release 正文 JSON）。
 
+## Git / npm 凭据：一律静默，不许弹窗（2026-11-28 主人指令，长期有效）
 
+**症状**：`git push` 到 GitHub／Gitee 时弹「Select an account」与「Select a credential helper」图形框，每次都要手点。
+
+**根因**：系统级配置里有 `credential.helper=helper-selector`（Windows 版 Git 装了凭据助手选择器），且 `credential.helperselector.selected=manager`（选中 Git Credential Manager）。Git 会把 system → global → local 的 helper 叠加执行，**系统级先跑**，全局的 `store` 还没轮到，GUI 就先弹了。
+
+**正确做法**（已验证：两个仓推送均静默返回 up-to-date，无弹窗）：
+
+1. 按主机把助手链清空后只留 `store`——空值 `""` 会丢弃此前累积的 helper，从而压掉系统级的 helper-selector：
+
+```bash
+git config --global credential.https://github.com.helper ""
+git config --global --add credential.https://github.com.helper store
+git config --global credential.https://gitee.com.helper ""
+git config --global --add credential.https://gitee.com.helper store
+git config --global --unset-all credential.helperselector.selected
+```
+
+2. 凭据放 `~/.git-credentials`（`store` 直接读，纯文本、不走 GUI），条目形如
+   `https://<user>:<token>@github.com`。
+3. 所有推送命令都带 `GIT_TERMINAL_PROMPT=0`（宁可失败也不挂起等输入）。
+4. **绝不**把 helper 设回 `manager`／`gcm`；仓库里不写任何 token。
+5. npm 发布同理由此办理：令牌临时写入 `~/.npmrc` → 发布 → **立即还原并删除备份**。
+
+**自检**（应静默、秒回）：
+
+```bash
+GIT_TERMINAL_PROMPT=0 git ls-remote gitee main      # 私有仓需要认证
+GIT_TERMINAL_PROMPT=0 git push <remote> <ref>:main  # 已最新应回 Everything up-to-date
+```
