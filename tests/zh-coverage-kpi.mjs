@@ -52,7 +52,10 @@ const lex = loadLexicon();
   // T30（第125轮）：抹/wipe→mǒ、嚼/chew→jiáo 单字多音按义取音 curated（zdic+Unihan kTGHZ2013 证据；嚼 kMandarin 主音 jué 为咀嚼文读陷阱）2177→2179。单字活跃层 535/535 全覆盖；余 864 全为多字词。数据扩容非放宽，仍精确等值。
   // T34（第131轮，决策①b）：863 kTGHZ2013 多读词逐词按义取音（5 qwen4 子代理生成→主线机械校验音节∈kTGHZ2013/长度=字数/不覆盖→全量独立盲验证一致率 99.54%（859/863）→4 分歧主线权威裁定（拖把 bǎ 修正/抹刀 mǒ/播种 zhòng/眩晕 yùn 维持）→串行合并）2180→3043。余 1 数字词 id3037「144个」豁免。semanticApproval=false（代批可用）。数据扩容非放宽，仍精确等值。
   // T36（第132轮，⑩注水媒体级义项）：虚增(3045) 立项 pinyin[xū,zēng]（kTGHZ2013 单读机械合成）3043→3044；余 1 数字豁免 id3037 不变。数据扩容非放宽，仍精确等值。
-  assert.equal(kpi.pinyinCoverage.withPinyin, 218504); // round181 gapfill：3256→66105；余1数字豁免id3037
+  // P1.3b（2026-11-27 round204）：余 2 条 1-D 策展草案按辞书读音补齐——「道古稽今，言远合近」dào gǔ jī jīn…、
+  //   「重打鼓，另开张」chóng dǎ gǔ…（"重"取 chóng＝再一次），来源 manual_verified 并在 pinyin_note 写明依据。
+  //   218504→218506；pending 读音归零，余 22 条拉丁/希腊开头按 id3037 先例豁免、1 条数字词豁免。数据改进非放宽，仍精确等值。
+  assert.equal(kpi.pinyinCoverage.withPinyin, 218506); // round181 gapfill：3256→66105；余1数字豁免id3037
   // P1.3（2026-11-23）：2414 model_curated_pending_verify 读音复核——A/B/REBUILD 1365 条升 unihan@15.1 + D 类 1027 条含标点长词逐字合成入音（217369→218396），22 条拉丁/希腊开头豁免（同 id3037 先例）。变更归类：适配（数据改进，非放宽）。备份 tmp/mimo-p1-work/backup/roots-before-pinyin-*。仍精确等值。
   ok();
 }
