@@ -52,6 +52,18 @@
     }
    },
    "note": "两类回收（抽检 80%），两类保留（46.7% / 70%）"
+  },
+  "round226": {
+   "reviewed": 2761,
+   "upgraded": 2457,
+   "downgraded": 304,
+   "withdrawn": 295,
+   "votes": {
+    "unanimous": 2181,
+    "twoOfThree": 276,
+    "below": 304,
+    "noLabel": 0
+   }
   }
  },
  "entries": []

@@ -58,23 +58,34 @@ Benefits are **measured**, not advertised: token counts use real `cl100k_base` B
 | Quantity | Value | Note |
 |---|---|---|
 | Concepts | 218,365 | 193 semantic fields; `abstract1` is empty |
-| Verified content senses | 215,801 | **100%** of all content senses |
-| Draft-layer senses | 0 | fully adjudicated in round225 |
-| Withdrawn (archived) senses | 573 | invalid/adjudicated-out |
+| Verified content senses | 215,494 | **100%** of all content senses |
+| Draft-layer senses | 0 | fully adjudicated (round225) + three-family review (round226) |
+| Withdrawn (archived) senses | 875 | invalid/adjudicated-out |
 
-In round225 the entire draft layer (1,480 senses) was adjudicated one by one: **1,038** were judged correct and recovered, **320** had a fabricated definition replaced with the Xinhua gloss and were recovered, and **122** with neither a correct definition nor an authoritative gloss were withdrawn. The draft layer is now empty. Recovered senses carry `confidence: medium` so they stay distinguishable from multi-family-endorsed ones.
+In round225 the entire draft layer (1,480 senses) was adjudicated one by one: 1,038 judged correct, 320 re-glossed from Xinhua, 122 withdrawn. Those recoveries carried `confidence: medium`. In round226 all 2,761 of them were then put through a **three-family blind review** (gemma3:12b / qwen3:8b / Qwen3.6-35B): **2,457 reached 2-of-3 endorsement and were promoted to `confidence: high`**, 304 failed (295 withdrawn, 9 kept with completed definitions). The draft layer is empty.
 
-**Definition-layer quality (expanded audit)**: single-sense definition error rate **4.48%**, 95% CI **[3.33%, 5.63%]** (n=1,250 blind-adjudicated); polysemous sibling-duplicate rate 5.17% (n=484). The CI narrowed 5.7× versus the earlier 50-case pilot.
+**Definition-layer quality** — two independent measurements:
+
+| Batch | n | Defect rate | CI95 | Note |
+|---|---|---|---|---|
+| round222 pilot (single-sense stratum) | 1,250 | 4.48% | [3.33%, 5.63%] | narrowed 5.7× vs the earlier 50-case pilot |
+| round226 standing audit (all strata) | 300 | **2.67%** | **[0.84%, 4.49%]** | **zero defects in the single-sense stratum** (n=198); all 8 defects were sibling-duplicate or leftover meta-comment |
+
+The standing audit is codified in `docs/AUDIT-CADENCE.md`: 300-case stratified sampling on every data change, targeted at keeping the defect-rate CI within ±2pp.
 
 **Field-tag provenance — every concept now carries a calibrated precision figure** in `roots[].field_note`, measured either on a held-out split or on a blind adjudication sample:
 
 | Precision band | Share | Source tiers |
 |---|---|---|
 | ≥85% | **88.7%** | curated (100%) · `inferred_nb_hi` (92.1%) · `inferred_nb_v1` (85.5%) · `ens2_all3` (90.9%) · `ens2_def_eq_xin_m4` (89.5%) · `ens4_mid_confirm` (87.1%) |
-| 75–85% | 3.2% | `ens_def_xinhua` (85.0%) · `ens2_nox_def_eq_struct` (82.3%) · `inferred_nb_std`→`ens4_std_keep` (77.0%) |
-| <75% | 8.1% | `ens4_lo_adopt` (65.3%) · `ens4_mid_keep` (57.4%) |
+| 75–85% | 5.5% | `ens_def_xinhua` (85.0%) · `ens2_nox_def_eq_struct` (82.3%) · `inferred_nb_std`→`ens4_std_keep` (77.0%) |
+| <75% | 5.7% | `ens4_lo_adopt` (65.3%) · `ens4_mid_keep` (57.4%) |
 
 There is **no uncalibrated weak tier left**. The former `inferred_nb_lo/mid/std` pool (34,024 concepts at 39.4%/57.4%/77.0%) was re-adjudicated in round223 with a four-source ensemble (Chinese definition / Xinhua gloss / NSM+structural / English lemma); a 150-case blind spot-check on that pool measured 66.7% ±7.5, so adoption was made **per tier from measured evidence** rather than uniformly — `lo` fully re-predicted (39.4%→65.3%), `mid` confirmed only where the ensemble agreed with the existing tag (87.1%) and left untouched otherwise, `std` left untouched because no new rule beat its 77.0%. Net effect: ≥85% share **84.4% → 88.7%**.
+
+**Fifth evidence source (round226)** — the **Harbin Institute of Technology Tongyici Cilin (extended)** was added: a hand-curated synonym taxonomy whose codes group words into semantic classes. Its best rule (four-source agreement ∩ Cilin class) measured **86.7%** on a curated holdout. It lifted **1,042** low-confidence fields, moving the <75% band from **6.2% → 5.7%**. Cilin is used only as a local inference input and is **not redistributed** with this package.
+
+**Multi-family review of recovered senses (round226)** — the 2,761 senses recovered in round225 carried only `confidence: medium`. All 2,761 were re-reviewed blind by three families (gemma3:12b / qwen3:8b / Qwen3.6-35B): **2,457 reached 2-of-3 endorsement and were promoted to `confidence: high`**; 304 failed (295 withdrawn, 9 kept after their truncated definitions were completed).
 
 **Field-tag provenance (method history)** — `abstract1` pool = **88,515 (40.5%)** at the time this table was written:
 
