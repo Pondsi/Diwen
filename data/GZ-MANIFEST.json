@@ -3,9 +3,9 @@
  "thresholdBytes": 41943040,
  "files": {
   "data/diwen-ontology.owl": "89df02fcf293258eda48906bf1a727646dc7d86c1306c696d002b5834904cb80",
-  "data/roots.json": "ee598913d9eff304bf9d304bbd62c52daae470a4c86c3f1fbdcb8c036811f2b6",
-  "data/roots.yaml": "27a733d56211bd09ca43caf38ca61469dad4016646687f5d99520292e3032c78",
+  "data/roots.json": "f1dd0132a863e0e3059257f3d8aade546707288d62dabcf754d16fa47e07511f",
+  "data/roots.yaml": "9ffc00e4608e55a5fbbf61ea05bb67b703837d7cb1e36868f34ebf43a1e8a0ca",
   "data/zh-sense-candidates-bulk.json": "b557df7dd3a11cfe1a66f9875269d507d18d848bbdd8b5874d64b78659d51c6a",
-  "data/zh-sense-candidates-verified.json": "1b0ddd674a6aff2f10c409448ba3c9cec735ced7b2d0442583b6184e3c61bebd"
+  "data/zh-sense-candidates-verified.json": "3d82436d0c17fe9ada1be2b666a4ff0ff29ae2ce3ba446e7b5d11b856993e5b7"
  }
 }
