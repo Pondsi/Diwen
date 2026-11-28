@@ -60,11 +60,11 @@ Benefits are **measured**, not advertised: token counts use real `cl100k_base` B
 | Quantity | Value | Note |
 |---|---|---|
 | Concepts | 218,365 | 193 semantic fields; `abstract1` is empty |
-| Verified content senses | 213,081 | **98.66%** of all content senses |
-| Draft-layer senses | 2,884 | kept queryable, `usableAsFact: false` |
-| Withdrawn (archived) senses | 451 | invalid/adjudicated-out |
+| Verified content senses | 215,801 | **100%** of all content senses |
+| Draft-layer senses | 0 | fully adjudicated in round225 |
+| Withdrawn (archived) senses | 573 | invalid/adjudicated-out |
 
-The draft layer (`zh-sense-draft.json`) holds senses that never reached non-same-family 2/3 consensus. They are **not** counted as verified. A 200-case stratified blind adjudication found 43.5% clearly correct, 12.5% clearly wrong and 44% unverifiable — and **twelve independent automatic signals all failed to separate correct from wrong** (every gate landed in the 64–85% precision band). They are published as low-confidence drafts rather than promoted or silently deleted.
+In round225 the entire draft layer (1,480 senses) was adjudicated one by one: **1,038** were judged correct and recovered, **320** had a fabricated definition replaced with the Xinhua gloss and were recovered, and **122** with neither a correct definition nor an authoritative gloss were withdrawn. The draft layer is now empty. Recovered senses carry `confidence: medium` so they stay distinguishable from multi-family-endorsed ones.
 
 **Definition-layer quality (expanded audit)**: single-sense definition error rate **4.48%**, 95% CI **[3.33%, 5.63%]** (n=1,250 blind-adjudicated); polysemous sibling-duplicate rate 5.17% (n=484). The CI narrowed 5.7× versus the earlier 50-case pilot.
 

@@ -1,7 +1,7 @@
 {
  "format": "diwen-withdrawn-senses/1",
  "semanticApproval": false,
- "note": "裁定判定定义无效/概念错挂而作废的义项（留档不参与候选池）；round222 追加抽样判错 25 条",
+ "note": "裁定判定定义无效/概念错挂而作废的义项（留档不参与候选池）；round222 追加抽样判错 25 条；round225 追加 122 条",
  "entries": [
   {
    "surface": "范围",
@@ -5841,6 +5841,1226 @@
    "reviewStatus": "withdrawn",
    "withdrawnAt": "2026-11-28T13:19:41.682Z",
    "why": "sampled-audit: definition judged wrong by blind adjudication (n=200 sample)"
+  },
+  {
+   "surface": "七十二",
+   "sense_key": "cardinal_number",
+   "definitionZh": "基数词，表示七十三之前的整数",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "尿素",
+   "sense_key": "urea",
+   "definitionZh": "一种含氮的有机化合物，化学式为(₂)₂，广泛用作氮肥，也用于制造树脂、医药等",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "笔底超生",
+   "sense_key": "bi_di_chao_sheng",
+   "definitionZh": "指在文章或书法中笔力遒劲，超越寻常境界",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "一百二十行",
+   "sense_key": "one_hundred_twenty_lines",
+   "definitionZh": "数量词，指一百二十行文字或数据",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "七举时节",
+   "sense_key": "seven_seasons",
+   "definitionZh": "指代特定或虚构的第七个季节",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "三分发",
+   "sense_key": "hair_length_third",
+   "definitionZh": "指头发长度或发型的一种特定状态，通常指短发或特定剪裁",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "中抱",
+   "sense_key": "zhong_bao",
+   "definitionZh": "指怀抱中的怀抱，或指中等大小的怀抱（多用于抱枕、玩偶等物品的尺寸描述）",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "为意",
+   "sense_key": "express_intention",
+   "definitionZh": "表示心意或作为意图",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "主坐",
+   "sense_key": "master_sits_down",
+   "definitionZh": "主人坐下这一动作",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "举地",
+   "sense_key": "lift_the_ground",
+   "definitionZh": "举起地面或抬起大地",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "乳气",
+   "sense_key": "breast_gas",
+   "definitionZh": "乳房内部或周围组织积聚的气体",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "五出",
+   "sense_key": "five_exits",
+   "definitionZh": "指出嫁五次或五次出行",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "亮头",
+   "sense_key": "head_of_light",
+   "definitionZh": "光线照射的起始部位或光源的前端部分",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "休宴",
+   "sense_key": "xiu_yan",
+   "definitionZh": "休假的宴会",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "传空",
+   "sense_key": "transmit_empty",
+   "definitionZh": "将虚空、空旷的状态或景象传递、蔓延至另一处",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "依挞",
+   "sense_key": "yi_ta",
+   "definitionZh": "依照并挞伐",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "促掐",
+   "sense_key": "cu_qia",
+   "definitionZh": "形容时间短暂或空间狭小紧凑。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "倾构",
+   "sense_key": "qing_gou",
+   "definitionZh": "倾慕，对人或事物极度喜爱和向往",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "偿达",
+   "sense_key": "repay_arrive",
+   "definitionZh": "履行偿还义务并达到约定或预期的状态",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "兔鬣",
+   "sense_key": "moon_alias",
+   "definitionZh": "月亮的别称，形容月光如兔毛般柔和",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "公何",
+   "sense_key": "public_reason",
+   "definitionZh": "公道的理由；公共的理由",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "冲场",
+   "sense_key": "chong_chang",
+   "definitionZh": "马匹奔跑、训练或进行马术表演的场地。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "决平",
+   "sense_key": "jue_ping_judgment",
+   "definitionZh": "通过竞赛或比赛决出胜负，使平局状态得以打破",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "分乖",
+   "sense_key": "fen_guai",
+   "definitionZh": "指孩童聪明伶俐，懂事听话",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "分许",
+   "sense_key": "fenxu",
+   "definitionZh": "十分之一分钟；片刻",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "卖倒",
+   "sense_key": "mai_dao",
+   "definitionZh": "形容极其喜爱或佩服",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "句索",
+   "sense_key": "sentence_thread",
+   "definitionZh": "指句子的线索或脉络，常用于文学批评或语言学中，指贯穿全文、连接各部分内容的逻辑或情感线索。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "喜服",
+   "sense_key": "willing_obedience",
+   "definitionZh": "喜欢顺从",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "姑负",
+   "sense_key": "mother_in_law_relation",
+   "definitionZh": "婆婆对儿媳的称谓或指代关系",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "室内江流",
+   "sense_key": "indoor_river_flow",
+   "definitionZh": "指室内人工营造的河流或水道景观，常见于园林、酒店或大型建筑内部，用于装饰或调节微气候。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "属草穢",
+   "sense_key": "connected_weeds_and_dirt",
+   "definitionZh": "连接丛生的杂草与污秽之物",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "干心",
+   "sense_key": "gan_xin",
+   "definitionZh": "指干燥的心或核心部分，亦指干枯的心意或状态。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "悬薄",
+   "sense_key": "suspended_thin_object",
+   "definitionZh": "悬挂于薄物之上或指悬空而薄",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "戟级",
+   "sense_key": "ji_ji",
+   "definitionZh": "戟的等级或戟的阶次排列",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "托戒",
+   "sense_key": "tuo_jie",
+   "definitionZh": "借故推托并加以戒备；或指依托某物进行戒律约束",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "执辞",
+   "sense_key": "zhi_ci",
+   "definitionZh": "手持简册或言辞",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "挺专",
+   "sense_key": "ting_zhuan",
+   "definitionZh": "挺拔且专注的状态",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "掌书",
+   "sense_key": "palm_book",
+   "definitionZh": "记载在手掌上的文字或书籍",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "掩屑",
+   "sense_key": "cover_dust",
+   "definitionZh": "覆盖或清除灰尘碎屑",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "掩膊",
+   "sense_key": "cover_arm",
+   "definitionZh": "遮盖手臂或身体",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "搅盆",
+   "sense_key": "jiao_pen",
+   "definitionZh": "搅拌容器或搅拌动作的场所",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "擅夕",
+   "sense_key": "evening_favor",
+   "definitionZh": "专宠于夜晚或傍晚时分",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "擽陈",
+   "sense_key": "display_old",
+   "definitionZh": "陈列展示陈旧之物",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "效足",
+   "sense_key": "xiao_zu",
+   "definitionZh": "足以起到示范或验证的作用",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "斗兵",
+   "sense_key": "weapon_of_war",
+   "definitionZh": "用于战斗的器具",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "斗胸",
+   "sense_key": "chest_battle",
+   "definitionZh": "用胸部相抵或展示以较量力量",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "斧脑",
+   "sense_key": "axe_brain",
+   "definitionZh": "斧头顶部呈圆球状的部位",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "斩候决",
+   "sense_key": "execute_after_trial",
+   "definitionZh": "斩首并等待判决执行",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "旅占",
+   "sense_key": "lv_zhan",
+   "definitionZh": "在旅途中占据或占有某物",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "晓洞",
+   "sense_key": "dawn_cave",
+   "definitionZh": "拂晓时分光线照入的洞穴或孔窍",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "暮律",
+   "sense_key": "evening_rhythm",
+   "definitionZh": "黄昏时分特有的节奏或规律",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "期属",
+   "sense_key": "belong",
+   "definitionZh": "归属的类别或期限",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "木挑",
+   "sense_key": "wooden_pick",
+   "definitionZh": "用木头制成的挑拨工具",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "束首",
+   "sense_key": "bind_head",
+   "definitionZh": "约束头部或首位",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "极名",
+   "sense_key": "ji_ming_extreme_name",
+   "definitionZh": "最为极致的名称或名分",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "栀鞭",
+   "sense_key": "zhi_bian",
+   "definitionZh": "栀子果实制成的鞭状物或鞭子",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "栖噪",
+   "sense_key": "noisy_rest",
+   "definitionZh": "在嘈杂环境中栖息",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "栗凿",
+   "sense_key": "chestnut_drill",
+   "definitionZh": "一种用于雕刻栗木或类似硬木的凿子工具",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "梅吹",
+   "sense_key": "plum_blow",
+   "definitionZh": "吹动梅花的风或动作",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "梓牛",
+   "sense_key": "zi_niu_animal",
+   "definitionZh": "一种生于梓木上的昆虫或寄生生物，古称梓牛或蜚蠊类",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "梫绫",
+   "sense_key": "qin_ling_silk",
+   "definitionZh": "一种以梫木纤维或类似材质织成的轻薄丝织品",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "檄籴",
+   "sense_key": "buy_grain",
+   "definitionZh": "发布檄文命令百姓购买粮食",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "欢迸乱跳",
+   "sense_key": "joyful_hasty_jump",
+   "definitionZh": "欢喜地向外迸发并杂乱跳动",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "欺嘴",
+   "sense_key": "mouth_deceive",
+   "definitionZh": "用嘴欺骗人或食物入口骗人",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "止道",
+   "sense_key": "zhi_dao",
+   "definitionZh": "停止行进的道路或路径",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "正献",
+   "sense_key": "zheng_xian",
+   "definitionZh": "正规且珍贵的文献或典籍",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "歬视",
+   "sense_key": "look_down_upon",
+   "definitionZh": "看待某人或某事认为不重要或不重要",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "氯化钙",
+   "sense_key": "calcium_chloride",
+   "definitionZh": "一种由氯和钙组成的无机化合物，化学式为₂，通常为白色固体，易溶于水。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "氯化锌",
+   "sense_key": "zinc_chloride",
+   "definitionZh": "一种无机化合物，化学式为₂，白色结晶性固体，易溶于水、乙醇和乙醚，常用作催化剂、防腐剂及电池电解质。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "油印机",
+   "sense_key": "mimeograph_machine",
+   "definitionZh": "利用油印纸和油印机进行印刷的设备",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "油紫",
+   "sense_key": "pickled_plum",
+   "definitionZh": "指经过油炸或油渍处理的紫苏叶，常用于烹饪或作为配菜",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "灭宝",
+   "sense_key": "extinguish_treasure",
+   "definitionZh": "熄灭宝物；使珍贵的宝物消失或毁灭。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "热手",
+   "sense_key": "hot_hands",
+   "definitionZh": "形容手部发热或手感燥热",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "犂别",
+   "sense_key": "li_bie_separation",
+   "definitionZh": "通过犁地进行的区分或分离动作",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "猪仔议员",
+   "sense_key": "porkbarrellegislator",
+   "definitionZh": "指通过争取政府拨款或利益以换取选民或同僚支持的议员",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "猫虎",
+   "sense_key": "cat_like_tiger",
+   "definitionZh": "指外形或习性像猫的老虎，或指体型较小的猫科动物（如豹猫等，视具体语境而定，通常指豹猫或类似的小型猫科猛兽）",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "碳酸钠",
+   "sense_key": "sodium_carbonate",
+   "definitionZh": "一种无机化合物，化学式为23，俗称纯碱或苏打，通常为白色粉末或颗粒",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "碳酸钾",
+   "sense_key": "potassium_carbonate",
+   "definitionZh": "一种无机化合物，化学式为23，俗称钾碱，通常为白色粉末或晶体",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "磷酸二氢钠",
+   "sense_key": "sodium_dihydrogen_phosphate",
+   "definitionZh": "一种无机化合物，化学式为₂₄，通常为白色结晶性粉末或颗粒，易溶于水。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "磷酸氢二钠",
+   "sense_key": "disodium_hydrogen_phosphate",
+   "definitionZh": "无机化合物，化学式为₂₄，是一种白色结晶或粉末状固体，常用作缓冲剂、食品添加剂等。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "窜削",
+   "sense_key": "time_flee_reduce",
+   "definitionZh": "因逃窜而节省的时间或减少的耗时",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "笼葱",
+   "sense_key": "scallion",
+   "definitionZh": "指葱白部分较长、葱叶较细嫩的葱，通常指大葱的嫩株或特定品种，区别于普通大葱",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "箱牛",
+   "sense_key": "box_cow",
+   "definitionZh": "指牛犊（特指幼牛），或指被关在箱笼中的牛。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "罄控",
+   "sense_key": "empty_control",
+   "definitionZh": "指在资源或空间耗尽后，仍试图进行控制或利用的状态或行为；也指利用剩余资源进行的控制行为。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "老老大大",
+   "sense_key": "elderly_and_adult",
+   "definitionZh": "指家族或社会中的长辈和成年晚辈，泛指长幼尊卑群体",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "腹胞",
+   "sense_key": "abdominal_cell",
+   "definitionZh": "位于腹部或腹部的细胞",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "腹蟹目虾",
+   "sense_key": "belly_crab_eye_shrimp",
+   "definitionZh": "腹蟹目下的虾类，或指具有腹蟹目特征的虾类生物。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "臂指",
+   "sense_key": "arm_finger",
+   "definitionZh": "指臂上生出的多余手指，或指臂与手指。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "虫锼",
+   "sense_key": "insect_cutting",
+   "definitionZh": "一种用于雕刻复杂曲线或镂空图案的细齿锯切工具",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "衍羡",
+   "sense_key": "yan_xian",
+   "definitionZh": "繁衍并产生羡慕或延伸羡慕之情",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "袭逮",
+   "sense_key": "inherit_and_catch",
+   "definitionZh": "沿袭并及于或继承并逮捕",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "西笑",
+   "sense_key": "happy_smile",
+   "definitionZh": "指女子因思念远方爱人而展露的欢欣笑容",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "说票",
+   "sense_key": "discuss_ticket",
+   "definitionZh": "方言或口语用法，指商量、讨论（多指商量事情、决定或结果），如“咱们说票一下”；亦指谈论选票或票据。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "象服",
+   "sense_key": "elephant_clothing",
+   "definitionZh": "大象身上穿的衣物或装饰",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "贤烂",
+   "sense_key": "saints_corrupted_by_praise",
+   "definitionZh": "指贤德之人或事物因过度推崇而变得陈腐或衰败",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "赤铁矿",
+   "sense_key": "hematite",
+   "definitionZh": "一种氧化铁矿物，化学式为23，通常呈红褐色或钢灰色，是炼铁的主要矿石",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "足丢没乱",
+   "sense_key": "foot_lost_messy",
+   "definitionZh": "形容脚部杂乱无章或散乱的状态",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "轮菌",
+   "sense_key": "fungus",
+   "definitionZh": "即真菌，指一类非光合作用的异养生物",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "边豆",
+   "sense_key": "border_beans",
+   "definitionZh": "指生长于边境地区的豆类作物",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "边跋",
+   "sense_key": "bian_ba",
+   "definitionZh": "在边疆或边远地区进行的徒步旅行或跋涉",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "还轴",
+   "sense_key": "return_axle",
+   "definitionZh": "指将车轴从车辆上拆卸下来，或指将车轴重新安装回轴座的操作",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "违繞",
+   "sense_key": "wei_rao",
+   "definitionZh": "违背缠绕或交错偏离",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "通路酒",
+   "sense_key": "tonglu_liquor",
+   "definitionZh": "通过特定渠道（如专供、特供或内部流通）销售或生产的酒类饮品",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "遇酷",
+   "sense_key": "encounter_cool",
+   "definitionZh": "遇到或遭遇酷热、酷烈或酷炫的事物",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "避骢马",
+   "sense_key": "shy_horse",
+   "definitionZh": "指因忌讳或迷信而避开骢马（青白杂毛的马）的马匹或行人；也指因畏惧或习惯而避开特定颜色（如骢马）或特定对象的马匹。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "那查",
+   "sense_key": "that_place",
+   "definitionZh": "指代说话人手指或视线所指的特定地点或区域内部",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "重铬酸钾",
+   "sense_key": "potassium_dichromate",
+   "definitionZh": "一种无机化合物，化学式为₂₂₇，常温下为橙红色晶体。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "雄趾",
+   "sense_key": "majestic_foot",
+   "definitionZh": "指雄伟高大的脚趾或足部",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "靴简",
+   "sense_key": "boot_shaft",
+   "definitionZh": "靴筒上部装饰或结构部分",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "韵鼓",
+   "sense_key": "rhythmic_drum",
+   "definitionZh": "具有节奏韵律感的鼓声或鼓类乐器",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "韶脑",
+   "sense_key": "brain",
+   "definitionZh": "人和动物体内控制思维感觉和运动的器官",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "颜高",
+   "sense_key": "yan_gao_appearance",
+   "definitionZh": "面容高大或容貌出众",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "饮美",
+   "sense_key": "drink_beautiful",
+   "definitionZh": "饮食品味美好或景色令人愉悦的感受",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "香亮",
+   "sense_key": "xiang_liang_adjective",
+   "definitionZh": "香气清新明亮，形容气味清冽且令人愉悦的状态",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "马耳东风",
+   "sense_key": "malta_wind",
+   "definitionZh": "吹拂马耳他岛的海风",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "骄饵",
+   "sense_key": "jiao_er",
+   "definitionZh": "马匹喜爱的精饲料",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "骚奴",
+   "sense_key": "coquettish_servant",
+   "definitionZh": "指风流倜傥的侍从或男子",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "骚苏",
+   "sense_key": "tingling_sensation",
+   "definitionZh": "形容身体或皮肤产生的轻微颤动或酥麻感",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "鹊药",
+   "sense_key": "magpie_medicine",
+   "definitionZh": "以喜鹊为原料制成的药物",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "偶函数",
+   "sense_key": "even_function",
+   "definitionZh": "对于定义域内的任意，都有(-)=的函数",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "溴酸",
+   "sense_key": "bromic_acid",
+   "definitionZh": "溴的含氧酸之一，化学式为₃，不稳定，通常存在于溶液中。",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
+  },
+  {
+   "surface": "题目正名",
+   "sense_key": "correct_title",
+   "definitionZh": "对题目名称进行修正或确认的行为",
+   "source": "1-D-curated",
+   "verbatim": false,
+   "reviewStatus": "withdrawn",
+   "withdrawnAt": "2026-11-28T16:04:59.405Z",
+   "why": "round225 blind adjudication: fabricated definition, no authoritative gloss available"
   }
  ]
 }
