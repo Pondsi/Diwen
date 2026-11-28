@@ -53,7 +53,30 @@ Benefits are **measured**, not advertised: token counts use real `cl100k_base` B
 | Local decision models (d3 / clef-flash / clef) | 0.9267 / 0.9467 / 0.96 | same subset, `--ask --choice` |
 | Dual-source confirmation | 82.4% | curated words ∩ chinese-xinhua dictionary |
 
-**Field-tag provenance (published instead of a single “unverified” figure)** — `abstract1` pool = **88,515 (40.5%)** of the inventory:
+**Current data state (round223 — supersedes older figures elsewhere in this file)**:
+
+| Quantity | Value | Note |
+|---|---|---|
+| Concepts | 218,365 | 193 semantic fields; `abstract1` is empty |
+| Verified content senses | 213,081 | **98.66%** of all content senses |
+| Draft-layer senses | 2,884 | kept queryable, `usableAsFact: false` |
+| Withdrawn (archived) senses | 451 | invalid/adjudicated-out |
+
+The draft layer (`zh-sense-draft.json`) holds senses that never reached non-same-family 2/3 consensus. They are **not** counted as verified. A 200-case stratified blind adjudication found 43.5% clearly correct, 12.5% clearly wrong and 44% unverifiable — and **twelve independent automatic signals all failed to separate correct from wrong** (every gate landed in the 64–85% precision band). They are published as low-confidence drafts rather than promoted or silently deleted.
+
+**Definition-layer quality (expanded audit)**: single-sense definition error rate **4.48%**, 95% CI **[3.33%, 5.63%]** (n=1,250 blind-adjudicated); polysemous sibling-duplicate rate 5.17% (n=484). The CI narrowed 5.7× versus the earlier 50-case pilot.
+
+**Field-tag provenance — every concept now carries a calibrated precision figure** in `roots[].field_note`, measured either on a held-out split or on a blind adjudication sample:
+
+| Precision band | Share | Source tiers |
+|---|---|---|
+| ≥85% | **88.7%** | curated (100%) · `inferred_nb_hi` (92.1%) · `inferred_nb_v1` (85.5%) · `ens2_all3` (90.9%) · `ens2_def_eq_xin_m4` (89.5%) · `ens4_mid_confirm` (87.1%) |
+| 75–85% | 3.2% | `ens_def_xinhua` (85.0%) · `ens2_nox_def_eq_struct` (82.3%) · `inferred_nb_std`→`ens4_std_keep` (77.0%) |
+| <75% | 8.1% | `ens4_lo_adopt` (65.3%) · `ens4_mid_keep` (57.4%) |
+
+There is **no uncalibrated weak tier left**. The former `inferred_nb_lo/mid/std` pool (34,024 concepts at 39.4%/57.4%/77.0%) was re-adjudicated in round223 with a four-source ensemble (Chinese definition / Xinhua gloss / NSM+structural / English lemma); a 150-case blind spot-check on that pool measured 66.7% ±7.5, so adoption was made **per tier from measured evidence** rather than uniformly — `lo` fully re-predicted (39.4%→65.3%), `mid` confirmed only where the ensemble agreed with the existing tag (87.1%) and left untouched otherwise, `std` left untouched because no new rule beat its 77.0%. Net effect: ≥85% share **84.4% → 88.7%**.
+
+**Field-tag provenance (method history)** — `abstract1` pool = **88,515 (40.5%)** at the time this table was written:
 
 | Tier | Count | Meaning |
 |---|---|---|
