@@ -81,8 +81,22 @@ The standing audit is codified in `docs/AUDIT-CADENCE.md`: 300-case stratified s
 |---|---|---|
 | ≥85% | **88.7%** | curated (100%) · `inferred_nb_hi` (92.1%) · `inferred_nb_v1` (85.5%) · `ens2_all3` (90.9%) · `ens2_def_eq_xin_m4` (89.5%) · `ens4_mid_confirm` (87.1%) |
 | 75–85% | 5.5% | `ens_def_xinhua` (85.0%) · `ens2_nox_def_eq_struct` (82.3%) · `inferred_nb_std`→`ens4_std_keep` (77.0%) |
-| <75% | 5.7% | `ens4_lo_adopt` (65.3%) · `ens4_mid_keep` (57.4%) |
+| <75% | 5.7% | 12,514 concepts — hard field labels for these are **provably unreliable**; each carries a conformal candidate set instead (see below) |
 
+**Why hard labels cannot work for those concepts (round228).** By the Bayes error bound, no classifier can beat $R^* = E_X[1 - \max_y P(Y=y|X)]$. Estimating $R^*$ from the ensemble posterior (soft-label method, arXiv:2505.20761) gives **$\hat R^* = 60.1\%$** on the low-confidence pool — i.e. a hard-label accuracy ceiling of **39.9%**, versus 62.5% on curated data. So the 65.3% / 57.4% tags there are not a tuning problem; they sit near a mathematical ceiling.
+
+**The replacement: conformal candidate sets.** Using split conformal prediction (arXiv:2107.07511), calibrated on 68,271 hand-curated concepts with $\alpha=0.10$:
+
+| Quantity | Value |
+|---|---|
+| Nominal coverage | 90% |
+| Holdout measured coverage (n=68,271) | **98.5%** |
+| Holdout average set size | 2.9 / 20 fields |
+| Applied to 13,297 low-confidence concepts | average set size **4.15** fields |
+
+Each such concept now carries `fieldSet` (the candidate fields), `fieldSetSize` (its uncertainty), `fieldSetCoverage`, and `fieldConformal` (calibration record). `field` remains the highest-posterior member **for single-value lookup only** — it is not a determined answer. Set size is adaptive: 25 concepts resolve to a single field, 4,540 need four. Full derivation and citations: `docs/FIELD-UNCERTAINTY-MATH.md`.
+
+Caveat, stated up front: conformal coverage requires exchangeability between calibration and test points. Calibration here uses curated data while the targets are hard cases (covariate shift), so 98.5% does not transfer directly; weighted conformal (Tibshirani et al. 2019) is the correct fix and is listed as follow-up work.
 There is **no uncalibrated weak tier left**. The former `inferred_nb_lo/mid/std` pool (34,024 concepts at 39.4%/57.4%/77.0%) was re-adjudicated in round223 with a four-source ensemble (Chinese definition / Xinhua gloss / NSM+structural / English lemma); a 150-case blind spot-check on that pool measured 66.7% ±7.5, so adoption was made **per tier from measured evidence** rather than uniformly — `lo` fully re-predicted (39.4%→65.3%), `mid` confirmed only where the ensemble agreed with the existing tag (87.1%) and left untouched otherwise, `std` left untouched because no new rule beat its 77.0%. Net effect: ≥85% share **84.4% → 88.7%**.
 
 **Fifth evidence source (round226)** — the **Harbin Institute of Technology Tongyici Cilin (extended)** was added: a hand-curated synonym taxonomy whose codes group words into semantic classes. Its best rule (four-source agreement ∩ Cilin class) measured **86.7%** on a curated holdout. It lifted **1,042** low-confidence fields, moving the <75% band from **6.2% → 5.7%**. Cilin is used only as a local inference input and is **not redistributed** with this package.

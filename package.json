@@ -1,6 +1,6 @@
 {
   "name": "diwen",
-  "version": "6.23.0",
+  "version": "6.24.0",
   "private": true,
   "description": "迪文（Diwen）—— 分层可验证的形式化知识表示系统。本体=抽象结构规范；9格图像/JSON/GCF/发音=可替换表现形式。",
   "type": "module",
