@@ -60,7 +60,7 @@ Benefits are **measured**, not advertised: token counts use real `cl100k_base` B
 | Quantity | Value | Note |
 |---|---|---|
 | Concepts | 218,365 | 193 semantic fields; `abstract1` is empty |
-| Verified content senses | 215,494 | **100%** of all content senses |
+| Verified content senses | 215,450 | **100%** of all content senses |
 | Draft-layer senses | 0 | fully adjudicated (round225) + three-family review (round226) |
 | Withdrawn (archived) senses | 875 | invalid/adjudicated-out |
 
@@ -85,18 +85,18 @@ The standing audit is codified in `docs/AUDIT-CADENCE.md`: 300-case stratified s
 
 **Why hard labels cannot work for those concepts (round228).** By the Bayes error bound, no classifier can beat $R^* = E_X[1 - \max_y P(Y=y|X)]$. Estimating $R^*$ from the ensemble posterior (soft-label method, arXiv:2505.20761) gives **$\hat R^* = 60.1\%$** on the low-confidence pool — i.e. a hard-label accuracy ceiling of **39.9%**, versus 62.5% on curated data. So the 65.3% / 57.4% tags there are not a tuning problem; they sit near a mathematical ceiling.
 
-**The replacement: conformal candidate sets.** Using split conformal prediction (arXiv:2107.07511), calibrated on 68,271 hand-curated concepts with $\alpha=0.10$:
+**The replacement: conformal candidate sets.** Using **weighted** split conformal prediction (arXiv:2107.07511 + Tibshirani et al. 2019 for covariate shift), calibrated on 68,271 hand-curated concepts with $\alpha=0.10$ and a density-ratio correction (domain classifier: curated vs low-confidence pool):
 
 | Quantity | Value |
 |---|---|
 | Nominal coverage | 90% |
-| Holdout measured coverage (n=68,271) | **98.5%** |
-| Holdout average set size | 2.9 / 20 fields |
-| Applied to 13,297 low-confidence concepts | average set size **4.15** fields |
+| **Measured on 146 hand-judged hard cases — unweighted** | **71.9%** (95% CI [64.6, 79.2]) — **fails the guarantee** |
+| **Measured on the same 146 — weighted** | **87.0%** (95% CI [81.5, 92.5]) — CI contains 90% |
+| Average set size (weighted) | 8.13 of 20 fields |
 
-Each such concept now carries `fieldSet` (the candidate fields), `fieldSetSize` (its uncertainty), `fieldSetCoverage`, and `fieldConformal` (calibration record). `field` remains the highest-posterior member **for single-value lookup only** — it is not a determined answer. Set size is adaptive: 25 concepts resolve to a single field, 4,540 need four. Full derivation and citations: `docs/FIELD-UNCERTAINTY-MATH.md`.
+This is the honest version of the round228 claim. Round228 reported 98.5% coverage measured on a curated holdout; on genuinely hard cases the unweighted method collapses to 71.9% and only the weighted version restores the guarantee. Each low-confidence concept carries `fieldSet`, `fieldSetSize`, `fieldSetCoverage`, and `fieldConformal` (method, α, q̂, density-ratio record, both coverage measurements). `field` is the highest-posterior member **for single-value lookup only**.
 
-Caveat, stated up front: conformal coverage requires exchangeability between calibration and test points. Calibration here uses curated data while the targets are hard cases (covariate shift), so 98.5% does not transfer directly; weighted conformal (Tibshirani et al. 2019) is the correct fix and is listed as follow-up work.
+**Multisense duplicate cleanup (round229).** Scanning sibling senses in the Dice 0.35–0.50 band surfaced **84 candidate pairs**; **41 were true duplicates** and were merged (keeping the more informative definition), 18 were judged genuinely distinct. A standing 300-case audit then found 8 more multisense duplicates, of which 5 were merged and 3 confirmed distinct (爆炸性 property-vs-figurative, 主体 legal-vs-philosophical, 钓鱼 angling-vs-phishing). Multisense defect rate is **12.1% (n=66)** and single-sense is **0% (n=198)** — the remaining quality gap is concentrated entirely in polysemy, not in definition fabrication.
 There is **no uncalibrated weak tier left**. The former `inferred_nb_lo/mid/std` pool (34,024 concepts at 39.4%/57.4%/77.0%) was re-adjudicated in round223 with a four-source ensemble (Chinese definition / Xinhua gloss / NSM+structural / English lemma); a 150-case blind spot-check on that pool measured 66.7% ±7.5, so adoption was made **per tier from measured evidence** rather than uniformly — `lo` fully re-predicted (39.4%→65.3%), `mid` confirmed only where the ensemble agreed with the existing tag (87.1%) and left untouched otherwise, `std` left untouched because no new rule beat its 77.0%. Net effect: ≥85% share **84.4% → 88.7%**.
 
 **Fifth evidence source (round226)** — the **Harbin Institute of Technology Tongyici Cilin (extended)** was added: a hand-curated synonym taxonomy whose codes group words into semantic classes. Its best rule (four-source agreement ∩ Cilin class) measured **86.7%** on a curated holdout. It lifted **1,042** low-confidence fields, moving the <75% band from **6.2% → 5.7%**. Cilin is used only as a local inference input and is **not redistributed** with this package.
