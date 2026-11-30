@@ -1,8 +1,8 @@
 // 迪文 open-core 环境壳（开源）：解密 data.enc→临时目录→设 DIWEN_DATA_DIR。核心(core.mjs)与数据闭源。
 // 许可：允许商用、可再分发、必须署名作者 Pondsi（见 LICENSE）。
 const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
-const MASK = Buffer.from('Jzxl5nNDuvXrAVvIMS5GYyPaoDnm5IVSblbrduTOUEA=', 'base64');
-const MASKED = Buffer.from('NL6hfoNNoSP0q0qyubWb2gBed//MseqjQGI9AaJzFCs=', 'base64');
+const MASK = Buffer.from('eAxh9m6PjRpCRy8AMo+RGJ7MIB2yIED5RC/CjEGzH/U=', 'base64');
+const MASKED = Buffer.from('6lQoYqCwk8bkm8YZnyUFiQ+7gB8isBFRqqwr6/vDslM=', 'base64');
 const key = Buffer.from(MASKED.map((b, i) => b ^ MASK[i]));
 const enc = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(__dirname, 'dist', 'data.enc'))).toString('utf8'));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'diwen-data-'));
