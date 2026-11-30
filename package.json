@@ -1,6 +1,6 @@
 {
   "name": "diwen",
-  "version": "6.26.0",
+  "version": "6.27.0",
   "private": true,
   "description": "迪文（Diwen）—— 分层可验证的形式化知识表示系统。本体=抽象结构规范；9格图像/JSON/GCF/发音=可替换表现形式。",
   "type": "module",
@@ -73,6 +73,12 @@
   "devDependencies": {
     "esbuild": "^0.28.2",
     "gpt-tokenizer": "^4.1.2",
+    "lmdb": "^3.5.11",
     "msgpack-lite": "^0.2.4"
+  },
+  "allowScripts": {
+    "lmdb@3.5.11": true,
+    "msgpackr-extract@3.0.7": true,
+    "esbuild@0.28.2": true
   }
 }
