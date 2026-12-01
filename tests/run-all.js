@@ -558,7 +558,7 @@ section('渲染规范 docs/RENDER-SPEC.md（常量/版面/图案/外环与实现
 const specPath = join(ROOT, 'docs', 'RENDER-SPEC.md');
 const specText = existsSync(specPath) ? readFileSync(specPath, 'utf8') : '';
 check('SPEC 文档存在且非空', specText.length > 3000);
-const specJsonMatch = specText.match(/```json\n([\s\S]*?)```/);
+const specJsonMatch = specText.match(/```json\r?\n([\s\S]*?)```/);
 let specConst = null;
 try { specConst = specJsonMatch ? JSON.parse(specJsonMatch[1]) : null; } catch { specConst = null; }
 check('SPEC 参照常量块可解析', !!specConst && typeof specConst === 'object');
@@ -658,7 +658,7 @@ const dtsValueNames = [...dtsText.matchAll(/export declare (?:function|const|cla
 check('TYP d.ts 值声明覆盖全部导出', srcExportNames.every((n) => dtsValueNames.includes(n)), srcExportNames.filter((n) => !dtsValueNames.includes(n)).join(','));
 check('TYP d.ts 无多余值声明', dtsValueNames.every((n) => srcExportNames.includes(n)), dtsValueNames.filter((n) => !srcExportNames.includes(n)).join(','));
 const fnLines = dtsText.split('\n').filter((l) => l.startsWith('export declare function'));
-check('TYP 函数声明均有返回类型', fnLines.length > 100 && fnLines.every((l) => /^export declare function \w+\(.*\): .+;$/.test(l)), `函数声明 ${fnLines.length} 行`);
+check('TYP 函数声明均有返回类型', fnLines.length > 100 && fnLines.every((l) => /^export declare function \w+\(.*\): .+;\r?$/.test(l)), `函数声明 ${fnLines.length} 行`);
 const bal = (open, close) => (dtsText.split(open).length - 1) === (dtsText.split(close).length - 1);
 check('TYP 括号平衡', bal('{', '}') && bal('(', ')') && bal('[', ']'));
 const pkgJson = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
@@ -677,7 +677,7 @@ if (tscBin && existsSync(tscBin)) {
 section('打包发布准备（bin 入口 + npx 可用，保持 private 不公开发布）');
 check('PKG bin 入口为 src/cli.js', pkgJson.bin && pkgJson.bin.diwen === 'src/cli.js');
 const cliHead = readFileSync(join(ROOT, 'src', 'cli.js'), 'utf8').split('\n')[0];
-check('PKG cli.js 带 shebang', cliHead === '#!/usr/bin/env node', cliHead);
+check('PKG cli.js 带 shebang', cliHead.replace(/\r$/, '') === '#!/usr/bin/env node', cliHead);
 check('PKG exports 指向存在的入口', existsSync(join(ROOT, pkgJson.exports['.'].import)) && existsSync(join(ROOT, pkgJson.exports['.'].types)));
 check('PKG files 覆盖 src/types/data', ['src', 'types', 'data'].every((d) => (pkgJson.files || []).includes(d) && existsSync(join(ROOT, d))));
 check('PKG repository 指向仓库', /github\.com\/Pondsi\/Diwen/.test(pkgJson.repository && pkgJson.repository.url ? pkgJson.repository.url : ''));
