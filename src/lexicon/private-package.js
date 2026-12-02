@@ -29,6 +29,7 @@ import { CUSTOM_START } from '../core/codespace-policy.js';
 import { ROOT_SPACE } from '../core/rootcode.js';
 import { isValidPinyin } from '../validate/pinyin-guard.js';
 import { dataDir } from '../data-dir.js';
+import { loadRoots } from '../data-loader.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -1036,7 +1037,7 @@ export function uninstallPrivatePackage(namespace, opts = {}) {
   const privateDir = resolvePrivateDir(opts);
   assertSafeNamespace(namespace, privateDir);
   let base = opts.baseRoots;
-  if (!Array.isArray(base)) base = readJsonSafe(path.join(dataDir(), 'roots.json')) || [];
+  if (!Array.isArray(base)) { try { base = loadRoots(); } catch { base = []; } }
   const baseHashBefore = baseRootsHash(base);
   const baseCtx = opts.baseCtx || { candidates: opts.baseCandidates || null, enhance: opts.baseEnhance || null };
   const installed = readInstalledPrivate(privateDir);

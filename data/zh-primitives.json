@@ -1,0 +1,797 @@
+{
+ "format": "diwen-zh-primitives/1",
+ "language": "zh",
+ "method": "hybrid-empirical-category-v2",
+ "source": "zh-sense-candidates-verified.json 215067 条定义 + Unihan 18.0",
+ "algorithm": "模板剥离→definer/defined双频→15类语义保底(每类≤4)→全局分补齐48",
+ "stats": {
+  "definitionsParsed": 215067,
+  "categories": 15,
+  "primitiveCount": 42,
+  "particleCount": 20,
+  "charCoverage": 0.2594,
+  "defCoverage": 0.9872
+ },
+ "categories": {
+  "实体·人": [
+   "人",
+   "身",
+   "己",
+   "他"
+  ],
+  "施用·劳作": [
+   "用",
+   "为",
+   "工"
+  ],
+  "移动·方位动作": [
+   "行",
+   "入",
+   "出",
+   "上"
+  ],
+  "存在·生死": [
+   "生",
+   "无"
+  ],
+  "空间": [
+   "方",
+   "中",
+   "处"
+  ],
+  "实体·体": [
+   "面",
+   "心",
+   "色",
+   "口"
+  ],
+  "属性·力": [
+   "力",
+   "气"
+  ],
+  "言语": [
+   "文",
+   "言",
+   "书",
+   "音"
+  ],
+  "数量": [
+   "大",
+   "高",
+   "小"
+  ],
+  "实体·物": [
+   "水",
+   "食",
+   "木",
+   "土"
+  ],
+  "变化": [
+   "发",
+   "分"
+  ],
+  "认知": [
+   "见",
+   "记"
+  ],
+  "逻辑·模态": [
+   "可"
+  ],
+  "时间": [
+   "古",
+   "时"
+  ],
+  "评价": [
+   "好",
+   "美"
+  ]
+ },
+ "primitives": [
+  {
+   "ch": "人",
+   "definer": 24928,
+   "defined": 2416,
+   "ratio": 10.314,
+   "strokes": 2,
+   "struct": 1,
+   "score": 0.9141019690541431,
+   "category": "实体·人",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "用",
+   "definer": 16256,
+   "defined": 480,
+   "ratio": 33.796,
+   "strokes": 5,
+   "struct": 1,
+   "score": 0.9074689188723156,
+   "category": "施用·劳作",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "行",
+   "definer": 15869,
+   "defined": 1475,
+   "ratio": 10.751,
+   "strokes": 6,
+   "struct": 1,
+   "score": 0.87660462031858,
+   "category": "移动·方位动作",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "生",
+   "definer": 11498,
+   "defined": 1526,
+   "ratio": 7.53,
+   "strokes": 5,
+   "struct": 1,
+   "score": 0.8543150094688209,
+   "category": "存在·生死",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "方",
+   "definer": 7517,
+   "defined": 500,
+   "ratio": 15.004,
+   "strokes": 4,
+   "struct": 1,
+   "score": 0.8492315607652743,
+   "category": "空间",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "面",
+   "definer": 10808,
+   "defined": 854,
+   "ratio": 12.641,
+   "strokes": 9,
+   "struct": 1,
+   "score": 0.8488738356378317,
+   "category": "实体·体",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "力",
+   "definer": 6496,
+   "defined": 781,
+   "ratio": 8.307,
+   "strokes": 2,
+   "struct": 1,
+   "score": 0.8347124133014788,
+   "category": "属性·力",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "文",
+   "definer": 6663,
+   "defined": 937,
+   "ratio": 7.103,
+   "strokes": 4,
+   "struct": 1,
+   "score": 0.8261140404587111,
+   "category": "言语",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "心",
+   "definer": 8442,
+   "defined": 2330,
+   "ratio": 3.622,
+   "strokes": 4,
+   "struct": 1,
+   "score": 0.8257054351745077,
+   "category": "实体·体",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "气",
+   "definer": 6915,
+   "defined": 1280,
+   "ratio": 5.398,
+   "strokes": 4,
+   "struct": 1,
+   "score": 0.8224742161607075,
+   "category": "属性·力",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "大",
+   "definer": 6499,
+   "defined": 1356,
+   "ratio": 4.789,
+   "strokes": 3,
+   "struct": 1,
+   "score": 0.8199493808755335,
+   "category": "数量",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "色",
+   "definer": 5887,
+   "defined": 720,
+   "ratio": 8.165,
+   "strokes": 6,
+   "struct": 1,
+   "score": 0.8155424175892809,
+   "category": "实体·体",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "中",
+   "definer": 15232,
+   "defined": 898,
+   "ratio": 16.943,
+   "strokes": 4,
+   "struct": 0.6,
+   "score": 0.8112086718056407,
+   "category": "空间",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "水",
+   "definer": 5739,
+   "defined": 1257,
+   "ratio": 4.562,
+   "strokes": 4,
+   "struct": 1,
+   "score": 0.8087443813902822,
+   "category": "实体·物",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "身",
+   "definer": 5260,
+   "defined": 745,
+   "ratio": 7.051,
+   "strokes": 7,
+   "struct": 1,
+   "score": 0.802828712479206,
+   "category": "实体·人",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "言",
+   "definer": 5867,
+   "defined": 1304,
+   "ratio": 4.496,
+   "strokes": 7,
+   "struct": 1,
+   "score": 0.7996802144896964,
+   "category": "言语",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "为",
+   "definer": 11896,
+   "defined": 676,
+   "ratio": 17.572,
+   "strokes": 4,
+   "struct": 0.6,
+   "score": 0.7983120039366518,
+   "category": "施用·劳作",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "工",
+   "definer": 3604,
+   "defined": 463,
+   "ratio": 7.767,
+   "strokes": 3,
+   "struct": 1,
+   "score": 0.7972261768033725,
+   "category": "施用·劳作",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "高",
+   "definer": 5481,
+   "defined": 754,
+   "ratio": 7.26,
+   "strokes": 10,
+   "struct": 1,
+   "score": 0.795731351320698,
+   "category": "数量",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "无",
+   "definer": 5317,
+   "defined": 1971,
+   "ratio": 2.696,
+   "strokes": 4,
+   "struct": 1,
+   "score": 0.7946435202222046,
+   "category": "存在·生死",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "入",
+   "definer": 3222,
+   "defined": 547,
+   "ratio": 5.88,
+   "strokes": 2,
+   "struct": 1,
+   "score": 0.7884885290634519,
+   "category": "移动·方位动作",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "小",
+   "definer": 3720,
+   "defined": 879,
+   "ratio": 4.227,
+   "strokes": 3,
+   "struct": 1,
+   "score": 0.7865071802917118,
+   "category": "数量",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "口",
+   "definer": 3640,
+   "defined": 885,
+   "ratio": 4.108,
+   "strokes": 3,
+   "struct": 1,
+   "score": 0.7847448886666339,
+   "category": "实体·体",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "出",
+   "definer": 10574,
+   "defined": 935,
+   "ratio": 11.297,
+   "strokes": 5,
+   "struct": 0.6,
+   "score": 0.7784890594663004,
+   "category": "移动·方位动作",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "食",
+   "definer": 4070,
+   "defined": 724,
+   "ratio": 5.614,
+   "strokes": 9,
+   "struct": 1,
+   "score": 0.7771763856156516,
+   "category": "实体·物",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "书",
+   "definer": 7175,
+   "defined": 445,
+   "ratio": 16.087,
+   "strokes": 4,
+   "struct": 0.6,
+   "score": 0.7682265105964144,
+   "category": "言语",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "上",
+   "definer": 7996,
+   "defined": 783,
+   "ratio": 10.199,
+   "strokes": 3,
+   "struct": 0.6,
+   "score": 0.7673807313823747,
+   "category": "移动·方位动作",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "处",
+   "definer": 6597,
+   "defined": 304,
+   "ratio": 21.63,
+   "strokes": 5,
+   "struct": 0.6,
+   "score": 0.7670076100177636,
+   "category": "空间",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "木",
+   "definer": 2603,
+   "defined": 554,
+   "ratio": 4.69,
+   "strokes": 4,
+   "struct": 1,
+   "score": 0.7653977343521576,
+   "category": "实体·物",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "己",
+   "definer": 1856,
+   "defined": 219,
+   "ratio": 8.436,
+   "strokes": 3,
+   "struct": 1,
+   "score": 0.7621606817298147,
+   "category": "实体·人",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "发",
+   "definer": 7680,
+   "defined": 815,
+   "ratio": 9.412,
+   "strokes": 5,
+   "struct": 0.6,
+   "score": 0.7567163794945484,
+   "category": "变化",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "他",
+   "definer": 3579,
+   "defined": 63,
+   "ratio": 55.922,
+   "strokes": 5,
+   "struct": 0.6,
+   "score": 0.7553099867690076,
+   "category": "实体·人",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "分",
+   "definer": 7191,
+   "defined": 858,
+   "ratio": 8.371,
+   "strokes": 4,
+   "struct": 0.6,
+   "score": 0.7538563056294648,
+   "category": "变化",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "见",
+   "definer": 6636,
+   "defined": 676,
+   "ratio": 9.802,
+   "strokes": 4,
+   "struct": 0.6,
+   "score": 0.7528244912105664,
+   "category": "认知",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "土",
+   "definer": 1983,
+   "defined": 557,
+   "ratio": 3.554,
+   "strokes": 3,
+   "struct": 1,
+   "score": 0.7482537859032888,
+   "category": "实体·物",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "音",
+   "definer": 2330,
+   "defined": 409,
+   "ratio": 5.683,
+   "strokes": 9,
+   "struct": 1,
+   "score": 0.7464610653482288,
+   "category": "言语",
+   "selectedBy": "global-rank",
+   "role": "content"
+  },
+  {
+   "ch": "可",
+   "definer": 5383,
+   "defined": 477,
+   "ratio": 11.262,
+   "strokes": 5,
+   "struct": 0.6,
+   "score": 0.7409292969205471,
+   "category": "逻辑·模态",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "古",
+   "definer": 3294,
+   "defined": 421,
+   "ratio": 7.806,
+   "strokes": 5,
+   "struct": 0.6,
+   "score": 0.7056715612490325,
+   "category": "时间",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "记",
+   "definer": 1883,
+   "defined": 206,
+   "ratio": 9.097,
+   "strokes": 5,
+   "struct": 0.6,
+   "score": 0.677927502579415,
+   "category": "认知",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "时",
+   "definer": 9348,
+   "defined": 722,
+   "ratio": 12.929,
+   "strokes": 7,
+   "struct": 0,
+   "score": 0.6479867680114038,
+   "category": "时间",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "好",
+   "definer": 3252,
+   "defined": 495,
+   "ratio": 6.556,
+   "strokes": 6,
+   "struct": 0,
+   "score": 0.5779341567797336,
+   "category": "评价",
+   "selectedBy": "category-floor",
+   "role": "content"
+  },
+  {
+   "ch": "美",
+   "definer": 3167,
+   "defined": 347,
+   "ratio": 9.101,
+   "strokes": 9,
+   "struct": 0,
+   "score": 0.5734657144882532,
+   "category": "评价",
+   "selectedBy": "category-floor",
+   "role": "content"
+  }
+ ],
+ "particles": [
+  {
+   "ch": "的",
+   "definer": 111547,
+   "defined": 83,
+   "ratio": 1327.94,
+   "strokes": 8,
+   "struct": 0,
+   "score": 0.892319559772085,
+   "role": "grammatical"
+  },
+  {
+   "ch": "一",
+   "definer": 14790,
+   "defined": 2178,
+   "ratio": 6.788,
+   "strokes": 1,
+   "struct": 1,
+   "score": 0.8794331668103625,
+   "role": "grammatical"
+  },
+  {
+   "ch": "不",
+   "definer": 22964,
+   "defined": 4067,
+   "ratio": 5.645,
+   "strokes": 4,
+   "struct": 0.6,
+   "score": 0.8100381308372055,
+   "role": "grammatical"
+  },
+  {
+   "ch": "在",
+   "definer": 12565,
+   "defined": 266,
+   "ratio": 47.06,
+   "strokes": 6,
+   "struct": 0,
+   "score": 0.6976257043070597,
+   "role": "grammatical"
+  },
+  {
+   "ch": "有",
+   "definer": 13315,
+   "defined": 944,
+   "ratio": 14.09,
+   "strokes": 6,
+   "struct": 0,
+   "score": 0.6728937735879241,
+   "role": "grammatical"
+  },
+  {
+   "ch": "和",
+   "definer": 9107,
+   "defined": 435,
+   "ratio": 20.888,
+   "strokes": 8,
+   "struct": 0,
+   "score": 0.6541072693226176,
+   "role": "grammatical"
+  },
+  {
+   "ch": "与",
+   "definer": 11429,
+   "defined": 149,
+   "ratio": 76.193,
+   "strokes": 3,
+   "struct": 0.6,
+   "score": 0.8337973512242576,
+   "role": "grammatical"
+  },
+  {
+   "ch": "或",
+   "definer": 91692,
+   "defined": 9,
+   "ratio": 9169.2,
+   "strokes": 8,
+   "struct": 0,
+   "score": 0.928040935470695,
+   "role": "grammatical"
+  },
+  {
+   "ch": "也",
+   "definer": 5042,
+   "defined": 11,
+   "ratio": 420.167,
+   "strokes": 3,
+   "struct": 0.6,
+   "score": 0.8292957083331247,
+   "role": "grammatical"
+  },
+  {
+   "ch": "都",
+   "definer": 900,
+   "defined": 44,
+   "ratio": 20,
+   "strokes": 12,
+   "struct": 0,
+   "score": 0.5112985448429463,
+   "role": "grammatical"
+  },
+  {
+   "ch": "就",
+   "definer": 0,
+   "defined": 0,
+   "ratio": 0,
+   "strokes": 12,
+   "struct": 0,
+   "score": 0,
+   "role": "grammatical"
+  },
+  {
+   "ch": "而",
+   "definer": 15830,
+   "defined": 743,
+   "ratio": 21.277,
+   "strokes": 6,
+   "struct": 1,
+   "score": 0.891900372257795,
+   "role": "grammatical"
+  },
+  {
+   "ch": "之",
+   "definer": 17224,
+   "defined": 1964,
+   "ratio": 8.765,
+   "strokes": 4,
+   "struct": 0.6,
+   "score": 0.8033545661826318,
+   "role": "grammatical"
+  },
+  {
+   "ch": "其",
+   "definer": 2988,
+   "defined": 360,
+   "ratio": 8.277,
+   "strokes": 8,
+   "struct": 0,
+   "score": 0.5715167603086775,
+   "role": "grammatical"
+  },
+  {
+   "ch": "以",
+   "definer": 12528,
+   "defined": 573,
+   "ratio": 21.826,
+   "strokes": 5,
+   "struct": 0.6,
+   "score": 0.8028298951001469,
+   "role": "grammatical"
+  },
+  {
+   "ch": "为",
+   "definer": 11896,
+   "defined": 676,
+   "ratio": 17.572,
+   "strokes": 4,
+   "struct": 0.6,
+   "score": 0.7983120039366518,
+   "role": "grammatical"
+  },
+  {
+   "ch": "于",
+   "definer": 9182,
+   "defined": 286,
+   "ratio": 31.993,
+   "strokes": 3,
+   "struct": 0.6,
+   "score": 0.8011312897961345,
+   "role": "grammatical"
+  },
+  {
+   "ch": "从",
+   "definer": 4140,
+   "defined": 364,
+   "ratio": 11.342,
+   "strokes": 4,
+   "struct": 0.6,
+   "score": 0.7298436165460999,
+   "role": "grammatical"
+  },
+  {
+   "ch": "对",
+   "definer": 6792,
+   "defined": 311,
+   "ratio": 21.769,
+   "strokes": 5,
+   "struct": 0.6,
+   "score": 0.768773670982058,
+   "role": "grammatical"
+  },
+  {
+   "ch": "把",
+   "definer": 1751,
+   "defined": 94,
+   "ratio": 18.432,
+   "strokes": 7,
+   "struct": 0,
+   "score": 0.5630239472296488,
+   "role": "grammatical"
+  }
+ ]
+}

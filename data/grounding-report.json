@@ -1,0 +1,281 @@
+{
+ "format": "diwen-grounding-report/1",
+ "language": "zh",
+ "generatedAt": "2026-12-02T07:23:10.998Z",
+ "basis": {
+  "l0Chars": 55000,
+  "l0Source": "Unicode Unihan 18.0.0 (UCD)",
+  "primitives": 42,
+  "particles": 20,
+  "primitiveMethod": "hybrid-empirical-category-v2",
+  "fields": 193
+ },
+ "grounding": {
+  "total": 218365,
+  "GROUNDED": 42483,
+  "CHAIN_GROUNDED": 169989,
+  "DECOMPOSED": 5891,
+  "UNKNOWN": 2,
+  "effectiveRate": 0.973,
+  "meanPurity": 1
+ },
+ "topPrimitives": [
+  {
+   "ch": "的",
+   "uses": 103387
+  },
+  {
+   "ch": "或",
+   "uses": 92810
+  },
+  {
+   "ch": "用",
+   "uses": 48946
+  },
+  {
+   "ch": "于",
+   "uses": 43061
+  },
+  {
+   "ch": "人",
+   "uses": 26909
+  },
+  {
+   "ch": "不",
+   "uses": 22885
+  },
+  {
+   "ch": "面",
+   "uses": 19040
+  },
+  {
+   "ch": "之",
+   "uses": 17976
+  },
+  {
+   "ch": "书",
+   "uses": 16465
+  },
+  {
+   "ch": "行",
+   "uses": 16434
+  },
+  {
+   "ch": "而",
+   "uses": 15875
+  },
+  {
+   "ch": "中",
+   "uses": 15626
+  },
+  {
+   "ch": "一",
+   "uses": 14802
+  },
+  {
+   "ch": "古",
+   "uses": 12178
+  },
+  {
+   "ch": "文",
+   "uses": 11928
+  },
+  {
+   "ch": "以",
+   "uses": 11854
+  },
+  {
+   "ch": "生",
+   "uses": 11597
+  },
+  {
+   "ch": "时",
+   "uses": 11444
+  },
+  {
+   "ch": "与",
+   "uses": 11237
+  },
+  {
+   "ch": "为",
+   "uses": 11203
+  },
+  {
+   "ch": "在",
+   "uses": 11023
+  },
+  {
+   "ch": "有",
+   "uses": 10996
+  },
+  {
+   "ch": "出",
+   "uses": 9856
+  },
+  {
+   "ch": "心",
+   "uses": 9144
+  },
+  {
+   "ch": "和",
+   "uses": 9054
+  }
+ ],
+ "fieldGrounding": [
+  {
+   "field": "社会",
+   "total": 43306,
+   "grounded": 42533,
+   "rate": 0.9822
+  },
+  {
+   "field": "空间",
+   "total": 30495,
+   "grounded": 30055,
+   "rate": 0.9856
+  },
+  {
+   "field": "评价",
+   "total": 22060,
+   "grounded": 21656,
+   "rate": 0.9817
+  },
+  {
+   "field": "言语",
+   "total": 16493,
+   "grounded": 16255,
+   "rate": 0.9856
+  },
+  {
+   "field": "情感",
+   "total": 15599,
+   "grounded": 15325,
+   "rate": 0.9824
+  },
+  {
+   "field": "日常",
+   "total": 14897,
+   "grounded": 14680,
+   "rate": 0.9854
+  },
+  {
+   "field": "健康",
+   "total": 14757,
+   "grounded": 14506,
+   "rate": 0.983
+  },
+  {
+   "field": "饮食·2",
+   "total": 7101,
+   "grounded": 7020,
+   "rate": 0.9886
+  },
+  {
+   "field": "时间",
+   "total": 6746,
+   "grounded": 6620,
+   "rate": 0.9813
+  },
+  {
+   "field": "治理",
+   "total": 6733,
+   "grounded": 6564,
+   "rate": 0.9749
+  },
+  {
+   "field": "技术",
+   "total": 6642,
+   "grounded": 6548,
+   "rate": 0.9858
+  },
+  {
+   "field": "感知",
+   "total": 6475,
+   "grounded": 6344,
+   "rate": 0.9798
+  },
+  {
+   "field": "商贸",
+   "total": 5931,
+   "grounded": 5842,
+   "rate": 0.985
+  },
+  {
+   "field": "城邑",
+   "total": 3794,
+   "grounded": 3730,
+   "rate": 0.9831
+  },
+  {
+   "field": "动物",
+   "total": 3583,
+   "grounded": 3492,
+   "rate": 0.9746
+  },
+  {
+   "field": "教育",
+   "total": 3202,
+   "grounded": 3129,
+   "rate": 0.9772
+  },
+  {
+   "field": "植物",
+   "total": 2857,
+   "grounded": 2827,
+   "rate": 0.9895
+  },
+  {
+   "field": "数量",
+   "total": 2026,
+   "grounded": 1984,
+   "rate": 0.9793
+  },
+  {
+   "field": "传媒",
+   "total": 1295,
+   "grounded": 1270,
+   "rate": 0.9807
+  },
+  {
+   "field": "公务",
+   "total": 1210,
+   "grounded": 1187,
+   "rate": 0.981
+  },
+  {
+   "field": "因果",
+   "total": 234,
+   "grounded": 201,
+   "rate": 0.859
+  },
+  {
+   "field": "存在",
+   "total": 100,
+   "grounded": 89,
+   "rate": 0.89
+  },
+  {
+   "field": "品格",
+   "total": 39,
+   "grounded": 11,
+   "rate": 0.2821
+  },
+  {
+   "field": "数学",
+   "total": 35,
+   "grounded": 8,
+   "rate": 0.2286
+  },
+  {
+   "field": "科学",
+   "total": 34,
+   "grounded": 7,
+   "rate": 0.2059
+  }
+ ],
+ "honestBoundary": {
+  "note": "DECOMPOSED 表示字在 L0 基内但定义链未触及原语；UNKNOWN 表示含 L0 之外字符",
+  "policy": "UNKNOWN 一律走原文引用回退，不猜测语义",
+  "closureStatus": "L1 定义级接地闭合；L0 字义本义层待补（55000 字 × 本义）"
+ }
+}

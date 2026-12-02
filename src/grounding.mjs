@@ -1,0 +1,155 @@
+// grounding.mjs — 语言原生接地核心模块
+// 设计原则：每种语言用自身字级基接地；跨语言对齐是独立层，不参与语义接地
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+const DATA = path.join(ROOT, 'data');
+
+// ── 语言注册表 ────────────────────────────────────────────────
+// 每种语言声明自己的 L0 基、原语集、构词算子
+const LANG_REGISTRY = {
+  zh: {
+    l0File: 'l0-zh-chars.json',
+    primitivesFile: 'zh-primitives.json',
+    // 构词算子（中文词法，可扩充）
+    operators: ['化', '性', '感', '非', '超', '微', '半', '反', '总', '分', '的', '子', '头', '儿', '者', '员', '家', '师', '法', '学'],
+    charPredicate: (ch) => {
+      const cp = ch.codePointAt(0);
+      return (cp >= 0x4e00 && cp <= 0x9fff) || (cp >= 0x3400 && cp <= 0x4dbf) || (cp >= 0x20000 && cp <= 0x323af);
+    }
+  }
+  // 其他语言按同一契约注册：l0File + primitivesFile + operators + charPredicate
+};
+
+// ── 接地状态 ──────────────────────────────────────────────────
+export const GroundingStatus = Object.freeze({
+  GROUNDED: 'GROUNDED',       // 字全部在 L0，且触及原语 → 完全原生接地
+  DECOMPOSED: 'DECOMPOSED',   // 字可拆但在 L0 中缺字段 → 部分接地
+  UNKNOWN: 'UNKNOWN'          // 含 L0 之外的字 / 无法拆解 → 诚实回退
+});
+
+// ── 基加载（带缓存）────────────────────────────────────────────
+const cache = new Map();
+
+export function loadLangBase(lang = 'zh') {
+  if (cache.has(lang)) return cache.get(lang);
+  const reg = LANG_REGISTRY[lang];
+  if (!reg) throw new Error(`未注册的语言: ${lang}`);
+  const l0Path = path.join(DATA, reg.l0File);
+  const primPath = path.join(DATA, reg.primitivesFile);
+  const l0 = JSON.parse(fs.readFileSync(l0Path, 'utf8'));
+  const prim = JSON.parse(fs.readFileSync(primPath, 'utf8'));
+  const charMap = new Map(l0.chars.map(c => [c.char, c]));
+  const primSet = new Set([
+    ...prim.primitives.map(p => p.ch),
+    ...prim.particles.map(p => p.ch)
+  ]);
+  const base = {
+    lang,
+    registry: reg,
+    charMap,
+    primSet,
+    charCount: l0.chars.length,
+    primCount: primSet.size,
+    meta: {
+      l0Source: l0.source,
+      l0Format: l0.format,
+      primFormat: prim.format,
+      primMethod: prim.method
+    }
+  };
+  cache.set(lang, base);
+  return base;
+}
+
+// ── 字级拆解 ──────────────────────────────────────────────────
+export function decomposeChars(text, lang = 'zh') {
+  const base = loadLangBase(lang);
+  const chars = [];
+  for (const ch of String(text || '')) {
+    if (base.registry.charPredicate(ch)) chars.push(ch);
+  }
+  return chars;
+}
+
+// ── 接地判定（核心）──────────────────────────────────────────
+// 返回 { status, purity, chars, inBase, primitives, missing }
+export function classifyGrounding(word, lang = 'zh') {
+  const base = loadLangBase(lang);
+  const chars = decomposeChars(word, lang);
+  if (!chars.length) {
+    return { status: GroundingStatus.UNKNOWN, purity: 0, chars: [], inBase: 0, primitives: [], missing: [], reason: 'no-han-chars' };
+  }
+  const missing = [];
+  const primitives = [];
+  let inBase = 0;
+  for (const ch of chars) {
+    const meta = base.charMap.get(ch);
+    if (meta) inBase++;
+    else missing.push(ch);
+    if (base.primSet.has(ch)) primitives.push(ch);
+  }
+  const purity = inBase / chars.length;
+  let status;
+  if (missing.length === 0) {
+    status = primitives.length > 0 ? GroundingStatus.GROUNDED : GroundingStatus.DECOMPOSED;
+  } else {
+    status = GroundingStatus.UNKNOWN;
+  }
+  return {
+    status,
+    purity: Number(purity.toFixed(4)),
+    chars,
+    inBase,
+    primitives: [...new Set(primitives)],
+    missing,
+    reason: missing.length ? `chars-not-in-L0:${missing.slice(0, 5).join('')}` : null
+  };
+}
+
+// ── 定义链接地判定 ────────────────────────────────────────────
+// 检查一个词的释义链能否终止于 L0
+// defLookup: (word) => definition | undefined
+export function classifyChain(word, defLookup, lang = 'zh', maxDepth = 8) {
+  const self = classifyGrounding(word, lang);
+  if (self.status !== GroundingStatus.UNKNOWN) return { ...self, depth: 0, chain: [word] };
+  // 词本身含 L0 外字 → 尝试通过释义展开
+  const def = defLookup(word);
+  if (!def) return { ...self, depth: 0, chain: [word] };
+  const sub = classifyGrounding(def, lang);
+  if (sub.status !== GroundingStatus.UNKNOWN) {
+    return { ...sub, depth: 1, chain: [word, def.slice(0, 40)] };
+  }
+  return { ...self, depth: 1, chain: [word, def.slice(0, 40)], reason: 'chain-unresolved' };
+}
+
+// ── 构词算子检测 ──────────────────────────────────────────────
+export function detectOperator(word, lang = 'zh') {
+  const base = loadLangBase(lang);
+  for (const op of base.registry.operators) {
+    if (word.endsWith(op) && word.length > op.length) {
+      return { operator: op, stem: word.slice(0, -op.length) };
+    }
+    if (word.startsWith(op) && word.length > op.length) {
+      return { operator: op, stem: word.slice(op.length) };
+    }
+  }
+  return null;
+}
+
+// ── 语言基信息 ────────────────────────────────────────────────
+export function langInfo(lang = 'zh') {
+  const base = loadLangBase(lang);
+  return {
+    lang,
+    l0Chars: base.charCount,
+    primitives: base.primCount,
+    operators: base.registry.operators.length,
+    ...base.meta
+  };
+}
+
+export function registeredLanguages() {
+  return Object.keys(LANG_REGISTRY);
+}

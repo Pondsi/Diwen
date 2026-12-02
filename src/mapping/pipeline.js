@@ -21,6 +21,7 @@ import { buildEnhanceAddon } from './wsd-enhance.js';
 import { decisionSelect } from './decision-provider.js';
 import { dataDir } from '../data-dir.js';
 import { resolvePrivateDir, readInstalledPrivate, computeMergedPrivate, mergeCandidates } from '../lexicon/private-package.js';
+import { loadRoots } from '../data-loader.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const CANDIDATES_PATH = join(dataDir(), 'zh-sense-candidates.json');
@@ -75,7 +76,7 @@ export function loadCandidates(path = CANDIDATES_PATH) {
   const installed = readInstalledPrivate(resolvePrivateDir());
   if (installed.length) {
     let baseRoots = [];
-    try { baseRoots = JSON.parse(readFileSync(join(dataDir(), 'roots.json'), 'utf8')); } catch { /* 无基础词根则跳过 */ }
+    try { baseRoots = loadRoots(); } catch { /* 无基础词根则跳过 */ }
     const merged = computeMergedPrivate(baseRoots, installed, { candidates: base });
     return mergeCandidates(base, merged.candidates);
   }

@@ -1,7 +1,7 @@
 // 词根词典加载、索引与查询
 // 词典文件：data/roots.json（现 3042 条概念，194 个语义场）。
 // 每条词根由 (s3a, s3b) 唯一确定；机器组合空间 150 × 25 = 3750，视觉组合空间 128 × 25 = 3200。
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { S3A_MIN, S3A_MAX, S3B_MIN, S3B_MAX, NSM_BY_ID, BFO } from '../core/constants.js';
@@ -9,6 +9,7 @@ import { validatePinyin } from '../validate/pinyin-guard.js';
 import { dataDir } from '../data-dir.js';
 import { privateLexiconPath, loadPrivateRoots } from './private.js';
 import { resolvePrivateDir, readInstalledPrivate, computeMergedPrivate, combineRoots } from './private-package.js';
+import { loadRoots } from '../data-loader.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOTS_PATH = join(dataDir(), 'roots.json');
@@ -24,8 +25,8 @@ export function loadLexicon(path = ROOTS_PATH, opts = {}) {
   const pkgSig = installed.map((e) => e.namespace + ':' + (e.seq ?? '')).join(',');
   const key = path + '|' + (privPath || '') + '|' + privateDir + '|' + pkgSig;
   if (cache && cacheKey === key && !opts.noCache) return cache;
-  if (!existsSync(path)) throw new Error(`词典文件不存在: ${path}`);
-  const baseRoots = JSON.parse(readFileSync(path, 'utf8'));
+  // 优先 LMDB（data/lmdb/）；不可用/非规范路径回退 JSON 全量解析，语义不变
+  const baseRoots = loadRoots(path);
   const { valid, errors } = validateLexicon(baseRoots);
   if (!valid) {
     const err = new Error(`词典校验失败（${errors.length} 项）:\n${errors.map((e) => `  - ${e}`).join('\n')}`);
