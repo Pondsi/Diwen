@@ -1,0 +1,3243 @@
+{
+ "format": "diwen-p3-classic-glosses/1",
+ "language": "zh-Hant",
+ "license": "ALL-COMMERCIAL-SAFE",
+ "sources": [
+  {
+   "name": "集韻（四庫全書本）",
+   "provider": "zh.wikisource.org",
+   "url": "https://zh.wikisource.org/wiki/集韻 (四庫全書本)",
+   "license": "公有領域（1039 年原書）+ CC BY-SA 4.0（Wikisource 转录）",
+   "usable": "commercial",
+   "volumes": 216,
+   "hanChars": 588244,
+   "headwords": 20080,
+   "variantHeadwords": 11771
+  },
+  {
+   "name": "龍龕手鑑（四庫全書本）",
+   "provider": "zh.wikisource.org",
+   "url": "https://zh.wikisource.org/wiki/龍龕手鑑 (四庫全書本)",
+   "license": "公有領域（997 年原書）+ CC BY-SA 4.0（Wikisource 转录）",
+   "usable": "commercial",
+   "volumes": 18,
+   "hanChars": 172645,
+   "headwords": 10154,
+   "variantHeadwords": 3308
+  }
+ ],
+ "note": "只收对 v7 缺口有增量的字。kind=gloss 为含训释标记的释义，kind=text-only 为有实质文字但无典型训释标记（引经据典）。via=variant 表示该字在同串中作重文出现，释义可经异体关系传递。",
+ "stats": {
+  "entries": 458,
+  "gloss": 258,
+  "textOnly": 200
+ },
+ "entries": {
+  "𠊾": {
+   "cp": "U+202BE",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "左右視謂之𠊾｜左右"
+  },
+  "𠌖": {
+   "cp": "U+20316",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "正渠容反倮倯可憎之貎也二"
+  },
+  "𠍄": {
+   "cp": "U+20344",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "佔侸極疲一曰僂侸下垂或作𠍄"
+  },
+  "𠎙": {
+   "cp": "U+20399",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "至也勤也｜至也勤也"
+  },
+  "𠏖": {
+   "cp": "U+203D6",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𠏖侃多智｜𠏖侃多智"
+  },
+  "𠏩": {
+   "cp": "U+203E9",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𠏩𠏩狐狸聲｜𠏩𠏩狐狸聲"
+  },
+  "𠐀": {
+   "cp": "U+20400",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𠐀愉動貌通作歋"
+  },
+  "𠑅": {
+   "cp": "U+20445",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𠑅𠊰不仁｜𠑅𠊰不仁"
+  },
+  "𠑟": {
+   "cp": "U+2045F",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "身不正一曰傍也或省｜𠑟蹮舞容或省通作蹁跰"
+  },
+  "𠓖": {
+   "cp": "U+204D6",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "光色或从蘭"
+  },
+  "𠘂": {
+   "cp": "U+20602",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "冷也一曰冰氣或作凁"
+  },
+  "𠘅": {
+   "cp": "U+20605",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "寒也或从廩从禽从禁｜寒也或从廩从禽从禁"
+  },
+  "𠛑": {
+   "cp": "U+206D1",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "自刎頸謂之𠛑"
+  },
+  "𠞆": {
+   "cp": "U+20786",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "除田艸刃｜除田艸刃"
+  },
+  "𠣬": {
+   "cp": "U+208EC",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "金之萌生曰鎨｜驚也"
+  },
+  "𠤮": {
+   "cp": "U+2092E",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "受物器｜受物器"
+  },
+  "𠫸": {
+   "cp": "U+20AF8",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "前西切說文禾麥吐穗上平也象形一曰等也中也疾也水旋而深入也一曰｜莊皆｜莊皆｜前西切說文禾麥吐穗上平也象形一曰等也中也疾也水旋而深入也一曰"
+  },
+  "𠮡": {
+   "cp": "U+20BA1",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文語已詞或作𠮡｜説文語已詞或作𠮡"
+  },
+  "𠯍": {
+   "cp": "U+20BCD",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "𠯍𠯍自安貌一曰噍貌"
+  },
+  "𠲋": {
+   "cp": "U+20C8B",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "祖委切鴟舊頭上角觜一曰觜觽星名或作𠲋嘴𠾋"
+  },
+  "𠲓": {
+   "cp": "U+20C93",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "大聲或作叿𠲓"
+  },
+  "𠳊": {
+   "cp": "U+20CCA",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "開口聲｜開口聲｜開口聲"
+  },
+  "𠻪": {
+   "cp": "U+20EEA",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "喑𠻪少味｜喑𠻪少味"
+  },
+  "𡂡": {
+   "cp": "U+210A1",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "使犬聲｜使犬聲"
+  },
+  "𡉓": {
+   "cp": "U+21253",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "人無行或作𡉓"
+  },
+  "𡑈": {
+   "cp": "U+21448",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𨼦𡑈木實垂皃"
+  },
+  "𡖉": {
+   "cp": "U+21589",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "爾雅鯤魚子或作𩽞鰥𡖉｜爾雅鯤魚子或作𩽞鰥𡖉"
+  },
+  "𡗢": {
+   "cp": "U+215E2",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文奢也或作𡗢"
+  },
+  "𡙐": {
+   "cp": "U+21650",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文大視也或作𡙐｜説文大視也或作𡙐"
+  },
+  "𡜥": {
+   "cp": "U+21725",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "女字或从追"
+  },
+  "𡞦": {
+   "cp": "U+217A6",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "獨也或作𡞦𠎽㒌𡦃通作煢𡞦亦曰淑媛也｜獨也或作𡞦𠎽㒌𡦃通作煢𡞦亦曰淑媛也"
+  },
+  "𡟯": {
+   "cp": "U+217EF",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "女字｜女字｜女字｜女字"
+  },
+  "𡠗": {
+   "cp": "U+21817",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文至也引周書大命不𡠗一曰虞書雉𡠗亦作贄奠通作摯｜説文至也引周書大命不𡠗一曰虞書雉𡠗亦作贄奠通作摯"
+  },
+  "𡠥": {
+   "cp": "U+21825",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "女字或書作𡠤｜女字或書作𡠤"
+  },
+  "𡡒": {
+   "cp": "U+21852",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "女字｜女皃｜女皃"
+  },
+  "𡥽": {
+   "cp": "U+2197D",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "方言陳楚之間"
+  },
+  "𡮻": {
+   "cp": "U+21BBB",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𡮻𡮿少也｜𡮻𡮿少也｜𡮻𡮿少也"
+  },
+  "𡮿": {
+   "cp": "U+21BBF",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𡮻𡮿少也｜𡮻𡮿少也"
+  },
+  "𡯥": {
+   "cp": "U+21BE5",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "呼乖切𡯥｜𡯥尵馬病｜呼乖切𡯥｜𡯥尵馬病"
+  },
+  "𡰠": {
+   "cp": "U+21C20",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "盧鰥切𡰠𡰝膝病文一｜盧鰥切𡰠𡰝膝病文一"
+  },
+  "𡱔": {
+   "cp": "U+21C54",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "軫視切説文美也古作𣅌𠩊𡱔𠮛或作𣅀文十九｜軫視切説文美也古作𣅌𠩊𡱔𠮛或作𣅀文十九"
+  },
+  "𡳏": {
+   "cp": "U+21CCF",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "田器或作銚𡳏通作𣂥｜千遥切爾雅𣂀謂之疀或作𡳏｜田器或作銚𡳏通作𣂥｜千遥切爾雅𣂀謂之疀或作𡳏"
+  },
+  "𡳭": {
+   "cp": "U+21CED",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "楮几切移蠶也或从蠶文二"
+  },
+  "𡽢": {
+   "cp": "U+21F62",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "新經作濯在廣𢎞明集"
+  },
+  "𡾨": {
+   "cp": "U+21FA8",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "户買切葳𡾨山谷不｜户買切葳𡾨山谷不｜户買切葳𡾨山谷不｜户買切葳𡾨山谷不"
+  },
+  "𡿏": {
+   "cp": "U+21FCF",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "山名或書作𡿇｜山名或書作𡿇"
+  },
+  "𢇫": {
+   "cp": "U+221EB",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "方勇切説文反覆也或作𢇫泛䟪文七｜方勇切説文反覆也或作𢇫泛䟪文七"
+  },
+  "𢈉": {
+   "cp": "U+22209",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "舎響｜舎響｜舎響｜舎響"
+  },
+  "𢈹": {
+   "cp": "U+22239",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文屋從上傾下也或作𢈹㢂｜屋傾下或作𢈹"
+  },
+  "𢊏": {
+   "cp": "U+2228F",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "俗昌制反正作𤸪"
+  },
+  "𢊖": {
+   "cp": "U+22296",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "廕𢊖屋深｜廕𢊖屋深"
+  },
+  "𢋃": {
+   "cp": "U+222C3",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "偏舎謂之𢋃"
+  },
+  "𢋼": {
+   "cp": "U+222FC",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "廞𢋼山險或作"
+  },
+  "𢐞": {
+   "cp": "U+2241E",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "硱磳石貌｜硱磳石貌"
+  },
+  "𢓝": {
+   "cp": "U+224DD",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "詩傳佻佻獨行貌或从彳｜詩傳佻佻獨行貌或从彳｜挑達相見貌一曰徃來兒或从彳或从人"
+  },
+  "𢕫": {
+   "cp": "U+2256B",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𢕫㣪徐行｜𢕫㣪徐行｜𢕫㣪徐行｜𢕫㣪徐行｜𢕫㣪徐行｜𢕫㣪徐行"
+  },
+  "𢜗": {
+   "cp": "U+22717",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𢜗慃很戾或从｜𢜗慃很戾或从"
+  },
+  "𢜰": {
+   "cp": "U+22730",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "博雅愛也或作𢜰｜博雅愛也或作𢜰｜博雅愛也或作𢜰｜博雅愛也或作𢜰"
+  },
+  "𢟨": {
+   "cp": "U+227E8",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𢟨𢟧心惑｜𢟨𢟧心惑"
+  },
+  "𢶡": {
+   "cp": "U+22DA1",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "持也｜持也｜旁擊也｜旁擊也"
+  },
+  "𢻗": {
+   "cp": "U+22ED7",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "廣雅臿也或作𥈸｜廣雅臿也或作𥈸"
+  },
+  "𢽹": {
+   "cp": "U+22F79",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "謚也史記齊有昬王或作㬆"
+  },
+  "𢾱": {
+   "cp": "U+22FB1",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𢾱𢼹屋欲壞"
+  },
+  "𣁜": {
+   "cp": "U+2305C",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "無文也或作𣁜"
+  },
+  "𣂆": {
+   "cp": "U+23086",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文量物溢也｜量溢者𣂆｜量溢"
+  },
+  "𣂮": {
+   "cp": "U+230AE",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𣂻𣂮偃鉏"
+  },
+  "𣙗": {
+   "cp": "U+23657",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文射隼的也或作𣙗｜杌隉不安或作摯𣙗𦤞"
+  },
+  "𣙼": {
+   "cp": "U+2367C",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "博雅柄也或作｜説文耒耑也或作鈶𣙼耛"
+  },
+  "𣚐": {
+   "cp": "U+23690",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "梁上短木或作𣚐"
+  },
+  "𣜣": {
+   "cp": "U+23723",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "博雅耕也一曰臿屬或从金｜臿屬或从金｜博雅耕也一曰臿屬或从金"
+  },
+  "𣜧": {
+   "cp": "U+23727",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "博子通作瓊｜博子通作瓊"
+  },
+  "𣟼": {
+   "cp": "U+237FC",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "麻苦雨生壞也或作｜束枲也｜束枲也｜麻苦雨生壞也或作"
+  },
+  "𣠏": {
+   "cp": "U+2380F",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "將侯切枲未漬也或从取文十五"
+  },
+  "𣡞": {
+   "cp": "U+2385E",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "木名膠可作香｜木名膠可作香"
+  },
+  "𣢗": {
+   "cp": "U+23897",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "呼甲反鼻息貌"
+  },
+  "𣦜": {
+   "cp": "U+2399C",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "丘祅切舉趾謂"
+  },
+  "𣦡": {
+   "cp": "U+239A1",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "躊躇進退皃或从止｜躊躇進退皃或从止"
+  },
+  "𣧲": {
+   "cp": "U+239F2",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "米半壞｜米半壞"
+  },
+  "𣨥": {
+   "cp": "U+23A25",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "㱶𣨉肨也或作𣨥"
+  },
+  "𣩈": {
+   "cp": "U+23A48",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "小疫也一曰未婚而夭｜小疫也一曰未婚而夭"
+  },
+  "𣯜": {
+   "cp": "U+23BDC",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𣰽𣯜毛織"
+  },
+  "𣲖": {
+   "cp": "U+23C96",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "說文水起鴈門葰人戍夫山東北入海"
+  },
+  "𣲡": {
+   "cp": "U+23CA1",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "師加切説文水散石也从水从少水少沙"
+  },
+  "𣵢": {
+   "cp": "U+23D62",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𣺰𣵢峻波貌或作𣹼｜𣺰𣵢峻波貌或作𣹼"
+  },
+  "𣷪": {
+   "cp": "U+23DEA",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "烏光切説文深廣也一曰池也隸作汪又姓文八"
+  },
+  "𣹱": {
+   "cp": "U+23E71",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𣹱濈湍流｜𣹱濈湍流"
+  },
+  "𣺰": {
+   "cp": "U+23EB0",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "浚波也或作𣺰｜浚波也或作𣺰"
+  },
+  "𣿅": {
+   "cp": "U+23FC5",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "物墮水聲｜物墮水聲"
+  },
+  "𤌏": {
+   "cp": "U+2430F",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𤌏然煙氣｜𤌏然煙氣"
+  },
+  "𤍽": {
+   "cp": "U+2437D",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "正而列反𤑔也四"
+  },
+  "𤎤": {
+   "cp": "U+243A4",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𤎤𡮦物未精｜𤎤𡮦物未精｜𤎤𡮦物未精"
+  },
+  "𤐰": {
+   "cp": "U+24430",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "正胡郭反𤍠也二"
+  },
+  "𤙤": {
+   "cp": "U+24664",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "牛𤣥脣謂之𤙤"
+  },
+  "𤜍": {
+   "cp": "U+2470D",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "牛角曲｜牛角曲"
+  },
+  "𤫨": {
+   "cp": "U+24AE8",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "石似玉｜石似玉"
+  },
+  "𤫫": {
+   "cp": "U+24AEB",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "瑞𤓰｜瑞𤓰"
+  },
+  "𤬓": {
+   "cp": "U+24B13",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "博雅水芝𤓰也其子謂之𤬓｜博雅水芝𤓰也其子謂之𤬓"
+  },
+  "𤭉": {
+   "cp": "U+24B49",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "器也或从荒"
+  },
+  "𤭙": {
+   "cp": "U+24B59",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "器斂口者｜𤭙𤮂小缾｜𤭙𤮂小缾"
+  },
+  "𤭞": {
+   "cp": "U+24B5E",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "陶器似甌者通作敦"
+  },
+  "𤭧": {
+   "cp": "U+24B67",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "壯瓦謂之𤭧｜壯瓦謂之𤭧"
+  },
+  "𤮧": {
+   "cp": "U+24BA7",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文𦉈也古作𤴅籀作罏亦从瓦"
+  },
+  "𤱋": {
+   "cp": "U+24C4B",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "龜甲邊或从黽｜龜甲邊或从黽"
+  },
+  "𤲕": {
+   "cp": "U+24C95",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "壟土或从田"
+  },
+  "𤷡": {
+   "cp": "U+24DE1",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "二或作"
+  },
+  "𤻤": {
+   "cp": "U+24EE4",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "二俗莫可反正作麽｜音歴瘰𤻤也"
+  },
+  "𥍅": {
+   "cp": "U+25345",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "視也古作𥸑𥍅｜視也古作𥸑𥍅"
+  },
+  "𥍷": {
+   "cp": "U+25377",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文矛也｜説文矛也"
+  },
+  "𥎜": {
+   "cp": "U+2539C",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "耎毳細毛古作𥎜｜説文毛盛也引虞書鳥獸𣯍髦或作𥎜氄䩸氄縟｜説文毛盛也引虞書鳥獸𣯍髦或作𥎜氄䩸氄縟"
+  },
+  "𥑇": {
+   "cp": "U+25447",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "徒結反砲𥑇也"
+  },
+  "𥔇": {
+   "cp": "U+25507",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𥔇𥔇石聲｜𥔇𥔇石聲"
+  },
+  "𥔢": {
+   "cp": "U+25522",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "石名或作䃋"
+  },
+  "𥠡": {
+   "cp": "U+25821",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "木聚束也或作稯｜木聚束也或作稯"
+  },
+  "𥢒": {
+   "cp": "U+25892",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "野豆｜野豆｜野豆"
+  },
+  "𥣰": {
+   "cp": "U+258F0",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "籬上豆或从邊"
+  },
+  "𥫃": {
+   "cp": "U+25AC3",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "容也度也｜容也度也"
+  },
+  "𥭢": {
+   "cp": "U+25B62",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "舟車篷｜舟車篷"
+  },
+  "𥰥": {
+   "cp": "U+25C25",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "所以安船或从舟｜所以安船或从舟"
+  },
+  "𥴖": {
+   "cp": "U+25D16",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "大桴曰𥴖或从水亦省｜大桴曰𥴖或从水亦省"
+  },
+  "𥴯": {
+   "cp": "U+25D2F",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "竹髙節或省｜竹髙節或省｜竹髙節或省｜竹髙節或省｜竹髙節或省｜竹髙節或省｜竹髙節或省｜竹髙節或省"
+  },
+  "𥵧": {
+   "cp": "U+25D67",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "小竹｜小竹｜小竹｜小竹"
+  },
+  "𥶌": {
+   "cp": "U+25D8C",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "舟中簀也｜舟中簀也"
+  },
+  "𥸃": {
+   "cp": "U+25E03",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "舂謂之𥸃或作𥸋亦省"
+  },
+  "𥺝": {
+   "cp": "U+25E9D",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𥹜𥺝粉餌"
+  },
+  "𥾂": {
+   "cp": "U+25F82",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "米餌或从零"
+  },
+  "𥿭": {
+   "cp": "U+25FED",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "音逆古佩禭也"
+  },
+  "𦊁": {
+   "cp": "U+26281",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "取鰕具博雅篝筌謂之笓或作篦𦊁"
+  },
+  "𦌒": {
+   "cp": "U+26312",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "魚罟通作橑｜魚罟通作橑"
+  },
+  "𦓽": {
+   "cp": "U+264FD",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "田器或从耒｜田器或从耒"
+  },
+  "𦔩": {
+   "cp": "U+26529",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文耕禾間也引春秋傳"
+  },
+  "𦔷": {
+   "cp": "U+26537",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "蟲名在人腹｜蟲名在人腹"
+  },
+  "𦕵": {
+   "cp": "U+26575",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "憐蕭切説文耳鳴也又姓或作𦗖𦕵文七十八"
+  },
+  "𦖀": {
+   "cp": "U+26580",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "餓死曰殍或从耳"
+  },
+  "𦖾": {
+   "cp": "U+265BE",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𦖾𦕒耳垂｜𦖾𦕒耳垂｜𦖾𦕒耳垂｜𦖾𦕒耳垂"
+  },
+  "𦙂": {
+   "cp": "U+26642",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "肉臠未成醬｜肉臠未成醬"
+  },
+  "𦚢": {
+   "cp": "U+266A2",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "於靴切手足曲病文二｜於靴切手足曲病文二"
+  },
+  "𦞈": {
+   "cp": "U+26788",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文咽也或从肉｜說文咽也或从肉"
+  },
+  "𦟰": {
+   "cp": "U+267F0",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "鼻上皰或从鼻从肉亦作皶"
+  },
+  "𦣋": {
+   "cp": "U+268CB",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "臆𦣋驢馬腹腴"
+  },
+  "𦣍": {
+   "cp": "U+268CD",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "肉湆也亦从肉"
+  },
+  "𦣸": {
+   "cp": "U+268F8",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "力銜切𦣸𩖌頭貌文｜力銜切𦣸𩖌頭貌文｜力銜切𦣸𩖌頭貌文"
+  },
+  "𦤙": {
+   "cp": "U+26919",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "博雅𦤙卼危也"
+  },
+  "𦤣": {
+   "cp": "U+26923",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𦤣𦤣臭敗氣"
+  },
+  "𦧁": {
+   "cp": "U+269C1",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "所以枝鬲者或作𦧁｜所以枝鬲者或作𦧁"
+  },
+  "𦧼": {
+   "cp": "U+269FC",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𦧴𦧼語不正"
+  },
+  "𦫳": {
+   "cp": "U+26AF3",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "羊角也｜羊角也｜古買切羊角文七｜古買切羊角文七｜古買切羊角文七｜古買切羊角文七"
+  },
+  "𦳃": {
+   "cp": "U+26CC3",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "䔑𦮺茅蕙亦作𦳃古作荼"
+  },
+  "𦳇": {
+   "cp": "U+26CC7",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "藥草｜藥草｜藥草｜藥草"
+  },
+  "𦳓": {
+   "cp": "U+26CD3",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𦳓茈艸名生下田根可食"
+  },
+  "𦶌": {
+   "cp": "U+26D8C",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "艸名菰蔣也其米謂之𦸔葫或作𦶌通作彫｜艸名菰蔣也其米謂之𦸔葫或作𦶌通作彫"
+  },
+  "𦶙": {
+   "cp": "U+26D99",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𦶙山藥草｜𦶙山藥草"
+  },
+  "𦼉": {
+   "cp": "U+26F09",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "艸名說文薍也或省｜艸名說文薍也或省"
+  },
+  "𦼊": {
+   "cp": "U+26F0A",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "菠𦼊菜名｜菠𦼊菜名"
+  },
+  "𦼏": {
+   "cp": "U+26F0F",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "草名博雅菎𦼏也｜草名博雅菎𦼏也"
+  },
+  "𦾻": {
+   "cp": "U+26FBB",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𦾻堇艸名｜𦾻堇艸名"
+  },
+  "𧀄": {
+   "cp": "U+27004",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文艸茂也或从暢｜説文艸茂也或从暢"
+  },
+  "𧄓": {
+   "cp": "U+27113",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𧄓𧄓鼓聲｜𧄓𧄓鼓聲"
+  },
+  "𧆊": {
+   "cp": "U+2718A",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "艸名爾雅蕨𧆊或从虌"
+  },
+  "𧊧": {
+   "cp": "U+272A7",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "說文蜃屬有三皆生於海千嵗化為𧊧秦謂之牡厲一曰百嵗燕所化魁𧊧一名復累老服翼所化｜說文蜃屬有三皆生於海千嵗化為𧊧秦謂之牡厲一曰百嵗燕所化魁𧊧一名復累老服翼所化"
+  },
+  "𧎘": {
+   "cp": "U+27398",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "蚰𧎘蟲名亦書作𧍢通作蜒"
+  },
+  "𧐱": {
+   "cp": "U+27431",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "蟲名方言舂黍謂之𧐱蝑"
+  },
+  "𧕦": {
+   "cp": "U+27566",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "獸名山海經驕山有神𧕦狀如人面羊角虎爪出入有光"
+  },
+  "𧜂": {
+   "cp": "U+27702",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "𧚩𧜂衣破"
+  },
+  "𧜧": {
+   "cp": "U+27727",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "短衣｜短也｜短衣｜短也"
+  },
+  "𧩫": {
+   "cp": "U+27A6B",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "譇詉羞窮或从"
+  },
+  "𧪣": {
+   "cp": "U+27AA3",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𧪣仍語煩｜𧪣仍語煩"
+  },
+  "𧯾": {
+   "cp": "U+27BFE",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𧯾𧯾鼔聲｜𧯾𧯾鼔聲"
+  },
+  "𧰘": {
+   "cp": "U+27C18",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𧰘𧰘鼔聲｜𧰘𧰘鼔聲"
+  },
+  "𧱀": {
+   "cp": "U+27C40",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "豕類｜豕類｜豕類"
+  },
+  "𧱢": {
+   "cp": "U+27C62",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "猪𧱢藥名或从令"
+  },
+  "𧹛": {
+   "cp": "U+27E5B",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𧹬𧹛面飾"
+  },
+  "𧻜": {
+   "cp": "U+27EDC",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "䠆跪也或｜巨委切䠆跪也或从走文四"
+  },
+  "𨁎": {
+   "cp": "U+2804E",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "行期也通作程"
+  },
+  "𨂴": {
+   "cp": "U+280B4",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𨇘𨂴行遽"
+  },
+  "𨋮": {
+   "cp": "U+282EE",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文羣車聲也或作輷𨊷𨋮｜說文羣車聲也或作輷𨊷𨋮｜說文車約䡅也引周禮孤乗夏䡅一下棺車或从盾从木"
+  },
+  "𨏵": {
+   "cp": "U+283F5",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "車伏莬｜从𤔿古昏字或从昏"
+  },
+  "𨙵": {
+   "cp": "U+28675",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文鄰道也𨽻作𨙵｜説文鄰道也𨽻作𨙵｜説文鄰道也𨽻作𨙵｜説文鄰道也𨽻作𨙵"
+  },
+  "𨚍": {
+   "cp": "U+2868D",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "薄密切説文輔也重也徐鍇曰㐁舌也"
+  },
+  "𨛜": {
+   "cp": "U+286DC",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文鄰道也𨽻作𨙵｜説文鄰道也𨽻作𨙵｜説文鄰道也𨽻作𨙵｜説文鄰道也𨽻作𨙵"
+  },
+  "𨝛": {
+   "cp": "U+2875B",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文邾下邑地魯東有䣄城或从荼"
+  },
+  "𨝞": {
+   "cp": "U+2875E",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "甘者在鄠有扈谷甘亭亦姓古作𡵆或作𨝞"
+  },
+  "𨠌": {
+   "cp": "U+2880C",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "酒醋壞｜酒醋壞"
+  },
+  "𨠏": {
+   "cp": "U+2880F",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "醍醐也或从氐"
+  },
+  "𨡌": {
+   "cp": "U+2884C",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "字林一𨡌飯"
+  },
+  "𨡬": {
+   "cp": "U+2886C",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "酒器或作𨡬𥁐｜酒器或作𨡬𥁐"
+  },
+  "𨢐": {
+   "cp": "U+28890",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "加杯酒曰𨢐或从角"
+  },
+  "𨪊": {
+   "cp": "U+28A8A",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𨪊𨦭銅器"
+  },
+  "𨲗": {
+   "cp": "U+28C97",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文鼓聲也引詩擊鼓其"
+  },
+  "𨵄": {
+   "cp": "U+28D44",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "所以出鍵也通作管"
+  },
+  "𨹗": {
+   "cp": "U+28E57",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "屋蔽也通作屏"
+  },
+  "𨹶": {
+   "cp": "U+28E76",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文登也引商書予顛躋或作隮齊䠁𨹶𨹷𢁃｜說文登也引商書予顛躋或作隮齊䠁𨹶𨹷𢁃"
+  },
+  "𨽻": {
+   "cp": "U+28F7B",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "作也｜作賊文十一｜作也｜蛪䖲蟲名似蟬｜也一曰過也｜子也通作帑｜作賊文十一｜弱也｜婩斫不斛悟皃｜誘也詐也｜太嵗在酉｜𠅠｜誘也詐也｜繾綣不相離也"
+  },
+  "𨾎": {
+   "cp": "U+28F8E",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "博雅眷𨾎顧也"
+  },
+  "𩃬": {
+   "cp": "U+290EC",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "說文雲覆日又姓或作𩃛𩂇古作侌𠆭｜說文雲覆日又姓或作𩃛𩂇古作侌𠆭"
+  },
+  "𩅮": {
+   "cp": "U+2916E",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "正士吟反雨聲也二"
+  },
+  "𩆼": {
+   "cp": "U+291BC",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文餘雨也又"
+  },
+  "𩋋": {
+   "cp": "U+292CB",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "馬被具或从戔从糸"
+  },
+  "𩋱": {
+   "cp": "U+292F1",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "車後重曰𨍓或从革亦作䡓通作軒"
+  },
+  "𩏷": {
+   "cp": "U+293F7",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "爾雅聚也一曰細也或作𩏷"
+  },
+  "𩒓": {
+   "cp": "U+29493",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩕱𩒓｜𩕱𩒓"
+  },
+  "𩒣": {
+   "cp": "U+294A3",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "丘凡切顩｜丘凡切顩｜丘凡切顩"
+  },
+  "𩓣": {
+   "cp": "U+294E3",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文待也或省亦作𥪥䇕"
+  },
+  "𩔡": {
+   "cp": "U+29521",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩔸𩔡面折"
+  },
+  "𩔸": {
+   "cp": "U+29538",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩔸𩔡面折｜𩔸𩔡面折"
+  },
+  "𩕱": {
+   "cp": "U+29571",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩕱𩒓頭昏｜𩕱𩒓頭昏"
+  },
+  "𩖬": {
+   "cp": "U+295AC",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "大風也通作扶"
+  },
+  "𩗣": {
+   "cp": "U+295E3",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩗣𩗣風聲"
+  },
+  "𩘇": {
+   "cp": "U+29607",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "風聲或从薨｜風聲或从薨"
+  },
+  "𩘼": {
+   "cp": "U+2963C",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩘼𩖢風聲｜𩘼𩖢風聲"
+  },
+  "𩘿": {
+   "cp": "U+2963F",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "風也或从𠷎｜風也或从𠷎"
+  },
+  "𩙈": {
+   "cp": "U+29648",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "風聲或从喿"
+  },
+  "𩝸": {
+   "cp": "U+29778",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "博雅貪也或省"
+  },
+  "𩟭": {
+   "cp": "U+297ED",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "餅屬或从麥"
+  },
+  "𩡕": {
+   "cp": "U+29855",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩡕馞芬芳也"
+  },
+  "𩣺": {
+   "cp": "U+298FA",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "馬走或从𢍃"
+  },
+  "𩥈": {
+   "cp": "U+29948",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩥈驪良馬｜𩥈驪良馬"
+  },
+  "𩥫": {
+   "cp": "U+2996B",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "上音舂下音顒舂□鈍馬也"
+  },
+  "𩦺": {
+   "cp": "U+299BA",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "驢子或从蒙｜驢子或从蒙"
+  },
+  "𩨾": {
+   "cp": "U+29A3E",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩨾䯞髂上骨｜𩨾䯞髂上骨"
+  },
+  "𩩝": {
+   "cp": "U+29A5D",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "㞍骨｜𩪘𩩝尻骨名｜𩪘𩩝尻骨名"
+  },
+  "𩬹": {
+   "cp": "U+29B39",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩬹鬤髪亂｜𩬹鬤髪亂"
+  },
+  "𩮱": {
+   "cp": "U+29BB1",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𩮱鬞亂髪｜𩮱鬞亂髪"
+  },
+  "𩰭": {
+   "cp": "U+29C2D",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "鍋𨰠温器或作鈛𩰭"
+  },
+  "𩳸": {
+   "cp": "U+29CF8",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "菅也易拔茅連茹鄭康成讀"
+  },
+  "𩴪": {
+   "cp": "U+29D2A",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "人𩴪｜鬼俗或从幾｜鬼俗或从幾"
+  },
+  "𩾿": {
+   "cp": "U+29FBF",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "鳥名越父也或作𨾝𪄇"
+  },
+  "𩿷": {
+   "cp": "U+29FF7",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "鳥名博雅鷤鳺子鳺也或作鶗𩿷"
+  },
+  "𪀛": {
+   "cp": "U+2A01B",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "水鳥名｜水鳥名"
+  },
+  "𪁉": {
+   "cp": "U+2A049",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "鳥名説文𪁉𪂴也一｜鳥名説文𪁉𪂴也一"
+  },
+  "𪂇": {
+   "cp": "U+2A087",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "廣𪂇鳯皇屬"
+  },
+  "𪂴": {
+   "cp": "U+2A0B4",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "鳥名說文𪁉𪂴也或从隹｜鳥名說文𪁉𪂴也或从隹"
+  },
+  "𪃾": {
+   "cp": "U+2A0FE",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𪃾鸀鳥名｜𪃾鸀鳥名"
+  },
+  "𪅟": {
+   "cp": "U+2A15F",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文鳥也一曰庸渠即今水雞或从隹｜説文鳥也一曰庸渠即今水雞或从隹"
+  },
+  "𪌽": {
+   "cp": "U+2A33D",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "手推之也或从困｜手推之也或从困"
+  },
+  "𪍁": {
+   "cp": "U+2A341",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "餅屬｜餅屬｜餅屬｜餅屬｜餅屬｜餅屬"
+  },
+  "𪏂": {
+   "cp": "U+2A3C2",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "黃色或从炎"
+  },
+  "𪏋": {
+   "cp": "U+2A3CB",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "黃色或从炎"
+  },
+  "𪐅": {
+   "cp": "U+2A405",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "饘也或从米"
+  },
+  "𪑃": {
+   "cp": "U+2A443",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𪒀𪑃色下"
+  },
+  "𪒔": {
+   "cp": "U+2A494",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "赤黒色或从来"
+  },
+  "𪒟": {
+   "cp": "U+2A49F",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "皯驓｜皯驓｜皯驓｜皯驓"
+  },
+  "𪓘": {
+   "cp": "U+2A4D8",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "龜甲邊或从黽｜龜甲邊或从黽"
+  },
+  "𪔗": {
+   "cp": "U+2A517",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文｜説文｜於巾切鼓節也詩頌鼓咽咽或作鼝鼘𪔗亦書作𪔱｜於巾切鼓節也詩頌鼓咽咽或作鼝鼘𪔗亦書作𪔱"
+  },
+  "𪔩": {
+   "cp": "U+2A529",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "鼓聲｜鼓聲｜鼓聲｜鼓聲"
+  },
+  "㾃": {
+   "cp": "U+3F83",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "病也或作𤵚"
+  },
+  "䞶": {
+   "cp": "U+47B6",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "音湯走貌也人他厯反跳貎"
+  },
+  "䭎": {
+   "cp": "U+4B4E",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "餅屬或从米｜餅屬或从米"
+  },
+  "攑": {
+   "cp": "U+6511",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "今力言反舉也"
+  },
+  "𱰭": {
+   "cp": "U+31C2D",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "廣雅甾扲業也｜廣雅甾扲業也"
+  },
+  "䀌": {
+   "cp": "U+400C",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "痛傷也｜博雅𡙋𡙋肥也｜痛傷也"
+  },
+  "䕨": {
+   "cp": "U+4568",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "今徒登反藤蘿也又藤□也□音𪪺三"
+  },
+  "䖮": {
+   "cp": "U+45AE",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "門響也｜門響也"
+  },
+  "䢄": {
+   "cp": "U+4884",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "想止切説文麻也籕作䢄文十"
+  },
+  "䢤": {
+   "cp": "U+48A4",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文循也亦姓籀从秫｜説文循也亦姓籀从秫"
+  },
+  "䴒": {
+   "cp": "U+4D12",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "鴖鴒鳥名或从靈通作令"
+  },
+  "燞": {
+   "cp": "U+71DE",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文飲酒盡也或作燞｜説文飲酒盡也或作燞"
+  },
+  "糮": {
+   "cp": "U+7CEE",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "博雅毇糮饘也或作□｜博雅毇糮饘也或作□｜博雅毇糮饘也或作□｜博雅毇糮饘也或作□｜博雅毇糮饘也或作□｜博雅毇糮饘也或作□"
+  },
+  "龻": {
+   "cp": "U+9FBB",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "落官反南龻縣名在鉅鹿郡也"
+  },
+  "𠀑": {
+   "cp": "U+20011",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "他年切説文顛也至髙無上一曰刑名剠鑿其額曰天古作𠀘唐武"
+  },
+  "𠀠": {
+   "cp": "U+20020",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文簸也一曰｜説文簸也一曰"
+  },
+  "𠁈": {
+   "cp": "U+20048",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "拘云切說｜拘云切說"
+  },
+  "𠁫": {
+   "cp": "U+2006B",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "戾也或作𰀧"
+  },
+  "𠂻": {
+   "cp": "U+200BB",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "折衷平也｜折衷平也｜折衷平也｜折衷平也"
+  },
+  "𠂾": {
+   "cp": "U+200BE",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "爾雅山一成或作伾岯𠂾｜爾雅山一成或作伾岯𠂾"
+  },
+  "𠃂": {
+   "cp": "U+200C2",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "山一成曰岯或作𠃂坯伾｜大岯山名一曰山一成或作𠃂｜山一成曰岯或作𠃂坯伾｜山再成曰岯一曰山一成或作｜大岯山名一曰山一成或作𠃂"
+  },
+  "𠃋": {
+   "cp": "U+200CB",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "姑𢎪切說文臂｜姑𢎪切說文臂"
+  },
+  "𠃽": {
+   "cp": "U+200FD",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "鄔項切慃𢞡佷戾或从人从乙文六｜鄔項切慃𢞡佷戾或从人从乙文六"
+  },
+  "𠄃": {
+   "cp": "U+20103",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "渠焉切説文上出也从乙乙物之達也一曰易卦名徤也亦姓籕作𠄃𠄊或作𨺩俗作乹非是文十九"
+  },
+  "𠄊": {
+   "cp": "U+2010A",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "渠焉切説文上出也从乙乙物之達也一曰易卦名徤也亦姓籕作𠄃𠄊或作𨺩俗作乹非是文十九"
+  },
+  "𠆆": {
+   "cp": "U+20186",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文孰也一曰鬻也或省"
+  },
+  "𠆭": {
+   "cp": "U+201AD",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文雲覆日又姓或作𩃛𩂇古作侌𠆭｜說文雲覆日又姓或作𩃛𩂇古作侌𠆭"
+  },
+  "𠉙": {
+   "cp": "U+20259",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "山阜陷也｜山阜陷也"
+  },
+  "𠋕": {
+   "cp": "U+202D5",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "方言𠋕倯罵也｜方言𠋕倯罵也"
+  },
+  "𠋣": {
+   "cp": "U+202E3",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "竒也｜於義切因也加也文七｜曲也書𠋣乃身徐邈讀｜立也易參天兩地而𠋣數｜𨼆綺切説文依也或作竒通作猗文十七｜曲也書𠋣乃身徐邈讀"
+  },
+  "𠌆": {
+   "cp": "U+20306",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "從縁切説文完也一説純玉曰仝又姓或作全古作"
+  },
+  "𠎾": {
+   "cp": "U+203BE",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "倨也一曰偃𠐻｜倨也一曰偃𠐻"
+  },
+  "𠏘": {
+   "cp": "U+203D8",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "丘䖍切説文過也或从寒省籕"
+  },
+  "𠒃": {
+   "cp": "U+20483",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "序姊切獸名説文如野牛而青象形與禽离頭同一説雌犀也｜序姊切獸名説文如野牛而青象形與禽离頭同一説雌犀也"
+  },
+  "𠓚": {
+   "cp": "U+204DA",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "光色或从蘭"
+  },
+  "𠔝": {
+   "cp": "U+2051D",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文簸也一曰｜説文簸也一曰"
+  },
+  "𠔿": {
+   "cp": "U+2053F",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "正文兩反無罔也此字與四部相濫故从俗者也二"
+  },
+  "𠕓": {
+   "cp": "U+20553",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文幬帳之象从𠔼㞢其飾也"
+  },
+  "𠛠": {
+   "cp": "U+206E0",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "也亦省文十四｜也亦省文十四"
+  },
+  "𠞂": {
+   "cp": "U+20782",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𠞮也｜𠞮也"
+  },
+  "𠡦": {
+   "cp": "U+20866",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "寧顛切説文穀熟也引春秋傳大有秊或作年"
+  },
+  "𠢐": {
+   "cp": "U+20890",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "正里之反剥也割也"
+  },
+  "𠣃": {
+   "cp": "U+208C3",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文迫也古作𠣃｜説文迫也古作𠣃"
+  },
+  "𠣈": {
+   "cp": "U+208C8",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文亂也一曰治也一曰不絶也一曰南䜌縣｜説文亂也一曰治也一曰不絶也一曰南䜌縣"
+  },
+  "𠤂": {
+   "cp": "U+20902",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "博雅𠤂匔謹敬也或作匔｜謹敬貌或作匔｜博雅𠤂匔謹敬也或作匔｜謹敬貌或作匔"
+  },
+  "𠤛": {
+   "cp": "U+2091B",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "之人切說文僊人變形而登天也一曰實也又姓古作𠤛俗作真非是文三十五｜之人切說文僊人變形而登天也一曰實也又姓古作𠤛俗作真非是文三十五"
+  },
+  "𠤜": {
+   "cp": "U+2091C",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文未定也或作𠤑亦書作𠤕｜説文未定也或作𠤑亦書作𠤕"
+  },
+  "𠥓": {
+   "cp": "U+20953",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文受物之器古作𠤬籕作𠥓｜説文受物之器古作𠤬籕作𠥓"
+  },
+  "𠥗": {
+   "cp": "U+20957",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文黍稷方器"
+  },
+  "𠥩": {
+   "cp": "U+20969",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文簸也一曰｜説文簸也一曰"
+  },
+  "𠥪": {
+   "cp": "U+2096A",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文古器也籕作𠥪或作"
+  },
+  "𠥫": {
+   "cp": "U+2096B",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文竹豆也或从匚籀作𠥫"
+  },
+  "𠨋": {
+   "cp": "U+20A0B",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文草木實垂𠧪𠧪然籕作𠨋"
+  },
+  "𠨜": {
+   "cp": "U+20A1C",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "五骨反□𠨜不"
+  },
+  "𠪳": {
+   "cp": "U+20AB3",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "獸之君亦姓古作𠪳𪊖文十六"
+  },
+  "𠬯": {
+   "cp": "U+20B2F",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "香依切寡也望也施也亦姓古作𠬯文二十六"
+  },
+  "𠭣": {
+   "cp": "U+20B63",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "說文小豕也从彖省象形从又持肉以給祀祠或作豚豘㹠𨔡通作肫｜說文小豕也从彖省象形从又持肉以給祀祠或作豚豘㹠𨔡通作肫｜說文小豕也从彖省象形从又持肉以給祀祠或作豚豘㹠𨔡通作肫｜說文小豕也从彖省象形从又持肉以給祀祠或作豚豘㹠𨔡通作肫"
+  },
+  "𠲰": {
+   "cp": "U+20CB0",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文大口也或从君｜説文大口也或从君"
+  },
+  "𠲳": {
+   "cp": "U+20CB3",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文吟也或从｜說文吟也或从"
+  },
+  "𠵪": {
+   "cp": "U+20D6A",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文亂也一曰窒𤕦籕作𤕧或省"
+  },
+  "𠵶": {
+   "cp": "U+20D76",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文簸也一曰｜説文簸也一曰"
+  },
+  "𠷰": {
+   "cp": "U+20DF0",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文嗇也古作𠴿通｜説文嗇也古作𠴿通"
+  },
+  "𠹇": {
+   "cp": "U+20E47",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "叱聲或从口"
+  },
+  "𠻛": {
+   "cp": "U+20EDB",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "使犬聲或从速从造"
+  },
+  "𠻲": {
+   "cp": "U+20EF2",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "二俗釋郝二音"
+  },
+  "𠾱": {
+   "cp": "U+20FB1",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "今子合反蚉虫𠾱人也又才故反三"
+  },
+  "𡀒": {
+   "cp": "U+21012",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "大也孟子其志嘐嘐"
+  },
+  "𡈢": {
+   "cp": "U+21222",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文絭束也或从衣亦作𡈳𡈢稛一曰致也"
+  },
+  "𡊴": {
+   "cp": "U+212B4",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "塗也或作𡊴𡌰"
+  },
+  "𡌁": {
+   "cp": "U+21301",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "說文鑄器之法也一說以土為法曰𡌁以金為法曰範以木為法曰模"
+  },
+  "𡎇": {
+   "cp": "U+21387",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "記里堡｜記里堡"
+  },
+  "𡎸": {
+   "cp": "U+213B8",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文黏土也古作𡎸𦻋｜說文黏土也古作𡎸𦻋｜渠巾切黏土也"
+  },
+  "𡐊": {
+   "cp": "U+2140A",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "二或作經厯反塼坏别名也"
+  },
+  "𡓱": {
+   "cp": "U+214F1",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "塞也或从壅亦作㽫｜塞也或从壅亦作㽫"
+  },
+  "𡓴": {
+   "cp": "U+214F4",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "掃除也或从糞或作𡍊拚𢍨𥽒古作𠬁｜掃除也或从糞或作𡍊拚𢍨𥽒古作𠬁"
+  },
+  "𡔁": {
+   "cp": "U+21501",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "二俗同上"
+  },
+  "𡔉": {
+   "cp": "U+21509",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文草木相附䕻土而生引易百榖"
+  },
+  "𡔌": {
+   "cp": "U+2150C",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "柱勇切厚也善也慎也古｜柱勇切厚也善也慎也古"
+  },
+  "𡔚": {
+   "cp": "U+2151A",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "獸名似羊｜獸名似羊"
+  },
+  "𡔢": {
+   "cp": "U+21522",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "奊𡔢多節目一曰頭｜説文頭傾也"
+  },
+  "𡕑": {
+   "cp": "U+21551",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "陳留切說文翳也一曰侣也或从朋古作𠍻文六十五"
+  },
+  "𡕽": {
+   "cp": "U+2157D",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文婦家也禮娶婦以昬｜說文婦家也禮娶婦以昬"
+  },
+  "𡘌": {
+   "cp": "U+2160C",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "直大也或書作𡗼"
+  },
+  "𡙂": {
+   "cp": "U+21642",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文𤳊屬蒲器也所以盛種或"
+  },
+  "𡙆": {
+   "cp": "U+21646",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𡙆溱水深廣皃｜𡙆溱水深廣皃"
+  },
+  "𡚧": {
+   "cp": "U+216A7",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文殁母也籀省｜説文殁母也籀省"
+  },
+  "𡛖": {
+   "cp": "U+216D6",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "䂺砈石皃｜䂺砈石皃｜努果切婐𡛖好皃或作媠文三｜努果切婐𡛖好皃或作媠文三"
+  },
+  "𡜝": {
+   "cp": "U+2171D",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文直項或从頁亦書作姛｜項直貌或書作姛｜説文直項或从頁亦書作姛｜項直貌或書作姛"
+  },
+  "𡝑": {
+   "cp": "U+21751",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文匹也一曰嘉偶｜説文匹也一曰嘉偶"
+  },
+  "𡝭": {
+   "cp": "U+2176D",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "冐寐二音夫姤婦也"
+  },
+  "𡞍": {
+   "cp": "U+2178D",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文壹也一曰女嫥嫥一曰可愛貌或省"
+  },
+  "𡠽": {
+   "cp": "U+2183D",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "批也或从手｜批也或从手"
+  },
+  "𡡋": {
+   "cp": "U+2184B",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "郎侯切說文空也从母中女空之意也一曰宿名又姓籕作𡡋古作𡜰𡝨｜郎侯切說文空也从母中女空之意也一曰宿名又姓籕作𡡋古作𡜰𡝨"
+  },
+  "𡢃": {
+   "cp": "U+21883",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "說文雅也或从閑｜說文雅也或从閑"
+  },
+  "𡤒": {
+   "cp": "U+21912",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "丘言切舉也或作揭文六"
+  },
+  "𡥭": {
+   "cp": "U+2196D",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "卵化也陸績曰自孵而鷇从卵或从卪"
+  },
+  "𡨏": {
+   "cp": "U+21A0F",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文圜圍也四千人為軍从車从包省軍兵車也周制萬二千五百人為軍古作𡨏｜說文圜圍也四千人為軍从車从包省軍兵車也周制萬二千五百人為軍古作𡨏"
+  },
+  "𡨚": {
+   "cp": "U+21A1A",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "博雅曲也｜博雅曲也｜博雅曲也｜博雅曲也"
+  },
+  "𡨜": {
+   "cp": "U+21A1C",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "今亦通情歴反安也靜也四"
+  },
+  "𡪘": {
+   "cp": "U+21A98",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "熟寐也或作𡬍｜熟寐也或作𡬍"
+  },
+  "𡪶": {
+   "cp": "U+21AB6",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "寢不褫衣或省"
+  },
+  "𡫚": {
+   "cp": "U+21ADA",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文潔祀也一曰精意以享為"
+  },
+  "𡯗": {
+   "cp": "U+21BD7",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "行不正｜𡯗□行不正｜説文𡰉𡯗也｜行不正"
+  },
+  "𡯲": {
+   "cp": "U+21BF2",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文𡯲曲脛也或作𡯲"
+  },
+  "𡰉": {
+   "cp": "U+21C09",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𡰉𡯗行不正｜說文｜𡰉𡯗行不正｜說文｜𡰉𡯗行不正｜說文｜行不正也或作𡰉｜𡰉𡯗行不正｜𡰉𡯗行不正｜說文｜𡰉𡯗行不進｜𡰉𡯗行不正"
+  },
+  "𡱈": {
+   "cp": "U+21C48",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "泥玉反曹𡱈也又分也"
+  },
+  "𡲏": {
+   "cp": "U+21C8F",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "赤舄或作𡲏通作几"
+  },
+  "𡲾": {
+   "cp": "U+21CBE",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "粗履｜方言履粗者謂｜粗履｜子坰切不借之粗者曰𡲾文一｜子坰切不借之粗者曰𡲾文一"
+  },
+  "𡳿": {
+   "cp": "U+21CFF",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "真而切説文出也象草過屮枝莖益大有所之一者地也一曰適也辭也亦姓𨽻作｜真而切説文出也象草過屮枝莖益大有所之一者地也一曰適也辭也亦姓𨽻作"
+  },
+  "𡴀": {
+   "cp": "U+21D00",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "敷容切説文草盛𡴀𡴀也从生上下達也或作䒠丰文三十五"
+  },
+  "𡵆": {
+   "cp": "U+21D46",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "甘者在鄠有扈谷甘亭亦姓古作𡵆或作𨝞"
+  },
+  "𡵳": {
+   "cp": "U+21D73",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "敷文切說文艸初生其香分布或从艸亦姓文三十｜艸初生香分布｜艸初生香分布｜敷文切說文艸初生其香分布或从艸亦姓文三十"
+  },
+  "𡹃": {
+   "cp": "U+21E43",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "三或作"
+  },
+  "𡹔": {
+   "cp": "U+21E54",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "悲朋切說文山壞也古从𨸏或作𨻱亦書作崩文八｜悲朋切說文山壞也古从𨸏或作𨻱亦書作崩文八"
+  },
+  "𡹗": {
+   "cp": "U+21E57",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "或作去云反二"
+  },
+  "𡹿": {
+   "cp": "U+21E7F",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文進也引易𡹿升"
+  },
+  "𡼡": {
+   "cp": "U+21F21",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "許云切說文火煙上出也从屮从黒屮黒熏象也𨽻作熏俗作燻非是文二十二｜許云切說文火煙上出也从屮从黒屮黒熏象也𨽻作熏俗作燻非是文二十二"
+  },
+  "𡼲": {
+   "cp": "U+21F32",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "正去今反嶔崟"
+  },
+  "𡼵": {
+   "cp": "U+21F35",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "二或作"
+  },
+  "𡾈": {
+   "cp": "U+21F88",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "𡸕𡺺山形或从窮｜𡸕𡺺山形或从窮"
+  },
+  "𡾯": {
+   "cp": "U+21FAF",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "嶾嶙山髙皃或从隠亦書作𡽸｜嶾嶙山髙皃或从隠亦書作𡽸｜嶾嶙山髙皃或从隠亦書作𡽸｜嶾嶙山髙皃或从隠亦書作𡽸"
+  },
+  "𢀓": {
+   "cp": "U+22013",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "臼許切説文䂓巨也从工象手持之或从木矢矢者其中正也古作𢀓巨一曰大也｜臼許切説文䂓巨也从工象手持之或从木矢矢者其中正也古作𢀓巨一曰大也"
+  },
+  "𢀰": {
+   "cp": "U+22030",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "楚居切説文始也从刀衣裁衣之始唐武后作𢀰字"
+  },
+  "𢂓": {
+   "cp": "U+22093",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "𢄟裙夷服也或从同｜𢄟裙夷服也或从同"
+  },
+  "𢂠": {
+   "cp": "U+220A0",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "博雅㠵𭞴悵也或从巟"
+  },
+  "𢂿": {
+   "cp": "U+220BF",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "弁缺四隅謂之帢帢士服也一說魏武帝放古皮弁以帛為之以色辨貴賤一曰按頭使下故曰帢或作□𢂿｜弁缺四隅謂之帢帢士服也一說魏武帝放古皮弁以帛為之以色辨貴賤一曰按頭使下故曰帢或作□𢂿"
+  },
+  "𢃂": {
+   "cp": "U+220C2",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "庾凖切説文治也从又握事者也古作𢃁𢃂文十六"
+  },
+  "𢃌": {
+   "cp": "U+220CC",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "埤倉布名或作𢃌"
+  },
+  "𢅔": {
+   "cp": "U+22154",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "覆棺衣或从著"
+  },
+  "𢇮": {
+   "cp": "U+221EE",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "居綺反食閤也"
+  },
+  "𢈔": {
+   "cp": "U+22214",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "正羊主反倉𢈔二"
+  },
+  "𢈞": {
+   "cp": "U+2221E",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "簷㮰謂之庮一曰久"
+  },
+  "𢈟": {
+   "cp": "U+2221F",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文待也引詩"
+  },
+  "𢉡": {
+   "cp": "U+22261",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文待也引詩"
+  },
+  "𢊂": {
+   "cp": "U+22282",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "𢋾咎如赤狄别種或省"
+  },
+  "𢋀": {
+   "cp": "U+222C0",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "思也毁也一曰不思稱意也又地名亦姓或作𢋀亦書作訿"
+  },
+  "𢋨": {
+   "cp": "U+222E8",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "直連反居也市𢋨也"
+  },
+  "𢍪": {
+   "cp": "U+2236A",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "說文禮器也从廾持肉在豆上或作豋㽅通作鐙｜說文禮器也从廾持肉在豆上或作豋㽅通作鐙"
+  },
+  "𢎞": {
+   "cp": "U+2239E",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "胡肱切說文弓聲也一曰大也文四｜胡肱切說文弓聲也一曰大也文四"
+  },
+  "𢐥": {
+   "cp": "U+22425",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文弓便利也或从"
+  },
+  "𢐮": {
+   "cp": "U+2242E",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𢐮𢐮卑謙皃通作粥｜生也一曰𢐮𢐮謙卑皃"
+  },
+  "𢐴": {
+   "cp": "U+22434",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "蒲登切輩也說文為古鳯字鳳飛羣鳥從以萬數故以為朋黨字𨽻作朋文十｜蒲登切輩也說文為古鳯字鳳飛羣鳥從以萬數故以為朋黨字𨽻作朋文十"
+  },
+  "𢑚": {
+   "cp": "U+2245A",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "體自申束从臼自持也吏以晡時聴事申旦政也又姓亦州名古作𭽒𢑚文二十六｜體自申束从臼自持也吏以晡時聴事申旦政也又姓亦州名古作𭽒𢑚文二十六"
+  },
+  "𢑴": {
+   "cp": "U+22474",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "今以脂反常也法也又酒樽也四"
+  },
+  "𢓪": {
+   "cp": "U+224EA",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文待也引詩"
+  },
+  "𢓫": {
+   "cp": "U+224EB",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文行皃或作𢓠𢓫｜說文行皃或作𢓠𢓫"
+  },
+  "𢔌": {
+   "cp": "U+2250C",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "使也或作卑通作俾"
+  },
+  "𢕼": {
+   "cp": "U+2257C",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "復返也或从彳亦作睘通作旋"
+  },
+  "𢖐": {
+   "cp": "U+22590",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文行貌引詩行人儦儦或从彳"
+  },
+  "𢖒": {
+   "cp": "U+22592",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文和之行也引詩布政憂憂或从彳"
+  },
+  "𢗙": {
+   "cp": "U+225D9",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "爾雅劭勔勉也或作僶通作黽"
+  },
+  "𢘥": {
+   "cp": "U+22625",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文賴也或从市｜説文賴也或从市"
+  },
+  "𢙀": {
+   "cp": "U+22640",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "博雅痛也或省｜博雅痛也或省"
+  },
+  "𢙣": {
+   "cp": "U+22663",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "遏鄂切說文過也𨽻作𢙣或从人文"
+  },
+  "𢚩": {
+   "cp": "U+226A9",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "音隱㥯謹也｜音隱急謹也"
+  },
+  "𢚯": {
+   "cp": "U+226AF",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "誑王切行征伀也或从走文二"
+  },
+  "𢛋": {
+   "cp": "U+226CB",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文忿也一曰憂也籕从心"
+  },
+  "𢝐": {
+   "cp": "U+22750",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "丘䖍切説文過也或从寒省籕"
+  },
+  "𢞎": {
+   "cp": "U+2278E",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "疲劣也｜疲劣也｜疲劣也｜疲劣也"
+  },
+  "𢡗": {
+   "cp": "U+22857",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "心所在也通作萌俗作蕄非是｜心所在也通作萌俗作蕄非是"
+  },
+  "𢡿": {
+   "cp": "U+2287F",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文愉也一曰靜也或作｜說文愉也一曰靜也或作"
+  },
+  "𢢑": {
+   "cp": "U+22891",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "正蒲拜反㾞也二"
+  },
+  "𢦷": {
+   "cp": "U+229B7",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "㦸鋒謂之𢧴或省"
+  },
+  "𢧆": {
+   "cp": "U+229C6",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文殺也引商書西伯既𢦟黎或从含古通作戡"
+  },
+  "𢧊": {
+   "cp": "U+229CA",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文傳信也一説形如㦸有幡書之吏執為信或作𢧊｜説文傳信也一説形如㦸有幡書之吏執為信或作𢧊"
+  },
+  "𢧭": {
+   "cp": "U+229ED",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴"
+  },
+  "𢨢": {
+   "cp": "U+22A22",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴｜亂也引春秋傳王室日惷惷焉一曰厚也或从攴"
+  },
+  "𢪛": {
+   "cp": "U+22A9B",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "爾雅疾雷為霆｜爾雅疾雷為霆｜爾雅疾雷為霆｜爾雅疾雷為霆｜爾雅疾雷為霆｜爾雅疾雷為霆"
+  },
+  "𢪻": {
+   "cp": "U+22ABB",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "辰陵切說文奉也受｜辰陵切說文奉也受"
+  },
+  "𢫑": {
+   "cp": "U+22AD1",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "蒸之上聲與等通"
+  },
+  "𢭤": {
+   "cp": "U+22B64",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文袌也或从手一作𠦘｜説文袌也或从手一作𠦘"
+  },
+  "𢯦": {
+   "cp": "U+22BE6",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "俗音來正作𢯦木名也"
+  },
+  "𢱀": {
+   "cp": "U+22C40",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "將由切說文束"
+  },
+  "𢷟": {
+   "cp": "U+22DDF",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文礙不行也从叀"
+  },
+  "𢷬": {
+   "cp": "U+22DEC",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "山重皃｜山重皃｜舒布"
+  },
+  "𢹂": {
+   "cp": "U+22E42",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "正戸圭反持也提也二"
+  },
+  "𢻰": {
+   "cp": "U+22EF0",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𢼵𢻰大剛卯也｜𢼵𢻰太剛卯也"
+  },
+  "𢼇": {
+   "cp": "U+22F07",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "墾田也或作畇𢼇"
+  },
+  "𢽳": {
+   "cp": "U+22F73",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "麻分也通作散"
+  },
+  "𢾕": {
+   "cp": "U+22F95",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "牛刀切説文出游也一曰傲也隸作敖或作遨"
+  },
+  "𢾛": {
+   "cp": "U+22F9B",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文橦也或作揨𢾛㨃𣪼｜說文橦也或作揨𢾛㨃𣪼"
+  },
+  "𢾝": {
+   "cp": "U+22F9D",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "博雅𢾝㦎乖剌也或从殳｜説文戾也｜説文戾也"
+  },
+  "𢿖": {
+   "cp": "U+22FD6",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "擊也或从手"
+  },
+  "𢿱": {
+   "cp": "U+22FF1",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "顙旱切雜肉也𨽻作"
+  },
+  "𢿲": {
+   "cp": "U+22FF2",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文䚫田也｜擊也或从手从角｜説文䚫田也"
+  },
+  "𢿾": {
+   "cp": "U+22FFE",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "倉刀反平持也又古文與操同"
+  },
+  "𣀈": {
+   "cp": "U+23008",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文去隂之刑也引周書刖劓𣀈黥或作㭬古作劅｜説文去隂之刑也引周書刖劓𣀈黥或作㭬古作劅"
+  },
+  "𣀉": {
+   "cp": "U+23009",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "倉刀切説文把持也或从文文二十"
+  },
+  "𣀘": {
+   "cp": "U+23018",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "弃也詐也或从𠷎｜弃也詐也或从𠷎"
+  },
+  "𣂀": {
+   "cp": "U+23080",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文斛旁有𣂀｜千遥切爾雅𣂀謂之疀或作𡳏｜説文斛旁有𣂀｜千遥切爾雅𣂀謂之疀或作𡳏"
+  },
+  "𣃖": {
+   "cp": "U+230D6",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "說文斫也一曰鉏名或作𣃖"
+  },
+  "𣃚": {
+   "cp": "U+230DA",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "寒剛切説文方舟也禮天子造舟諸侯維"
+  },
+  "𣃪": {
+   "cp": "U+230EA",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "蒲光切説文溥也爾雅二達謂之𡵨旁隸作旁"
+  },
+  "𣆪": {
+   "cp": "U+231AA",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "施令以告四方故厂之从一口𤼵號者君后也又姓｜施令以告四方故厂之从一口𤼵號者君后也又姓"
+  },
+  "𣉫": {
+   "cp": "U+2326B",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "明也或从样｜明也或从样"
+  },
+  "𣊜": {
+   "cp": "U+2329C",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "之戎切説文絿"
+  },
+  "𣊽": {
+   "cp": "U+232BD",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "說文山在蜀湔氐西徼外或作"
+  },
+  "𣌩": {
+   "cp": "U+23329",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "吕張切説文善也一曰甚"
+  },
+  "𣎯": {
+   "cp": "U+233AF",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "脣闕謂之𣎯｜脣闕謂之𣎯｜脣病｜脣病｜脣闕謂之𣎯｜脣病｜脣病｜脣闕謂之𣎯"
+  },
+  "𣏌": {
+   "cp": "U+233CC",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "田器説文臿也一曰徙土輂齊人語或作梩耜𦓨𣏌䎣｜臿也或作𣏌｜臿也或作𣏌｜臿也或作𣏌｜臿也或作𣏌"
+  },
+  "𣑽": {
+   "cp": "U+2347D",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "木得風也｜木得風也"
+  },
+  "𣒽": {
+   "cp": "U+234BD",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "木名郭璞曰楩屬似豫章"
+  },
+  "𣗥": {
+   "cp": "U+235E5",
+   "kind": "text-only",
+   "via": "variant",
+   "book": "longkan",
+   "gloss": "記逆反酸棗木也"
+  },
+  "𣙜": {
+   "cp": "U+2365C",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "説文水上横木｜木名枳也有實如柚或作□"
+  },
+  "𣙥": {
+   "cp": "U+23665",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "音苦盍反酒器也俗"
+  },
+  "𣚴": {
+   "cp": "U+236B4",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "longkan",
+   "gloss": "布莽反教也見郭迻音"
+  },
+  "𣜤": {
+   "cp": "U+23724",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "織具所以行緯也或作𥭟梭｜拘引也"
+  },
+  "𣞉": {
+   "cp": "U+23789",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "囊張大貌｜説文｜普刀切囊張大貌文七"
+  },
+  "𣠍": {
+   "cp": "U+2380D",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "敕倫切說文木也引夏書杶榦栝柏或从熏亦作𣠍杻橁通作椿文十九"
+  },
+  "𣠯": {
+   "cp": "U+2382F",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "數還切閉｜數還切閉"
+  },
+  "𣡦": {
+   "cp": "U+23866",
+   "kind": "gloss",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "奴當切説文槖也一曰有底曰𣡦無底曰槖亦姓隸作囊"
+  },
+  "𣣤": {
+   "cp": "U+238E4",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "𣣤𣣤不可知也｜𣣤𣣤不可知也"
+  },
+  "𣤍": {
+   "cp": "U+2390D",
+   "kind": "gloss",
+   "via": "variant",
+   "book": "jiyun",
+   "gloss": "説文𣣳𣣳氣出貌或作𣤍"
+  },
+  "𣧱": {
+   "cp": "U+239F1",
+   "kind": "text-only",
+   "via": "direct",
+   "book": "jiyun",
+   "gloss": "闕單于名｜闕單于名"
+  }
+ }
+}

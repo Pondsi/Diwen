@@ -1,5 +1,5 @@
 {
- "format": "diwen-l0-zh-meanings/7",
+ "format": "diwen-l0-zh-meanings/8",
  "language": "zh",
  "license": "ALL-COMMERCIAL-SAFE",
  "sources": [
@@ -38,6 +38,22 @@
    "records": 1734,
    "usable": "commercial",
    "role": "异体传递（kSemanticVariant/kZVariant/kTraditional/kSimplified）"
+  },
+  {
+   "name": "集韻（四庫全書本）",
+   "provider": "zh.wikisource.org（216 卷 / 588244 汉字 / 20080 正字头 + 11771 重文）",
+   "license": "公有領域（1039 年原書）+ CC BY-SA 4.0（Wikisource 转录）",
+   "records": 458,
+   "usable": "commercial",
+   "role": "缺口填补（古韵书训释）"
+  },
+  {
+   "name": "龍龕手鑑（四庫全書本）",
+   "provider": "zh.wikisource.org（18 卷 / 172645 汉字 / 10154 正字头 + 3308 重文）",
+   "license": "公有領域（997 年原書）+ CC BY-SA 4.0（Wikisource 转录）",
+   "records": 458,
+   "usable": "commercial",
+   "role": "缺口填补（古韵书训释）"
   }
  ],
  "excluded": [
@@ -50,7 +66,7 @@
    "reason": "数据源自 zdic.net，商用许可不明确"
   }
  ],
- "note": "L0 字义层 v7：v6 基础上增量接入康熙全集（MIT）与 Unihan 异体传递。缺口里康熙原文只有读音、或康熙未收录的字，保持原兜底，不计入真实覆盖。",
+ "note": "L0 字义层 v8：v7 基础上增量接入《集韻》《龍龕手鑑》四庫全書本（公有領域古籍 + Wikisource CC BY-SA 转录）。只收含训释或引证的字；三源（康熙全集/Unihan异体/古韵书）合并后仍无释义的字，保持原兜底，不计入真实覆盖。",
  "chars": [
   {
    "char": "𠀀",
@@ -1599,8 +1615,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10185.060",
    "kangxiRef": "0112.071",
-   "meaningZh": "部首人，11画，读kuí。（见汉语大字典 10185.060；康熙 0112.071）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：左右視謂之𠊾；左右",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠋖",
@@ -1890,8 +1908,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10200.050",
    "kangxiRef": "0114.051",
-   "meaningZh": "部首人，12画，读qióng。（见汉语大字典 10200.050；康熙 0114.051）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）（引证）：正渠容反倮倯可憎之貎也二",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𠌚",
@@ -2090,8 +2110,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10213.010",
    "kangxiRef": "0116.041",
-   "meaningZh": "部首人，13画，读dōu。（见汉语大字典 10213.010；康熙 0116.041）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：佔侸極疲一曰僂侸下垂或作𠍄",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠍗",
@@ -2291,8 +2313,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10216.020",
    "kangxiRef": "0118.051",
-   "meaningZh": "部首人，14画，读lái。（见汉语大字典 10216.020；康熙 0118.051）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：至也勤也；至也勤也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠎮",
@@ -2496,8 +2520,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10224.060",
    "kangxiRef": "0119.231",
-   "meaningZh": "部首人，15画，读qiāo。（见汉语大字典 10224.060；康熙 0119.231）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𠏖侃多智；𠏖侃多智",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠏚",
@@ -2604,8 +2630,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10231.020",
    "kangxiRef": "0119.280",
-   "meaningZh": "康熙字典仅注音：音宜（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𠏩𠏩狐狸聲；𠏩𠏩狐狸聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠏫",
@@ -2682,8 +2710,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10231.070",
    "kangxiRef": "0120.111",
-   "meaningZh": "部首人，16画，读yí。（见汉语大字典 10231.070；康熙 0120.111）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：𠐀愉動貌通作歋",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠐁",
@@ -2975,8 +3005,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10238.030",
    "kangxiRef": "0121.291",
-   "meaningZh": "部首人，19画，读zhēng。（见汉语大字典 10238.030；康熙 0121.291）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𠑅𠊰不仁；𠑅𠊰不仁",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠑆",
@@ -3092,8 +3124,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10239.080",
    "kangxiRef": "0122.031",
-   "meaningZh": "部首人，21画，读biān。（见汉语大字典 10239.080；康熙 0122.031）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：身不正一曰傍也或省；𠑟蹮舞容或省通作蹁跰",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠑡",
@@ -3371,8 +3405,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10275.150",
    "kangxiRef": "0125.301",
-   "meaningZh": "部首儿，23画，读lán。（见汉语大字典 10275.150；康熙 0125.301）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：光色或从蘭",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠓗",
@@ -4512,8 +4548,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10300.130",
    "kangxiRef": "0133.301",
-   "meaningZh": "部首冫，13画，读sōu。（见汉语大字典 10300.130；康熙 0133.301）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：冷也一曰冰氣或作凁",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠘅",
@@ -4525,8 +4563,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10301.020",
    "kangxiRef": "0133.350",
-   "meaningZh": "康熙字典仅注音：音禽（《字彙補》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：寒也或从廩从禽从禁；寒也或从廩从禽从禁",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠘆",
@@ -5297,8 +5337,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10331.040",
    "kangxiRef": "0138.080",
-   "meaningZh": "康熙字典仅注音：音賢（《唐韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：自刎頸謂之𠛑",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠛒",
@@ -6142,8 +6184,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10351.010",
    "kangxiRef": "0142.460",
-   "meaningZh": "康熙字典仅注音：音烏（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：除田艸刃；除田艸刃",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠞈",
@@ -7744,8 +7788,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10259.150",
    "kangxiRef": "0151.291",
-   "meaningZh": "部首勹，10画，读sǔn。（见汉语大字典 10259.150；康熙 0151.291）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：金之萌生曰鎨；驚也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠣰",
@@ -7994,8 +8040,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10084.010",
    "kangxiRef": "0153.180",
-   "meaningZh": "康熙字典仅注音：音含（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：受物器；受物器",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠤰",
@@ -9710,8 +9758,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10387.100",
    "kangxiRef": "0164.231",
-   "meaningZh": "部首厶，9画，读qí。（见汉语大字典 10387.100；康熙 0164.231）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：前西切說文禾麥吐穗上平也象形一曰等也中也疾也水旋而深入也一曰；莊皆；莊皆；前西切說文禾麥吐穗上平也象形一曰等也中也疾也水旋而深入也一曰",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠫹",
@@ -10157,8 +10207,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10567.060",
    "kangxiRef": "0174.060",
-   "meaningZh": "部首口，5画，读zhǐ。（见汉语大字典 10567.060；康熙 0174.060）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文語已詞或作𠮡；説文語已詞或作𠮡",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠮨",
@@ -10392,8 +10444,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10588.100",
    "kangxiRef": "0177.250",
-   "meaningZh": "部首口，7画，读rán。（见汉语大字典 10588.100；康熙 0177.250）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：𠯍𠯍自安貌一曰噍貌",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠯐",
@@ -11285,8 +11339,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10613.030",
    "kangxiRef": "0189.271",
-   "meaningZh": "部首口，9画，读zuǐ。（见汉语大字典 10613.030；康熙 0189.271）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：祖委切鴟舊頭上角觜一曰觜觽星名或作𠲋嘴𠾋",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠲌",
@@ -11377,8 +11433,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10620.060",
    "kangxiRef": "0189.271",
-   "meaningZh": "部首口，9画，读hóng。（见汉语大字典 10620.060；康熙 0189.271）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：大聲或作叿𠲓",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠲔",
@@ -11679,8 +11737,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10624.180",
    "kangxiRef": "0193.010",
-   "meaningZh": "康熙字典仅注音：音訶（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：開口聲；開口聲；開口聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠳋",
@@ -13829,8 +13889,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10679.010",
    "kangxiRef": "0206.070",
-   "meaningZh": "康熙字典仅注音：音淡（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：喑𠻪少味；喑𠻪少味",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠻫",
@@ -15505,8 +15567,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10700.020",
    "kangxiRef": "0213.080",
-   "meaningZh": "康熙字典仅注音：音數（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：使犬聲；使犬聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡂣",
@@ -17392,8 +17456,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10420.090",
    "kangxiRef": "0224.181",
-   "meaningZh": "部首土，6画，读āi。（见汉语大字典 10420.090；康熙 0224.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：人無行或作𡉓",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡉗",
@@ -18860,8 +18926,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10488.020",
    "kangxiRef": "0239.241",
-   "meaningZh": "部首土，15画，读duǐ。（见汉语大字典 10488.020；康熙 0239.241）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𨼦𡑈木實垂皃",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡑍",
@@ -19714,8 +19782,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20863.020",
    "kangxiRef": "0246.151",
-   "meaningZh": "部首夕，6画，读kūn。（见汉语大字典 20863.020；康熙 0246.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：爾雅鯤魚子或作𩽞鰥𡖉；爾雅鯤魚子或作𩽞鰥𡖉",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡖌",
@@ -20129,8 +20199,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10528.010",
    "kangxiRef": "0250.070",
-   "meaningZh": "部首大，6画，读kuā。（见汉语大字典 10528.010；康熙 0250.070）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文奢也或作𡗢",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡗤",
@@ -20471,8 +20543,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10545.040",
    "kangxiRef": "0253.151",
-   "meaningZh": "部首大，12画，读quán。（见汉语大字典 10545.040；康熙 0253.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文大視也或作𡙐；説文大視也或作𡙐",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡙑",
@@ -21193,8 +21267,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21045.100",
    "kangxiRef": "0261.321",
-   "meaningZh": "部首女，9画，读duī。（见汉语大字典 21045.100；康熙 0261.321）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：女字或从追",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡜦",
@@ -21716,8 +21792,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21068.040",
    "kangxiRef": "0267.100",
-   "meaningZh": "部首女，12画，读qióng。（见汉语大字典 21068.040；康熙 0267.100）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：獨也或作𡞦𠎽㒌𡦃通作煢𡞦亦曰淑媛也；獨也或作𡞦𠎽㒌𡦃通作煢𡞦亦曰淑媛也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡞧",
@@ -22009,8 +22087,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21071.190",
    "kangxiRef": "0268.260",
-   "meaningZh": "康熙字典仅注音：音恩（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：女字；女字；女字；女字",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡟳",
@@ -22117,8 +22197,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21075.050",
    "kangxiRef": "0269.220",
-   "meaningZh": "部首女，14画，读zhì。（见汉语大字典 21075.050；康熙 0269.220）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：説文至也引周書大命不𡠗一曰虞書雉𡠗亦作贄奠通作摯；説文至也引周書大命不𡠗一曰虞書雉𡠗亦作贄奠通作摯",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡠘",
@@ -22195,8 +22277,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21083.030",
    "kangxiRef": "0270.311",
-   "meaningZh": "部首女，14画，读qiáng。（见汉语大字典 21083.030；康熙 0270.311）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：女字或書作𡠤；女字或書作𡠤",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡠹",
@@ -22379,8 +22463,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21079.080",
    "kangxiRef": "0271.080",
-   "meaningZh": "康熙字典仅注音：音斯（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：女字；女皃；女皃",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡡔",
@@ -23147,8 +23233,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21017.020",
    "kangxiRef": "0280.131",
-   "meaningZh": "部首子，12画，读lí。（见汉语大字典 21017.020；康熙 0280.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：方言陳楚之間",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡥿",
@@ -25066,8 +25154,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10566.120",
    "kangxiRef": "0297.351",
-   "meaningZh": "部首小，18画，读lán。（见汉语大字典 10566.120；康熙 0297.351）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𡮻𡮿少也；𡮻𡮿少也；𡮻𡮿少也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡮿",
@@ -25079,8 +25169,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10566.130",
    "kangxiRef": "0297.370",
-   "meaningZh": "康熙字典仅注音：音攙（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𡮻𡮿少也；𡮻𡮿少也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡯁",
@@ -25266,8 +25358,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10554.040",
    "kangxiRef": "0298.291",
-   "meaningZh": "部首虫，9画，读huī。（见汉语大字典 10554.040；康熙 0298.291）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：呼乖切𡯥；𡯥尵馬病；呼乖切𡯥；𡯥尵馬病",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡯨",
@@ -25594,8 +25688,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10557.190",
    "kangxiRef": "0299.241",
-   "meaningZh": "部首尢，22画，读léi。（见汉语大字典 10557.190；康熙 0299.241）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：盧鰥切𡰠𡰝膝病文一；盧鰥切𡰠𡰝膝病文一",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡰢",
@@ -25844,8 +25940,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20971.020",
    "kangxiRef": "0301.340",
-   "meaningZh": "部首尸，9画，读zhǐ。（见汉语大字典 20971.020；康熙 0301.340）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：軫視切説文美也古作𣅌𠩊𡱔𠮛或作𣅀文十九；軫視切説文美也古作𣅌𠩊𡱔𠮛或作𣅀文十九",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡱜",
@@ -26192,8 +26290,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20979.210",
    "kangxiRef": "0303.391",
-   "meaningZh": "部首尸，14画，读tiāo。（见汉语大字典 20979.210；康熙 0303.391）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：田器或作銚𡳏通作𣂥；千遥切爾雅𣂀謂之疀或作𡳏；田器或作銚𡳏通作𣂥；千遥切爾雅𣂀謂之疀或作𡳏",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡳑",
@@ -26258,8 +26358,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20982.060",
    "kangxiRef": "0304.061",
-   "meaningZh": "部首尸，19画，读chǐ。（见汉语大字典 20982.060；康熙 0304.061）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：楮几切移蠶也或从蠶文二",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡳮",
@@ -29104,8 +29206,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10804.060",
    "kangxiRef": "0321.220",
-   "meaningZh": "康熙字典仅注音：音翟（《字彙》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "龍龕手鑑（引证）：新經作濯在廣𢎞明集",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𡽣",
@@ -29436,8 +29540,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10805.230",
    "kangxiRef": "0322.181",
-   "meaningZh": "部首山，19画，读hài。（见汉语大字典 10805.230；康熙 0322.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：户買切葳𡾨山谷不；户買切葳𡾨山谷不；户買切葳𡾨山谷不；户買切葳𡾨山谷不",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡾮",
@@ -29635,8 +29741,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10808.090",
    "kangxiRef": "0323.061",
-   "meaningZh": "部首山，22画，读luó。（见汉语大字典 10808.090；康熙 0323.061）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：山名或書作𡿇；山名或書作𡿇",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡿓",
@@ -32374,8 +32482,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20875.100",
    "kangxiRef": "0344.050",
-   "meaningZh": "部首广，7画，读fěng。（见汉语大字典 20875.100；康熙 0344.050）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：方勇切説文反覆也或作𢇫泛䟪文七；方勇切説文反覆也或作𢇫泛䟪文七",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢇰",
@@ -32561,8 +32671,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20882.070",
    "kangxiRef": "0345.150",
-   "meaningZh": "康熙字典仅注音：音同（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：舎響；舎響；舎響；舎響",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢈋",
@@ -32810,8 +32922,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20889.030",
    "kangxiRef": "0347.090",
-   "meaningZh": "部首广，11画，读duī。（见汉语大字典 20889.030；康熙 0347.090）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文屋從上傾下也或作𢈹㢂；屋傾下或作𢈹",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢈻",
@@ -33282,8 +33396,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20895.030",
    "kangxiRef": "0349.201",
-   "meaningZh": "部首广，13画，读chè。（见汉语大字典 20895.030；康熙 0349.201）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：俗昌制反正作𤸪",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𢊒",
@@ -33336,8 +33452,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20900.020",
    "kangxiRef": "0349.230",
-   "meaningZh": "部首广，14画，读shèn。（见汉语大字典 20900.020；康熙 0349.230）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：廕𢊖屋深；廕𢊖屋深",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢊗",
@@ -33533,8 +33651,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20905.140",
    "kangxiRef": "0351.090",
-   "meaningZh": "康熙字典仅注音：音亶（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：偏舎謂之𢋃",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢋄",
@@ -33718,8 +33838,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20908.110",
    "kangxiRef": "0352.140",
-   "meaningZh": "康熙字典仅注音：音犧（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：廞𢋼山險或作",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢋿",
@@ -34918,8 +35040,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21002.100",
    "kangxiRef": "0360.420",
-   "meaningZh": "康熙字典仅注音：音錚（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：硱磳石貌；硱磳石貌",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢐟",
@@ -35633,8 +35757,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20819.190",
    "kangxiRef": "0366.030",
-   "meaningZh": "部首彳，9画，读tiāo。（见汉语大字典 20819.190；康熙 0366.030）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：詩傳佻佻獨行貌或从彳；詩傳佻佻獨行貌或从彳；挑達相見貌一曰徃來兒或从彳或从人",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢓞",
@@ -36375,8 +36501,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20841.130",
    "kangxiRef": "0371.060",
-   "meaningZh": "康熙字典仅注音：音款（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𢕫㣪徐行；𢕫㣪徐行；𢕫㣪徐行；𢕫㣪徐行；𢕫㣪徐行；𢕫㣪徐行",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢕬",
@@ -37959,8 +38087,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42312.120",
    "kangxiRef": "0392.181",
-   "meaningZh": "部首心，11画，读bàng。（见汉语大字典 42312.120；康熙 0392.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𢜗慃很戾或从；𢜗慃很戾或从",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢜣",
@@ -38105,8 +38235,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42330.020",
    "kangxiRef": "0393.140",
-   "meaningZh": "部首心，12画，读yàn。（见汉语大字典 42330.020；康熙 0393.140）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：博雅愛也或作𢜰；博雅愛也或作𢜰；博雅愛也或作𢜰；博雅愛也或作𢜰",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢜱",
@@ -38819,8 +38951,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42344.120",
    "kangxiRef": "0399.210",
-   "meaningZh": "康熙字典仅注音：音姥（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𢟨𢟧心惑；𢟨𢟧心惑",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢟩",
@@ -43707,8 +43841,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31966.030",
    "kangxiRef": "0459.201",
-   "meaningZh": "部首手，16画，读qiào。（见汉语大字典 31966.030；康熙 0459.201）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：持也；持也；旁擊也；旁擊也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢶳",
@@ -44678,8 +44814,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21330.050",
    "kangxiRef": "0467.231",
-   "meaningZh": "部首支，13画，读xiá。（见汉语大字典 21330.050；康熙 0467.231）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：廣雅臿也或作𥈸；廣雅臿也或作𥈸",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢻘",
@@ -45557,8 +45695,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21467.110",
    "kangxiRef": "0473.171",
-   "meaningZh": "部首攴，12画，读mǐn。（见汉语大字典 21467.110；康熙 0473.171）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：謚也史記齊有昬王或作㬆",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢾀",
@@ -45819,8 +45959,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21471.090",
    "kangxiRef": "0474.280",
-   "meaningZh": "康熙字典仅注音：音紕（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𢾱𢼹屋欲壞",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢾲",
@@ -46474,8 +46616,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32171.020",
    "kangxiRef": "0477.160",
-   "meaningZh": "康熙字典仅注音：音幔（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：無文也或作𣁜",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣁟",
@@ -46684,8 +46828,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32256.030",
    "kangxiRef": "0478.240",
-   "meaningZh": "部首斗，14画，读pāng。（见汉语大字典 32256.030；康熙 0478.240）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：説文量物溢也；量溢者𣂆；量溢",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣂇",
@@ -46855,8 +47001,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32026.180",
    "kangxiRef": "0480.130",
-   "meaningZh": "康熙字典仅注音：音兜（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𣂻𣂮偃鉏",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣂳",
@@ -51325,8 +51473,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21273.010",
    "kangxiRef": "0551.181",
-   "meaningZh": "部首木，15画，读niè。（见汉语大字典 21273.010；康熙 0551.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文射隼的也或作𣙗；杌隉不安或作摯𣙗𦤞",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣙘",
@@ -51485,8 +51635,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21297.040",
    "kangxiRef": "0551.260",
-   "meaningZh": "部首木，16画，读sì。（见汉语大字典 21297.040；康熙 0551.260）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：博雅柄也或作；説文耒耑也或作鈶𣙼耛",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣙿",
@@ -51646,8 +51798,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21289.030",
    "kangxiRef": "0554.140",
-   "meaningZh": "康熙字典仅注音：音儒（《類篇》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：梁上短木或作𣚐",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣚒",
@@ -52176,8 +52330,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21301.150",
    "kangxiRef": "0558.091",
-   "meaningZh": "部首木，17画，读qín。（见汉语大字典 21301.150；康熙 0558.091）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：博雅耕也一曰臿屬或从金；臿屬或从金；博雅耕也一曰臿屬或从金",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣜧",
@@ -52189,8 +52345,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21305.090",
    "kangxiRef": "0558.091",
-   "meaningZh": "部首木，17画，读qióng。（见汉语大字典 21305.090；康熙 0558.091）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：博子通作瓊；博子通作瓊",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣜨",
@@ -53053,8 +53211,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21322.120",
    "kangxiRef": "0563.040",
-   "meaningZh": "康熙字典仅注音：音鍫（《字彙補》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：麻苦雨生壞也或作；束枲也；束枲也；麻苦雨生壞也或作",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣟽",
@@ -53092,8 +53252,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21322.110",
    "kangxiRef": "0563.061",
-   "meaningZh": "部首木，21画，读zōu。（见汉语大字典 21322.110；康熙 0563.061）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：將侯切枲未漬也或从取文十五",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣠚",
@@ -53317,8 +53479,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21326.120",
    "kangxiRef": "0564.110",
-   "meaningZh": "部首木，25画，读yán。（见汉语大字典 21326.120；康熙 0564.110）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：木名膠可作香；木名膠可作香",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣡟",
@@ -53687,8 +53851,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32136.170",
    "kangxiRef": "0566.190",
-   "meaningZh": "康熙字典仅注音：音呷（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "龍龕手鑑：呼甲反鼻息貌",
+   "source": "p3-longkan-gloss",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𣢚",
@@ -55094,8 +55260,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21446.010",
    "kangxiRef": "0577.160",
-   "meaningZh": "部首止，16画，读qiāo。（见汉语大字典 21446.010；康熙 0577.160）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：丘祅切舉趾謂",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣦠",
@@ -55120,8 +55288,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21446.050",
    "kangxiRef": "0578.030",
-   "meaningZh": "部首止，17画，读chú。（见汉语大字典 21446.050；康熙 0578.030）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：躊躇進退皃或从止；躊躇進退皃或从止",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣦢",
@@ -55595,8 +55765,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21387.020",
    "kangxiRef": "0580.090",
-   "meaningZh": "康熙字典仅注音：音米（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：米半壞；米半壞",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣧳",
@@ -56053,8 +56225,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21390.040",
    "kangxiRef": "0581.340",
-   "meaningZh": "部首歹，12画，读bēng。（见汉语大字典 21390.040；康熙 0581.340）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：㱶𣨉肨也或作𣨥",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣨪",
@@ -56224,8 +56398,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21392.100",
    "kangxiRef": "0582.340",
-   "meaningZh": "部首歹，14画，读cuó。（见汉语大字典 21392.100；康熙 0582.340）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：小疫也一曰未婚而夭；小疫也一曰未婚而夭",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣩏",
@@ -58096,8 +58272,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32003.100",
    "kangxiRef": "0595.351",
-   "meaningZh": "部首毛，14画，读sōu。（见汉语大字典 32003.100；康熙 0595.351）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𣰽𣯜毛織",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣯤",
@@ -58963,8 +59141,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31568.010",
    "kangxiRef": "0612.110",
-   "meaningZh": "部首水，7画，读pài。（见汉语大字典 31568.010；康熙 0612.110）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：說文水起鴈門葰人戍夫山東北入海",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣲜",
@@ -58989,8 +59169,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31564.010",
    "kangxiRef": "0612.121",
-   "meaningZh": "部首水，7画，读shā。（见汉语大字典 31564.010；康熙 0612.121）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：師加切説文水散石也从水从少水少沙",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣲢",
@@ -59460,8 +59642,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31624.050",
    "kangxiRef": "0627.311",
-   "meaningZh": "部首水，10画，读tān。（见汉语大字典 31624.050；康熙 0627.311）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：𣺰𣵢峻波貌或作𣹼；𣺰𣵢峻波貌或作𣹼",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣵱",
@@ -59802,8 +59986,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80023.220",
    "kangxiRef": "0633.371",
-   "meaningZh": "部首水，11画，读wǎng。（见汉语大字典 80023.220；康熙 0633.371）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：烏光切説文深廣也一曰池也隸作汪又姓文八",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣷫",
@@ -60332,8 +60518,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31702.040",
    "kangxiRef": "0642.180",
-   "meaningZh": "部首水，13画，读xiá。（见汉语大字典 31702.040；康熙 0642.180）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𣹱濈湍流；𣹱濈湍流",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣹲",
@@ -60438,8 +60626,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31698.120",
    "kangxiRef": "0643.241",
-   "meaningZh": "部首水，13画，读qiào。（见汉语大字典 31698.120；康熙 0643.241）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：浚波也或作𣺰；浚波也或作𣺰",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣺳",
@@ -61163,8 +61353,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31752.120",
    "kangxiRef": "0652.330",
-   "meaningZh": "康熙字典仅注音：音董（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：物墮水聲；物墮水聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣿆",
@@ -63428,8 +63620,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32223.180",
    "kangxiRef": "0679.180",
-   "meaningZh": "部首火，14画，读wěng。（见汉语大字典 32223.180；康熙 0679.180）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𤌏然煙氣；𤌏然煙氣",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤌐",
@@ -63611,8 +63805,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32227.090",
    "kangxiRef": "0681.141",
-   "meaningZh": "部首火，15画，读ruò。（见汉语大字典 32227.090；康熙 0681.141）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）（引证）：正而列反𤑔也四",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𤎄",
@@ -63691,8 +63887,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32238.010",
    "kangxiRef": "0682.200",
-   "meaningZh": "康熙字典仅注音：音勞（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𤎤𡮦物未精；𤎤𡮦物未精；𤎤𡮦物未精",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤎥",
@@ -63964,8 +64162,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32242.180",
    "kangxiRef": "0686.060",
-   "meaningZh": "康熙字典仅注音：音擭（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "龍龕手鑑（重文）（引证）：正胡郭反𤍠也二",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𤐱",
@@ -66171,8 +66371,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31811.030",
    "kangxiRef": "0701.160",
-   "meaningZh": "康熙字典仅注音：音浮（《玉篇》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：牛𤣥脣謂之𤙤",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤙩",
@@ -67149,8 +67351,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31822.130",
    "kangxiRef": "0705.190",
-   "meaningZh": "部首牛，22画，读quán。（见汉语大字典 31822.130；康熙 0705.190）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：牛角曲；牛角曲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤜓",
@@ -71016,8 +71220,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21147.100",
    "kangxiRef": "0745.340",
-   "meaningZh": "康熙字典仅注音：音尋（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：石似玉；石似玉",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤫫",
@@ -71029,8 +71235,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42654.070",
    "kangxiRef": "0746.050",
-   "meaningZh": "康熙字典仅注音：音班（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：瑞𤓰；瑞𤓰",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤫬",
@@ -71242,8 +71450,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42656.220",
    "kangxiRef": "0747.191",
-   "meaningZh": "部首瓜，15画，读lián。（见汉语大字典 42656.220；康熙 0747.191）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：博雅水芝𤓰也其子謂之𤬓；博雅水芝𤓰也其子謂之𤬓",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤬔",
@@ -71568,8 +71778,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21425.010",
    "kangxiRef": "0749.131",
-   "meaningZh": "部首瓦，11画，读huāng。（见汉语大字典 21425.010；康熙 0749.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：器也或从荒",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤭌",
@@ -71646,8 +71858,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21426.020",
    "kangxiRef": "0749.301",
-   "meaningZh": "部首瓦，12画，读hán。（见汉语大字典 21426.020；康熙 0749.301）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：器斂口者；𤭙𤮂小缾；𤭙𤮂小缾",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤭜",
@@ -71672,8 +71886,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21427.060",
    "kangxiRef": "0749.400",
-   "meaningZh": "康熙字典仅注音：音敦（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：陶器似甌者通作敦",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤭟",
@@ -71724,8 +71940,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21428.030",
    "kangxiRef": "0750.090",
-   "meaningZh": "康熙字典仅注音：音皆（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：壯瓦謂之𤭧；壯瓦謂之𤭧",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤭩",
@@ -72013,8 +72231,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21434.010",
    "kangxiRef": "0753.030",
-   "meaningZh": "康熙字典仅注音：音盧（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：說文𦉈也古作𤴅籀作罏亦从瓦",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𤮩",
@@ -72583,8 +72803,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42533.030",
    "kangxiRef": "0760.341",
-   "meaningZh": "部首田，9画，读rán。（见汉语大字典 42533.030；康熙 0760.341）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：龜甲邊或从黽；龜甲邊或从黽",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𤱌",
@@ -72914,8 +73136,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42548.080",
    "kangxiRef": "0764.120",
-   "meaningZh": "康熙字典仅注音：音稐（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：壟土或从田",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𤲖",
@@ -74509,8 +74733,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42679.110",
    "kangxiRef": "0776.111",
-   "meaningZh": "部首疒，13画，读xī。（见汉语大字典 42679.110；康熙 0776.111）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）：二或作",
+   "source": "p3-longkan-gloss",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𤷢",
@@ -75879,8 +76105,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42701.120",
    "kangxiRef": "0782.201",
-   "meaningZh": "部首疒，19画，读lì。（见汉语大字典 42701.120；康熙 0782.201）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：二俗莫可反正作麽；音歴瘰𤻤也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𤻦",
@@ -81536,8 +81764,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42522.070",
    "kangxiRef": "0820.451",
-   "meaningZh": "部首目，22画，读guān。（见汉语大字典 42522.070；康熙 0820.451）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：視也古作𥸑𥍅；視也古作𥸑𥍅",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𥍆",
@@ -81824,8 +82054,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42767.230",
    "kangxiRef": "0822.290",
-   "meaningZh": "部首矛，14画，读cōng。（见汉语大字典 42767.230；康熙 0822.290）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文矛也；説文矛也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𥍸",
@@ -82165,8 +82397,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42769.020",
    "kangxiRef": "0823.281",
-   "meaningZh": "部首矛，19画，读rǒng。（见汉语大字典 42769.020；康熙 0823.281）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：耎毳細毛古作𥎜；説文毛盛也引虞書鳥獸𣯍髦或作𥎜氄䩸氄縟；説文毛盛也引虞書鳥獸𣯍髦或作𥎜氄䩸氄縟",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𥎟",
@@ -82878,8 +83112,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42423.120",
    "kangxiRef": "0828.330",
-   "meaningZh": "康熙字典仅注音：音迭（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "龍龕手鑑（引证）：徒結反砲𥑇也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𥑈",
@@ -83831,8 +84067,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42442.110",
    "kangxiRef": "0833.260",
-   "meaningZh": "部首石，14画，读kōng。（见汉语大字典 42442.110；康熙 0833.260）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𥔇𥔇石聲；𥔇𥔇石聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥔊",
@@ -83883,8 +84121,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42444.070",
    "kangxiRef": "0833.291",
-   "meaningZh": "部首石，14画，读yú。（见汉语大字典 42444.070；康熙 0833.291）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：石名或作䃋",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥔣",
@@ -86890,8 +87130,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42620.030",
    "kangxiRef": "0856.321",
-   "meaningZh": "部首禾，14画，读zǒng。（见汉语大字典 42620.030；康熙 0856.321）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：木聚束也或作稯；木聚束也或作稯",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥠩",
@@ -87367,8 +87609,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42633.070",
    "kangxiRef": "0860.220",
-   "meaningZh": "康熙字典仅注音：音勞（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）（引证）：野豆；野豆；野豆",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𥢔",
@@ -87732,8 +87976,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42638.190",
    "kangxiRef": "0861.360",
-   "meaningZh": "部首禾，20画，读biǎn。（见汉语大字典 42638.190；康熙 0861.360）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：籬上豆或从邊",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥣸",
@@ -89613,8 +89859,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42716.170",
    "kangxiRef": "0873.201",
-   "meaningZh": "部首立，18画，读yí。（见汉语大字典 42716.170；康熙 0873.201）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：容也度也；容也度也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𥫅",
@@ -90490,8 +90738,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "52973.120",
    "kangxiRef": "0886.080",
-   "meaningZh": "康熙字典仅注音：音竮（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：舟車篷；舟車篷",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥭥",
@@ -91286,8 +91536,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53003.020",
    "kangxiRef": "0894.120",
-   "meaningZh": "部首竹，16画，读xì。（见汉语大字典 53003.020；康熙 0894.120）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：所以安船或从舟；所以安船或从舟",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥰦",
@@ -92723,8 +92975,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80033.240",
    "kangxiRef": "0901.281",
-   "meaningZh": "部首竹，18画，读pái。（见汉语大字典 80033.240；康熙 0901.281）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：大桴曰𥴖或从水亦省；大桴曰𥴖或从水亦省",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥴡",
@@ -92882,8 +93136,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53022.110",
    "kangxiRef": "0902.130",
-   "meaningZh": "康熙字典仅注音：音傀（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：竹髙節或省；竹髙節或省；竹髙節或省；竹髙節或省；竹髙節或省；竹髙節或省；竹髙節或省；竹髙節或省",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥴱",
@@ -93107,8 +93363,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53027.040",
    "kangxiRef": "0902.520",
-   "meaningZh": "康熙字典仅注音：音笉（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：小竹；小竹；小竹；小竹",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥵨",
@@ -93254,8 +93512,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53027.200",
    "kangxiRef": "0903.310",
-   "meaningZh": "康熙字典仅注音：音慮（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：舟中簀也；舟中簀也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥶍",
@@ -93875,8 +94135,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53034.150",
    "kangxiRef": "0906.121",
-   "meaningZh": "部首竹，25画，读huǐ。（见汉语大字典 53034.150；康熙 0906.121）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：舂謂之𥸃或作𥸋亦省",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥸈",
@@ -94596,8 +94858,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53152.160",
    "kangxiRef": "0910.090",
-   "meaningZh": "康熙字典仅注音：音周（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𥹜𥺝粉餌",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥺞",
@@ -95420,8 +95684,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53165.060",
    "kangxiRef": "0914.260",
-   "meaningZh": "部首米，30画，读líng。（见汉语大字典 53165.060；康熙 0914.260）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：米餌或从零",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𥾅",
@@ -95997,8 +96263,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53395.020",
    "kangxiRef": "0922.250",
-   "meaningZh": "部首糸，12画，读xì。（见汉语大字典 53395.020；康熙 0922.250）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：音逆古佩禭也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𥿮",
@@ -98309,8 +98577,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42915.030",
    "kangxiRef": "0947.050",
-   "meaningZh": "康熙字典仅注音：音毗（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：取鰕具博雅篝筌謂之笓或作篦𦊁",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦊂",
@@ -98905,8 +99175,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42926.090",
    "kangxiRef": "0949.280",
-   "meaningZh": "康熙字典仅注音：音料（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：魚罟通作橑；魚罟通作橑",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦌔",
@@ -101435,8 +101707,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42773.100",
    "kangxiRef": "0963.310",
-   "meaningZh": "康熙字典仅注音：音逶（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：田器或从耒；田器或从耒",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦓾",
@@ -101727,8 +102001,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42777.050",
    "kangxiRef": "0964.370",
-   "meaningZh": "部首耒，21画，读biāo。（见汉语大字典 42777.050；康熙 0964.370）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文耕禾間也引春秋傳",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦔫",
@@ -101819,8 +102095,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42784.090",
    "kangxiRef": "0965.130",
-   "meaningZh": "康熙字典仅注音：音幺（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：蟲名在人腹；蟲名在人腹",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦔸",
@@ -102015,8 +102293,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42790.090",
    "kangxiRef": "0967.170",
-   "meaningZh": "部首耳，13画，读liáo。（见汉语大字典 42790.090；康熙 0967.170）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：憐蕭切説文耳鳴也又姓或作𦗖𦕵文七十八",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦕷",
@@ -102082,8 +102362,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42790.040",
    "kangxiRef": "0967.360",
-   "meaningZh": "部首耳，13画，读fū。（见汉语大字典 42790.040；康熙 0967.360）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：餓死曰殍或从耳",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦖈",
@@ -102344,8 +102626,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42793.110",
    "kangxiRef": "0968.460",
-   "meaningZh": "康熙字典仅注音：音集（《五音集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𦖾𦕒耳垂；𦖾𦕒耳垂；𦖾𦕒耳垂；𦖾𦕒耳垂",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦖿",
@@ -102949,8 +103233,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "52931.090",
    "kangxiRef": "0975.080",
-   "meaningZh": "康熙字典仅注音：音胚（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：肉臠未成醬；肉臠未成醬",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦙄",
@@ -103342,8 +103628,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32067.120",
    "kangxiRef": "0981.130",
-   "meaningZh": "部首肉，10画，读yuē。（见汉语大字典 32067.120；康熙 0981.130）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：於靴切手足曲病文二；於靴切手足曲病文二",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦚣",
@@ -104466,8 +104754,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32097.070",
    "kangxiRef": "0990.131",
-   "meaningZh": "部首肉，13画，读hóu。（见汉语大字典 32097.070；康熙 0990.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文咽也或从肉；說文咽也或从肉",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦞌",
@@ -104990,8 +105280,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32107.040",
    "kangxiRef": "0993.201",
-   "meaningZh": "部首肉，15画，读zhā。（见汉语大字典 32107.040；康熙 0993.201）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：鼻上皰或从鼻从肉亦作皶",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦟱",
@@ -105922,8 +106214,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32128.120",
    "kangxiRef": "0999.070",
-   "meaningZh": "康熙字典仅注音：音攣（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：臆𦣋驢馬腹腴",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦣍",
@@ -105935,8 +106229,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32128.110",
    "kangxiRef": "0999.071",
-   "meaningZh": "部首肉，23画，读gēng。（见汉语大字典 32128.110；康熙 0999.071）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：肉湆也亦从肉",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦣏",
@@ -106133,8 +106429,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42574.070",
    "kangxiRef": "1000.061",
-   "meaningZh": "部首臣，31画，读liàn。（见汉语大字典 42574.070；康熙 1000.061）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：力銜切𦣸𩖌頭貌文；力銜切𦣸𩖌頭貌文；力銜切𦣸𩖌頭貌文",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦣹",
@@ -106293,8 +106591,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53048.150",
    "kangxiRef": "1000.300",
-   "meaningZh": "部首自，15画，读wà。（见汉语大字典 53048.150；康熙 1000.300）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：博雅𦤙卼危也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦤚",
@@ -106345,8 +106645,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53049.030",
    "kangxiRef": "1001.050",
-   "meaningZh": "康熙字典仅注音：音勃（《類篇》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𦤣𦤣臭敗氣",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦤦",
@@ -107079,8 +107381,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53045.020",
    "kangxiRef": "1006.190",
-   "meaningZh": "康熙字典仅注音：音覂（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：所以枝鬲者或作𦧁；所以枝鬲者或作𦧁",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦧅",
@@ -107492,8 +107796,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "52946.020",
    "kangxiRef": "1008.080",
-   "meaningZh": "康熙字典仅注音：音闌（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𦧴𦧼語不正",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦨆",
@@ -108930,8 +109236,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53172.020",
    "kangxiRef": "1017.020",
-   "meaningZh": "部首艸，5画，读guǎi。（见汉语大字典 53172.020；康熙 1017.020）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：羊角也；羊角也；古買切羊角文七；古買切羊角文七；古買切羊角文七；古買切羊角文七",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦫶",
@@ -110587,8 +110895,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53230.010",
    "kangxiRef": "1043.020",
-   "meaningZh": "部首艸，13画，读xié。（见汉语大字典 53230.010；康熙 1043.020）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：䔑𦮺茅蕙亦作𦳃古作荼",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦳄",
@@ -110627,8 +110937,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53256.020",
    "kangxiRef": "1043.140",
-   "meaningZh": "康熙字典仅注音：音恬（《唐韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：藥草；藥草；藥草；藥草",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦳈",
@@ -110734,8 +111046,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53253.010",
    "kangxiRef": "1044.060",
-   "meaningZh": "部首艸，13画，读fú。（见汉语大字典 53253.010；康熙 1044.060）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𦳓茈艸名生下田根可食",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦳔",
@@ -111632,8 +111946,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53268.070",
    "kangxiRef": "1051.190",
-   "meaningZh": "康熙字典仅注音：音凋（《唐韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：艸名菰蔣也其米謂之𦸔葫或作𦶌通作彫；艸名菰蔣也其米謂之𦸔葫或作𦶌通作彫",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𦶍",
@@ -111739,8 +112055,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53261.070",
    "kangxiRef": "1052.020",
-   "meaningZh": "康熙字典仅注音：音恆（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𦶙山藥草；𦶙山藥草",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦶚",
@@ -113030,8 +113348,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53288.150",
    "kangxiRef": "1059.291",
-   "meaningZh": "部首艸，16画，读huán。（见汉语大字典 53288.150；康熙 1059.291）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：艸名說文薍也或省；艸名說文薍也或省",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦼊",
@@ -113043,8 +113363,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53288.180",
    "kangxiRef": "1059.291",
-   "meaningZh": "部首艸，16画，读léng。（见汉语大字典 53288.180；康熙 1059.291）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：菠𦼊菜名；菠𦼊菜名",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦼋",
@@ -113084,8 +113406,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53293.120",
    "kangxiRef": "1059.291",
-   "meaningZh": "部首艸，16画，读zēng。（见汉语大字典 53293.120；康熙 1059.291）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：草名博雅菎𦼏也；草名博雅菎𦼏也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦼓",
@@ -113981,8 +114305,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53314.020",
    "kangxiRef": "1063.370",
-   "meaningZh": "康熙字典仅注音：音隱（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𦾻堇艸名；𦾻堇艸名",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𦾽",
@@ -114235,8 +114561,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53312.120",
    "kangxiRef": "1064.421",
-   "meaningZh": "部首艸，18画，读chàng。（见汉语大字典 53312.120；康熙 1064.421）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：説文艸茂也或从暢；説文艸茂也或从暢",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧀅",
@@ -115470,8 +115798,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53334.020",
    "kangxiRef": "1070.450",
-   "meaningZh": "康熙字典仅注音：音董（《唐韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𧄓𧄓鼓聲；𧄓𧄓鼓聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧄔",
@@ -115871,8 +116201,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53339.180",
    "kangxiRef": "1072.490",
-   "meaningZh": "部首艸，27画，读biē。（见汉语大字典 53339.180；康熙 1072.490）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：艸名爾雅蕨𧆊或从虌",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧆏",
@@ -117506,8 +117838,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42851.010",
    "kangxiRef": "1083.030",
-   "meaningZh": "康熙字典仅注音：音篇（《五音篇海》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：說文蜃屬有三皆生於海千嵗化為𧊧秦謂之牡厲一曰百嵗燕所化魁𧊧一名復累老服翼所化；說文蜃屬有三皆生於海千嵗化為𧊧秦謂之牡厲一曰百嵗燕所化魁𧊧一名復累老服翼所化",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧊬",
@@ -118789,8 +119123,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42872.030",
    "kangxiRef": "1092.211",
-   "meaningZh": "部首虫，15画，读yán。（见汉语大字典 42872.030；康熙 1092.211）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：蚰𧎘蟲名亦書作𧍢通作蜒",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧎙",
@@ -119645,8 +119981,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42886.050",
    "kangxiRef": "1096.271",
-   "meaningZh": "部首虫，17画，读cóng。（见汉语大字典 42886.050；康熙 1096.271）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：蟲名方言舂黍謂之𧐱蝑",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧐲",
@@ -121197,8 +121535,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42908.130",
    "kangxiRef": "1104.150",
-   "meaningZh": "部首虫，24画，读tuó。（见汉语大字典 42908.130；康熙 1104.150）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：獸名山海經驕山有神𧕦狀如人面羊角虎爪出入有光",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧕧",
@@ -123039,8 +123379,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53107.160",
    "kangxiRef": "1122.140",
-   "meaningZh": "康熙字典仅注音：音師（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）（引证）：𧚩𧜂衣破",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𧜃",
@@ -123208,8 +123550,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53110.060",
    "kangxiRef": "1123.300",
-   "meaningZh": "康熙字典仅注音：音憃（《唐韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：短衣；短也；短衣；短也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧜱",
@@ -127158,8 +127502,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63996.080",
    "kangxiRef": "1169.290",
-   "meaningZh": "部首言，16画，读zhā。（见汉语大字典 63996.080；康熙 1169.290）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：譇詉羞窮或从",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𧩬",
@@ -127446,8 +127792,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "64010.060",
    "kangxiRef": "1175.070",
-   "meaningZh": "康熙字典仅注音：音蒸（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𧪣仍語煩；𧪣仍語煩",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧪦",
@@ -129270,8 +129618,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10496.090",
    "kangxiRef": "1193.060",
-   "meaningZh": "康熙字典仅注音：音東（《類篇》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𧯾𧯾鼔聲；𧯾𧯾鼔聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧰃",
@@ -129363,8 +129713,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10496.100",
    "kangxiRef": "1193.271",
-   "meaningZh": "部首豆，21画，读tán。（见汉语大字典 10496.100；康熙 1193.271）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𧰘𧰘鼔聲；𧰘𧰘鼔聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧰙",
@@ -129627,8 +129979,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63614.050",
    "kangxiRef": "1196.030",
-   "meaningZh": "康熙字典仅注音：音先（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：豕類；豕類；豕類",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧱄",
@@ -129799,8 +130153,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63617.060",
    "kangxiRef": "1197.180",
-   "meaningZh": "部首豕，15画，读líng。（见汉语大字典 63617.060；康熙 1197.180）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：猪𧱢藥名或从令",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧱩",
@@ -132261,8 +132617,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53507.050",
    "kangxiRef": "1213.270",
-   "meaningZh": "康熙字典仅注音：音支（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𧹬𧹛面飾",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𧹞",
@@ -132955,8 +133313,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53486.060",
    "kangxiRef": "1217.220",
-   "meaningZh": "康熙字典仅注音：音詭（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：䠆跪也或；巨委切䠆跪也或从走文四",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𧻝",
@@ -135468,8 +135828,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63709.040",
    "kangxiRef": "1226.460",
-   "meaningZh": "康熙字典仅注音：音呈（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：行期也通作程",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨁏",
@@ -136009,8 +136371,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63725.050",
    "kangxiRef": "1230.210",
-   "meaningZh": "康熙字典仅注音：音匆（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𨇘𨂴行遽",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨂵",
@@ -138625,8 +138989,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53530.080",
    "kangxiRef": "1243.040",
-   "meaningZh": "康熙字典仅注音：音橫（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：說文羣車聲也或作輷𨊷𨋮；說文羣車聲也或作輷𨊷𨋮；說文車約䡅也引周禮孤乗夏䡅一下棺車或从盾从木",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𨋯",
@@ -140093,8 +140459,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80037.160",
    "kangxiRef": "1250.151",
-   "meaningZh": "部首車，26画，读mǐn。（见汉语大字典 80037.160；康熙 1250.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：車伏莬；从𤔿古昏字或从昏",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨏶",
@@ -142567,8 +142935,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63756.060",
    "kangxiRef": "1268.181",
-   "meaningZh": "部首邑，5画，读xiàng。（见汉语大字典 63756.060；康熙 1268.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文鄰道也𨽻作𨙵；説文鄰道也𨽻作𨙵；説文鄰道也𨽻作𨙵；説文鄰道也𨽻作𨙵",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𨙶",
@@ -142660,8 +143030,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63759.020",
    "kangxiRef": "1269.161",
-   "meaningZh": "部首邑，6画，读bì。（见汉语大字典 63759.020；康熙 1269.161）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：薄密切説文輔也重也徐鍇曰㐁舌也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𨚓",
@@ -143133,8 +143505,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63771.090",
    "kangxiRef": "1272.101",
-   "meaningZh": "部首邑，9画，读xiàng。（见汉语大字典 63771.090；康熙 1272.101）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：説文鄰道也𨽻作𨙵；説文鄰道也𨽻作𨙵；説文鄰道也𨽻作𨙵；説文鄰道也𨽻作𨙵",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨛡",
@@ -143872,8 +144246,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63791.070",
    "kangxiRef": "1277.091",
-   "meaningZh": "部首邑，13画，读tú。（见汉语大字典 63791.070；康熙 1277.091）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文邾下邑地魯東有䣄城或从荼",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𨝜",
@@ -143898,8 +144274,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63790.130",
    "kangxiRef": "1277.091",
-   "meaningZh": "部首邑，13画，读hù。（见汉语大字典 63790.130；康熙 1277.091）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：甘者在鄠有扈谷甘亭亦姓古作𡵆或作𨝞",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𨝟",
@@ -144779,8 +145157,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63579.090",
    "kangxiRef": "1281.310",
-   "meaningZh": "康熙字典仅注音：音彤（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：酒醋壞；酒醋壞",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨠎",
@@ -144806,8 +145186,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63579.070",
    "kangxiRef": "1281.380",
-   "meaningZh": "部首酉，12画，读tí。（见汉语大字典 63579.070；康熙 1281.380）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：醍醐也或从氐",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𨠐",
@@ -145110,8 +145492,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63587.020",
    "kangxiRef": "1284.060",
-   "meaningZh": "部首酉，15画，读néi。（见汉语大字典 63587.020；康熙 1284.060）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：字林一𨡌飯",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨡍",
@@ -145310,8 +145694,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63590.030",
    "kangxiRef": "1285.130",
-   "meaningZh": "康熙字典仅注音：音海（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：酒器或作𨡬𥁐；酒器或作𨡬𥁐",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𨡭",
@@ -145548,8 +145934,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63594.030",
    "kangxiRef": "1286.180",
-   "meaningZh": "康熙字典仅注音：音幫（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：加杯酒曰𨢐或从角",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨢑",
@@ -147610,8 +147998,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "64245.160",
    "kangxiRef": "1317.110",
-   "meaningZh": "康熙字典仅注音：音騷（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𨪊𨦭銅器",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨪌",
@@ -149004,8 +149394,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "64054.120",
    "kangxiRef": "1329.321",
-   "meaningZh": "部首長，16画，读tāng。（见汉语大字典 64054.120；康熙 1329.321）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文鼓聲也引詩擊鼓其",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𨲛",
@@ -150028,8 +150420,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74302.040",
    "kangxiRef": "1336.111",
-   "meaningZh": "部首門，15画，读guǎn。（见汉语大字典 74302.040；康熙 1336.111）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：所以出鍵也通作管",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨵆",
@@ -151570,8 +151964,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80041.080",
    "kangxiRef": "1350.201",
-   "meaningZh": "部首阜，8画，读bīng。（见汉语大字典 80041.080；康熙 1350.201）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：屋蔽也通作屏",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨹘",
@@ -151676,8 +152072,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "64142.060",
    "kangxiRef": "1352.200",
-   "meaningZh": "部首阜，10画，读jī。（见汉语大字典 64142.060；康熙 1352.200）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文登也引商書予顛躋或作隮齊䠁𨹶𨹷𢁃；說文登也引商書予顛躋或作隮齊䠁𨹶𨹷𢁃",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𨹸",
@@ -152976,8 +153374,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74323.040",
    "kangxiRef": "1363.251",
-   "meaningZh": "部首隶，15画，读lì。（见汉语大字典 74323.040；康熙 1363.251）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：作也；作賊文十一；作也；蛪䖲蟲名似蟬；也一曰過也；子也通作帑；作賊文十一；弱也；婩斫不斛悟皃；誘也詐也；太嵗在酉；𠅠；誘也詐也；繾綣不相離也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𨽼",
@@ -153081,8 +153481,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "64091.060",
    "kangxiRef": "1364.211",
-   "meaningZh": "部首隹，11画，读kuí。（见汉语大字典 64091.060；康熙 1364.211）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：博雅眷𨾎顧也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𨾒",
@@ -154343,8 +154745,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "64066.120",
    "kangxiRef": "1376.091",
-   "meaningZh": "部首雨，16画，读yīn。（见汉语大字典 64066.120；康熙 1376.091）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：說文雲覆日又姓或作𩃛𩂇古作侌𠆭；說文雲覆日又姓或作𩃛𩂇古作侌𠆭",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩃭",
@@ -155164,8 +155568,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "64076.080",
    "kangxiRef": "1378.281",
-   "meaningZh": "部首雨，20画，读cén。（见汉语大字典 64076.080；康熙 1378.281）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：正士吟反雨聲也二",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𩅰",
@@ -155636,8 +156042,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "64084.090",
    "kangxiRef": "1381.051",
-   "meaningZh": "部首雨，25画，读líng。（见汉语大字典 64084.090；康熙 1381.051）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：說文餘雨也又",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩆽",
@@ -157509,8 +157917,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74339.010",
    "kangxiRef": "1388.340",
-   "meaningZh": "部首革，17画，读jiān。（见汉语大字典 74339.010；康熙 1388.340）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：馬被具或从戔从糸",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩋌",
@@ -157837,8 +158247,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74343.080",
    "kangxiRef": "1390.140",
-   "meaningZh": "部首革，18画，读xuān。（见汉语大字典 74343.080；康熙 1390.140）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：車後重曰𨍓或从革亦作䡓通作軒",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩋵",
@@ -159605,8 +160017,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74512.110",
    "kangxiRef": "1396.011",
-   "meaningZh": "部首韋，27画，读jiū。（见汉语大字典 74512.110；康熙 1396.011）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：爾雅聚也一曰細也或作𩏷",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩏹",
@@ -160758,8 +161172,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74367.080",
    "kangxiRef": "1403.020",
-   "meaningZh": "康熙字典仅注音：音嗊（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𩕱𩒓；𩕱𩒓",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩒔",
@@ -160903,8 +161319,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74367.110",
    "kangxiRef": "1404.071",
-   "meaningZh": "部首頁，15画，读qiǎn。（见汉语大字典 74367.110；康熙 1404.071）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：丘凡切顩；丘凡切顩；丘凡切顩",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩒦",
@@ -161276,8 +161694,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74379.050",
    "kangxiRef": "1406.050",
-   "meaningZh": "部首頁，17画，读xū。（见汉语大字典 74379.050；康熙 1406.050）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文待也或省亦作𥪥䇕",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩓤",
@@ -161712,8 +162132,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74390.150",
    "kangxiRef": "1408.120",
-   "meaningZh": "康熙字典仅注音：音兜（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𩔸𩔡面折",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩔢",
@@ -161873,8 +162295,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74389.080",
    "kangxiRef": "1409.100",
-   "meaningZh": "康熙字典仅注音：音謳（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𩔸𩔡面折；𩔸𩔡面折",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩔹",
@@ -162166,8 +162590,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74395.010",
    "kangxiRef": "1410.170",
-   "meaningZh": "康熙字典仅注音：音蠓（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𩕱𩒓頭昏；𩕱𩒓頭昏",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩕲",
@@ -162491,8 +162917,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74481.150",
    "kangxiRef": "1412.011",
-   "meaningZh": "部首風，13画，读fú。（见汉语大字典 74481.150；康熙 1412.011）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：大風也通作扶",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩖭",
@@ -162953,8 +163381,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74485.130",
    "kangxiRef": "1412.541",
-   "meaningZh": "部首風，16画，读sōu。（见汉语大字典 74485.130；康熙 1412.541）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𩗣𩗣風聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩗤",
@@ -163229,8 +163659,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74489.060",
    "kangxiRef": "1413.290",
-   "meaningZh": "康熙字典仅注音：音訇（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：風聲或从薨；風聲或从薨",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩘈",
@@ -163597,8 +164029,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74492.140",
    "kangxiRef": "1414.300",
-   "meaningZh": "康熙字典仅注音：音丁（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𩘼𩖢風聲；𩘼𩖢風聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩘽",
@@ -163623,8 +164057,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74492.120",
    "kangxiRef": "1414.380",
-   "meaningZh": "部首風，21画，读táo。（见汉语大字典 74492.120；康熙 1414.380）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：風也或从𠷎；風也或从𠷎",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩙄",
@@ -163676,8 +164112,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74492.190",
    "kangxiRef": "1414.390",
-   "meaningZh": "部首風，22画，读sāo。（见汉语大字典 74492.190；康熙 1414.390）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：風聲或从喿",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩙏",
@@ -165275,8 +165713,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74469.100",
    "kangxiRef": "1424.171",
-   "meaningZh": "部首食，18画，读yuān。（见汉语大字典 74469.100；康熙 1424.171）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：博雅貪也或省",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩝽",
@@ -165998,8 +166438,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74479.010",
    "kangxiRef": "1427.130",
-   "meaningZh": "康熙字典仅注音：音籠（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：餅屬或从麥",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩟮",
@@ -166353,8 +166795,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74425.060",
    "kangxiRef": "1429.290",
-   "meaningZh": "康熙字典仅注音：音彭（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𩡕馞芬芳也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩡝",
@@ -167290,8 +167734,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74560.070",
    "kangxiRef": "1440.290",
-   "meaningZh": "部首馬，18画，读bēn。（见汉语大字典 74560.070；康熙 1440.290）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：馬走或从𢍃",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩣻",
@@ -167793,8 +168239,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74570.100",
    "kangxiRef": "1442.320",
-   "meaningZh": "康熙字典仅注音：音溫（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𩥈驪良馬；𩥈驪良馬",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩥉",
@@ -167939,8 +168387,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74573.090",
    "kangxiRef": "1444.020",
-   "meaningZh": "康熙字典仅注音：音舂（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "龍龕手鑑（引证）：上音舂下音顒舂□鈍馬也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𩥬",
@@ -168271,8 +168721,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74582.010",
    "kangxiRef": "1446.180",
-   "meaningZh": "部首馬，24画，读méng。（见汉语大字典 74582.010；康熙 1446.180）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：驢子或从蒙；驢子或从蒙",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩧃",
@@ -168883,8 +169335,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74411.090",
    "kangxiRef": "1449.050",
-   "meaningZh": "康熙字典仅注音：音譁（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𩨾䯞髂上骨；𩨾䯞髂上骨",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩩀",
@@ -169053,8 +169507,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74414.090",
    "kangxiRef": "1449.410",
-   "meaningZh": "康熙字典仅注音：音腔（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：㞍骨；𩪘𩩝尻骨名；𩪘𩩝尻骨名",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩩞",
@@ -170279,8 +170735,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74523.070",
    "kangxiRef": "1454.130",
-   "meaningZh": "康熙字典仅注音：音匡（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𩬹鬤髪亂；𩬹鬤髪亂",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩬺",
@@ -171044,8 +171502,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74533.100",
    "kangxiRef": "1456.160",
-   "meaningZh": "康熙字典仅注音：音舂（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𩮱鬞亂髪；𩮱鬞亂髪",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩮳",
@@ -171665,8 +172125,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74588.010",
    "kangxiRef": "1459.050",
-   "meaningZh": "康熙字典仅注音：音戈（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：鍋𨰠温器或作鈛𩰭",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩰯",
@@ -172977,8 +173439,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74435.040",
    "kangxiRef": "1462.490",
-   "meaningZh": "康熙字典仅注音：音苗（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：菅也易拔茅連茹鄭康成讀",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩴀",
@@ -173323,8 +173787,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74437.230",
    "kangxiRef": "1463.151",
-   "meaningZh": "部首鬼，21画，读qí。（见汉语大字典 74437.230；康熙 1463.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：人𩴪；鬼俗或从幾；鬼俗或从幾",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩴮",
@@ -176289,8 +176755,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74619.170",
    "kangxiRef": "1483.360",
-   "meaningZh": "康熙字典仅注音：音父（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：鳥名越父也或作𨾝𪄇",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𩿀",
@@ -176612,8 +177080,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74621.150",
    "kangxiRef": "1487.151",
-   "meaningZh": "部首鳥，16画，读tí。（见汉语大字典 74621.150；康熙 1487.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：鳥名博雅鷤鳺子鳺也或作鶗𩿷",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𩿺",
@@ -176799,8 +177269,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74628.090",
    "kangxiRef": "1487.330",
-   "meaningZh": "康熙字典仅注音：音蛩（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：水鳥名；水鳥名",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪀝",
@@ -177052,8 +177524,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74631.140",
    "kangxiRef": "1489.161",
-   "meaningZh": "部首鳥，17画，读jiāo。（见汉语大字典 74631.140；康熙 1489.161）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：鳥名説文𪁉𪂴也一；鳥名説文𪁉𪂴也一",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪁊",
@@ -177546,8 +178020,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74640.100",
    "kangxiRef": "1492.200",
-   "meaningZh": "康熙字典仅注音：音昌（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：廣𪂇鳯皇屬",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪂈",
@@ -177772,8 +178248,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74638.120",
    "kangxiRef": "1494.101",
-   "meaningZh": "部首鳥，19画，读jīng。（见汉语大字典 74638.120；康熙 1494.101）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：鳥名說文𪁉𪂴也或从隹；鳥名說文𪁉𪂴也或从隹",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪂵",
@@ -178149,8 +178627,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74653.150",
    "kangxiRef": "1496.100",
-   "meaningZh": "康熙字典仅注音：音容（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𪃾鸀鳥名；𪃾鸀鳥名",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪄀",
@@ -178747,8 +179227,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74658.070",
    "kangxiRef": "1500.091",
-   "meaningZh": "部首鳥，22画，读yóng。（见汉语大字典 74658.070；康熙 1500.091）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：説文鳥也一曰庸渠即今水雞或从隹；説文鳥也一曰庸渠即今水雞或从隹",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪅮",
@@ -181090,8 +181572,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74604.170",
    "kangxiRef": "1513.380",
-   "meaningZh": "康熙字典仅注音：音魂（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：手推之也或从困；手推之也或从困",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𪌿",
@@ -181116,8 +181600,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74604.180",
    "kangxiRef": "1513.420",
-   "meaningZh": "康熙字典仅注音：音窘（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：餅屬；餅屬；餅屬；餅屬；餅屬；餅屬",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪍂",
@@ -181907,8 +182393,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74598.040",
    "kangxiRef": "1516.210",
-   "meaningZh": "部首黃，18画，读chán。（见汉语大字典 74598.040；康熙 1516.210）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：黃色或从炎",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪏅",
@@ -181999,8 +182487,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74598.180",
    "kangxiRef": "1517.050",
-   "meaningZh": "部首黃，19画，读chán。（见汉语大字典 74598.180；康熙 1517.050）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：黃色或从炎",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𪏍",
@@ -182457,8 +182947,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74761.130",
    "kangxiRef": "1518.161",
-   "meaningZh": "部首黍，20画，读lí。（见汉语大字典 74761.130；康熙 1518.161）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：饘也或从米",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪐆",
@@ -182836,8 +183328,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74749.020",
    "kangxiRef": "1520.030",
-   "meaningZh": "康熙字典仅注音：音珊（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𪒀𪑃色下",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪑄",
@@ -183495,8 +183989,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74754.200",
    "kangxiRef": "1521.460",
-   "meaningZh": "康熙字典仅注音：音離（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻：赤黒色或从来",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪒕",
@@ -183586,8 +184082,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74756.060",
    "kangxiRef": "1522.120",
-   "meaningZh": "康熙字典仅注音：音贈（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：皯驓；皯驓；皯驓；皯驓",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪒠",
@@ -183913,8 +184411,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74768.090",
    "kangxiRef": "1523.141",
-   "meaningZh": "部首黽，17画，读rán。（见汉语大字典 74768.090；康熙 1523.141）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：龜甲邊或从黽；龜甲邊或从黽",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𪓚",
@@ -184207,8 +184707,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74765.020",
    "kangxiRef": "1526.190",
-   "meaningZh": "康熙字典仅注音：音駰（《廣韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：説文；説文；於巾切鼓節也詩頌鼓咽咽或作鼝鼘𪔗亦書作𪔱；於巾切鼓節也詩頌鼓咽咽或作鼝鼘𪔗亦書作𪔱",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𪔘",
@@ -184285,8 +184787,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74766.040",
    "kangxiRef": "1526.350",
-   "meaningZh": "康熙字典仅注音：音咸（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：鼓聲；鼓聲；鼓聲；鼓聲",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𪔪",
@@ -209560,8 +210064,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42669.030",
    "kangxiRef": "0771.110",
-   "meaningZh": "部首疒，10画，读tuó。（见汉语大字典 42669.030；康熙 0771.110）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：病也或作𤵚",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "㾄",
@@ -229584,8 +230090,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53494.110",
    "kangxiRef": "1218.250",
-   "meaningZh": "康熙字典仅注音：音逖（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "龍龕手鑑：音湯走貌也人他厯反跳貎",
+   "source": "p3-longkan-gloss",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "䞷",
@@ -237960,8 +238468,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74463.100",
    "kangxiRef": "1423.241",
-   "meaningZh": "部首食，18画，读yè。（见汉语大字典 74463.100；康熙 1423.241）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：餅屬或从米；餅屬或从米",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "䭐",
@@ -301953,8 +302463,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31983.040",
    "kangxiRef": "0463.211",
-   "meaningZh": "部首手，19画，读qiān。（见汉语大字典 31983.040；康熙 0463.211）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：今力言反舉也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "攓",
@@ -488904,8 +489416,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0760.040",
-   "meaningZh": "部首田，9画，读zī。（见康熙 0760.040）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：廣雅甾扲業也；廣雅甾扲業也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𱰮",
@@ -499498,8 +500012,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0798.211",
-   "meaningZh": "部首皿，22画，读xì。（见康熙 0798.211）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：痛傷也；博雅𡙋𡙋肥也；痛傷也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "䀎",
@@ -502635,8 +503151,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53327.060",
    "kangxiRef": "1066.450",
-   "meaningZh": "康熙字典仅注音：音滕（《篇海》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "龍龕手鑑（引证）：今徒登反藤蘿也又藤□也□音𪪺三",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "䕫",
@@ -502872,8 +503390,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42850.050",
    "kangxiRef": "1081.230",
-   "meaningZh": "康熙字典仅注音：音響（《唐韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）（引证）：門響也；門響也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "䖸",
@@ -504799,8 +505319,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "64044.050",
    "kangxiRef": "1252.120",
-   "meaningZh": "部首辛，20画，读xǐ。（见汉语大字典 64044.050；康熙 1252.120）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：想止切説文麻也籕作䢄文十",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "䢉",
@@ -504891,8 +505413,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "63872.020",
    "kangxiRef": "1263.160",
-   "meaningZh": "部首辵，14画，读shù。（见汉语大字典 63872.020；康熙 1263.160）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文循也亦姓籀从秫；説文循也亦姓籀从秫",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "䢥",
@@ -508351,8 +508875,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "74673.110",
    "kangxiRef": "1505.120",
-   "meaningZh": "部首鳥，35画，读líng。（见汉语大字典 74673.110；康熙 1505.120）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：鴖鴒鳥名或从靈通作令",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "䴓",
@@ -536525,8 +537051,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32240.031",
    "kangxiRef": "0684.161",
-   "meaningZh": "部首火，16画，读jiǎo。（见汉语大字典 32240.031；康熙 0684.161）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文飲酒盡也或作燞；説文飲酒盡也或作燞",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "燨",
@@ -544443,8 +544971,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "53162.190",
    "kangxiRef": "0913.370",
-   "meaningZh": "部首米，20画，读xiàn。（见汉语大字典 53162.190；康熙 0913.370）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：博雅毇糮饘也或作□；博雅毇糮饘也或作□；博雅毇糮饘也或作□；博雅毇糮饘也或作□；博雅毇糮饘也或作□；博雅毇糮饘也或作□",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "糳",
@@ -576986,8 +577516,10 @@
    "pinyin": "luán",
    "hanyuPinyin": null,
    "liushu": "形声",
-   "meaningZh": "部首言，19画，读luán。",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：落官反南龻縣名在鉅鹿郡也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "鿄",
@@ -578099,8 +578631,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10016.020",
    "kangxiRef": "0078.021",
-   "meaningZh": "部首一，5画。（见汉语大字典 10016.020；康熙 0078.021）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：他年切説文顛也至髙無上一曰刑名剠鑿其額曰天古作𠀘唐武",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠀒",
@@ -578241,8 +578775,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10017.120",
    "kangxiRef": "0887.260",
-   "meaningZh": "部首一，6画。（见汉语大字典 10017.120；康熙 0887.260）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文簸也一曰；説文簸也一曰",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠀡",
@@ -578630,8 +579166,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10026.110",
    "kangxiRef": "0078.181",
-   "meaningZh": "部首一，12画。（见汉语大字典 10026.110；康熙 0078.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：拘云切說；拘云切說",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠁊",
@@ -578992,8 +579530,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0080.051",
-   "meaningZh": "部首丨，8画。（见康熙 0080.051）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：戾也或作𰀧",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠁬",
@@ -579802,8 +580342,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0083.131",
-   "meaningZh": "部首丿，10画。（见康熙 0083.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：折衷平也；折衷平也；折衷平也；折衷平也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠂼",
@@ -579841,8 +580383,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10041.050",
    "kangxiRef": "0083.131",
-   "meaningZh": "部首丿，10画。（见汉语大字典 10041.050；康熙 0083.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：爾雅山一成或作伾岯𠂾；爾雅山一成或作伾岯𠂾",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠂿",
@@ -579894,8 +580438,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80007.110",
    "kangxiRef": "0083.141",
-   "meaningZh": "部首丿，11画。（见汉语大字典 80007.110；康熙 0083.141）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：山一成曰岯或作𠃂坯伾；大岯山名一曰山一成或作𠃂；山一成曰岯或作𠃂坯伾；山再成曰岯一曰山一成或作；大岯山名一曰山一成或作𠃂",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠃃",
@@ -579997,8 +580543,10 @@
    "liushu": "指事",
    "hanyuDazidianRef": "10048.010",
    "kangxiRef": "0976.090",
-   "meaningZh": "部首乙，1画。（见汉语大字典 10048.010；康熙 0976.090）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：姑𢎪切說文臂；姑𢎪切說文臂",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠃍",
@@ -580556,8 +581104,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10057.050",
    "kangxiRef": "0084.300",
-   "meaningZh": "部首乙，11画。（见汉语大字典 10057.050；康熙 0084.300）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：鄔項切慃𢞡佷戾或从人从乙文六；鄔項切慃𢞡佷戾或从人从乙文六",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠃾",
@@ -580632,8 +581182,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10057.090",
    "kangxiRef": "0085.030",
-   "meaningZh": "部首乙，13画。（见汉语大字典 10057.090；康熙 0085.030）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：渠焉切説文上出也从乙乙物之達也一曰易卦名徤也亦姓籕作𠄃𠄊或作𨺩俗作乹非是文十九",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠄄",
@@ -580696,8 +581248,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10058.070",
    "kangxiRef": "0085.071",
-   "meaningZh": "部首乙，19画。（见汉语大字典 10058.070；康熙 0085.071）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：渠焉切説文上出也从乙乙物之達也一曰易卦名徤也亦姓籕作𠄃𠄊或作𨺩俗作乹非是文十九",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠄋",
@@ -582001,8 +582555,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10292.050",
    "kangxiRef": "0089.221",
-   "meaningZh": "部首亠，15画。（见汉语大字典 10292.050；康熙 0089.221）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文孰也一曰鬻也或省",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠆇",
@@ -582419,8 +582975,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10111.010",
    "kangxiRef": "0094.051",
-   "meaningZh": "部首人，5画。（见汉语大字典 10111.010；康熙 0094.051）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文雲覆日又姓或作𩃛𩂇古作侌𠆭；說文雲覆日又姓或作𩃛𩂇古作侌𠆭",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠆯",
@@ -584196,8 +584754,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80008.150",
    "kangxiRef": "0106.041",
-   "meaningZh": "部首人，9画。（见汉语大字典 80008.150；康熙 0106.041）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：山阜陷也；山阜陷也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠉚",
@@ -585386,8 +585946,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10186.130",
    "kangxiRef": "0112.071",
-   "meaningZh": "部首人，11画。（见汉语大字典 10186.130；康熙 0112.071）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：方言𠋕倯罵也；方言𠋕倯罵也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠋘",
@@ -585464,8 +586026,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80008.190",
    "kangxiRef": "0112.071",
-   "meaningZh": "部首人，11画。（见汉语大字典 80008.190；康熙 0112.071）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：竒也；於義切因也加也文七；曲也書𠋣乃身徐邈讀；立也易參天兩地而𠋣數；𨼆綺切説文依也或作竒通作猗文十七；曲也書𠋣乃身徐邈讀",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠋥",
@@ -585766,8 +586330,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10169.020",
    "kangxiRef": "0114.051",
-   "meaningZh": "部首入，12画。（见汉语大字典 10169.020；康熙 0114.051）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：從縁切説文完也一説純玉曰仝又姓或作全古作",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠌇",
@@ -587590,8 +588156,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10229.040",
    "kangxiRef": "0119.080",
-   "meaningZh": "部首人，15画。（见汉语大字典 10229.040；康熙 0119.080）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：倨也一曰偃𠐻；倨也一曰偃𠐻",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠏁",
@@ -587814,8 +588382,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10225.070",
    "kangxiRef": "0119.231",
-   "meaningZh": "部首人，15画。（见汉语大字典 10225.070；康熙 0119.231）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：丘䖍切説文過也或从寒省籕",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠏙",
@@ -589313,8 +589883,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10272.030",
    "kangxiRef": "0125.100",
-   "meaningZh": "部首儿，8画。（见汉语大字典 10272.030；康熙 0125.100）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：序姊切獸名説文如野牛而青象形與禽离頭同一説雌犀也；序姊切獸名説文如野牛而青象形與禽离頭同一説雌犀也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠒅",
@@ -590207,8 +590779,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10275.180",
    "kangxiRef": "0125.311",
-   "meaningZh": "部首儿，26画。（见汉语大字典 10275.180；康熙 0125.311）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：光色或从蘭",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠓛",
@@ -590777,8 +591351,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0128.161",
-   "meaningZh": "部首八，11画。（见康熙 0128.161）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文簸也一曰；説文簸也一曰",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠔞",
@@ -591081,8 +591657,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0128.351",
-   "meaningZh": "部首冂，4画。（见康熙 0128.351）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑：正文兩反無罔也此字與四部相濫故从俗者也二",
+   "source": "p3-longkan-gloss",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𠕀",
@@ -591285,8 +591863,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0129.151",
-   "meaningZh": "部首冂，7画。（见康熙 0129.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：説文幬帳之象从𠔼㞢其飾也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠕔",
@@ -594721,8 +595301,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10331.020",
    "kangxiRef": "0138.281",
-   "meaningZh": "部首刀，7画。（见汉语大字典 10331.020；康熙 0138.281）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：也亦省文十四；也亦省文十四",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠛢",
@@ -596081,8 +596663,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10352.030",
    "kangxiRef": "0142.400",
-   "meaningZh": "康熙字典仅注音：音西（《唐韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（引证）：𠞮也；𠞮也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠞅",
@@ -597962,8 +598546,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80011.070",
    "kangxiRef": "0147.381",
-   "meaningZh": "部首力，9画。（见汉语大字典 80011.070；康熙 0147.381）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：寧顛切説文穀熟也引春秋傳大有秊或作年",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠡧",
@@ -598339,8 +598925,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80011.080",
    "kangxiRef": "0148.391",
-   "meaningZh": "部首力，12画。（见汉语大字典 80011.080；康熙 0148.391）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）（引证）：正里之反剥也割也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𠢑",
@@ -598743,8 +599331,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10382.170",
    "kangxiRef": "0150.091",
-   "meaningZh": "部首力，18画。（见汉语大字典 10382.170；康熙 0150.091）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文迫也古作𠣃；説文迫也古作𠣃",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠣅",
@@ -598781,8 +599371,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10383.050",
    "kangxiRef": "0150.140",
-   "meaningZh": "部首力，23画。（见汉语大字典 10383.050；康熙 0150.140）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文亂也一曰治也一曰不絶也一曰南䜌縣；説文亂也一曰治也一曰不絶也一曰南䜌縣",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠣋",
@@ -599282,8 +599874,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10261.030",
    "kangxiRef": "0152.101",
-   "meaningZh": "部首勹，14画。（见汉语大字典 10261.030；康熙 0152.101）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：博雅𠤂匔謹敬也或作匔；謹敬貌或作匔；博雅𠤂匔謹敬也或作匔；謹敬貌或作匔",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠤃",
@@ -599499,8 +600093,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0153.011",
-   "meaningZh": "部首匕，9画。（见康熙 0153.011）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：之人切說文僊人變形而登天也一曰實也又姓古作𠤛俗作真非是文三十五；之人切說文僊人變形而登天也一曰實也又姓古作𠤛俗作真非是文三十五",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠤜",
@@ -599511,8 +600107,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0153.011",
-   "meaningZh": "部首匕，9画。（见康熙 0153.011）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：説文未定也或作𠤑亦書作𠤕；説文未定也或作𠤑亦書作𠤕",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠤞",
@@ -600028,8 +600626,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10089.070",
    "kangxiRef": "0154.121",
-   "meaningZh": "部首匚，12画。（见汉语大字典 10089.070；康熙 0154.121）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文受物之器古作𠤬籕作𠥓；説文受物之器古作𠤬籕作𠥓",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠥔",
@@ -600052,8 +600652,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0897.280",
-   "meaningZh": "部首匚，13画。（见康熙 0897.280）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文黍稷方器",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠥚",
@@ -600178,8 +600780,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10091.050",
    "kangxiRef": "0154.341",
-   "meaningZh": "部首匚，20画。（见汉语大字典 10091.050；康熙 0154.341）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文簸也一曰；説文簸也一曰",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠥪",
@@ -600191,8 +600795,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10091.070",
    "kangxiRef": "0154.341",
-   "meaningZh": "部首匚，22画。（见汉语大字典 10091.070；康熙 0154.341）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文古器也籕作𠥪或作",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠥫",
@@ -600204,8 +600810,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10091.080",
    "kangxiRef": "0154.341",
-   "meaningZh": "部首匚，26画。（见汉语大字典 10091.080；康熙 0154.341）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文竹豆也或从匚籀作𠥫",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠥬",
@@ -601715,8 +602323,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10096.110",
    "kangxiRef": "0158.440",
-   "meaningZh": "部首卜，27画。（见汉语大字典 10096.110；康熙 0158.440）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文草木實垂𠧪𠧪然籕作𠨋",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠨏",
@@ -601852,8 +602462,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10554.070",
    "kangxiRef": "0160.060",
-   "meaningZh": "部首卩，9画。（见汉语大字典 10554.070；康熙 0160.060）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：五骨反□𠨜不",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𠨝",
@@ -603250,8 +603862,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0163.111",
-   "meaningZh": "部首厂，15画。（见康熙 0163.111）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：獸之君亦姓古作𠪳𪊖文十六",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠪴",
@@ -604392,8 +605006,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0165.351",
-   "meaningZh": "部首又，6画。（见康熙 0165.351）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：香依切寡也望也施也亦姓古作𠬯文二十六",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠬰",
@@ -604987,8 +605603,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10400.080",
    "kangxiRef": "0166.351",
-   "meaningZh": "部首又，11画。（见汉语大字典 10400.080；康熙 0166.351）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：說文小豕也从彖省象形从又持肉以給祀祠或作豚豘㹠𨔡通作肫；說文小豕也从彖省象形从又持肉以給祀祠或作豚豘㹠𨔡通作肫；說文小豕也从彖省象形从又持肉以給祀祠或作豚豘㹠𨔡通作肫；說文小豕也从彖省象形从又持肉以給祀祠或作豚豘㹠𨔡通作肫",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠭤",
@@ -607663,8 +608281,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10634.120",
    "kangxiRef": "0190.040",
-   "meaningZh": "部首口，10画。（见汉语大字典 10634.120；康熙 0190.040）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文大口也或从君；説文大口也或从君",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠲲",
@@ -607689,8 +608309,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10631.050",
    "kangxiRef": "0190.170",
-   "meaningZh": "部首口，10画。（见汉语大字典 10631.050；康熙 0190.170）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：說文吟也或从；說文吟也或从",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠲶",
@@ -609215,8 +609837,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10640.060",
    "kangxiRef": "0196.261",
-   "meaningZh": "部首口，11画。（见汉语大字典 10640.060；康熙 0196.261）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文亂也一曰窒𤕦籕作𤕧或省",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠵰",
@@ -609295,8 +609919,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10644.020",
    "kangxiRef": "0196.261",
-   "meaningZh": "部首口，11画。（见汉语大字典 10644.020；康熙 0196.261）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文簸也一曰；説文簸也一曰",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠵽",
@@ -610248,8 +610874,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0201.121",
-   "meaningZh": "部首口，12画。（见康熙 0201.121）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：説文嗇也古作𠴿通；説文嗇也古作𠴿通",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𠷱",
@@ -611038,8 +611666,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10668.170",
    "kangxiRef": "0201.330",
-   "meaningZh": "康熙字典仅注音：音仳（《類篇》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：叱聲或从口",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠹉",
@@ -612381,8 +613011,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10677.050",
    "kangxiRef": "0204.300",
-   "meaningZh": "部首口，14画。（见汉语大字典 10677.050；康熙 0204.300）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：使犬聲或从速从造",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𠻢",
@@ -612488,8 +613120,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0206.201",
-   "meaningZh": "部首口，14画。（见康熙 0206.201）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：二俗釋郝二音",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𠻳",
@@ -614153,8 +614787,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80014.220",
    "kangxiRef": "0209.151",
-   "meaningZh": "部首口，15画。（见汉语大字典 80014.220；康熙 0209.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）（引证）：今子合反蚉虫𠾱人也又才故反三",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𠾳",
@@ -615005,8 +615641,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10689.110",
    "kangxiRef": "0211.121",
-   "meaningZh": "部首口，16画。（见汉语大字典 10689.110；康熙 0211.121）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：大也孟子其志嘐嘐",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡀓",
@@ -619380,8 +620018,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10726.120",
    "kangxiRef": "0221.090",
-   "meaningZh": "部首囗，15画。（见汉语大字典 10726.120；康熙 0221.090）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文絭束也或从衣亦作𡈳𡈢稛一曰致也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡈤",
@@ -620622,8 +621262,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10435.110",
    "kangxiRef": "0227.271",
-   "meaningZh": "部首土，8画。（见汉语大字典 10435.110；康熙 0227.271）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：塗也或作𡊴𡌰",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡊵",
@@ -621403,8 +622045,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0230.121",
-   "meaningZh": "部首土，10画。（见康熙 0230.121）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：說文鑄器之法也一說以土為法曰𡌁以金為法曰範以木為法曰模",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡌂",
@@ -622735,8 +623379,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0234.271",
-   "meaningZh": "部首土，12画。（见康熙 0234.271）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：記里堡；記里堡",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡎈",
@@ -623226,8 +623872,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10470.060",
    "kangxiRef": "0236.200",
-   "meaningZh": "部首土，13画。（见汉语大字典 10470.060；康熙 0236.200）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：說文黏土也古作𡎸𦻋；說文黏土也古作𡎸𦻋；渠巾切黏土也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡎹",
@@ -624041,8 +624689,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10478.090",
    "kangxiRef": "0238.191",
-   "meaningZh": "部首土，14画。（见汉语大字典 10478.090；康熙 0238.191）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）：二或作經厯反塼坏别名也",
+   "source": "p3-longkan-gloss",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𡐍",
@@ -626256,8 +626906,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10502.080",
    "kangxiRef": "0242.200",
-   "meaningZh": "部首土，21画。（见汉语大字典 10502.080；康熙 0242.200）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：塞也或从壅亦作㽫；塞也或从壅亦作㽫",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡓲",
@@ -626295,8 +626947,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10502.060",
    "kangxiRef": "0242.250",
-   "meaningZh": "部首土，21画。（见汉语大字典 10502.060；康熙 0242.250）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：掃除也或从糞或作𡍊拚𢍨𥽒古作𠬁；掃除也或从糞或作𡍊拚𢍨𥽒古作𠬁",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡓵",
@@ -626434,8 +627088,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10502.040",
    "kangxiRef": "0242.271",
-   "meaningZh": "部首土，21画。（见汉语大字典 10502.040；康熙 0242.271）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）：二俗同上",
+   "source": "p3-longkan-gloss",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𡔂",
@@ -626525,8 +627181,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10502.090",
    "kangxiRef": "0242.281",
-   "meaningZh": "部首土，22画。（见汉语大字典 10502.090；康熙 0242.281）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文草木相附䕻土而生引易百榖",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡔊",
@@ -626565,8 +627223,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10502.210",
    "kangxiRef": "0242.321",
-   "meaningZh": "部首土，23画。（见汉语大字典 10502.210；康熙 0242.321）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：柱勇切厚也善也慎也古；柱勇切厚也善也慎也古",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡔍",
@@ -626729,8 +627389,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10503.070",
    "kangxiRef": "0242.370",
-   "meaningZh": "部首土，39画。（见汉语大字典 10503.070；康熙 0242.370）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：獸名似羊；獸名似羊",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡔝",
@@ -626790,8 +627452,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0243.051",
-   "meaningZh": "部首士，9画。（见康熙 0243.051）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：奊𡔢多節目一曰頭；説文頭傾也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡔤",
@@ -627293,8 +627957,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10502.180",
    "kangxiRef": "0244.161",
-   "meaningZh": "部首士，22画。（见汉语大字典 10502.180；康熙 0244.161）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：陳留切說文翳也一曰侣也或从朋古作𠍻文六十五",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡕓",
@@ -627766,8 +628432,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20871.220",
    "kangxiRef": "0245.260",
-   "meaningZh": "部首夊，18画。（见汉语大字典 20871.220；康熙 0245.260）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：說文婦家也禮娶婦以昬；說文婦家也禮娶婦以昬",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡕾",
@@ -629046,8 +629714,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10539.060",
    "kangxiRef": "0251.091",
-   "meaningZh": "部首大，8画。（见汉语大字典 10539.060；康熙 0251.091）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：直大也或書作𡗼",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡘎",
@@ -629580,8 +630250,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10544.050",
    "kangxiRef": "0253.041",
-   "meaningZh": "部首大，11画。（见汉语大字典 10544.050；康熙 0253.041）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文𤳊屬蒲器也所以盛種或",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡙃",
@@ -629620,8 +630292,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0253.041",
-   "meaningZh": "部首大，11画。（见康熙 0253.041）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𡙆溱水深廣皃；𡙆溱水深廣皃",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡙇",
@@ -630510,8 +631184,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21024.040",
    "kangxiRef": "0254.240",
-   "meaningZh": "部首女，5画。（见汉语大字典 21024.040；康熙 0254.240）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文殁母也籀省；説文殁母也籀省",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡚩",
@@ -630983,8 +631659,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21030.040",
    "kangxiRef": "0257.101",
-   "meaningZh": "部首女，7画。（见汉语大字典 21030.040；康熙 0257.101）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：䂺砈石皃；䂺砈石皃；努果切婐𡛖好皃或作媠文三；努果切婐𡛖好皃或作媠文三",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡛚",
@@ -631624,8 +632302,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21044.070",
    "kangxiRef": "0261.321",
-   "meaningZh": "部首女，9画。（见汉语大字典 21044.070；康熙 0261.321）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：説文直項或从頁亦書作姛；項直貌或書作姛；説文直項或从頁亦書作姛；項直貌或書作姛",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡜞",
@@ -632064,8 +632744,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21053.070",
    "kangxiRef": "0263.251",
-   "meaningZh": "部首女，10画。（见汉语大字典 21053.070；康熙 0263.251）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文匹也一曰嘉偶；説文匹也一曰嘉偶",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡝔",
@@ -632260,8 +632942,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0265.281",
-   "meaningZh": "部首女，11画。（见康熙 0265.281）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：冐寐二音夫姤婦也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𡝮",
@@ -632635,8 +633319,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21056.090",
    "kangxiRef": "0265.281",
-   "meaningZh": "部首女，11画。（见汉语大字典 21056.090；康熙 0265.281）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文壹也一曰女嫥嫥一曰可愛貌或省",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡞎",
@@ -634208,8 +634894,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21076.080",
    "kangxiRef": "0270.311",
-   "meaningZh": "部首女，14画。（见汉语大字典 21076.080；康熙 0270.311）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：批也或从手；批也或从手",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡠾",
@@ -634297,8 +634985,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21081.070",
    "kangxiRef": "0270.311",
-   "meaningZh": "部首女，14画。（见汉语大字典 21081.070；康熙 0270.311）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：郎侯切說文空也从母中女空之意也一曰宿名又姓籕作𡡋古作𡜰𡝨；郎侯切說文空也从母中女空之意也一曰宿名又姓籕作𡡋古作𡜰𡝨",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡡌",
@@ -634850,8 +635540,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0271.351",
-   "meaningZh": "部首女，15画。（见康熙 0271.351）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：說文雅也或从閑；說文雅也或从閑",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡢄",
@@ -636302,8 +636994,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0274.091",
-   "meaningZh": "部首女，20画。（见康熙 0274.091）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：丘言切舉也或作揭文六",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡤓",
@@ -637204,8 +637898,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21016.100",
    "kangxiRef": "0280.021",
-   "meaningZh": "部首子，10画。（见汉语大字典 21016.100；康熙 0280.021）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：卵化也陸績曰自孵而鷇从卵或从卪",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡥮",
@@ -638708,8 +639404,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0287.101",
-   "meaningZh": "部首宀，10画。（见康熙 0287.101）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文圜圍也四千人為軍从車从包省軍兵車也周制萬二千五百人為軍古作𡨏；說文圜圍也四千人為軍从車从包省軍兵車也周制萬二千五百人為軍古作𡨏",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡨐",
@@ -638825,8 +639523,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20935.010",
    "kangxiRef": "0287.101",
-   "meaningZh": "部首宀，10画。（见汉语大字典 20935.010；康熙 0287.101）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：博雅曲也；博雅曲也；博雅曲也；博雅曲也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡨜",
@@ -638838,8 +639538,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20935.050",
    "kangxiRef": "0287.101",
-   "meaningZh": "部首宀，10画。（见汉语大字典 20935.050；康熙 0287.101）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑：今亦通情歴反安也靜也四",
+   "source": "p3-longkan-gloss",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𡨝",
@@ -640041,8 +640743,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20950.050",
    "kangxiRef": "0291.181",
-   "meaningZh": "部首宀，14画。（见汉语大字典 20950.050；康熙 0291.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：熟寐也或作𡬍；熟寐也或作𡬍",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡪚",
@@ -640332,8 +641036,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20955.060",
    "kangxiRef": "0292.131",
-   "meaningZh": "部首宀，15画。（见汉语大字典 20955.060；康熙 0292.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：寢不褫衣或省",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡪷",
@@ -640720,8 +641426,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20956.140",
    "kangxiRef": "0292.271",
-   "meaningZh": "部首宀，17画。（见汉语大字典 20956.140；康熙 0292.271）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文潔祀也一曰精意以享為",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡫛",
@@ -643005,8 +643713,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80012.180",
    "kangxiRef": "0298.171",
-   "meaningZh": "部首尢，7画。（见汉语大字典 80012.180；康熙 0298.171）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：行不正；𡯗□行不正；説文𡰉𡯗也；行不正",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡯚",
@@ -643235,8 +643945,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0298.341",
-   "meaningZh": "部首尢，10画。（见康熙 0298.341）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文𡯲曲脛也或作𡯲",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡯶",
@@ -643415,8 +644127,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80012.230",
    "kangxiRef": "0299.111",
-   "meaningZh": "部首尢，13画。（见汉语大字典 80012.230；康熙 0299.111）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：𡰉𡯗行不正；說文；𡰉𡯗行不正；說文；𡰉𡯗行不正；說文；行不正也或作𡰉；𡰉𡯗行不正；𡰉𡯗行不正；說文；𡰉𡯗行不進；𡰉𡯗行不正",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡰊",
@@ -643892,8 +644606,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20970.050",
    "kangxiRef": "0301.141",
-   "meaningZh": "部首尸，8画。（见汉语大字典 20970.050；康熙 0301.141）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：泥玉反曹𡱈也又分也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𡱋",
@@ -644570,8 +645286,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20977.170",
    "kangxiRef": "0302.321",
-   "meaningZh": "部首尸，11画。（见汉语大字典 20977.170；康熙 0302.321）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：赤舄或作𡲏通作几",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡲐",
@@ -645064,8 +645782,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20979.020",
    "kangxiRef": "0303.291",
-   "meaningZh": "部首尸，13画。（见汉语大字典 20979.020；康熙 0303.291）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：粗履；方言履粗者謂；粗履；子坰切不借之粗者曰𡲾文一；子坰切不借之粗者曰𡲾文一",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡳀",
@@ -645698,8 +646418,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0304.141",
-   "meaningZh": "部首屮，5画。（见康熙 0304.141）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：真而切説文出也象草過屮枝莖益大有所之一者地也一曰適也辭也亦姓𨽻作；真而切説文出也象草過屮枝莖益大有所之一者地也一曰適也辭也亦姓𨽻作",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡴀",
@@ -645711,8 +646433,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21021.060",
    "kangxiRef": "0304.141",
-   "meaningZh": "部首屮，6画。（见汉语大字典 21021.060；康熙 0304.141）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：敷容切説文草盛𡴀𡴀也从生上下達也或作䒠丰文三十五",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡴁",
@@ -646517,8 +647241,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0307.271",
-   "meaningZh": "部首山，6画。（见康熙 0307.271）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：甘者在鄠有扈谷甘亭亦姓古作𡵆或作𨝞",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡵇",
@@ -646885,8 +647611,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10764.030",
    "kangxiRef": "0308.331",
-   "meaningZh": "部首山，7画。（见汉语大字典 10764.030；康熙 0308.331）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：敷文切說文艸初生其香分布或从艸亦姓文三十；艸初生香分布；艸初生香分布；敷文切說文艸初生其香分布或从艸亦姓文三十",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡵴",
@@ -648545,8 +649273,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10777.050",
    "kangxiRef": "0315.151",
-   "meaningZh": "部首山，11画。（见汉语大字典 10777.050；康熙 0315.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑：三或作",
+   "source": "p3-longkan-gloss",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𡹅",
@@ -648702,8 +649432,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10781.130",
    "kangxiRef": "0315.151",
-   "meaningZh": "部首山，11画。（见汉语大字典 10781.130；康熙 0315.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：悲朋切說文山壞也古从𨸏或作𨻱亦書作崩文八；悲朋切說文山壞也古从𨸏或作𨻱亦書作崩文八",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡹗",
@@ -648715,8 +649447,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10783.050",
    "kangxiRef": "0315.151",
-   "meaningZh": "部首山，11画。（见汉语大字典 10783.050；康熙 0315.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）：或作去云反二",
+   "source": "p3-longkan-gloss",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𡹚",
@@ -648976,8 +649710,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0316.381",
-   "meaningZh": "部首山，12画。（见康熙 0316.381）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：説文進也引易𡹿升",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡺀",
@@ -650205,8 +650941,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0320.131",
-   "meaningZh": "部首山，15画。（见康熙 0320.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：許云切說文火煙上出也从屮从黒屮黒熏象也𨽻作熏俗作燻非是文二十二；許云切說文火煙上出也从屮从黒屮黒熏象也𨽻作熏俗作燻非是文二十二",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𡼢",
@@ -650392,8 +651130,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10798.110",
    "kangxiRef": "0320.131",
-   "meaningZh": "部首山，15画。（见汉语大字典 10798.110；康熙 0320.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：正去今反嶔崟",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𡼳",
@@ -650431,8 +651171,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10799.100",
    "kangxiRef": "0320.131",
-   "meaningZh": "部首山，15画。（见汉语大字典 10799.100；康熙 0320.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑：二或作",
+   "source": "p3-longkan-gloss",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𡼶",
@@ -651120,8 +651862,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10805.070",
    "kangxiRef": "0321.440",
-   "meaningZh": "康熙字典仅注音：音窮（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：𡸕𡺺山形或从窮；𡸕𡺺山形或从窮",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡾊",
@@ -651443,8 +652187,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10806.070",
    "kangxiRef": "0322.220",
-   "meaningZh": "部首山，20画。（见汉语大字典 10806.070；康熙 0322.220）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：嶾嶙山髙皃或从隠亦書作𡽸；嶾嶙山髙皃或从隠亦書作𡽸；嶾嶙山髙皃或从隠亦書作𡽸；嶾嶙山髙皃或从隠亦書作𡽸",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𡾳",
@@ -652241,8 +652987,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0325.071",
-   "meaningZh": "部首工，4画。（见康熙 0325.071）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：臼許切説文䂓巨也从工象手持之或从木矢矢者其中正也古作𢀓巨一曰大也；臼許切説文䂓巨也从工象手持之或从木矢矢者其中正也古作𢀓巨一曰大也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢀔",
@@ -652505,8 +653253,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10414.100",
    "kangxiRef": "0326.081",
-   "meaningZh": "部首工，21画。（见汉语大字典 10414.100；康熙 0326.081）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：楚居切説文始也从刀衣裁衣之始唐武后作𢀰字",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢀱",
@@ -653238,8 +653988,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10736.200",
    "kangxiRef": "0331.070",
-   "meaningZh": "康熙字典仅注音：音通（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：𢄟裙夷服也或从同；𢄟裙夷服也或从同",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢂖",
@@ -653339,8 +654091,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0331.191",
-   "meaningZh": "部首巾，9画。（见康熙 0331.191）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：博雅㠵𭞴悵也或从巟",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢂡",
@@ -653656,8 +654410,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10739.150",
    "kangxiRef": "0332.060",
-   "meaningZh": "部首巾，10画。（见汉语大字典 10739.150；康熙 0332.060）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：弁缺四隅謂之帢帢士服也一說魏武帝放古皮弁以帛為之以色辨貴賤一曰按頭使下故曰帢或作□𢂿；弁缺四隅謂之帢帢士服也一說魏武帝放古皮弁以帛為之以色辨貴賤一曰按頭使下故曰帢或作□𢂿",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢃁",
@@ -653682,8 +654438,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10742.040",
    "kangxiRef": "0332.120",
-   "meaningZh": "部首巾，10画。（见汉语大字典 10742.040；康熙 0332.120）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：庾凖切説文治也从又握事者也古作𢃁𢃂文十六",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢃃",
@@ -653795,8 +654553,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0332.121",
-   "meaningZh": "部首巾，10画。（见康熙 0332.121）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：埤倉布名或作𢃌",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢃑",
@@ -654685,8 +655445,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "10753.100",
    "kangxiRef": "0337.160",
-   "meaningZh": "部首巾，16画。（见汉语大字典 10753.100；康熙 0337.160）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：覆棺衣或从著",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢅘",
@@ -655900,8 +656662,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20875.020",
    "kangxiRef": "0344.051",
-   "meaningZh": "部首广，7画。（见汉语大字典 20875.020；康熙 0344.051）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：居綺反食閤也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𢇯",
@@ -656181,8 +656945,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20882.050",
    "kangxiRef": "0346.021",
-   "meaningZh": "部首广，9画。（见汉语大字典 20882.050；康熙 0346.021）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）（引证）：正羊主反倉𢈔二",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𢈖",
@@ -656232,8 +656998,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20885.110",
    "kangxiRef": "0346.150",
-   "meaningZh": "部首广，10画。（见汉语大字典 20885.110；康熙 0346.150）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：簷㮰謂之庮一曰久",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢈟",
@@ -656245,8 +657013,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20886.070",
    "kangxiRef": "0346.160",
-   "meaningZh": "部首广，10画。（见汉语大字典 20886.070；康熙 0346.160）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文待也引詩",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢈣",
@@ -656720,8 +657490,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20893.130",
    "kangxiRef": "0348.180",
-   "meaningZh": "部首广，12画。（见汉语大字典 20893.130；康熙 0348.180）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文待也引詩",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢉣",
@@ -656975,8 +657747,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20894.130",
    "kangxiRef": "0349.150",
-   "meaningZh": "部首广，13画。（见汉语大字典 20894.130；康熙 0349.150）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：𢋾咎如赤狄别種或省",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢊃",
@@ -657481,8 +658255,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20905.050",
    "kangxiRef": "0351.071",
-   "meaningZh": "部首广，15画。（见汉语大字典 20905.050；康熙 0351.071）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：思也毁也一曰不思稱意也又地名亦姓或作𢋀亦書作訿",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢋁",
@@ -657821,8 +658597,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20907.090",
    "kangxiRef": "0352.021",
-   "meaningZh": "部首广，18画。（见汉语大字典 20907.090；康熙 0352.021）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：直連反居也市𢋨也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𢋩",
@@ -659107,8 +659885,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80012.090",
    "kangxiRef": "0354.331",
-   "meaningZh": "部首廾，14画。（见汉语大字典 80012.090；康熙 0354.331）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：說文禮器也从廾持肉在豆上或作豋㽅通作鐙；說文禮器也从廾持肉在豆上或作豋㽅通作鐙",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢍬",
@@ -659524,8 +660304,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0356.121",
-   "meaningZh": "部首弓，4画。（见康熙 0356.121）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：胡肱切說文弓聲也一曰大也文四；胡肱切說文弓聲也一曰大也文四",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢎟",
@@ -660691,8 +661473,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21003.050",
    "kangxiRef": "0361.040",
-   "meaningZh": "部首弓，16画。（见汉语大字典 21003.050；康熙 0361.040）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文弓便利也或从",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢐧",
@@ -660769,8 +661553,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0361.141",
-   "meaningZh": "部首弓，17画。（见康熙 0361.141）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：𢐮𢐮卑謙皃通作粥；生也一曰𢐮𢐮謙卑皃",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢐯",
@@ -660818,8 +661604,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0361.171",
-   "meaningZh": "部首弓，18画。（见康熙 0361.171）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：蒲登切輩也說文為古鳯字鳳飛羣鳥從以萬數故以為朋黨字𨽻作朋文十；蒲登切輩也說文為古鳯字鳳飛羣鳥從以萬數故以為朋黨字𨽻作朋文十",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢐵",
@@ -661218,8 +662006,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20961.030",
    "kangxiRef": "0362.151",
-   "meaningZh": "部首彐，9画。（见汉语大字典 20961.030；康熙 0362.151）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：體自申束从臼自持也吏以晡時聴事申旦政也又姓亦州名古作𭽒𢑚文二十六；體自申束从臼自持也吏以晡時聴事申旦政也又姓亦州名古作𭽒𢑚文二十六",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢑛",
@@ -661468,8 +662258,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20963.010",
    "kangxiRef": "0362.291",
-   "meaningZh": "部首彐，18画。（见汉语大字典 20963.010；康熙 0362.291）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）（引证）：今以脂反常也法也又酒樽也四",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𢑵",
@@ -662483,8 +663275,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20826.080",
    "kangxiRef": "0367.070",
-   "meaningZh": "部首彳，10画。（见汉语大字典 20826.080；康熙 0367.070）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：説文待也引詩",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢓫",
@@ -662496,8 +663290,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20826.030",
    "kangxiRef": "0367.080",
-   "meaningZh": "部首彳，10画。（见汉语大字典 20826.030；康熙 0367.080）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文行皃或作𢓠𢓫；說文行皃或作𢓠𢓫",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢓭",
@@ -662722,8 +663518,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20829.080",
    "kangxiRef": "0368.220",
-   "meaningZh": "部首彳，11画。（见汉语大字典 20829.080；康熙 0368.220）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：使也或作卑通作俾",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢔍",
@@ -663649,8 +664447,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20845.090",
    "kangxiRef": "0371.260",
-   "meaningZh": "部首彳，16画。（见汉语大字典 20845.090；康熙 0371.260）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：復返也或从彳亦作睘通作旋",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢕽",
@@ -663789,8 +664589,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20851.010",
    "kangxiRef": "0372.100",
-   "meaningZh": "部首彳，18画。（见汉语大字典 20851.010；康熙 0372.100）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文行貌引詩行人儦儦或从彳",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢖒",
@@ -663802,8 +664604,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "20850.120",
    "kangxiRef": "0372.120",
-   "meaningZh": "部首彳，18画。（见汉语大字典 20850.120；康熙 0372.120）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文和之行也引詩布政憂憂或从彳",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢖓",
@@ -664402,8 +665206,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0379.071",
-   "meaningZh": "部首心，7画。（见康熙 0379.071）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：爾雅劭勔勉也或作僶通作黽",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢗚",
@@ -665056,8 +665862,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42287.100",
    "kangxiRef": "0383.111",
-   "meaningZh": "部首心，8画。（见汉语大字典 42287.100；康熙 0383.111）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文賴也或从市；説文賴也或从市",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢘦",
@@ -665326,8 +666134,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42294.070",
    "kangxiRef": "0384.250",
-   "meaningZh": "部首心，9画。（见汉语大字典 42294.070；康熙 0384.250）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：博雅痛也或省；博雅痛也或省",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢙃",
@@ -665667,8 +666477,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42290.050",
    "kangxiRef": "0386.161",
-   "meaningZh": "部首心，10画。（见汉语大字典 42290.050；康熙 0386.161）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：遏鄂切說文過也𨽻作𢙣或从人文",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢙤",
@@ -666326,8 +667138,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42301.050",
    "kangxiRef": "0388.341",
-   "meaningZh": "部首心，10画。（见汉语大字典 42301.050；康熙 0388.341）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：音隱㥯謹也；音隱急謹也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𢚬",
@@ -666352,8 +667166,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42306.090",
    "kangxiRef": "0388.341",
-   "meaningZh": "部首心，10画。（见汉语大字典 42306.090；康熙 0388.341）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：誑王切行征伀也或从走文二",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢚰",
@@ -666615,8 +667431,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42312.110",
    "kangxiRef": "0390.140",
-   "meaningZh": "部首心，11画。（见汉语大字典 42312.110；康熙 0390.140）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文忿也一曰憂也籕从心",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢛌",
@@ -667654,8 +668472,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42322.120",
    "kangxiRef": "0396.010",
-   "meaningZh": "部首心，12画。（见汉语大字典 42322.120；康熙 0396.010）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：丘䖍切説文過也或从寒省籕",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢝑",
@@ -668292,8 +669112,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42335.190",
    "kangxiRef": "0396.130",
-   "meaningZh": "部首心，13画。（见汉语大字典 42335.190；康熙 0396.130）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：疲劣也；疲劣也；疲劣也；疲劣也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢞑",
@@ -670011,8 +670833,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42349.100",
    "kangxiRef": "0404.280",
-   "meaningZh": "部首心，15画。（见汉语大字典 42349.100；康熙 0404.280）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：心所在也通作萌俗作蕄非是；心所在也通作萌俗作蕄非是",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢡘",
@@ -670462,8 +671286,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "42357.010",
    "kangxiRef": "0404.301",
-   "meaningZh": "部首心，15画。（见汉语大字典 42357.010；康熙 0404.301）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文愉也一曰靜也或作；說文愉也一曰靜也或作",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢢀",
@@ -670646,8 +671472,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0404.301",
-   "meaningZh": "部首心，15画。（见康熙 0404.301）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）（引证）：正蒲拜反㾞也二",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𢢔",
@@ -673463,8 +674291,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21405.110",
    "kangxiRef": "0412.330",
-   "meaningZh": "部首戈，10画。（见汉语大字典 21405.110；康熙 0412.330）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：㦸鋒謂之𢧴或省",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢦹",
@@ -673564,8 +674394,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21407.020",
    "kangxiRef": "0413.061",
-   "meaningZh": "部首戈，11画。（见汉语大字典 21407.020；康熙 0413.061）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文殺也引商書西伯既𢦟黎或从含古通作戡",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢧉",
@@ -673590,8 +674422,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21408.070",
    "kangxiRef": "0413.120",
-   "meaningZh": "部首戈，12画。（见汉语大字典 21408.070；康熙 0413.120）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文傳信也一説形如㦸有幡書之吏執為信或作𢧊；説文傳信也一説形如㦸有幡書之吏執為信或作𢧊",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢧋",
@@ -673884,8 +674718,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21409.110",
    "kangxiRef": "0413.371",
-   "meaningZh": "部首戈，14画。（见汉语大字典 21409.110；康熙 0413.371）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢧯",
@@ -674323,8 +675159,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21415.040",
    "kangxiRef": "0414.301",
-   "meaningZh": "部首戈，21画。（见汉语大字典 21415.040；康熙 0414.301）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴；亂也引春秋傳王室日惷惷焉一曰厚也或从攴",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢨣",
@@ -675265,8 +676103,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0422.121",
-   "meaningZh": "部首手，7画。（见康熙 0422.121）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：爾雅疾雷為霆；爾雅疾雷為霆；爾雅疾雷為霆；爾雅疾雷為霆；爾雅疾雷為霆；爾雅疾雷為霆",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢪜",
@@ -675573,8 +676413,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31847.060",
    "kangxiRef": "0427.110",
-   "meaningZh": "部首手，8画。（见汉语大字典 31847.060；康熙 0427.110）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：辰陵切說文奉也受；辰陵切說文奉也受",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢪽",
@@ -675805,8 +676647,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31856.030",
    "kangxiRef": "0427.161",
-   "meaningZh": "部首手，8画。（见汉语大字典 31856.030；康熙 0427.161）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：蒸之上聲與等通",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢫒",
@@ -677121,8 +677965,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31877.070",
    "kangxiRef": "0434.241",
-   "meaningZh": "部首手，10画。（见汉语大字典 31877.070；康熙 0434.241）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文袌也或从手一作𠦘；説文袌也或从手一作𠦘",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢭨",
@@ -678458,8 +679304,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0440.181",
-   "meaningZh": "部首手，11画。（见康熙 0440.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：俗音來正作𢯦木名也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𢯧",
@@ -679268,8 +680116,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31911.020",
    "kangxiRef": "0445.341",
-   "meaningZh": "部首手，12画。（见汉语大字典 31911.020；康熙 0445.341）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：將由切說文束",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢱂",
@@ -683256,8 +684106,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0461.011",
-   "meaningZh": "部首手，17画。（见康熙 0461.011）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文礙不行也从叀",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢷠",
@@ -683401,8 +684253,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "31973.070",
    "kangxiRef": "0461.011",
-   "meaningZh": "部首手，17画。（见汉语大字典 31973.070；康熙 0461.011）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：山重皃；山重皃；舒布",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢷭",
@@ -684215,8 +685069,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0462.461",
-   "meaningZh": "部首手，19画。（见康熙 0462.461）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：正戸圭反持也提也二",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𢹄",
@@ -685690,8 +686546,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0468.191",
-   "meaningZh": "部首攴，7画。（见康熙 0468.191）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𢼵𢻰大剛卯也；𢼵𢻰太剛卯也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢻱",
@@ -685857,8 +686715,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0469.121",
-   "meaningZh": "部首攴，8画。（见康熙 0469.121）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：墾田也或作畇𢼇",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢼈",
@@ -686690,8 +687550,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0473.171",
-   "meaningZh": "部首攴，12画。（见康熙 0473.171）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：麻分也通作散",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢽴",
@@ -686919,8 +687781,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0474.131",
-   "meaningZh": "部首攴，13画。（见康熙 0474.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：牛刀切説文出游也一曰傲也隸作敖或作遨",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢾖",
@@ -686992,8 +687856,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0474.131",
-   "meaningZh": "部首攴，13画。（见康熙 0474.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：說文橦也或作揨𢾛㨃𣪼；說文橦也或作揨𢾛㨃𣪼",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𢾜",
@@ -687016,8 +687882,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0474.131",
-   "meaningZh": "部首攴，13画。（见康熙 0474.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：博雅𢾝㦎乖剌也或从殳；説文戾也；説文戾也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢾞",
@@ -687535,8 +688403,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0475.101",
-   "meaningZh": "部首攴，15画。（见康熙 0475.101）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：擊也或从手",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢿗",
@@ -687753,8 +688623,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0475.321",
-   "meaningZh": "部首攴，16画。（见康熙 0475.321）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：顙旱切雜肉也𨽻作",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢿲",
@@ -687765,8 +688637,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0475.321",
-   "meaningZh": "部首攴，16画。（见康熙 0475.321）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：説文䚫田也；擊也或从手从角；説文䚫田也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𢿳",
@@ -687904,8 +688778,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21477.180",
    "kangxiRef": "0475.330",
-   "meaningZh": "部首攴，17画。（见汉语大字典 21477.180；康熙 0475.330）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：倉刀反平持也又古文與操同",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𢿿",
@@ -687965,8 +688841,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0476.031",
-   "meaningZh": "部首攴，17画。（见康熙 0476.031）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：説文去隂之刑也引周書刖劓𣀈黥或作㭬古作劅；説文去隂之刑也引周書刖劓𣀈黥或作㭬古作劅",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣀉",
@@ -687977,8 +688855,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0476.031",
-   "meaningZh": "部首攴，17画。（见康熙 0476.031）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：倉刀切説文把持也或从文文二十",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣀊",
@@ -688091,8 +688971,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0476.131",
-   "meaningZh": "部首攴，18画。（见康熙 0476.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：弃也詐也或从𠷎；弃也詐也或从𠷎",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣀙",
@@ -688992,8 +689874,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32254.060",
    "kangxiRef": "0478.171",
-   "meaningZh": "部首斗，12画。（见汉语大字典 32254.060；康熙 0478.171）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：説文斛旁有𣂀；千遥切爾雅𣂀謂之疀或作𡳏；説文斛旁有𣂀；千遥切爾雅𣂀謂之疀或作𡳏",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣂂",
@@ -689750,8 +690634,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32029.040",
    "kangxiRef": "0481.010",
-   "meaningZh": "康熙字典仅注音：音劬（《集韻》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：說文斫也一曰鉏名或作𣃖",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣃙",
@@ -689776,8 +690662,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0481.131",
-   "meaningZh": "部首方，8画。（见康熙 0481.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：寒剛切説文方舟也禮天子造舟諸侯維",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣃛",
@@ -689954,8 +690842,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32177.020",
    "kangxiRef": "0483.100",
-   "meaningZh": "康熙字典仅注音：音義（《篇海類編》）；义阙",
-   "source": "kangxi-pron-only"
+   "meaningZh": "集韻（重文）：蒲光切説文溥也爾雅二達謂之𡵨旁隸作旁",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣃫",
@@ -691678,8 +692568,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21508.040",
    "kangxiRef": "0495.241",
-   "meaningZh": "部首日，10画。（见汉语大字典 21508.040；康熙 0495.241）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：施令以告四方故厂之从一口𤼵號者君后也又姓；施令以告四方故厂之从一口𤼵號者君后也又姓",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣆫",
@@ -693540,8 +694432,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21529.020",
    "kangxiRef": "0499.061",
-   "meaningZh": "部首日，14画。（见汉语大字典 21529.020；康熙 0499.061）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：明也或从样；明也或从样",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣉬",
@@ -694060,8 +694954,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21536.120",
    "kangxiRef": "0499.361",
-   "meaningZh": "部首日，15画。（见汉语大字典 21536.120；康熙 0499.361）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）（引证）：之戎切説文絿",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣊠",
@@ -694390,8 +695286,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80023.070",
    "kangxiRef": "0500.251",
-   "meaningZh": "部首日，16画。（见汉语大字典 80023.070；康熙 0500.251）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：說文山在蜀湔氐西徼外或作",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣊾",
@@ -695355,8 +696253,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0502.111",
-   "meaningZh": "部首曰，9画。（见康熙 0502.111）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：吕張切説文善也一曰甚",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣌪",
@@ -696708,8 +697608,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0507.051",
-   "meaningZh": "部首月，20画。（见康熙 0507.051）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：脣闕謂之𣎯；脣闕謂之𣎯；脣病；脣病；脣闕謂之𣎯；脣病；脣病；脣闕謂之𣎯",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣎰",
@@ -696983,8 +697885,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21162.040",
    "kangxiRef": "0513.011",
-   "meaningZh": "部首木，7画。（见汉语大字典 21162.040；康熙 0513.011）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：田器説文臿也一曰徙土輂齊人語或作梩耜𦓨𣏌䎣；臿也或作𣏌；臿也或作𣏌；臿也或作𣏌；臿也或作𣏌",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣏍",
@@ -698705,8 +699609,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0526.211",
-   "meaningZh": "部首木，10画。（见康熙 0526.211）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：木得風也；木得風也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣑾",
@@ -699329,8 +700235,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21228.050",
    "kangxiRef": "0531.131",
-   "meaningZh": "部首木，11画。（见汉语大字典 21228.050；康熙 0531.131）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：木名郭璞曰楩屬似豫章",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣒾",
@@ -701983,8 +702891,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0546.251",
-   "meaningZh": "部首木，14画。（见康熙 0546.251）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（重文）（引证）：記逆反酸棗木也",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "variant"
   },
   {
    "char": "𣗦",
@@ -703018,8 +703928,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21284.130",
    "kangxiRef": "0551.181",
-   "meaningZh": "部首木，15画。（见汉语大字典 21284.130；康熙 0551.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：説文水上横木；木名枳也有實如柚或作□",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣙝",
@@ -703108,8 +704020,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0551.181",
-   "meaningZh": "部首木，15画。（见康熙 0551.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：音苦盍反酒器也俗",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𣙦",
@@ -703631,8 +704545,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0555.311",
-   "meaningZh": "部首木，16画。（见康熙 0555.311）",
-   "source": "tier2b-structural"
+   "meaningZh": "龍龕手鑑（引证）：布莽反教也見郭迻音",
+   "source": "p3-longkan-cite",
+   "classicBook": "龍龕手鑑",
+   "classicVia": "direct"
   },
   {
    "char": "𣚵",
@@ -704724,8 +705640,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21302.070",
    "kangxiRef": "0558.091",
-   "meaningZh": "部首木，17画。（见汉语大字典 21302.070；康熙 0558.091）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：織具所以行緯也或作𥭟梭；拘引也",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣜥",
@@ -705611,8 +706529,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0559.261",
-   "meaningZh": "部首木，18画。（见康熙 0559.261）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：囊張大貌；説文；普刀切囊張大貌文七",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣞊",
@@ -706765,8 +707685,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21321.040",
    "kangxiRef": "0563.061",
-   "meaningZh": "部首木，21画。（见汉语大字典 21321.040；康熙 0563.061）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：敕倫切說文木也引夏書杶榦栝柏或从熏亦作𣠍杻橁通作椿文十九",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣠐",
@@ -707101,8 +708023,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "80021.280",
    "kangxiRef": "0563.231",
-   "meaningZh": "部首木，22画。（见汉语大字典 80021.280；康熙 0563.231）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：數還切閉；數還切閉",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣠰",
@@ -707621,8 +708545,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "21326.040",
    "kangxiRef": "0564.181",
-   "meaningZh": "部首木，25画。（见汉语大字典 21326.040；康熙 0564.181）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻：奴當切説文槖也一曰有底曰𣡦無底曰槖亦姓隸作囊",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣡨",
@@ -708374,8 +709300,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32147.050",
    "kangxiRef": "0570.140",
-   "meaningZh": "部首欠，13画。（见汉语大字典 32147.050；康熙 0570.140）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：𣣤𣣤不可知也；𣣤𣣤不可知也",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣣥",
@@ -708662,8 +709590,10 @@
    "liushu": "形声",
    "hanyuDazidianRef": "32150.100",
    "kangxiRef": "0572.040",
-   "meaningZh": "部首欠，15画。（见汉语大字典 32150.100；康熙 0572.040）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（重文）：説文𣣳𣣳氣出貌或作𣤍",
+   "source": "p3-jiyun-gloss",
+   "classicBook": "集韻",
+   "classicVia": "variant"
   },
   {
    "char": "𣤏",
@@ -710523,8 +711453,10 @@
    "hanyuPinyin": null,
    "liushu": "形声",
    "kangxiRef": "0580.081",
-   "meaningZh": "部首歹，9画。（见康熙 0580.081）",
-   "source": "tier2b-structural"
+   "meaningZh": "集韻（引证）：闕單于名；闕單于名",
+   "source": "p3-jiyun-cite",
+   "classicBook": "集韻",
+   "classicVia": "direct"
   },
   {
    "char": "𣧴",
@@ -712286,43 +713218,45 @@
   "total": 55000,
   "kangxi-shuowen-ws": 2253,
   "variant-propagated": 2040,
-  "tier2b-structural": 10955,
+  "tier2b-structural": 10605,
   "kangxi-text-ws": 9640,
   "kangxi-full-mit": 2903,
   "kangxi-full-mit-cite": 626,
   "unihan-alignment": 2897,
-  "kangxi-pron-only": 812,
+  "kangxi-pron-only": 704,
   "kangxi-classic-ws": 342,
+  "p3-jiyun-gloss": 248,
+  "p3-longkan-cite": 32,
   "kangxi-variant-ref": 150,
+  "p3-jiyun-cite": 168,
   "variant-propagated-unihan": 1734,
   "kangxi-text-pkg": 6808,
+  "p3-longkan-gloss": 10,
   "kangxi-shuowen-pkg": 7568,
   "kangxi-pkg-defs": 5587,
   "kangxi-classic-pkg": 685,
-  "meaningBearing": 43233,
-  "coverageByMeaning": 0.7861,
+  "meaningBearing": 43691,
+  "coverageByMeaning": 0.7944,
   "tieredCoverage": {
    "bmp": {
-    "covered": 20866,
+    "covered": 20870,
     "total": 20927,
-    "rate": 0.9971
+    "rate": 0.9973
    },
    "bmpExtA": {
-    "covered": 26590,
+    "covered": 26603,
     "total": 26719,
-    "rate": 0.9952
+    "rate": 0.9957
    },
    "extBplus": {
-    "covered": 16642,
+    "covered": 17087,
     "total": 28280,
-    "rate": 0.5885
+    "rate": 0.6042
    }
   },
-  "variantPropagated": 2040,
-  "variantPropagatedUnihan": 1734,
-  "kangxiFullGloss": 2903,
-  "kangxiFullCite": 626,
-  "gapPronOnlyInKangxi": 3659,
-  "gapNotInKangxi": 9842
+  "p3Gloss": 258,
+  "p3Cite": 200,
+  "p3Skipped": 11309,
+  "remainderNoMeaning": 11309
  }
 }
