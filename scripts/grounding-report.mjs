@@ -40,12 +40,9 @@ const report = {
     fields: fmap.totalFields,
     charMeanings: meanings.stats.total,
     charMeaningCoverage: meanings.stats.coverageByMeaning,
-    charMeaningTiers: {
-      distributional: meanings.stats['tier1-distributional'],
-      alignment: meanings.stats['tier2a-alignment'],
-      variant: meanings.stats['tier3-variant'],
-      structural: meanings.stats['tier2b-structural']
-    }
+    charMeaningTiers: Object.fromEntries(
+      Object.entries(meanings.stats).filter(([k]) => k !== 'total' && k !== 'coverageByMeaning')
+    )
   },
   grounding: {
     total,
