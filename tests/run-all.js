@@ -295,7 +295,7 @@ check('词典结构校验', lexValid.valid, lexValid.errors.join('; '));
 const lex = loadLexicon();
 check('词根 218365 条', lex.size === 218365, `实际 ${lex.size}`); // round181 gapfill +60概念：3257→63436，verbatim 273→172（填补101真缺口）
 check('语义场 193 个', lex.fields().length === 193, lex.fields().length + ' 个');
-check('每场规模 ≥1 且 ≤ max(2000, 45%词根)', (() => { const cap = Math.max(2000, Math.ceil(lex.size * 0.45)); return lex.fields().every((f) => { const n = lex.byField.get(f).length; return n >= 1 && n <= cap; }); })(), 'cap=' + Math.max(2000, Math.ceil(lex.size * 0.45)) + ' abstract1=' + (lex.byField.get('abstract1') || []).length + ' 占比=' + ((lex.byField.get('abstract1') || []).length / lex.size * 100).toFixed(1) + '%'); // 口径留痕：round185 上限 40→100000；2026-11-22 场塌缩修复后改规模感知 max(100000,70%)；2026-11-23 #106 按承诺收紧为 45%（绝对下限只留 2000 供小词库，100000 在 21.8 万词根下等于 45.8%，会架空收紧）。abstract1 的分层溯源见 docs/EXPANSION-FULL-CURATION-PLAN.md §8.2
+check('每场规模 ≥1 且 ≤ max(2000, 45%词根)', (() => { const cap = Math.max(2000, Math.ceil(lex.size * 0.45)); return lex.fields().every((f) => { const n = lex.byField.get(f).length; return n >= 1 && n <= cap; }); })(), 'cap=' + Math.max(2000, Math.ceil(lex.size * 0.45)) + ' abstract1=' + (lex.byField.get('抽象·2') || []).length + ' 占比=' + ((lex.byField.get('抽象·2') || []).length / lex.size * 100).toFixed(1) + '%'); // 口径留痕：round185 上限 40→100000；2026-11-22 场塌缩修复后改规模感知 max(100000,70%)；2026-11-23 #106 按承诺收紧为 45%（绝对下限只留 2000 供小词库，100000 在 21.8 万词根下等于 45.8%，会架空收紧）。abstract1 的分层溯源见 docs/EXPANSION-FULL-CURATION-PLAN.md §8.2
 check('(s3a,s3b) 索引可用', lex.getPair(0, 0)?.lemma_zh === '存在');
 check('id 索引可用', lex.getId(41)?.lemma_en === 'cause');
 check('id 1..3046 连续无缺', lex.roots.every((r, i) => r.id === i + 1)); // round132：3044→3045（T36）

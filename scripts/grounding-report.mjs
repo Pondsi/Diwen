@@ -14,7 +14,7 @@ for (const r of roots) {
   const s = r.grounding?.status || 'NONE';
   stat[s] = (stat[s] || 0) + 1;
   puritySum += r.grounding?.purity || 0;
-  const f = r.field_zh || '(未映射)';
+  const f = r.field || '(未映射)';
   if (!fieldStat.has(f)) fieldStat.set(f, { total: 0, grounded: 0 });
   const e = fieldStat.get(f);
   e.total++;

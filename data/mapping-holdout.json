@@ -1,234 +1,234 @@
 {
-  "version": 1,
-  "note": "留出集：与调参集不重叠，用于检验别名/守卫是否过拟合。",
-  "cases": [
-    {
-      "id": "h-01",
-      "domain": "agent",
-      "text": "系统开始执行任务并报告结果",
-      "gold": [
-        "begin",
-        "execute",
-        "report",
-        "result",
-        "system",
-        "task"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-02",
-      "domain": "agent",
-      "text": "证据被归档，摘要已生成",
-      "gold": [
-        "evidence",
-        "archive",
-        "summarize",
-        "summary_22493",
-        "becoming"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-03",
-      "domain": "medical",
-      "text": "患者生命体征变化，医生观察",
-      "gold": [
-        "live",
-        "change",
-        "observe",
-        "patient_r",
-        "sign_16167",
-        "doctor"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-04",
-      "domain": "legal",
-      "text": "合同宣告结束",
-      "gold": [
-        "declare",
-        "end",
-        "contract"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-05",
-      "domain": "legal",
-      "text": "拒绝支付，承诺归还",
-      "gold": [
-        "refuse",
-        "pay",
-        "promise",
-        "repay",
-        "general_promise_24481"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-06",
-      "domain": "engineering",
-      "text": "增加容量，减少延迟",
-      "gold": [
-        "increase",
-        "decrease",
-        "delay",
-        "capacity"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-07",
-      "domain": "agent",
-      "text": "记忆被召回，知识被分享",
-      "gold": [
-        "recall",
-        "knowledge",
-        "share",
-        "memory"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-08",
-      "domain": "speech",
-      "text": "警告威胁，请求协作",
-      "gold": [
-        "warn",
-        "threaten",
-        "request",
-        "collaborate"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-09",
-      "domain": "engineering",
-      "text": "整体损坏，部分修复",
-      "gold": [
-        "whole",
-        "break",
-        "part",
-        "fix"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-10",
-      "domain": "perception",
-      "text": "相信证据，否认幻觉",
-      "gold": [
-        "believe",
-        "evidence",
-        "deny",
-        "hallucinate",
-        "model_hallucination_24445"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-11",
-      "domain": "perception",
-      "text": "症状消失，注意转移",
-      "gold": [
-        "vanish",
-        "notice",
-        "transfer",
-        "symptom"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-12",
-      "domain": "causation",
-      "text": "创造可能",
-      "gold": [
-        "create",
-        "possible"
-      ],
-      "expectStatus": "STRUCTURED"
-    },
-    {
-      "id": "h-neg-01",
-      "domain": "negative",
-      "text": "天气晴朗适合散步",
-      "gold": [
-        "weather",
-        "sunny",
-        "suitable",
-        "walk"
-      ],
-      "expectStatus": "REJECT"
-    },
-    {
-      "id": "h-neg-02",
-      "domain": "negative",
-      "text": "孩子开心地笑",
-      "gold": [
-        "kid",
-        "happy_8685",
-        "laugh"
-      ],
-      "expectStatus": "REJECT"
-    },
-    {
-      "id": "h-nat-01",
-      "domain": "natural",
-      "text": "医生给病人开了药",
-      "gold": [
-        "doctor",
-        "patient"
-      ],
-      "expectStatus": "REJECT"
-    },
-    {
-      "id": "h-nat-02",
-      "domain": "natural",
-      "text": "霭霭暮色沉沉",
-      "gold": [
-        "dusk_12797",
-        "heavy_12539"
-      ],
-      "expectStatus": "REJECT"
-    },
-    {
-      "id": "h-nat-03",
-      "domain": "natural",
-      "text": "公司决定裁员",
-      "gold": [
-        "company",
-        "decision",
-        "layoff_8473"
-      ],
-      "expectStatus": "REJECT"
-    },
-    {
-      "id": "h-nat-04",
-      "domain": "natural",
-      "text": "曦光映照山峦",
-      "gold": [
-        "light_n",
-        "illuminate_13909",
-        "mountain_ranges_18037"
-      ],
-      "expectStatus": "REJECT"
-    },
-    {
-      "id": "h-nat-05",
-      "domain": "natural",
-      "text": "患者服药后疼痛减轻",
-      "gold": [
-        "decrease",
-        "patient_r",
-        "take_medicine",
-        "pain",
-        "reduce_3931"
-      ],
-      "expectStatus": "STRUCTURED"
-    }
-  ],
-  "relabeled": "round186-C2-consensus-dense",
-  "semanticApproval": false
+ "version": 1,
+ "note": "留出集：与调参集不重叠，用于检验别名/守卫是否过拟合。",
+ "cases": [
+  {
+   "id": "h-01",
+   "domain": "施事",
+   "text": "系统开始执行任务并报告结果",
+   "gold": [
+    "begin",
+    "execute",
+    "report",
+    "result",
+    "system",
+    "task"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-02",
+   "domain": "施事",
+   "text": "证据被归档，摘要已生成",
+   "gold": [
+    "evidence",
+    "archive",
+    "summarize",
+    "summary_22493",
+    "becoming"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-03",
+   "domain": "医药",
+   "text": "患者生命体征变化，医生观察",
+   "gold": [
+    "live",
+    "change",
+    "observe",
+    "patient_r",
+    "sign_16167",
+    "doctor"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-04",
+   "domain": "法律",
+   "text": "合同宣告结束",
+   "gold": [
+    "declare",
+    "end",
+    "contract"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-05",
+   "domain": "法律",
+   "text": "拒绝支付，承诺归还",
+   "gold": [
+    "refuse",
+    "pay",
+    "promise",
+    "repay",
+    "general_promise_24481"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-06",
+   "domain": "工程",
+   "text": "增加容量，减少延迟",
+   "gold": [
+    "increase",
+    "decrease",
+    "delay",
+    "capacity"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-07",
+   "domain": "施事",
+   "text": "记忆被召回，知识被分享",
+   "gold": [
+    "recall",
+    "knowledge",
+    "share",
+    "memory"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-08",
+   "domain": "言语",
+   "text": "警告威胁，请求协作",
+   "gold": [
+    "warn",
+    "threaten",
+    "request",
+    "collaborate"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-09",
+   "domain": "工程",
+   "text": "整体损坏，部分修复",
+   "gold": [
+    "whole",
+    "break",
+    "part",
+    "fix"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-10",
+   "domain": "感知",
+   "text": "相信证据，否认幻觉",
+   "gold": [
+    "believe",
+    "evidence",
+    "deny",
+    "hallucinate",
+    "model_hallucination_24445"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-11",
+   "domain": "感知",
+   "text": "症状消失，注意转移",
+   "gold": [
+    "vanish",
+    "notice",
+    "transfer",
+    "symptom"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-12",
+   "domain": "因果",
+   "text": "创造可能",
+   "gold": [
+    "create",
+    "possible"
+   ],
+   "expectStatus": "STRUCTURED"
+  },
+  {
+   "id": "h-neg-01",
+   "domain": "否定",
+   "text": "天气晴朗适合散步",
+   "gold": [
+    "weather",
+    "sunny",
+    "suitable",
+    "walk"
+   ],
+   "expectStatus": "REJECT"
+  },
+  {
+   "id": "h-neg-02",
+   "domain": "否定",
+   "text": "孩子开心地笑",
+   "gold": [
+    "kid",
+    "happy_8685",
+    "laugh"
+   ],
+   "expectStatus": "REJECT"
+  },
+  {
+   "id": "h-nat-01",
+   "domain": "自然",
+   "text": "医生给病人开了药",
+   "gold": [
+    "doctor",
+    "patient"
+   ],
+   "expectStatus": "REJECT"
+  },
+  {
+   "id": "h-nat-02",
+   "domain": "自然",
+   "text": "霭霭暮色沉沉",
+   "gold": [
+    "dusk_12797",
+    "heavy_12539"
+   ],
+   "expectStatus": "REJECT"
+  },
+  {
+   "id": "h-nat-03",
+   "domain": "自然",
+   "text": "公司决定裁员",
+   "gold": [
+    "company",
+    "decision",
+    "layoff_8473"
+   ],
+   "expectStatus": "REJECT"
+  },
+  {
+   "id": "h-nat-04",
+   "domain": "自然",
+   "text": "曦光映照山峦",
+   "gold": [
+    "light_n",
+    "illuminate_13909",
+    "mountain_ranges_18037"
+   ],
+   "expectStatus": "REJECT"
+  },
+  {
+   "id": "h-nat-05",
+   "domain": "自然",
+   "text": "患者服药后疼痛减轻",
+   "gold": [
+    "decrease",
+    "patient_r",
+    "take_medicine",
+    "pain",
+    "reduce_3931"
+   ],
+   "expectStatus": "STRUCTURED"
+  }
+ ],
+ "relabeled": "round186-C2-consensus-dense",
+ "semanticApproval": false
 }

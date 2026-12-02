@@ -1,1641 +1,1641 @@
 {
-  "format": "diwen-zh-sense-gold/1",
-  "sourceLanguage": "zh",
-  "independentGold": true,
-  "semanticApproval": false,
-  "frozen": true,
-  "role": "D6 冻结留出集（≥100，不调参，代批签名防篡改）",
-  "splitSeed": 1,
-  "splitMethod": "stratified-by-surface-proportional-lcg",
-  "holdoutTarget": 120,
-  "holdoutSize": 116,
-  "devSize": 210,
-  "goldSize": 326,
-  "signature": "449b948a3fa892e695ec59be01d96ddaf2b23ca09b0598d81f5294c9abe67fed",
-  "entries": [
-    {
-      "id": "g0001",
-      "text": "她面上带着温和的笑容。",
-      "surface": "面",
-      "sense_key": "face",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": 958,
-      "verbatim": false,
-      "domain": "coreSingle1",
-      "polysemyDegree": 9
-    },
-    {
-      "id": "g0008",
-      "text": "妈妈用白面蒸了一锅馒头。",
-      "surface": "面",
-      "sense_key": "flour",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": 1498,
-      "verbatim": false,
-      "domain": "tool1",
-      "polysemyDegree": 9
-    },
-    {
-      "id": "g0010",
-      "text": "晚上我们吃炸酱面吧。",
-      "surface": "面",
-      "sense_key": "noodle",
-      "span": [
-        7,
-        8
-      ],
-      "conceptId": 359,
-      "verbatim": false,
-      "domain": "food2",
-      "polysemyDegree": 9
-    },
-    {
-      "id": "g0012",
-      "text": "墙上挂着一面圆镜子。",
-      "surface": "面",
-      "sense_key": "measure_word",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 9
-    },
-    {
-      "id": "g0014",
-      "text": "墙上刷了一层白漆。",
-      "surface": "白",
-      "sense_key": "white",
-      "span": [
-        6,
-        7
-      ],
-      "conceptId": 1280,
-      "verbatim": false,
-      "domain": "qualAdj1_0",
-      "polysemyDegree": 11
-    },
-    {
-      "id": "g0018",
-      "text": "请在白纸上写下名字。",
-      "surface": "白",
-      "sense_key": "blank",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": 53,
-      "verbatim": false,
-      "domain": "existence",
-      "polysemyDegree": 11
-    },
-    {
-      "id": "g0021",
-      "text": "这篇课文是用白话写的。",
-      "surface": "白",
-      "sense_key": "vernacular",
-      "span": [
-        6,
-        7
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 11
-    },
-    {
-      "id": "g0022",
-      "text": "老师让我们把古文译成白话。",
-      "surface": "白",
-      "sense_key": "vernacular",
-      "span": [
-        10,
-        11
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 11
-    },
-    {
-      "id": "g0027",
-      "text": "这支球队各有所长。",
-      "surface": "长",
-      "sense_key": "strong_point",
-      "span": [
-        7,
-        8
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0028",
-      "text": "每个人都有自己的长处。",
-      "surface": "长",
-      "sense_key": "strong_point",
-      "span": [
-        8,
-        9
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0029",
-      "text": "孩子今年长高了不少。",
-      "surface": "长",
-      "sense_key": "grow",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": 1603,
-      "verbatim": false,
-      "domain": "nature2",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0030",
-      "text": "雨后的竹笋长得飞快。",
-      "surface": "长",
-      "sense_key": "grow",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": 1603,
-      "verbatim": false,
-      "domain": "nature2",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0035",
-      "text": "这个箱子很重，我搬不动。",
-      "surface": "重",
-      "sense_key": "heavy",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": 165,
-      "verbatim": false,
-      "domain": "quantity",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0036",
-      "text": "他背着一个沉重的包。",
-      "surface": "重",
-      "sense_key": "heavy",
-      "span": [
-        6,
-        7
-      ],
-      "conceptId": 165,
-      "verbatim": false,
-      "domain": "quantity",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0040",
-      "text": "他特别看重朋友间的信任。",
-      "surface": "重",
-      "sense_key": "attach_importance",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0041",
-      "text": "请把文件重新保存一次。",
-      "surface": "重",
-      "sense_key": "repeat",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0047",
-      "text": "新学期九月一号开学。",
-      "surface": "开",
-      "sense_key": "begin",
-      "span": [
-        7,
-        8
-      ],
-      "conceptId": 45,
-      "verbatim": false,
-      "domain": "causation",
-      "polysemyDegree": 10
-    },
-    {
-      "id": "g0048",
-      "text": "比赛马上就要开始了。",
-      "surface": "开",
-      "sense_key": "begin",
-      "span": [
-        6,
-        7
-      ],
-      "conceptId": 45,
-      "verbatim": false,
-      "domain": "causation",
-      "polysemyDegree": 10
-    },
-    {
-      "id": "g0050",
-      "text": "船长把船开出了港口。",
-      "surface": "开",
-      "sense_key": "drive",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": 1539,
-      "verbatim": false,
-      "domain": "motion1",
-      "polysemyDegree": 10
-    },
-    {
-      "id": "g0055",
-      "text": "锅里的水已经开了。",
-      "surface": "开",
-      "sense_key": "boil",
-      "span": [
-        6,
-        7
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 10
-    },
-    {
-      "id": "g0057",
-      "text": "这里人很少，很安静。",
-      "surface": "少",
-      "sense_key": "few",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": 162,
-      "verbatim": false,
-      "domain": "quantity",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0058",
-      "text": "他平时很少说话。",
-      "surface": "少",
-      "sense_key": "few",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": 162,
-      "verbatim": false,
-      "domain": "quantity",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0059",
-      "text": "这碗汤里少了点盐。",
-      "surface": "少",
-      "sense_key": "lack",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0066",
-      "text": "这盆花生了不少新芽。",
-      "surface": "生",
-      "sense_key": "grow",
-      "span": [
-        3,
-        4
-      ],
-      "conceptId": 1603,
-      "verbatim": false,
-      "domain": "nature2",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0072",
-      "text": "妈妈生我养我不容易。",
-      "surface": "生",
-      "sense_key": "bear",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": 815,
-      "verbatim": false,
-      "domain": "freq5e",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0074",
-      "text": "别喝生水，容易闹肚子。",
-      "surface": "生",
-      "sense_key": "raw",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": 341,
-      "verbatim": false,
-      "domain": "food2",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0076",
-      "text": "老师表扬了那位值日生。",
-      "surface": "生",
-      "sense_key": "student",
-      "span": [
-        9,
-        10
-      ],
-      "conceptId": 208,
-      "verbatim": false,
-      "domain": "social",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0077",
-      "text": "他日积月累，攒下不少经验。",
-      "surface": "累",
-      "sense_key": "accumulate",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0082",
-      "text": "他一时糊涂，连累了全家。",
-      "surface": "累",
-      "sense_key": "implicate",
-      "span": [
-        7,
-        8
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0084",
-      "text": "远处海面上漂着一个白点。",
-      "surface": "点",
-      "sense_key": "dot",
-      "span": [
-        10,
-        11
-      ],
-      "conceptId": 1855,
-      "verbatim": false,
-      "domain": "math1",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0085",
-      "text": "这一点你说得很对。",
-      "surface": "点",
-      "sense_key": "aspect",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": 3041,
-      "verbatim": false,
-      "domain": "existence",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0086",
-      "text": "他身上的优点真不少。",
-      "surface": "点",
-      "sense_key": "aspect",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": 3041,
-      "verbatim": false,
-      "domain": "existence",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0091",
-      "text": "他听完微微点了一下头。",
-      "surface": "点",
-      "sense_key": "nod",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0094",
-      "text": "南北气候的差异很明显。",
-      "surface": "差",
-      "sense_key": "difference",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": 1840,
-      "verbatim": false,
-      "domain": "math1",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0096",
-      "text": "这家店的服务质量很差。",
-      "surface": "差",
-      "sense_key": "poor",
-      "span": [
-        9,
-        10
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0099",
-      "text": "上级差他去外地办事。",
-      "surface": "差",
-      "sense_key": "dispatch",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0104",
-      "text": "这篇课文我早就背熟了。",
-      "surface": "背",
-      "sense_key": "recite",
-      "span": [
-        7,
-        8
-      ],
-      "conceptId": 2583,
-      "verbatim": false,
-      "domain": "teaching1",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0106",
-      "text": "她背着孩子走过田埂。",
-      "surface": "背",
-      "sense_key": "carry",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": 1416,
-      "verbatim": false,
-      "domain": "actVerb2",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0107",
-      "text": "他这样做违背了约定。",
-      "surface": "背",
-      "sense_key": "violate",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0108",
-      "text": "我们不能背信弃义。",
-      "surface": "背",
-      "sense_key": "violate",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0111",
-      "text": "这真是个好主意。",
-      "surface": "好",
-      "sense_key": "good",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": 181,
-      "verbatim": false,
-      "domain": "evaluation",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0115",
-      "text": "他从小就好打篮球。",
-      "surface": "好",
-      "sense_key": "like",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": 779,
-      "verbatim": false,
-      "domain": "freq5c",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0119",
-      "text": "今天天气好热啊。",
-      "surface": "好",
-      "sense_key": "very",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0120",
-      "text": "他跑得好快，我都追不上。",
-      "surface": "好",
-      "sense_key": "very",
-      "span": [
-        3,
-        4
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0125",
-      "text": "这座教堂有一百多年的历史了。",
-      "surface": "教",
-      "sense_key": "religion",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": 1953,
-      "verbatim": false,
-      "domain": "religion1",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0126",
-      "text": "他研究佛教艺术已经十几年了。",
-      "surface": "教",
-      "sense_key": "religion",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": 1953,
-      "verbatim": false,
-      "domain": "religion1",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0129",
-      "text": "她在培训班教孩子们画画。",
-      "surface": "教",
-      "sense_key": "teach",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": 242,
-      "verbatim": false,
-      "domain": "education",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0132",
-      "text": "他轻轻一掰，就把筷子折成两段。",
-      "surface": "折",
-      "sense_key": "break",
-      "span": [
-        10,
-        11
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0138",
-      "text": "请把这张纸对折以后再剪。",
-      "surface": "折",
-      "sense_key": "fold",
-      "span": [
-        6,
-        7
-      ],
-      "conceptId": 1223,
-      "verbatim": false,
-      "domain": "actVerb1_0",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0140",
-      "text": "店庆期间全场都有折扣。",
-      "surface": "折",
-      "sense_key": "discount",
-      "span": [
-        8,
-        9
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0141",
-      "text": "这本书打五折就能买到。",
-      "surface": "折",
-      "sense_key": "discount",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0142",
-      "text": "妹妹坐在院子里数星星。",
-      "surface": "数",
-      "sense_key": "count_v",
-      "span": [
-        7,
-        8
-      ],
-      "conceptId": 1237,
-      "verbatim": false,
-      "domain": "actVerb2",
-      "polysemyDegree": 7
-    },
-    {
-      "id": "g0143",
-      "text": "出纳把收到的现金数了两遍。",
-      "surface": "数",
-      "sense_key": "count_v",
-      "span": [
-        8,
-        9
-      ],
-      "conceptId": 1237,
-      "verbatim": false,
-      "domain": "actVerb2",
-      "polysemyDegree": 7
-    },
-    {
-      "id": "g0148",
-      "text": "他在外地工作了数年。",
-      "surface": "数",
-      "sense_key": "several",
-      "span": [
-        7,
-        8
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 7
-    },
-    {
-      "id": "g0149",
-      "text": "屋里只坐着数人，显得很冷清。",
-      "surface": "数",
-      "sense_key": "several",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 7
-    },
-    {
-      "id": "g0154",
-      "text": "孩子藏在了门后面。",
-      "surface": "藏",
-      "sense_key": "hide",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": 1387,
-      "verbatim": false,
-      "domain": "corePron2",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0156",
-      "text": "放学后孩子们在院子里玩捉迷藏。",
-      "surface": "藏",
-      "sense_key": "hide",
-      "span": [
-        13,
-        14
-      ],
-      "conceptId": 1387,
-      "verbatim": false,
-      "domain": "corePron2",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0159",
-      "text": "这家图书馆的藏书很丰富。",
-      "surface": "藏",
-      "sense_key": "store",
-      "span": [
-        6,
-        7
-      ],
-      "conceptId": 802,
-      "verbatim": false,
-      "domain": "freq5e",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0163",
-      "text": "我们打算明年去西藏旅行。",
-      "surface": "藏",
-      "sense_key": "tibet",
-      "span": [
-        8,
-        9
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0166",
-      "text": "这几天天气十分恶劣。",
-      "surface": "恶",
-      "sense_key": "bad",
-      "span": [
-        7,
-        8
-      ],
-      "conceptId": 182,
-      "verbatim": false,
-      "domain": "evaluation",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0168",
-      "text": "熬夜抽烟都是伤身的恶习。",
-      "surface": "恶",
-      "sense_key": "bad",
-      "span": [
-        9,
-        10
-      ],
-      "conceptId": 182,
-      "verbatim": false,
-      "domain": "evaluation",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0172",
-      "text": "他深恶这种弄虚作假的风气。",
-      "surface": "恶",
-      "sense_key": "detest",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": 2321,
-      "verbatim": false,
-      "domain": "emotion4",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0177",
-      "text": "这种奉承话听了让人恶心。",
-      "surface": "恶",
-      "sense_key": "nausea",
-      "span": [
-        9,
-        10
-      ],
-      "conceptId": 2489,
-      "verbatim": false,
-      "domain": "sensation1",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0179",
-      "text": "山路陡峭，走起来十分艰难。",
-      "surface": "难",
-      "sense_key": "difficult",
-      "span": [
-        11,
-        12
-      ],
-      "conceptId": 186,
-      "verbatim": false,
-      "domain": "evaluation",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0182",
-      "text": "这场灾难给小镇带来了巨大损失。",
-      "surface": "难",
-      "sense_key": "disaster",
-      "span": [
-        3,
-        4
-      ],
-      "conceptId": 2910,
-      "verbatim": false,
-      "domain": "abstract3",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0185",
-      "text": "对方故意刁难，不肯签字。",
-      "surface": "难",
-      "sense_key": "interrogate",
-      "span": [
-        5,
-        6
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0188",
-      "text": "劳资双方在工资方面终于谈妥了。",
-      "surface": "方面",
-      "sense_key": "aspect",
-      "span": [
-        7,
-        9
-      ],
-      "conceptId": 3041,
-      "verbatim": false,
-      "domain": "existence",
-      "polysemyDegree": 1
-    },
-    {
-      "id": "g0190",
-      "text": "他这个人特别爱面子。",
-      "surface": "面子",
-      "sense_key": "prestige",
-      "span": [
-        7,
-        9
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0193",
-      "text": "看在老同学的面子上，他答应帮忙。",
-      "surface": "面子",
-      "sense_key": "favor",
-      "span": [
-        6,
-        8
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0198",
-      "text": "这块料子的面子比里子光滑。",
-      "surface": "面子",
-      "sense_key": "surface",
-      "span": [
-        5,
-        7
-      ],
-      "conceptId": 2366,
-      "verbatim": false,
-      "domain": "space2",
-      "polysemyDegree": 3
-    },
-    {
-      "id": "g0199",
-      "text": "医生给他做了全面的检查。",
-      "surface": "全面",
-      "sense_key": "comprehensive",
-      "span": [
-        6,
-        8
-      ],
-      "conceptId": 3040,
-      "verbatim": false,
-      "domain": "existence",
-      "polysemyDegree": 1
-    },
-    {
-      "id": "g0203",
-      "text": "普查结果显示，全国人口略有增长。",
-      "surface": "人口",
-      "sense_key": "population",
-      "span": [
-        9,
-        11
-      ],
-      "conceptId": 3046,
-      "verbatim": false,
-      "domain": "measure2",
-      "polysemyDegree": 1
-    },
-    {
-      "id": "g0206",
-      "text": "农场的面积比去年扩大了一倍。",
-      "surface": "面积",
-      "sense_key": "area",
-      "span": [
-        3,
-        5
-      ],
-      "conceptId": 3043,
-      "verbatim": false,
-      "domain": "measure2",
-      "polysemyDegree": 1
-    },
-    {
-      "id": "g0210",
-      "text": "简历上的业绩注水，面试一问就露馅。",
-      "surface": "注水",
-      "sense_key": "inflate",
-      "span": [
-        6,
-        8
-      ],
-      "conceptId": 3045,
-      "verbatim": false,
-      "domain": "causation",
-      "polysemyDegree": 1
-    },
-    {
-      "id": "g0211",
-      "text": "杯子满了。",
-      "surface": "满",
-      "sense_key": "full",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": 54,
-      "verbatim": false,
-      "domain": "existence",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0213",
-      "text": "假期满了。",
-      "surface": "满",
-      "sense_key": "reach_limit",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0215",
-      "text": "他骄傲自满。",
-      "surface": "满",
-      "sense_key": "conceited",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0218",
-      "text": "满堂喝彩。",
-      "surface": "满",
-      "sense_key": "whole",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 5
-    },
-    {
-      "id": "g0223",
-      "text": "他空跑了一趟。",
-      "surface": "空",
-      "sense_key": "in_vain",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0225",
-      "text": "空军出发了。",
-      "surface": "空",
-      "sense_key": "sky",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0227",
-      "text": "空出一个格子。",
-      "surface": "空",
-      "sense_key": "vacate",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0229",
-      "text": "这块空地闲置。",
-      "surface": "空",
-      "sense_key": "unused",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0231",
-      "text": "这是真的。",
-      "surface": "真",
-      "sense_key": "true",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": 57,
-      "verbatim": false,
-      "domain": "existence",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0232",
-      "text": "真心待人。",
-      "surface": "真",
-      "sense_key": "true",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": 57,
-      "verbatim": false,
-      "domain": "existence",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0233",
-      "text": "他真好。",
-      "surface": "真",
-      "sense_key": "indeed",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0239",
-      "text": "他画了一幅写真。",
-      "surface": "真",
-      "sense_key": "portrait",
-      "span": [
-        6,
-        7
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0243",
-      "text": "假手于人。",
-      "surface": "假",
-      "sense_key": "borrow",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0246",
-      "text": "假如明天下雨。",
-      "surface": "假",
-      "sense_key": "suppose",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0247",
-      "text": "他请假了。",
-      "surface": "假",
-      "sense_key": "vacation",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0252",
-      "text": "打信号弹。",
-      "surface": "打",
-      "sense_key": "emit",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0255",
-      "text": "打球健身。",
-      "surface": "打",
-      "sense_key": "play",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0256",
-      "text": "孩子打秋千。",
-      "surface": "打",
-      "sense_key": "play",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0260",
-      "text": "买了两打鸡蛋。",
-      "surface": "打",
-      "sense_key": "dozen",
-      "span": [
-        3,
-        4
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0261",
-      "text": "这朵花很美。",
-      "surface": "花",
-      "sense_key": "flower",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": 525,
-      "verbatim": false,
-      "domain": "everyday3c",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0264",
-      "text": "花木繁茂。",
-      "surface": "花",
-      "sense_key": "ornamental_plant",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0265",
-      "text": "雪花飘落。",
-      "surface": "花",
-      "sense_key": "flower_shaped",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0269",
-      "text": "头昏眼花。",
-      "surface": "花",
-      "sense_key": "blurred",
-      "span": [
-        3,
-        4
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0277",
-      "text": "桌面光滑。",
-      "surface": "光",
-      "sense_key": "smooth",
-      "span": [
-        2,
-        3
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0279",
-      "text": "吃光了。",
-      "surface": "光",
-      "sense_key": "used_up",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0280",
-      "text": "用光积蓄。",
-      "surface": "光",
-      "sense_key": "used_up",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0282",
-      "text": "光脚走路。",
-      "surface": "光",
-      "sense_key": "bare",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 8
-    },
-    {
-      "id": "g0286",
-      "text": "水深莫测。",
-      "surface": "深",
-      "sense_key": "deep",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": 1247,
-      "verbatim": false,
-      "domain": "qualAdj0_0",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0287",
-      "text": "测量水的深度。",
-      "surface": "深",
-      "sense_key": "depth",
-      "span": [
-        4,
-        5
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0293",
-      "text": "深红色显眼。",
-      "surface": "深",
-      "sense_key": "dark_color",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0294",
-      "text": "颜色太深。",
-      "surface": "深",
-      "sense_key": "dark_color",
-      "span": [
-        3,
-        4
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 6
-    },
-    {
-      "id": "g0297",
-      "text": "吴老德高望重。",
-      "surface": "老",
-      "sense_key": "elder_honorific",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 12
-    },
-    {
-      "id": "g0301",
-      "text": "扶老携幼。",
-      "surface": "老",
-      "sense_key": "elderly",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 12
-    },
-    {
-      "id": "g0304",
-      "text": "老迟到不好。",
-      "surface": "老",
-      "sense_key": "always",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 12
-    },
-    {
-      "id": "g0305",
-      "text": "回老地方看看。",
-      "surface": "老",
-      "sense_key": "former",
-      "span": [
-        1,
-        2
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 12
-    },
-    {
-      "id": "g0308",
-      "text": "干燥的天气。",
-      "surface": "干",
-      "sense_key": "dry",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 12
-    },
-    {
-      "id": "g0311",
-      "text": "干扰他人。",
-      "surface": "干",
-      "sense_key": "offend",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 12
-    },
-    {
-      "id": "g0312",
-      "text": "干涉内政。",
-      "surface": "干",
-      "sense_key": "offend",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 12
-    },
-    {
-      "id": "g0318",
-      "text": "干练的职员。",
-      "surface": "干",
-      "sense_key": "capable",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 12
-    },
-    {
-      "id": "g0320",
-      "text": "这家公司正面临破产的危险。",
-      "surface": "面临",
-      "sense_key": "confront",
-      "span": [
-        5,
-        7
-      ],
-      "conceptId": 3042,
-      "verbatim": false,
-      "domain": "causation",
-      "polysemyDegree": 1
-    },
-    {
-      "id": "g0323",
-      "text": "今之乐，犹古之乐也。",
-      "surface": "今",
-      "sense_key": "modern",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": 1301,
-      "verbatim": false,
-      "domain": "qualAdj2",
-      "polysemyDegree": 4
-    },
-    {
-      "id": "g0325",
-      "text": "今有人于此。",
-      "surface": "今",
-      "sense_key": "if",
-      "span": [
-        0,
-        1
-      ],
-      "conceptId": null,
-      "verbatim": true,
-      "domain": "verbatim",
-      "polysemyDegree": 4
-    }
-  ]
+ "format": "diwen-zh-sense-gold/1",
+ "sourceLanguage": "zh",
+ "independentGold": true,
+ "semanticApproval": false,
+ "frozen": true,
+ "role": "D6 冻结留出集（≥100，不调参，代批签名防篡改）",
+ "splitSeed": 1,
+ "splitMethod": "stratified-by-surface-proportional-lcg",
+ "holdoutTarget": 120,
+ "holdoutSize": 116,
+ "devSize": 210,
+ "goldSize": 326,
+ "signature": "c3685d97ca40c11824ab24bf05bcef5ecf3963bb764f6a3cf29b686f81029781",
+ "entries": [
+  {
+   "id": "g0001",
+   "text": "她面上带着温和的笑容。",
+   "surface": "面",
+   "sense_key": "face",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 958,
+   "verbatim": false,
+   "domain": "核心单字",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "g0008",
+   "text": "妈妈用白面蒸了一锅馒头。",
+   "surface": "面",
+   "sense_key": "flour",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1498,
+   "verbatim": false,
+   "domain": "工具",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "g0010",
+   "text": "晚上我们吃炸酱面吧。",
+   "surface": "面",
+   "sense_key": "noodle",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 359,
+   "verbatim": false,
+   "domain": "饮食·2",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "g0012",
+   "text": "墙上挂着一面圆镜子。",
+   "surface": "面",
+   "sense_key": "measure_word",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 9
+  },
+  {
+   "id": "g0014",
+   "text": "墙上刷了一层白漆。",
+   "surface": "白",
+   "sense_key": "white",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 1280,
+   "verbatim": false,
+   "domain": "性质形容·0",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "g0018",
+   "text": "请在白纸上写下名字。",
+   "surface": "白",
+   "sense_key": "blank",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 53,
+   "verbatim": false,
+   "domain": "存在",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "g0021",
+   "text": "这篇课文是用白话写的。",
+   "surface": "白",
+   "sense_key": "vernacular",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "g0022",
+   "text": "老师让我们把古文译成白话。",
+   "surface": "白",
+   "sense_key": "vernacular",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 11
+  },
+  {
+   "id": "g0027",
+   "text": "这支球队各有所长。",
+   "surface": "长",
+   "sense_key": "strong_point",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0028",
+   "text": "每个人都有自己的长处。",
+   "surface": "长",
+   "sense_key": "strong_point",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0029",
+   "text": "孩子今年长高了不少。",
+   "surface": "长",
+   "sense_key": "grow",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1603,
+   "verbatim": false,
+   "domain": "自然·次",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0030",
+   "text": "雨后的竹笋长得飞快。",
+   "surface": "长",
+   "sense_key": "grow",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1603,
+   "verbatim": false,
+   "domain": "自然·次",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0035",
+   "text": "这个箱子很重，我搬不动。",
+   "surface": "重",
+   "sense_key": "heavy",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 165,
+   "verbatim": false,
+   "domain": "数量",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0036",
+   "text": "他背着一个沉重的包。",
+   "surface": "重",
+   "sense_key": "heavy",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 165,
+   "verbatim": false,
+   "domain": "数量",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0040",
+   "text": "他特别看重朋友间的信任。",
+   "surface": "重",
+   "sense_key": "attach_importance",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0041",
+   "text": "请把文件重新保存一次。",
+   "surface": "重",
+   "sense_key": "repeat",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0047",
+   "text": "新学期九月一号开学。",
+   "surface": "开",
+   "sense_key": "begin",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 45,
+   "verbatim": false,
+   "domain": "因果",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "g0048",
+   "text": "比赛马上就要开始了。",
+   "surface": "开",
+   "sense_key": "begin",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 45,
+   "verbatim": false,
+   "domain": "因果",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "g0050",
+   "text": "船长把船开出了港口。",
+   "surface": "开",
+   "sense_key": "drive",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1539,
+   "verbatim": false,
+   "domain": "运动",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "g0055",
+   "text": "锅里的水已经开了。",
+   "surface": "开",
+   "sense_key": "boil",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 10
+  },
+  {
+   "id": "g0057",
+   "text": "这里人很少，很安静。",
+   "surface": "少",
+   "sense_key": "few",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 162,
+   "verbatim": false,
+   "domain": "数量",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0058",
+   "text": "他平时很少说话。",
+   "surface": "少",
+   "sense_key": "few",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 162,
+   "verbatim": false,
+   "domain": "数量",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0059",
+   "text": "这碗汤里少了点盐。",
+   "surface": "少",
+   "sense_key": "lack",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0066",
+   "text": "这盆花生了不少新芽。",
+   "surface": "生",
+   "sense_key": "grow",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 1603,
+   "verbatim": false,
+   "domain": "自然·次",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0072",
+   "text": "妈妈生我养我不容易。",
+   "surface": "生",
+   "sense_key": "bear",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 815,
+   "verbatim": false,
+   "domain": "频度·5e",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0074",
+   "text": "别喝生水，容易闹肚子。",
+   "surface": "生",
+   "sense_key": "raw",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 341,
+   "verbatim": false,
+   "domain": "饮食·2",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0076",
+   "text": "老师表扬了那位值日生。",
+   "surface": "生",
+   "sense_key": "student",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 208,
+   "verbatim": false,
+   "domain": "社会",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0077",
+   "text": "他日积月累，攒下不少经验。",
+   "surface": "累",
+   "sense_key": "accumulate",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0082",
+   "text": "他一时糊涂，连累了全家。",
+   "surface": "累",
+   "sense_key": "implicate",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0084",
+   "text": "远处海面上漂着一个白点。",
+   "surface": "点",
+   "sense_key": "dot",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": 1855,
+   "verbatim": false,
+   "domain": "数学",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0085",
+   "text": "这一点你说得很对。",
+   "surface": "点",
+   "sense_key": "aspect",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 3041,
+   "verbatim": false,
+   "domain": "存在",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0086",
+   "text": "他身上的优点真不少。",
+   "surface": "点",
+   "sense_key": "aspect",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 3041,
+   "verbatim": false,
+   "domain": "存在",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0091",
+   "text": "他听完微微点了一下头。",
+   "surface": "点",
+   "sense_key": "nod",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0094",
+   "text": "南北气候的差异很明显。",
+   "surface": "差",
+   "sense_key": "difference",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 1840,
+   "verbatim": false,
+   "domain": "数学",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0096",
+   "text": "这家店的服务质量很差。",
+   "surface": "差",
+   "sense_key": "poor",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0099",
+   "text": "上级差他去外地办事。",
+   "surface": "差",
+   "sense_key": "dispatch",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0104",
+   "text": "这篇课文我早就背熟了。",
+   "surface": "背",
+   "sense_key": "recite",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 2583,
+   "verbatim": false,
+   "domain": "教学",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0106",
+   "text": "她背着孩子走过田埂。",
+   "surface": "背",
+   "sense_key": "carry",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 1416,
+   "verbatim": false,
+   "domain": "动作动词·次",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0107",
+   "text": "他这样做违背了约定。",
+   "surface": "背",
+   "sense_key": "violate",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0108",
+   "text": "我们不能背信弃义。",
+   "surface": "背",
+   "sense_key": "violate",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0111",
+   "text": "这真是个好主意。",
+   "surface": "好",
+   "sense_key": "good",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 181,
+   "verbatim": false,
+   "domain": "评价",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0115",
+   "text": "他从小就好打篮球。",
+   "surface": "好",
+   "sense_key": "like",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 779,
+   "verbatim": false,
+   "domain": "频度·5c",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0119",
+   "text": "今天天气好热啊。",
+   "surface": "好",
+   "sense_key": "very",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0120",
+   "text": "他跑得好快，我都追不上。",
+   "surface": "好",
+   "sense_key": "very",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0125",
+   "text": "这座教堂有一百多年的历史了。",
+   "surface": "教",
+   "sense_key": "religion",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 1953,
+   "verbatim": false,
+   "domain": "宗教",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0126",
+   "text": "他研究佛教艺术已经十几年了。",
+   "surface": "教",
+   "sense_key": "religion",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": 1953,
+   "verbatim": false,
+   "domain": "宗教",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0129",
+   "text": "她在培训班教孩子们画画。",
+   "surface": "教",
+   "sense_key": "teach",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": 242,
+   "verbatim": false,
+   "domain": "教育",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0132",
+   "text": "他轻轻一掰，就把筷子折成两段。",
+   "surface": "折",
+   "sense_key": "break",
+   "span": [
+    10,
+    11
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0138",
+   "text": "请把这张纸对折以后再剪。",
+   "surface": "折",
+   "sense_key": "fold",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 1223,
+   "verbatim": false,
+   "domain": "动作动词·0",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0140",
+   "text": "店庆期间全场都有折扣。",
+   "surface": "折",
+   "sense_key": "discount",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0141",
+   "text": "这本书打五折就能买到。",
+   "surface": "折",
+   "sense_key": "discount",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0142",
+   "text": "妹妹坐在院子里数星星。",
+   "surface": "数",
+   "sense_key": "count_v",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 1237,
+   "verbatim": false,
+   "domain": "动作动词·次",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "g0143",
+   "text": "出纳把收到的现金数了两遍。",
+   "surface": "数",
+   "sense_key": "count_v",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": 1237,
+   "verbatim": false,
+   "domain": "动作动词·次",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "g0148",
+   "text": "他在外地工作了数年。",
+   "surface": "数",
+   "sense_key": "several",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "g0149",
+   "text": "屋里只坐着数人，显得很冷清。",
+   "surface": "数",
+   "sense_key": "several",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 7
+  },
+  {
+   "id": "g0154",
+   "text": "孩子藏在了门后面。",
+   "surface": "藏",
+   "sense_key": "hide",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 1387,
+   "verbatim": false,
+   "domain": "核心代词·次",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0156",
+   "text": "放学后孩子们在院子里玩捉迷藏。",
+   "surface": "藏",
+   "sense_key": "hide",
+   "span": [
+    13,
+    14
+   ],
+   "conceptId": 1387,
+   "verbatim": false,
+   "domain": "核心代词·次",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0159",
+   "text": "这家图书馆的藏书很丰富。",
+   "surface": "藏",
+   "sense_key": "store",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": 802,
+   "verbatim": false,
+   "domain": "频度·5e",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0163",
+   "text": "我们打算明年去西藏旅行。",
+   "surface": "藏",
+   "sense_key": "tibet",
+   "span": [
+    8,
+    9
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0166",
+   "text": "这几天天气十分恶劣。",
+   "surface": "恶",
+   "sense_key": "bad",
+   "span": [
+    7,
+    8
+   ],
+   "conceptId": 182,
+   "verbatim": false,
+   "domain": "评价",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0168",
+   "text": "熬夜抽烟都是伤身的恶习。",
+   "surface": "恶",
+   "sense_key": "bad",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 182,
+   "verbatim": false,
+   "domain": "评价",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0172",
+   "text": "他深恶这种弄虚作假的风气。",
+   "surface": "恶",
+   "sense_key": "detest",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 2321,
+   "verbatim": false,
+   "domain": "情感·4",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0177",
+   "text": "这种奉承话听了让人恶心。",
+   "surface": "恶",
+   "sense_key": "nausea",
+   "span": [
+    9,
+    10
+   ],
+   "conceptId": 2489,
+   "verbatim": false,
+   "domain": "感觉",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0179",
+   "text": "山路陡峭，走起来十分艰难。",
+   "surface": "难",
+   "sense_key": "difficult",
+   "span": [
+    11,
+    12
+   ],
+   "conceptId": 186,
+   "verbatim": false,
+   "domain": "评价",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0182",
+   "text": "这场灾难给小镇带来了巨大损失。",
+   "surface": "难",
+   "sense_key": "disaster",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": 2910,
+   "verbatim": false,
+   "domain": "抽象·三",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0185",
+   "text": "对方故意刁难，不肯签字。",
+   "surface": "难",
+   "sense_key": "interrogate",
+   "span": [
+    5,
+    6
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0188",
+   "text": "劳资双方在工资方面终于谈妥了。",
+   "surface": "方面",
+   "sense_key": "aspect",
+   "span": [
+    7,
+    9
+   ],
+   "conceptId": 3041,
+   "verbatim": false,
+   "domain": "存在",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "g0190",
+   "text": "他这个人特别爱面子。",
+   "surface": "面子",
+   "sense_key": "prestige",
+   "span": [
+    7,
+    9
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0193",
+   "text": "看在老同学的面子上，他答应帮忙。",
+   "surface": "面子",
+   "sense_key": "favor",
+   "span": [
+    6,
+    8
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0198",
+   "text": "这块料子的面子比里子光滑。",
+   "surface": "面子",
+   "sense_key": "surface",
+   "span": [
+    5,
+    7
+   ],
+   "conceptId": 2366,
+   "verbatim": false,
+   "domain": "空间·次",
+   "polysemyDegree": 3
+  },
+  {
+   "id": "g0199",
+   "text": "医生给他做了全面的检查。",
+   "surface": "全面",
+   "sense_key": "comprehensive",
+   "span": [
+    6,
+    8
+   ],
+   "conceptId": 3040,
+   "verbatim": false,
+   "domain": "存在",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "g0203",
+   "text": "普查结果显示，全国人口略有增长。",
+   "surface": "人口",
+   "sense_key": "population",
+   "span": [
+    9,
+    11
+   ],
+   "conceptId": 3046,
+   "verbatim": false,
+   "domain": "度量·次",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "g0206",
+   "text": "农场的面积比去年扩大了一倍。",
+   "surface": "面积",
+   "sense_key": "area",
+   "span": [
+    3,
+    5
+   ],
+   "conceptId": 3043,
+   "verbatim": false,
+   "domain": "度量·次",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "g0210",
+   "text": "简历上的业绩注水，面试一问就露馅。",
+   "surface": "注水",
+   "sense_key": "inflate",
+   "span": [
+    6,
+    8
+   ],
+   "conceptId": 3045,
+   "verbatim": false,
+   "domain": "因果",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "g0211",
+   "text": "杯子满了。",
+   "surface": "满",
+   "sense_key": "full",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 54,
+   "verbatim": false,
+   "domain": "存在",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0213",
+   "text": "假期满了。",
+   "surface": "满",
+   "sense_key": "reach_limit",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0215",
+   "text": "他骄傲自满。",
+   "surface": "满",
+   "sense_key": "conceited",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0218",
+   "text": "满堂喝彩。",
+   "surface": "满",
+   "sense_key": "whole",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 5
+  },
+  {
+   "id": "g0223",
+   "text": "他空跑了一趟。",
+   "surface": "空",
+   "sense_key": "in_vain",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0225",
+   "text": "空军出发了。",
+   "surface": "空",
+   "sense_key": "sky",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0227",
+   "text": "空出一个格子。",
+   "surface": "空",
+   "sense_key": "vacate",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0229",
+   "text": "这块空地闲置。",
+   "surface": "空",
+   "sense_key": "unused",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0231",
+   "text": "这是真的。",
+   "surface": "真",
+   "sense_key": "true",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 57,
+   "verbatim": false,
+   "domain": "存在",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0232",
+   "text": "真心待人。",
+   "surface": "真",
+   "sense_key": "true",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 57,
+   "verbatim": false,
+   "domain": "存在",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0233",
+   "text": "他真好。",
+   "surface": "真",
+   "sense_key": "indeed",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0239",
+   "text": "他画了一幅写真。",
+   "surface": "真",
+   "sense_key": "portrait",
+   "span": [
+    6,
+    7
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0243",
+   "text": "假手于人。",
+   "surface": "假",
+   "sense_key": "borrow",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0246",
+   "text": "假如明天下雨。",
+   "surface": "假",
+   "sense_key": "suppose",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0247",
+   "text": "他请假了。",
+   "surface": "假",
+   "sense_key": "vacation",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0252",
+   "text": "打信号弹。",
+   "surface": "打",
+   "sense_key": "emit",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0255",
+   "text": "打球健身。",
+   "surface": "打",
+   "sense_key": "play",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0256",
+   "text": "孩子打秋千。",
+   "surface": "打",
+   "sense_key": "play",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0260",
+   "text": "买了两打鸡蛋。",
+   "surface": "打",
+   "sense_key": "dozen",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0261",
+   "text": "这朵花很美。",
+   "surface": "花",
+   "sense_key": "flower",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": 525,
+   "verbatim": false,
+   "domain": "日常·三c",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0264",
+   "text": "花木繁茂。",
+   "surface": "花",
+   "sense_key": "ornamental_plant",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0265",
+   "text": "雪花飘落。",
+   "surface": "花",
+   "sense_key": "flower_shaped",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0269",
+   "text": "头昏眼花。",
+   "surface": "花",
+   "sense_key": "blurred",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0277",
+   "text": "桌面光滑。",
+   "surface": "光",
+   "sense_key": "smooth",
+   "span": [
+    2,
+    3
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0279",
+   "text": "吃光了。",
+   "surface": "光",
+   "sense_key": "used_up",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0280",
+   "text": "用光积蓄。",
+   "surface": "光",
+   "sense_key": "used_up",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0282",
+   "text": "光脚走路。",
+   "surface": "光",
+   "sense_key": "bare",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 8
+  },
+  {
+   "id": "g0286",
+   "text": "水深莫测。",
+   "surface": "深",
+   "sense_key": "deep",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": 1247,
+   "verbatim": false,
+   "domain": "性质形容·基·0",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0287",
+   "text": "测量水的深度。",
+   "surface": "深",
+   "sense_key": "depth",
+   "span": [
+    4,
+    5
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0293",
+   "text": "深红色显眼。",
+   "surface": "深",
+   "sense_key": "dark_color",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0294",
+   "text": "颜色太深。",
+   "surface": "深",
+   "sense_key": "dark_color",
+   "span": [
+    3,
+    4
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 6
+  },
+  {
+   "id": "g0297",
+   "text": "吴老德高望重。",
+   "surface": "老",
+   "sense_key": "elder_honorific",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "g0301",
+   "text": "扶老携幼。",
+   "surface": "老",
+   "sense_key": "elderly",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "g0304",
+   "text": "老迟到不好。",
+   "surface": "老",
+   "sense_key": "always",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "g0305",
+   "text": "回老地方看看。",
+   "surface": "老",
+   "sense_key": "former",
+   "span": [
+    1,
+    2
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "g0308",
+   "text": "干燥的天气。",
+   "surface": "干",
+   "sense_key": "dry",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "g0311",
+   "text": "干扰他人。",
+   "surface": "干",
+   "sense_key": "offend",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "g0312",
+   "text": "干涉内政。",
+   "surface": "干",
+   "sense_key": "offend",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "g0318",
+   "text": "干练的职员。",
+   "surface": "干",
+   "sense_key": "capable",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 12
+  },
+  {
+   "id": "g0320",
+   "text": "这家公司正面临破产的危险。",
+   "surface": "面临",
+   "sense_key": "confront",
+   "span": [
+    5,
+    7
+   ],
+   "conceptId": 3042,
+   "verbatim": false,
+   "domain": "因果",
+   "polysemyDegree": 1
+  },
+  {
+   "id": "g0323",
+   "text": "今之乐，犹古之乐也。",
+   "surface": "今",
+   "sense_key": "modern",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": 1301,
+   "verbatim": false,
+   "domain": "性质形容·次",
+   "polysemyDegree": 4
+  },
+  {
+   "id": "g0325",
+   "text": "今有人于此。",
+   "surface": "今",
+   "sense_key": "if",
+   "span": [
+    0,
+    1
+   ],
+   "conceptId": null,
+   "verbatim": true,
+   "domain": "verbatim",
+   "polysemyDegree": 4
+  }
+ ]
 }

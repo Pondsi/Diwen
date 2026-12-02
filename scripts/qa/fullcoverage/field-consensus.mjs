@@ -13,7 +13,7 @@ const D = (p) => path.join(ROOT, 'data', p);
 const T = (p) => path.join(ROOT, 'tmp/fullcoverage', p);
 const APPLY = process.argv.includes('--apply');
 const argOf = (k, d) => { const a = process.argv.find((x) => x.startsWith('--' + k + '=')); return a ? a.split('=')[1] : d; };
-const FIELD_MAP = { tech: 'technology', technology: 'technology', food: 'food2', emotion: 'emotion2', social: 'social', body: 'health2', health: 'health2', nature: 'space', abstract: 'abstract1', education: 'education', commerce: 'commerce', transport: 'city', city: 'city', media: 'media2', speech: 'speech', perception: 'perception', time: 'time', space: 'space', quantity: 'quantity', evaluation: 'evaluation', governance: 'governance', office: 'office', everyday: 'everyday2a', family: 'social', animal: 'animal3', plant: 'plant1' };
+const FIELD_MAP = { 技术:'技术', 饮食:'饮食·2', 情感:'情感', 社会:'社会', 身体:'健康', 健康:'健康', 自然:'空间', 抽象:'抽象·2', 教育:'教育', 商贸:'商贸', 运输:'城邑', 城邑:'城邑', 传媒:'传媒', 言语:'言语', 感知:'感知', 时间:'时间', 空间:'空间', 数量:'数量', 评价:'评价', 治理:'治理', 公务:'公务', 日常:'日常', 家庭:'社会', 动物:'动物', 植物:'植物' };
 const roots = readJsonRetry(D('roots.json'));
 // Windows 瞬时写锁重试（与 merge 同源防护；EBUSY/EPERM/UNKNOWN）
 function writeRetry(fp, data) {

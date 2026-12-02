@@ -20,7 +20,7 @@ function surfaceBase(s) {
 
 const roots = JSON.parse(readFileSync('data/roots.json', 'utf8'));
 const byId = new Map(roots.map((r) => [r.id, r]));
-const FUNC_FIELD = /^(corePron|quantity|time\d?|time3|space\d?|number)/;
+const FUNC_FIELD = /^(核心代词|数量|时间|空间|数词)/;
 const CONTENT_BFO = new Set(['Process', 'Object', 'ObjectAggregate', 'Site', 'TemporalRegion', 'SpatialRegion', 'Role']);
 
 const langs = readdirSync('data/particles').filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();

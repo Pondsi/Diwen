@@ -12,7 +12,7 @@ const OUT = process.argv[5] || 'drafts-local.json';
 const NSM = new Set('SOMETHING DO PEOPLE PLACE LIVE FEEL BODY KNOW GOOD TIME THINK SAY SEE HAPPEN MOVE HAVE NOT BAD WORDS CAN WANT MANY NOW THE_SAME ONE AFTER TRUE OTHER EXIST INSIDE TWO THIS FOR_SOME_TIME SOME ALL VERY MAYBE DIE BEFORE LIKE MORE SMALL BIG NEAR DONT_WANT LITTLE BELOW SIDE HEAR'.split(' '));
 const BFO = new Set(['Object','Process','Quality','Site','TemporalRegion','SpatialRegion','Disposition','ObjectAggregate','ProcessBoundary','Role','GenericallyDependentContinuant']);
 // 语义场粗标签（与 curate-worker 一致；merge FIELD_MAP 映射到现有 194 场）。缺 field 曾致 abstract1 塌缩（2026-11-22 缺陷修复）。
-const FIELDS = new Set(['food','transport','emotion','tech','body','nature','social','health','education','commerce','city','media','speech','perception','time','space','quantity','evaluation','governance','office','everyday','family','animal','plant','abstract']);
+const FIELDS = new Set(['饮食','运输','情感','技术','身体','自然','社会','健康','教育','商贸','城邑','传媒','言语','感知','时间','空间','数量','评价','治理','公务','日常','家庭','动物','植物','抽象']);
 const slice = JSON.parse(fs.readFileSync(new URL('tmp/fullcoverage/' + SLICE, D), 'utf8'));
 const words = slice.words;
 const outPath = new URL('tmp/fullcoverage/' + OUT, D);
@@ -25,7 +25,7 @@ function buildPrompt(batch) {
   '2) type=function（虚词/代词/量词/能愿动词）：senses=[],reason纯中文。',
   '3) type=proper（专名/地名/人名/机构/书名/朝代/品牌/碎片词）：senses=[],reason纯中文。',
   'nsm 只能取这65个：SOMETHING DO PEOPLE PLACE LIVE FEEL BODY KNOW GOOD TIME THINK SAY SEE HAPPEN MOVE HAVE NOT BAD WORDS CAN WANT MANY NOW THE_SAME ONE AFTER TRUE OTHER EXIST INSIDE TWO THIS FOR_SOME_TIME SOME ALL VERY MAYBE DIE BEFORE LIKE MORE SMALL BIG NEAR DONT_WANT LITTLE BELOW SIDE HEAR。',
-  'field：给每个词一个语义场标签，只能取：food/transport/emotion/tech/body/nature/social/health/education/commerce/city/media/speech/perception/time/space/quantity/evaluation/governance/office/everyday/family/animal/plant/abstract（拿不准填 abstract）。',
+  'field：给每个词一个语义场标签，只能取：饮食/运输/情感/技术/身体/自然/社会/健康/教育/商贸/城邑/传媒/言语/感知/时间/空间/数量/评价/治理/公务/日常/家庭/动物/植物/抽象（拿不准填 抽象）。',
   'type 只能是 content/function/proper 三者之一（不是 BFO 型）。严格输出 JSON：{"results":[{"word":"...","type":"content|function|proper","field":"语义场标签","senses":[{"sense_key":"...","lemma_zh":"...","definitionZh":"...","bfo_type":"...","nsm":["..."]}],"reason":"..."}]}。',
   '词表：' + batch.join('、')].join('\n');
 }
