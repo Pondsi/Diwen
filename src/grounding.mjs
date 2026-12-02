@@ -159,6 +159,10 @@ export function lookupCharMeaning(ch, lang = 'zh') {
   return base.meaningMap.get(ch) || null;
 }
 
+// 不带字义的兜底来源：结构描述（部首/笔画/读音）与康熙仅注音（原文只有反切，义阙）。
+// 二者都只记录字形与读音，不能算「有字义」。
+const NO_MEANING_SOURCES = new Set(['tier2b-structural', 'kangxi-pron-only']);
+
 // ── 字义级接地：字的释义是否触及原语 ────────────────────────
 // 这是比字级接地更深的层级：字本身有中文本义，本义含原语则视为字义已接地
 export function classifyCharMeaningGrounding(ch, lang = 'zh') {
@@ -168,7 +172,7 @@ export function classifyCharMeaningGrounding(ch, lang = 'zh') {
   const prims = [];
   for (const c of String(rec.meaningZh || '')) if (base.primSet.has(c)) prims.push(c);
   const uniq = [...new Set(prims)];
-  const hasReal = rec.source !== 'tier2b-structural';
+  const hasReal = !NO_MEANING_SOURCES.has(rec.source);
   let status;
   if (!hasReal) status = 'STRUCTURAL_ONLY';
   else if (uniq.length) status = 'MEANING_GROUNDED';
