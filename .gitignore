@@ -17,3 +17,7 @@ data/roots.yaml
 data/zh-sense-candidates-bulk.json
 data/zh-sense-candidates-verified.json
 data/*.gz.tmp
+
+data/lmdb/
+data/merkle/
+
