@@ -5,6 +5,7 @@ const roots = JSON.parse(fs.readFileSync(CWD + '/data/roots.json', 'utf8'));
 const l0 = JSON.parse(fs.readFileSync(CWD + '/data/l0-zh-chars.json', 'utf8'));
 const prim = JSON.parse(fs.readFileSync(CWD + '/data/zh-primitives.json', 'utf8'));
 const fmap = JSON.parse(fs.readFileSync(CWD + '/data/field-zh-map.json', 'utf8'));
+const meanings = JSON.parse(fs.readFileSync(CWD + '/data/l0-zh-meanings.json', 'utf8'));
 
 const stat = {};
 const fieldStat = new Map();
@@ -36,7 +37,15 @@ const report = {
     primitives: prim.primitives.length,
     particles: prim.particles.length,
     primitiveMethod: prim.method,
-    fields: fmap.totalFields
+    fields: fmap.totalFields,
+    charMeanings: meanings.stats.total,
+    charMeaningCoverage: meanings.stats.coverageByMeaning,
+    charMeaningTiers: {
+      distributional: meanings.stats['tier1-distributional'],
+      alignment: meanings.stats['tier2a-alignment'],
+      variant: meanings.stats['tier3-variant'],
+      structural: meanings.stats['tier2b-structural']
+    }
   },
   grounding: {
     total,

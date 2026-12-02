@@ -1,14 +1,22 @@
 {
  "format": "diwen-grounding-report/1",
  "language": "zh",
- "generatedAt": "2026-12-02T08:50:45.033Z",
+ "generatedAt": "2026-12-02T10:01:00.884Z",
  "basis": {
   "l0Chars": 55000,
   "l0Source": "Unicode Unihan 18.0.0 (UCD)",
   "primitives": 42,
   "particles": 20,
   "primitiveMethod": "hybrid-empirical-category-v2",
-  "fields": 193
+  "fields": 193,
+  "charMeanings": 55000,
+  "charMeaningCoverage": 0.4213,
+  "charMeaningTiers": {
+   "distributional": 9422,
+   "alignment": 13211,
+   "variant": 538,
+   "structural": 31829
+  }
  },
  "grounding": {
   "total": 218365,

@@ -12,6 +12,7 @@ const LANG_REGISTRY = {
   zh: {
     l0File: 'l0-zh-chars.json',
     primitivesFile: 'zh-primitives.json',
+    meaningsFile: 'l0-zh-meanings.json',
     // 构词算子（中文词法，可扩充）
     operators: ['化', '性', '感', '非', '超', '微', '半', '反', '总', '分', '的', '子', '头', '儿', '者', '员', '家', '师', '法', '学'],
     charPredicate: (ch) => {
@@ -19,7 +20,7 @@ const LANG_REGISTRY = {
       return (cp >= 0x4e00 && cp <= 0x9fff) || (cp >= 0x3400 && cp <= 0x4dbf) || (cp >= 0x20000 && cp <= 0x323af);
     }
   }
-  // 其他语言按同一契约注册：l0File + primitivesFile + operators + charPredicate
+  // 其他语言按同一契约注册：l0File + primitivesFile + meaningsFile + operators + charPredicate
 };
 
 // ── 接地状态 ──────────────────────────────────────────────────
@@ -45,18 +46,32 @@ export function loadLangBase(lang = 'zh') {
     ...prim.primitives.map(p => p.ch),
     ...prim.particles.map(p => p.ch)
   ]);
+  // L0 字义层（可选：存在则加载）
+  let meaningMap = new Map();
+  let meaningStats = null;
+  if (reg.meaningsFile) {
+    const mp = path.join(DATA, reg.meaningsFile);
+    if (fs.existsSync(mp)) {
+      const mdoc = JSON.parse(fs.readFileSync(mp, 'utf8'));
+      for (const c of mdoc.chars || []) meaningMap.set(c.char, c);
+      meaningStats = mdoc.stats || null;
+    }
+  }
   const base = {
     lang,
     registry: reg,
     charMap,
     primSet,
+    meaningMap,
     charCount: l0.chars.length,
     primCount: primSet.size,
+    meaningCount: meaningMap.size,
     meta: {
       l0Source: l0.source,
       l0Format: l0.format,
       primFormat: prim.format,
-      primMethod: prim.method
+      primMethod: prim.method,
+      meaningStats
     }
   };
   cache.set(lang, base);
@@ -138,6 +153,29 @@ export function detectOperator(word, lang = 'zh') {
   return null;
 }
 
+// ── 字义查询 ──────────────────────────────────────────────────
+export function lookupCharMeaning(ch, lang = 'zh') {
+  const base = loadLangBase(lang);
+  return base.meaningMap.get(ch) || null;
+}
+
+// ── 字义级接地：字的释义是否触及原语 ────────────────────────
+// 这是比字级接地更深的层级：字本身有中文本义，本义含原语则视为字义已接地
+export function classifyCharMeaningGrounding(ch, lang = 'zh') {
+  const base = loadLangBase(lang);
+  const rec = base.meaningMap.get(ch);
+  if (!rec) return { status: 'NO_MEANING', meaning: null, primitives: [] };
+  const prims = [];
+  for (const c of String(rec.meaningZh || '')) if (base.primSet.has(c)) prims.push(c);
+  const uniq = [...new Set(prims)];
+  const hasReal = rec.source !== 'tier2b-structural';
+  let status;
+  if (!hasReal) status = 'STRUCTURAL_ONLY';
+  else if (uniq.length) status = 'MEANING_GROUNDED';
+  else status = 'MEANING_UNGROUNDED';
+  return { status, meaning: rec.meaningZh, source: rec.source, primitives: uniq };
+}
+
 // ── 语言基信息 ────────────────────────────────────────────────
 export function langInfo(lang = 'zh') {
   const base = loadLangBase(lang);
@@ -146,6 +184,7 @@ export function langInfo(lang = 'zh') {
     l0Chars: base.charCount,
     primitives: base.primCount,
     operators: base.registry.operators.length,
+    charMeanings: base.meaningCount,
     ...base.meta
   };
 }
