@@ -1,6 +1,6 @@
 {
  "format": "diwen-hanyu-dazidian-index/1",
- "note": "Unihan kIRGHanyuDaZidian（汉语大字典页码）+ kKangXi 索引；仅页码，不含释文",
+ "note": "Unihan kIRGHanyuDaZidian 页码 + kKangXi 页码；仅索引不含释文（汉语大字典受版权保护，经 hf-mirror/ModelScope/npm 多源检索确认无开源结构化释文）",
  "count": 52005,
  "index": {
   "𠀀": {

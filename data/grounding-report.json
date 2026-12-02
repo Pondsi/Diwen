@@ -1,7 +1,7 @@
 {
  "format": "diwen-grounding-report/1",
  "language": "zh",
- "generatedAt": "2026-12-02T10:47:41.868Z",
+ "generatedAt": "2026-12-02T10:59:03.126Z",
  "basis": {
   "l0Chars": 55000,
   "l0Source": "Unicode Unihan 18.0.0 (UCD)",
@@ -10,16 +10,21 @@
   "primitiveMethod": "hybrid-empirical-category-v2",
   "fields": 193,
   "charMeanings": 55000,
-  "charMeaningCoverage": 0.5383,
+  "charMeaningCoverage": 0.7199,
   "charMeaningTiers": {
-   "tier2a-alignment": 7533,
-   "tier2b-structural": 25394,
-   "tier3-variant": 1255,
-   "kangxi-text": 6218,
-   "tier1-distributional": 45,
-   "kangxi-shuowen": 7545,
-   "zdict-han-dian": 4023,
-   "kangxi-pkg-defs": 2987
+   "kangxi-shuowen": 9753,
+   "tier3-variant": 2755,
+   "tier2b-structural": 11233,
+   "kangxi-pron-only": 4170,
+   "kangxi-text": 17500,
+   "kangxi-classic": 1038,
+   "tier2a-alignment": 2715,
+   "kangxi-variant-ref": 206,
+   "tier1-distributional": 18,
+   "kangxi-pkg-defs": 3133,
+   "zdict-han-dian": 2479,
+   "meaningBearing": 39597,
+   "variantPropagated": 2755
   }
  },
  "grounding": {
