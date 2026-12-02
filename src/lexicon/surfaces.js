@@ -138,7 +138,7 @@ export function cjkStems(surface, script) {
       if (base.endsWith('하')) out.add(base.slice(0, -1) + '합');
       // 「가다→갑니다」「사다→삽니다」：词干末音节按 받침 规则改写。
       if (base.length === 1) {
-        const LAST = { 가: '갑', 사: '삽', 오: '옵', 보: '봅', 주: '줍', 하: '합', 서: '섭', 자: '잡', 사: '삽' };
+        const LAST = { 가: '갑', 사: '삽', 오: '옵', 보: '봅', 주: '줍', 하: '합', 서: '섭', 자: '잡' };
         const alt = LAST[base];
         if (alt) out.add(alt);
         out.add(base + 'ㄹ');
