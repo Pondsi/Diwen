@@ -1,7 +1,7 @@
 {
  "format": "diwen-grounding-report/2",
  "language": "zh",
- "generatedAt": "2026-12-03T10:14:35.979Z",
+ "generatedAt": "2026-12-03T10:56:36.702Z",
  "basis": {
   "l0Chars": 55000,
   "l0Source": "Unicode Unihan 18.0.0 (UCD)",
@@ -304,8 +304,8 @@
    }
   ],
   "charMeaningReference": {
-   "covered": 207449,
-   "rate": 0.95,
+   "covered": 194651,
+   "rate": 0.8914,
    "note": "仅作参考，不计入任何一级判据：原语含「也」「文」等高噪声字，该判据几乎恒真。"
   },
   "nsmAlignmentResult": {

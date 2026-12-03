@@ -178,21 +178,36 @@ export function lookupCharMeaning(ch, lang = 'zh') {
 // 二者都只记录字形与读音，不能算「有字义」。
 const NO_MEANING_SOURCES = new Set(['tier2b-structural', 'kangxi-pron-only']);
 
+// 剥离释义里的来源标注与词性前缀。
+// 不剥会漏成假接地：我们的释义普遍带「（说文解字）」「康熙字典：」等出处，
+// 而「说」「文」「字」「典」等本身是内容原语，于是每条说文来源的释义都白拿两个原语命中。
+export function stripMeaningAnnotations(t) {
+  return String(t || '')
+    .replace(/（[^）]*）/g, '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/【[^】]*】/g, '')
+    .replace(/〔[^〕]*〕/g, '')
+    .replace(/^(康熙字典|说文解字|集韻|龍龕手鑑|汉语大字典)(（[^）]*）)?[:：]/g, '')
+    .replace(/^[动名形副介连助数量代拟声词]+\s+/g, '')
+    .replace(/\s+/g, '');
+}
+
 // ── 字义级接地：字的释义是否触及原语 ────────────────────────
 // 这是比字级接地更深的层级：字本身有中文本义，本义含原语则视为字义已接地
 export function classifyCharMeaningGrounding(ch, lang = 'zh') {
   const base = loadLangBase(lang);
   const rec = base.meaningMap.get(ch);
   if (!rec) return { status: 'NO_MEANING', meaning: null, primitives: [] };
+  const body = stripMeaningAnnotations(rec.meaningZh);
   const prims = [];
-  for (const c of String(rec.meaningZh || '')) if (base.primSet.has(c)) prims.push(c);
+  for (const c of body) if (base.primSet.has(c)) prims.push(c);
   const uniq = [...new Set(prims)];
   const hasReal = !NO_MEANING_SOURCES.has(rec.source);
   let status;
   if (!hasReal) status = 'STRUCTURAL_ONLY';
   else if (uniq.length) status = 'MEANING_GROUNDED';
   else status = 'MEANING_UNGROUNDED';
-  return { status, meaning: rec.meaningZh, source: rec.source, primitives: uniq };
+  return { status, meaning: rec.meaningZh, source: rec.source, primitives: uniq, body };
 }
 
 // ── 逐字档案：字义 / 字形档 / 归属表 ────────────────────────
