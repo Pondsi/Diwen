@@ -116,6 +116,31 @@ try {
     ok();
   }
 
+  // 10b) 分页：offset 生效、hasMore/nextOffset 自洽、两页不重叠
+  {
+    const a = await get('/find?radical=' + encodeURIComponent('水') + '&limit=3&offset=0');
+    const b = await get('/find?radical=' + encodeURIComponent('水') + '&limit=3&offset=3');
+    assert.equal(a.status, 200); assert.equal(b.status, 200);
+    assert.equal(a.body.total, b.body.total, '不同 offset 的 total 必须一致');
+    assert.equal(a.body.offset, 0); assert.equal(b.body.offset, 3);
+    assert.equal(a.body.returned, 3); assert.equal(b.body.returned, 3);
+    assert.equal(a.body.hasMore, true);
+    assert.equal(a.body.nextOffset, 3);
+    const sa = new Set(a.body.chars.map(c => c.char));
+    for (const c of b.body.chars) assert.ok(!sa.has(c.char), '两页不得重叠');
+    ok();
+  }
+
+  // 10c) 越界 offset 返回空页且 hasMore=false
+  {
+    const r = await get('/find?radical=' + encodeURIComponent('水') + '&limit=5&offset=99999');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.returned, 0);
+    assert.equal(r.body.hasMore, false);
+    assert.equal(r.body.nextOffset, null);
+    ok();
+  }
+
   // 11) 未知路径 404 + 非 GET 405
   {
     const r = await get('/nope');
@@ -137,4 +162,4 @@ try {
 }
 
 console.log(`字义服务端点通过 ${passed} 项`);
-if (passed !== 12) { console.error(`期望 12 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 14) { console.error(`期望 14 项，实为 ${passed} 项`); process.exit(1); }

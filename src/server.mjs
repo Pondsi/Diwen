@@ -30,7 +30,7 @@ const HELP = `迪文字义服务（L0 字义层）
 GET /health
 GET /stats
 GET /char/<汉字>
-GET /find?class=<义类>&radical=<部首>&phonetic=<声旁字>&from=<形旁>&liushu=<形声|会意|象形>&gap=1&meaning=1&scope=<main|ext|all>&limit=<1-500>
+GET /find?class=<义类>&radical=<部首>&phonetic=<声旁字>&from=<形旁>&liushu=<形声|会意|象形>&gap=1&meaning=1&scope=<main|ext|all>&limit=<1-500>&offset=<N>
 `;
 
 function slim(rec) {
@@ -130,14 +130,19 @@ export function createServer() {
       if (scope) filters.scope = scope;
       if (q.get('gap')) filters.gap = true;
       if (q.get('meaning')) filters.meaning = true;
-      const limit = Math.min(MAX_LIMIT, Number(q.get('limit') || 50));
+      const limit = Math.min(MAX_LIMIT, Math.max(0, Number(q.get('limit') || 50)));
+      const offset = Math.max(0, Number(q.get('offset') || 0));
       if (!Object.keys(filters).length) {
         return json(res, 400, { error: '至少给一个筛选条件', available: ['class', 'radical', 'phonetic', 'from', 'liushu', 'gap', 'meaning', 'scope'] });
       }
-      const r = findChars({ ...filters, limit });
+      const r = findChars({ ...filters, limit, offset });
       return json(res, 200, {
         total: r.total,
-        returned: r.chars.length,
+        offset: r.offset,
+        limit: r.limit,
+        returned: r.returned,
+        hasMore: r.hasMore,
+        nextOffset: r.nextOffset,
         filters,
         chars: r.chars.map(slim),
       });

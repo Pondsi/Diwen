@@ -55,7 +55,7 @@ function usage() {
   node src/cli.js char <汉字>                   单字档案：字义/字形/接地/康熙与汉语大字典页码（义阙照实标）
   node src/cli.js serve [--port N] [--host h]
                                                 启动字义 HTTP 服务（默认 127.0.0.1:7788）
-  node src/cli.js find [筛选] [--limit N] [--json]
+  node src/cli.js find [筛选] [--limit N] [--offset N] [--json]
                                                 按义类/部首/声旁/构形/六书检索
       --class <义类>  --radical <部首>  --phonetic <声旁字>  --from <部首>
       --liushu <形声|会意|象形>  --liushu-source <shuowen-marker|structural-rule>
@@ -649,13 +649,15 @@ export async function run(argv = process.argv.slice(2)) {
       if (rest.includes('--meaning')) filters.meaning = true;
       const lim = argOf(rest, '--limit');
       const limit = lim ? Number(lim) : 50;
+      const off = argOf(rest, '--offset');
+      const offset = off ? Number(off) : 0;
       if (!Object.keys(filters).length) {
         throw new Error('至少给一个筛选条件：--class / --radical / --phonetic / --from / --liushu / --gap / --meaning');
       }
-      const r = findChars({ ...filters, limit });
+      const r = findChars({ ...filters, limit, offset });
       const json = rest.includes('--json');
       if (json) {
-        console.log(JSON.stringify({ total: r.total, filters: r.filters, chars: r.chars.map(c => ({
+        console.log(JSON.stringify({ total: r.total, offset: r.offset, returned: r.returned, hasMore: r.hasMore, nextOffset: r.nextOffset, filters: r.filters, chars: r.chars.map(c => ({
           char: c.char, cp: c.cp, radical: c.radicalZh, strokes: c.strokes, pinyin: c.pinyin,
           class: c.semanticClass?.class, composition: c.composition?.text,
           phonetic: c.phoneticCandidate?.char, liushu: c.liushuClass?.type, source: c.source,
@@ -663,7 +665,7 @@ export async function run(argv = process.argv.slice(2)) {
         })) }, null, 1));
         return 0;
       }
-      console.log(`命中 ${r.total} 字（显示前 ${Math.min(limit, r.total)}）`);
+      console.log(`命中 ${r.total} 字，本页 ${r.returned} 条（offset ${r.offset}）`);
       console.log('字\t码位\t部首\t画\t读音\t义类\t六书\t构形\t释义');
       for (const c of r.chars) {
         const gap = ['tier2b-structural', 'kangxi-pron-only'].includes(c.source);
@@ -673,7 +675,7 @@ export async function run(argv = process.argv.slice(2)) {
           gap ? '（义阙）' : String(c.meaningZh || '').replace(/\t/g, ' ').slice(0, 28),
         ].join('\t'));
       }
-      if (r.total > limit) console.log(`… 另有 ${r.total - limit} 字，用 --limit 调整`);
+      if (r.hasMore) console.log(`… 还有 ${r.total - r.offset - r.returned} 字，用 --offset ${r.nextOffset} 翻页`);
       return 0;
     }
 

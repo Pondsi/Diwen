@@ -286,11 +286,21 @@ export function findChars(filters = {}, lang = 'zh') {
     out.push(rec);
   }
   out.sort((a, b) => (a.strokes || 0) - (b.strokes || 0) || (a.char < b.char ? -1 : 1));
+  // 分页：offset 为稳定排序后的游标位置。总命中数固定在 total，
+  // 调用方据 total 与 offset 自行翻页，不会因 limit 变化而错位。
+  const offset = Math.max(0, Number(filters.offset) || 0);
+  const limit = filters.limit ? Math.max(0, Number(filters.limit)) : null;
+  const page = limit === null ? out.slice(offset) : out.slice(offset, offset + limit);
   return {
     total: out.length,
+    offset,
+    limit,
+    returned: page.length,
+    hasMore: offset + page.length < out.length,
+    nextOffset: offset + page.length < out.length ? offset + page.length : null,
     scope,
     filters,
-    chars: filters.limit ? out.slice(0, filters.limit) : out,
+    chars: page,
   };
 }
 
