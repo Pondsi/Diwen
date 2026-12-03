@@ -4,7 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
-const DATA = path.join(ROOT, 'data');
+// 与 src/core/data-dir.js 同一约定：open-core 打包后由 env.cjs 把解密目录写进
+// DIWEN_DATA_DIR，此处必须优先认它，否则发布包里会去包目录下找 data/ 而报 ENOENT。
+const DATA = process.env.DIWEN_DATA_DIR || path.join(ROOT, 'data');
 
 // ── 语言注册表 ────────────────────────────────────────────────
 // 每种语言声明自己的 L0 基、原语集、构词算子

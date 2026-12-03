@@ -53,6 +53,8 @@ function usage() {
                                                 中文文本 → 迪文§5填空契约（模型理解→填空，机械保规范；公理②）
   node src/cli.js concept <id> [--svg out.svg]  迪文概念 → 中文唯一释义 + 可选渲染（公理①）
   node src/cli.js char <汉字>                   单字档案：字义/字形/接地/康熙与汉语大字典页码（义阙照实标）
+  node src/cli.js serve [--port N] [--host h]
+                                                启动字义 HTTP 服务（默认 127.0.0.1:7788）
   node src/cli.js find [筛选] [--limit N] [--json]
                                                 按义类/部首/声旁/构形/六书检索
       --class <义类>  --radical <部首>  --phonetic <声旁字>  --from <部首>
@@ -672,6 +674,20 @@ export async function run(argv = process.argv.slice(2)) {
         ].join('\t'));
       }
       if (r.total > limit) console.log(`… 另有 ${r.total - limit} 字，用 --limit 调整`);
+      return 0;
+    }
+
+    case 'serve': {
+      const port = Number(argOf(rest, '--port') || 7788);
+      const host = argOf(rest, '--host') || '127.0.0.1';
+      const { startServer } = await import('./server.mjs');
+      const { server, url } = await startServer({ port, host });
+      console.log(`迪文字义服务已启动: ${url}`);
+      console.log('  GET /health   /stats   /char/<汉字>   /find?class=...');
+      console.log('  Ctrl+C 停止');
+      await new Promise((resolve) => {
+        process.on('SIGINT', () => server.close(() => resolve()));
+      });
       return 0;
     }
 

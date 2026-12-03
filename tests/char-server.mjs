@@ -1,0 +1,140 @@
+// char-server.mjs —— 字义服务端点回归
+// 启动临时端口，验证 /health /stats /char /find 的契约与边界行为。
+import assert from 'node:assert/strict';
+import { startServer } from '../src/server.mjs';
+
+let passed = 0;
+const ok = () => { passed += 1; };
+
+const { server, url } = await startServer({ port: 0, host: '127.0.0.1' });
+const base = url.replace(/\/$/, '');
+const get = async (path) => {
+  const r = await fetch(base + path);
+  const text = await r.text();
+  let body = null;
+  try { body = JSON.parse(text); } catch { body = text; }
+  return { status: r.status, body, headers: r.headers };
+};
+
+try {
+  // 1) /health
+  {
+    const r = await get('/health');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.ok, true);
+    assert.equal(r.body.l0Chars, 55000);
+    assert.equal(r.body.semanticApproval, false);
+    ok();
+  }
+
+  // 2) /stats 三层口径齐备
+  {
+    const r = await get('/stats');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.semanticApproval, false);
+    assert.ok(r.body.main && r.body.extension);
+    assert.equal(r.body.main.total + r.body.extension.total, 55000);
+    // 语义锚点必须是 100%，释义覆盖率必须低于它（两者不可混为一谈）
+    assert.equal(r.body.main.semanticAnchor.anchorRate, 1);
+    assert.equal(r.body.extension.semanticAnchor.anchorRate, 1);
+    assert.ok(r.body.extension.coverageByMeaning < 1);
+    ok();
+  }
+
+  // 3) /char 有释义字
+  {
+    const r = await get('/char/' + encodeURIComponent('水'));
+    assert.equal(r.status, 200);
+    assert.equal(r.body.char, '水');
+    assert.equal(r.body.gap, false);
+    assert.ok(r.body.meaning && r.body.meaning.length > 0);
+    assert.ok(r.body.semanticClass && r.body.semanticClass.class);
+    assert.ok(r.body.ids && r.body.ids.primary);
+    ok();
+  }
+
+  // 4) /char 义阙字：meaning 必须为 null，且给出义阙说明与页码
+  {
+    const r = await get('/char/' + encodeURIComponent('𠀓'));
+    assert.equal(r.status, 200);
+    assert.equal(r.body.gap, true);
+    assert.equal(r.body.meaning, null);
+    assert.ok(String(r.body.gapNote).includes('义阙'));
+    assert.ok(r.body.refs.kangxi, '义阙字必须有康熙页码');
+    ok();
+  }
+
+  // 5) /char 非单字被拒
+  {
+    const r = await get('/char/' + encodeURIComponent('两个'));
+    assert.equal(r.status, 400);
+    ok();
+  }
+
+  // 6) /char 不在 L0 的字返回 404
+  {
+    const r = await get('/char/' + encodeURIComponent('A'));
+    assert.equal(r.status, 404);
+    ok();
+  }
+
+  // 7) /find 无筛选条件被拒
+  {
+    const r = await get('/find');
+    assert.equal(r.status, 400);
+    assert.ok(Array.isArray(r.body.available));
+    ok();
+  }
+
+  // 8) /find 按义类 + 义阙 + 扩展区
+  {
+    const r = await get('/find?class=' + encodeURIComponent('自然·水火') + '&gap=1&scope=ext&limit=5');
+    assert.equal(r.status, 200);
+    assert.ok(r.body.total > 0);
+    assert.ok(r.body.returned <= 5);
+    for (const c of r.body.chars) {
+      assert.equal(c.gap, true);
+      assert.equal(c.meaning, null);
+      assert.equal(c.semanticClass.class, '自然·水火');
+    }
+    ok();
+  }
+
+  // 9) /find limit 上限被夹紧
+  {
+    const r = await get('/find?radical=' + encodeURIComponent('水') + '&limit=9999');
+    assert.equal(r.status, 200);
+    assert.ok(r.body.returned <= 500);
+    ok();
+  }
+
+  // 10) /find 按六书 + 来源层
+  {
+    const r = await get('/find?liushu=' + encodeURIComponent('形声') + '&limit=3');
+    assert.equal(r.status, 200);
+    for (const c of r.body.chars) assert.equal(c.liushuFinal.type, '形声');
+    ok();
+  }
+
+  // 11) 未知路径 404 + 非 GET 405
+  {
+    const r = await get('/nope');
+    assert.equal(r.status, 404);
+    const r2 = await fetch(base + '/health', { method: 'POST' });
+    assert.equal(r2.status, 405);
+    ok();
+  }
+
+  // 12) JSON content-type 与 UTF-8
+  {
+    const r = await get('/char/' + encodeURIComponent('水'));
+    assert.ok(String(r.headers.get('content-type')).includes('application/json'));
+    assert.ok(String(r.headers.get('content-type')).includes('utf-8'));
+    ok();
+  }
+} finally {
+  await new Promise(res => server.close(res));
+}
+
+console.log(`字义服务端点通过 ${passed} 项`);
+if (passed !== 12) { console.error(`期望 12 项，实为 ${passed} 项`); process.exit(1); }

@@ -1,18 +1,22 @@
 {
   "name": "diwen",
-  "version": "8.10.0",
+  "version": "8.11.0",
   "description": "迪文（Diwen）概念坐标系统 open-core 包：开源加载壳 + 闭源核心 + 加密概念数据。允许商用、可再分发、须署名 Pondsi。",
   "type": "module",
   "main": "index.mjs",
   "types": "index.d.ts",
   "files": [
     "index.mjs",
+    "serve.mjs",
     "env.cjs",
     "dist",
     "index.d.ts",
     "README.md",
     "LICENSE"
   ],
+  "bin": {
+    "diwen-serve": "serve.mjs"
+  },
   "dependencies": {
     "@node-rs/jieba": "^2.0.4"
   },

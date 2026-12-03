@@ -23,6 +23,15 @@ await esbuild.build({
 // schema 为结构规范（非核心IP），随 bundle 同目录放置（core 以 __dirname 相对读取）。
 fs.copyFileSync(path.join(ROOT, 'src', 'schema', 'diwen.schema.json'), path.join(DIST, 'diwen.schema.json'));
 
+// 1b) 字义服务：打包 server-entry.mjs -> dist/serve.mjs（含 grounding + server）
+await esbuild.build({
+  entryPoints: [path.join(ROOT, 'src', 'server-entry.mjs')],
+  bundle: true, minify: true, format: 'esm', platform: 'node', target: 'node18',
+  external: ['@node-rs/jieba'],
+  outfile: path.join(DIST, 'serve.mjs'),
+  logLevel: 'warning',
+});
+
 // 2) 加密数据：data/ 下全部 .json → dist/data.enc（relpath→{iv,tag,ct}）。
 const key = crypto.randomBytes(32);
 const DATA = path.join(ROOT, 'data');
@@ -73,13 +82,15 @@ process.env.DIWEN_DATA_DIR = dir;
 fs.writeFileSync(path.join(OUT, 'env.cjs'), env);
 // index.mjs：先 import env.cjs（ESM 按序求值，先设环境变量）再 re-export 闭源核心。
 fs.writeFileSync(path.join(OUT, 'index.mjs'), `import './env.cjs';\nexport * from './dist/core.mjs';\n`);
+fs.writeFileSync(path.join(OUT, 'serve.mjs'), `import './env.cjs';\nawait import('./dist/serve.mjs');\n`);
 
 // 4) 包元数据：package.json / README / LICENSE / types。
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 fs.writeFileSync(path.join(OUT, 'package.json'), JSON.stringify({
   name: 'diwen', version: pkg.version, description: '迪文（Diwen）概念坐标系统 open-core 包：开源加载壳 + 闭源核心 + 加密概念数据。允许商用、可再分发、须署名 Pondsi。',
   type: 'module', main: 'index.mjs', types: 'index.d.ts',
-  files: ['index.mjs', 'env.cjs', 'dist', 'index.d.ts', 'README.md', 'LICENSE'],
+  files: ['index.mjs', 'serve.mjs', 'env.cjs', 'dist', 'index.d.ts', 'README.md', 'LICENSE'],
+  bin: { 'diwen-serve': 'serve.mjs' },
   dependencies: { '@node-rs/jieba': pkg.dependencies['@node-rs/jieba'] },
   license: 'SEE LICENSE IN LICENSE',
   author: 'Pondsi',
