@@ -18,7 +18,7 @@ import { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSn
 import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 import { evaluateMapping, formatMappingReport } from './mapping/index.js';
 import { mapChinese, describeConcept, fillContractToDoc } from './mapping/pipeline.js';
-import { describeChar } from './grounding.mjs';
+import { describeChar, findChars } from './grounding.mjs';
 import { mapChineseNoise } from './mapping/noise-gate.js';
 import { auditSchemaKeywords } from './gcd/index.js';
 import { runPerfSuite, formatPerfReport } from './bench/perf.js';
@@ -53,6 +53,11 @@ function usage() {
                                                 中文文本 → 迪文§5填空契约（模型理解→填空，机械保规范；公理②）
   node src/cli.js concept <id> [--svg out.svg]  迪文概念 → 中文唯一释义 + 可选渲染（公理①）
   node src/cli.js char <汉字>                   单字档案：字义/字形/接地/康熙与汉语大字典页码（义阙照实标）
+  node src/cli.js find [筛选] [--limit N] [--json]
+                                                按义类/部首/声旁/构形/六书检索
+      --class <义类>  --radical <部首>  --phonetic <声旁字>  --from <部首>
+      --liushu <形声|会意|象形>  --liushu-source <shuowen-marker|structural-rule>
+      --gap（只看义阙） --meaning（只看有释义） --scope <main|ext|all>
   node src/cli.js private template [-o f]      生成私有迪文模板（用户自定义概念，id≥699051）
   node src/cli.js private free-coords [N]      列出空闲字形坐标（供私有概念挑选 s3a,s3b）
   node src/cli.js private validate [path]      校验私有迪文文件（id 分区/坐标碰撞/ schema）
@@ -591,6 +596,14 @@ export async function run(argv = process.argv.slice(2)) {
         const comps = (d.ids.components || []).join('');
         console.log(`构形: ${d.ids.primary || '(无)'}${st}${comps ? `   构件 ${comps}` : ''}`);
       }
+      if (d.composition) {
+        console.log(`构形描述: ${d.composition.text}（${d.composition.confidence}，对说文真值两处全对 ${(d.composition.measuredAccuracy * 100).toFixed(1)}%）`);
+      }
+      if (d.liushuClass) {
+        const L = d.liushuClass;
+        const src = L.source === 'shuowen-marker' ? '说文直接标注' : `结构规则推断，实测准确率 ${(L.measuredAccuracy * 100).toFixed(1)}%`;
+        console.log(`六书: ${L.type}（${src}）`);
+      }
       if (d.phoneticCandidate) {
         const p = d.phoneticCandidate;
         const LV = { high: '高', medium: '中', low: '低' };
@@ -616,6 +629,49 @@ export async function run(argv = process.argv.slice(2)) {
         console.log(`口径: 主表 ${f(st.main)}；扩展区 ${f(st.extension)}`);
       }
       if (!d.hasMeaning) console.log('语义审批: semanticApproval=false（义阙不回退为猜测，只给字形档与页码引用）');
+      return 0;
+    }
+
+    case 'find': {
+      const filters = {};
+      const F = {
+        '--class': 'class', '--radical': 'radical', '--phonetic': 'phonetic',
+        '--from': 'compositionFrom', '--liushu': 'liushu',
+        '--liushu-source': 'liushuSource', '--scope': 'scope',
+      };
+      for (const [flag, key] of Object.entries(F)) {
+        const v = argOf(rest, flag);
+        if (v) filters[key] = v;
+      }
+      if (rest.includes('--gap')) filters.gap = true;
+      if (rest.includes('--meaning')) filters.meaning = true;
+      const lim = argOf(rest, '--limit');
+      const limit = lim ? Number(lim) : 50;
+      if (!Object.keys(filters).length) {
+        throw new Error('至少给一个筛选条件：--class / --radical / --phonetic / --from / --liushu / --gap / --meaning');
+      }
+      const r = findChars({ ...filters, limit });
+      const json = rest.includes('--json');
+      if (json) {
+        console.log(JSON.stringify({ total: r.total, filters: r.filters, chars: r.chars.map(c => ({
+          char: c.char, cp: c.cp, radical: c.radicalZh, strokes: c.strokes, pinyin: c.pinyin,
+          class: c.semanticClass?.class, composition: c.composition?.text,
+          phonetic: c.phoneticCandidate?.char, liushu: c.liushuClass?.type, source: c.source,
+          meaning: ['tier2b-structural', 'kangxi-pron-only'].includes(c.source) ? null : c.meaningZh,
+        })) }, null, 1));
+        return 0;
+      }
+      console.log(`命中 ${r.total} 字（显示前 ${Math.min(limit, r.total)}）`);
+      console.log('字\t码位\t部首\t画\t读音\t义类\t六书\t构形\t释义');
+      for (const c of r.chars) {
+        const gap = ['tier2b-structural', 'kangxi-pron-only'].includes(c.source);
+        console.log([
+          c.char, c.cp || '', c.radicalZh || '', c.strokes || '', c.pinyin || '',
+          c.semanticClass?.class || '', c.liushuClass?.type || '', c.composition?.text || '',
+          gap ? '（义阙）' : String(c.meaningZh || '').replace(/\t/g, ' ').slice(0, 28),
+        ].join('\t'));
+      }
+      if (r.total > limit) console.log(`… 另有 ${r.total - limit} 字，用 --limit 调整`);
       return 0;
     }
 

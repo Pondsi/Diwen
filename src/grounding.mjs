@@ -232,6 +232,8 @@ export function describeChar(ch, lang = 'zh') {
     strokes: src.strokes ?? l0?.strokes ?? null,
     pinyin: src.pinyin ?? l0?.pinyin ?? null,
     liushu: src.liushu ?? null,
+    liushuClass: src.liushuClass || null,
+    composition: src.composition || null,
     // 释义
     hasMeaning,
     meaningZh: hasMeaning ? src.meaningZh : null,
@@ -254,6 +256,39 @@ export function describeChar(ch, lang = 'zh') {
     classicalEvidence: src.classicVia === 'reverse' || src.classicalVia === 'reverse-variant' ? src.meaningZh : null,
     variantOf: src.variantOf ?? null,
     stats: { main: base.meta.meaningStats, extension: base.meta.extMeaningStats },
+  };
+}
+
+// ── 检索轴：按义类/部首/声旁/构形/六书检索 ──────────────────
+// 这是把字级四张档（释义、义类、构形、六书）变成可检索索引的入口。
+export function findChars(filters = {}, lang = 'zh') {
+  const base = loadLangBase(lang);
+  const scope = filters.scope || 'all';
+  const out = [];
+  for (const [ch, rec] of base.meaningMap) {
+    const sc = base.meaningScope.get(ch);
+    if (scope === 'main' && sc !== 'main') continue;
+    if (scope === 'ext' && sc !== 'extension') continue;
+
+    const hasMeaning = !NO_MEANING_SOURCES.has(rec.source);
+    if (filters.gap && hasMeaning) continue;
+    if (filters.meaning && !hasMeaning) continue;
+
+    if (filters.class && rec.semanticClass?.class !== filters.class) continue;
+    if (filters.radical && (rec.radicalZh || rec.semanticClass?.radical) !== filters.radical) continue;
+    if (filters.phonetic && rec.phoneticCandidate?.char !== filters.phonetic) continue;
+    if (filters.compositionFrom && rec.composition?.radical !== filters.compositionFrom) continue;
+    if (filters.liushu && rec.liushuClass?.type !== filters.liushu) continue;
+    if (filters.liushuSource && rec.liushuClass?.source !== filters.liushuSource) continue;
+
+    out.push(rec);
+  }
+  out.sort((a, b) => (a.strokes || 0) - (b.strokes || 0) || (a.char < b.char ? -1 : 1));
+  return {
+    total: out.length,
+    scope,
+    filters,
+    chars: filters.limit ? out.slice(0, filters.limit) : out,
   };
 }
 
