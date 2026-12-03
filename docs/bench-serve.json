@@ -1,0 +1,76 @@
+{
+ "generatedAt": "2026-12-03T19:33:26.593Z",
+ "node": "v24.22.2",
+ "platform": "win32 x64",
+ "coldStartMs": 337.2,
+ "concurrency": 8,
+ "durationMs": 2000,
+ "scenarios": [
+  {
+   "scenario": "char-hot",
+   "concurrency": 8,
+   "requests": 26123,
+   "errors": 0,
+   "qps": 13061.5,
+   "p50": 0.47,
+   "p95": 1.14,
+   "p99": 2.04,
+   "meanMs": 0.61,
+   "avgBytes": 1418,
+   "cacheHits": 26033,
+   "cacheMisses": 90
+  },
+  {
+   "scenario": "char-cold",
+   "concurrency": 8,
+   "requests": 15243,
+   "errors": 0,
+   "qps": 7621.5,
+   "p50": 0.68,
+   "p95": 2.13,
+   "p99": 2.56,
+   "meanMs": 1.04,
+   "avgBytes": 1420,
+   "cacheHits": 9,
+   "cacheMisses": 15234
+  },
+  {
+   "scenario": "find-hot",
+   "concurrency": 8,
+   "requests": 1635,
+   "errors": 0,
+   "qps": 810.2,
+   "p50": 7.04,
+   "p95": 29.47,
+   "p99": 47.74,
+   "meanMs": 9.82,
+   "avgBytes": 163903,
+   "cacheHits": 1630,
+   "cacheMisses": 5
+  },
+  {
+   "scenario": "find-unique",
+   "concurrency": 8,
+   "requests": 334,
+   "errors": 0,
+   "qps": 166.1,
+   "p50": 6.67,
+   "p95": 135.02,
+   "p99": 142.39,
+   "meanMs": 47.97,
+   "avgBytes": 30463,
+   "cacheHits": 215,
+   "cacheMisses": 119
+  }
+ ],
+ "cache": {
+  "entries": 4096,
+  "hits": 27887,
+  "misses": 15448,
+  "evictions": 11352,
+  "hitRate": 0.6435,
+  "bytes": 10025998,
+  "maxEntries": 4096,
+  "maxBytes": 33554432
+ }
+}

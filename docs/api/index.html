@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>迪文字义服务（L0 字义层） · API 参考</title>
+<style>
+  :root {
+    --paper: #fbfaf7;
+    --ink: #23201c;
+    --muted: #7d766c;
+    --rule: #e3ddd2;
+    --zhu: #a8412c;
+    --zhu-soft: #f3e7e2;
+    --code-bg: #f4f1ea;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 56px 24px 96px; }
+  header.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 36px; }
+  h1 {
+    font-family: "Songti SC", "SimSun", "Source Han Serif SC", serif;
+    font-size: 30px; line-height: 1.3; margin: 0 0 10px; font-weight: 600; letter-spacing: .01em;
+  }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  .badges { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-size: 12px; padding: 2px 10px; border: 1px solid var(--rule); border-radius: 999px;
+    color: var(--muted); background: #fff;
+  }
+  .badge.warn { color: var(--zhu); border-color: var(--zhu); background: var(--zhu-soft); }
+  h2 {
+    font-family: "Songti SC", "SimSun", "Source Han Serif SC", serif;
+    font-size: 20px; margin: 52px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule);
+    font-weight: 600;
+  }
+  h3 { font-size: 16px; margin: 34px 0 8px; font-weight: 600; }
+  h4 { font-size: 13px; margin: 22px 0 6px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+  p { margin: 10px 0; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
+  }
+  pre.code {
+    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    font-size: 12.5px; line-height: 1.6; background: var(--code-bg);
+    border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px;
+    overflow-x: auto; margin: 8px 0 4px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+  td.muted, .muted { color: var(--muted); }
+  td.radicals { font-family: "Songti SC", "SimSun", serif; letter-spacing: .12em; line-height: 1.9; }
+  .callout {
+    border-left: 3px solid var(--zhu); background: var(--zhu-soft);
+    padding: 14px 18px; margin: 18px 0; border-radius: 0 6px 6px 0;
+  }
+  .callout h4 { margin-top: 0; color: var(--zhu); }
+  .callout p { margin: 6px 0; font-size: 14px; }
+  .ep { border: 1px solid var(--rule); border-radius: 8px; padding: 6px 20px 20px; margin: 22px 0; background: #fff; }
+  .ep h3 { margin-top: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .method {
+    font-size: 11px; letter-spacing: .08em; font-weight: 700; color: #fff;
+    background: var(--ink); padding: 2px 8px; border-radius: 4px;
+  }
+  code.path { font-size: 14px; background: none; padding: 0; font-weight: 600; }
+  .ep-summary { color: var(--muted); margin-top: -4px; }
+  ul.notes { font-size: 13.5px; color: var(--muted); padding-left: 20px; margin: 8px 0; }
+  ul.notes li { margin: 4px 0; }
+  .toc { font-size: 13.5px; columns: 2; column-gap: 28px; padding-left: 18px; }
+  .toc li { margin: 5px 0; break-inside: avoid; }
+  a { color: var(--zhu); text-decoration: none; border-bottom: 1px solid rgba(168,65,44,.3); }
+  a:hover { border-bottom-color: var(--zhu); }
+  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 640px) {
+    .wrap { padding: 32px 16px 64px; }
+    h1 { font-size: 24px; }
+    .toc { columns: 1; }
+  }
+  @media print { .ep { break-inside: avoid; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <h1>迪文字义服务（L0 字义层）</h1>
+  <p class="sub">diwen-char-service · 本地 HTTP 接口参考 · 零依赖<br>
+  默认 <code>http://127.0.0.1:7788</code>，只绑回环地址，不对外网暴露</p>
+  <div class="badges">
+    <span class="badge warn">semanticApproval = false</span>
+    <span class="badge">26,720 字主表 + 28,280 字扩展档</span>
+    <span class="badge">17 个义类 / 214 部首</span>
+    <span class="badge">进程内 LRU + ETag</span>
+  </div>
+</header>
+
+<h2>这个服务是什么</h2>
+<p>把 L0 字义层的四张档（释义 / 义类 / 构形 / 六书）暴露为 HTTP 接口，供外部按字查询与按轴检索。默认只绑 127.0.0.1，不对外网暴露。义阙字只返回字形档与古籍页码，不回退成猜测（semanticApproval=false）。</p>
+
+<div class="callout">
+  <h4>口径先说清楚：这三样都不是「释义」</h4>
+  <p>释义覆盖率是古籍事实；语义锚点=释义∪部首义类，不等于释义。义类一致率 78.30% [75.89, 80.70]，构形描述实测准确率与六书准确率各自单列在响应的 reliability 字段里——三者都不是释义，不能当结论用。</p>
+  <p>释义覆盖率是<b>古籍是否有记载</b>这一事实，不是我们对释义正确性的背书；义阙字（<code>gap=true</code>）宁可留空，也不回退成猜测。</p>
+</div>
+
+<h2>快速开始</h2>
+<pre class="code"># 启动（默认 127.0.0.1:7788）
+npx diwen serve --port 7788
+
+# 探活与口径
+curl -s "http://127.0.0.1:7788/health"
+
+# 查一个字
+curl -s "http://127.0.0.1:7788/char/%E6%B0%B4"
+
+# 按义类 + 义阙 + 扩展档检索，导出 CSV（附件下载）
+curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%E7%81%AB&gap=1&scope=ext&format=csv"</pre>
+
+<h2>端点一览</h2>
+<ol class="toc">
+<li><a href="#ep-1"><code>GET /</code></a> — 接口说明（纯文本）</li>
+<li><a href="#ep-2"><code>GET /health</code></a> — 健康检查 + 数据版本</li>
+<li><a href="#ep-3"><code>GET /stats</code></a> — 覆盖率与统计口径</li>
+<li><a href="#ep-4"><code>GET /char/{汉字}</code></a> — 单字档案</li>
+<li><a href="#ep-5"><code>GET /find</code></a> — 按轴检索</li>
+</ol>
+
+<h2>端点详情</h2>
+<section class="ep" id="ep-1">
+    <h3><span class="method">GET</span><code class="path">/</code></h3>
+    <p class="ep-summary">接口说明（纯文本）</p>
+    <p>返回本服务的端点清单。</p>
+    <h4>参数</h4>
+    <p class="muted">无参数。</p>
+    <h4>调用示例</h4>
+    <pre class="code">curl -s "http://127.0.0.1:7788/"</pre>
+    <p class="muted">响应类型：<code>text/plain</code></p>
+    
+  </section>
+<section class="ep" id="ep-2">
+    <h3><span class="method">GET</span><code class="path">/health</code></h3>
+    <p class="ep-summary">健康检查 + 数据版本</p>
+    <p>探活与口径确认。l0Chars 是字级基规模，charMeanings 是释义表规模（主表+扩展档）。</p>
+    <h4>参数</h4>
+    <p class="muted">无参数。</p>
+    <h4>调用示例</h4>
+    <pre class="code">curl -s "http://127.0.0.1:7788/health"</pre>
+    <h4>响应示例</h4><pre class="code">{
+  &quot;ok&quot;: true,
+  &quot;service&quot;: &quot;diwen-char-service&quot;,
+  &quot;l0Chars&quot;: 55000,
+  &quot;charMeanings&quot;: 55000,
+  &quot;semanticApproval&quot;: false,
+  &quot;cache&quot;: {
+    &quot;entries&quot;: 0,
+    &quot;hits&quot;: 0,
+    &quot;misses&quot;: 0,
+    &quot;evictions&quot;: 0,
+    &quot;hitRate&quot;: 0,
+    &quot;bytes&quot;: 0,
+    &quot;maxEntries&quot;: 4096,
+    &quot;maxBytes&quot;: 33554432
+  }
+}</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
+    <ul class="notes"><li>cache 是进程内 LRU 的实时计数，只统计 /char 与 /find 两个可缓存端点。</li></ul>
+  </section>
+<section class="ep" id="ep-3">
+    <h3><span class="method">GET</span><code class="path">/stats</code></h3>
+    <p class="ep-summary">覆盖率与统计口径</p>
+    <p>主表与扩展档分开报。主表收现代汉语实际用字（基本区+扩展A，26,720 字，释义覆盖 99.57%）；扩展档收扩B及以后的生僻字（28,280 字，释义覆盖 60.45%）。合成一个总覆盖率会被生僻字稀释，误导性。</p>
+    <h4>参数</h4>
+    <p class="muted">无参数。</p>
+    <h4>调用示例</h4>
+    <pre class="code">curl -s "http://127.0.0.1:7788/stats"</pre>
+    <h4>响应示例</h4><pre class="code">{
+  &quot;semanticApproval&quot;: false,
+  &quot;main&quot;: {
+    &quot;total&quot;: 26720,
+    &quot;coverageByMeaning&quot;: 0.9957,
+    &quot;semanticAnchor&quot;: {
+      &quot;withClass&quot;: 26718,
+      &quot;noRadical&quot;: 2,
+      &quot;anchored&quot;: 26720,
+      &quot;anchorRate&quot;: 1
+    },
+    &quot;compositions&quot;: {
+      &quot;total&quot;: 14735,
+      &quot;high&quot;: 7319,
+      &quot;medium&quot;: 7416,
+      &quot;skippedLowConfidence&quot;: 4447,
+      &quot;skippedPhoneticIsRadical&quot;: 337,
+      &quot;noCandidate&quot;: 7201,
+      &quot;coverage&quot;: 0.5515
+    },
+    &quot;liushu&quot;: {
+      &quot;resolvedFrom&quot;: {
+        &quot;shuowen&quot;: 1113,
+        &quot;structural&quot;: 11491,
+        &quot;composition&quot;: 14116
+      },
+      &quot;conflicts&quot;: 5549,
+      &quot;agreed&quot;: 21171
+    }
+  },
+  &quot;extension&quot;: {
+    &quot;total&quot;: 28280,
+    &quot;coverageByMeaning&quot;: 0.6045,
+    &quot;semanticAnchor&quot;: {
+      &quot;withClass&quot;: 28280,
+      &quot;noRadical&quot;: 0,
+      &quot;anchored&quot;: 28280,
+      &quot;anchorRate&quot;: 1
+    },
+    &quot;compositions&quot;: {
+      &quot;total&quot;: 4579,
+      &quot;high&quot;: 2086,
+      &quot;medium&quot;: 2493,
+      &quot;skippedLowConfidence&quot;: 5027,
+      &quot;skippedPhoneticIsRadical&quot;: 162,
+      &quot;noCandidate&quot;: 18512,
+      &quot;coverage&quot;: 0.1619
+    },
+    &quot;liushu&quot;: {
+      &quot;resolvedFrom&quot;: {
+        &quot;structural&quot;: 23392,
+        &quot;composition&quot;: 4546,
+        &quot;shuowen&quot;: 342
+      },
+      &quot;conflicts&quot;: 16576,
+      &quot;agreed&quot;: 11704
+    }
+  },
+  &quot;note&quot;: &quot;释义覆盖率是古籍事实；语义锚点=释义∪部首义类，不等于释义。&quot;
+}</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
+    
+  </section>
+<section class="ep" id="ep-4">
+    <h3><span class="method">GET</span><code class="path">/char/{汉字}</code></h3>
+    <p class="ep-summary">单字档案</p>
+    <p>一个字一条档案：字形档、释义、字义接地、语义锚点、IDS 构形、构形描述、六书、声旁候选、古籍页码。义阙字（gap=true）的 meaning 恒为 null，同时给出 gapNote 与康熙/汉语大字典页码，供自己去查原书。</p>
+    <h4>参数</h4>
+    <div class="tw"><table class="params">
+    <thead><tr><th>参数</th><th>位置</th><th>类型</th><th>说明</th></tr></thead>
+    <tbody><tr>
+      <td><code>汉字</code></td>
+      <td class="muted">path</td>
+      <td class="muted">string</td>
+      <td>单个汉字，多字返回 400。</td>
+    </tr></tbody>
+  </table></div>
+    <h4>调用示例</h4>
+    <pre class="code">curl -s "http://127.0.0.1:7788/char/%E6%B0%B4"</pre>
+    <h4>响应示例</h4><pre class="code">{
+  &quot;char&quot;: &quot;水&quot;,
+  &quot;cp&quot;: &quot;U+6C34&quot;,
+  &quot;scope&quot;: &quot;main&quot;,
+  &quot;form&quot;: {
+    &quot;radical&quot;: &quot;水&quot;,
+    &quot;strokes&quot;: 4,
+    &quot;pinyin&quot;: &quot;shuǐ&quot;,
+    &quot;liushu_v6&quot;: &quot;象形&quot;
+  },
+  &quot;meaning&quot;: &quot;本义：準也。北方之行，象衆水𠀤流，中有微陽之氣也。（说文解字）&quot;,
+  &quot;meaningSource&quot;: &quot;kangxi-shuowen-pkg&quot;,
+  &quot;gap&quot;: false,
+  &quot;gapNote&quot;: null,
+  &quot;grounding&quot;: &quot;MEANING_GROUNDED&quot;,
+  &quot;primitives&quot;: [
+    &quot;也&quot;,
+    &quot;方&quot;,
+    &quot;之&quot;,
+    &quot;行&quot;,
+    &quot;水&quot;,
+    &quot;中&quot;,
+    &quot;有&quot;
+  ],
+  &quot;semanticClass&quot;: {
+    &quot;class&quot;: &quot;自然·水火&quot;,
+    &quot;radical&quot;: &quot;水&quot;,
+    &quot;radicalMeaning&quot;: &quot;本义：準也。北方之行，象衆水𠀤流，中有微陽之氣也。（说文解字）&quot;,
+    &quot;radicalSource&quot;: &quot;kangxi-shuowen-pkg&quot;
+  },
+  &quot;ids&quot;: {
+    &quot;primary&quot;: &quot;⿰㇇𰛅&quot;,
+    &quot;structure&quot;: &quot;左右(「㇇」, 「𰛅」)&quot;,
+    &quot;components&quot;: [
+      &quot;㇇&quot;,
+      &quot;𰛅&quot;
+    ],
+    &quot;radicalInComponents&quot;: false
+  },
+  &quot;composition&quot;: null,
+  &quot;liushuClass&quot;: {
+    &quot;type&quot;: &quot;象形&quot;,
+    &quot;source&quot;: &quot;structural-rule-v3&quot;,
+    &quot;confidence&quot;: &quot;low&quot;,
+    &quot;measuredAccuracy&quot;: 0.6563,
+    &quot;reason&quot;: &quot;radical==char&quot;
+  },
+  &quot;phoneticCandidate&quot;: null,
+  &quot;refs&quot;: {
+    &quot;kangxi&quot;: &quot;0603.010&quot;,
+    &quot;kangxiPath&quot;: null,
+    &quot;hanyuDazidian&quot;: &quot;31545.010&quot;
+  },
+  &quot;reliability&quot;: {
+    &quot;semanticClassAccuracy&quot;: 0.783,
+    &quot;compositionAccuracy&quot;: null,
+    &quot;liushuAccuracy&quot;: 0.6563,
+    &quot;note&quot;: &quot;义类/构形/六书都不是释义，各有实测准确率，不可当结论。&quot;
+  }
+}</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
+    <ul class="notes"><li>义阙样例：/char/𠀓 → gap=true、meaning=null、refs.kangxi 非空。</li><li>不在 L0 字级基内的字符返回 404。</li></ul>
+  </section>
+<section class="ep" id="ep-5">
+    <h3><span class="method">GET</span><code class="path">/find</code></h3>
+    <p class="ep-summary">按轴检索</p>
+    <p>五轴筛选（义类 / 部首 / 声旁 / 构形形旁 / 六书），另加义阙与有释义两个开关。结果按笔画升序稳定排序，offset 是稳定排序后的游标位置，total 不随 limit 变化而改变。</p>
+    <h4>参数</h4>
+    <div class="tw"><table class="params">
+    <thead><tr><th>参数</th><th>位置</th><th>类型</th><th>说明</th></tr></thead>
+    <tbody><tr>
+      <td><code>class</code></td>
+      <td class="muted">query</td>
+      <td class="muted">string</td>
+      <td>义类（17 类之一，见下表）</td>
+    </tr>
+<tr>
+      <td><code>radical</code></td>
+      <td class="muted">query</td>
+      <td class="muted">string</td>
+      <td>康熙部首字</td>
+    </tr>
+<tr>
+      <td><code>phonetic</code></td>
+      <td class="muted">query</td>
+      <td class="muted">string</td>
+      <td>声旁候选字</td>
+    </tr>
+<tr>
+      <td><code>from</code></td>
+      <td class="muted">query</td>
+      <td class="muted">string</td>
+      <td>构形描述里的形旁字</td>
+    </tr>
+<tr>
+      <td><code>liushu</code></td>
+      <td class="muted">query</td>
+      <td class="muted">枚举：形声 / 会意 / 象形 / 指事 / 转注 / 假借</td>
+      <td>结构规则层六书类型</td>
+    </tr>
+<tr>
+      <td><code>gap</code></td>
+      <td class="muted">query</td>
+      <td class="muted">bool</td>
+      <td>只取义阙字（康熙与韵书均只注音）</td>
+    </tr>
+<tr>
+      <td><code>meaning</code></td>
+      <td class="muted">query</td>
+      <td class="muted">bool</td>
+      <td>只取有释义的字</td>
+    </tr>
+<tr>
+      <td><code>scope</code></td>
+      <td class="muted">query</td>
+      <td class="muted">枚举：main / ext / all</td>
+      <td>限定主表 / 扩展档，默认 all</td>
+    </tr>
+<tr>
+      <td><code>limit</code></td>
+      <td class="muted">query</td>
+      <td class="muted">int</td>
+      <td>每页条数，默认 50，上限 500（超出被夹紧）</td>
+    </tr>
+<tr>
+      <td><code>offset</code></td>
+      <td class="muted">query</td>
+      <td class="muted">int</td>
+      <td>游标位置，配合 nextOffset 翻页</td>
+    </tr>
+<tr>
+      <td><code>format</code></td>
+      <td class="muted">query</td>
+      <td class="muted">枚举：json / tsv / csv / jsonl</td>
+      <td>返回格式，非 json 时改为附件下载</td>
+    </tr>
+<tr>
+      <td><code>pretty</code></td>
+      <td class="muted">query</td>
+      <td class="muted">bool</td>
+      <td>JSON 是否缩进，默认 1；传 0 得紧凑 JSON</td>
+    </tr></tbody>
+  </table></div>
+    <h4>调用示例</h4>
+    <pre class="code">curl -s "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%E7%81%AB&amp;gap=1&amp;scope=ext&amp;limit=5"</pre>
+    <h4>响应示例</h4><pre class="code">{
+  &quot;total&quot;: 210,
+  &quot;offset&quot;: 0,
+  &quot;limit&quot;: 5,
+  &quot;returned&quot;: 5,
+  &quot;hasMore&quot;: true,
+  &quot;nextOffset&quot;: 5,
+  &quot;filters&quot;: {
+    &quot;class&quot;: &quot;自然·水火&quot;,
+    &quot;scope&quot;: &quot;ext&quot;,
+    &quot;gap&quot;: true
+  },
+  &quot;chars&quot;: [
+    {
+      &quot;char&quot;: &quot;𠖬&quot;,
+      &quot;cp&quot;: &quot;U+205AC&quot;,
+      &quot;radical&quot;: &quot;冫&quot;,
+      &quot;strokes&quot;: 3,
+      &quot;pinyin&quot;: &quot;jiū&quot;,
+      &quot;meaning&quot;: null,
+      &quot;meaningSource&quot;: &quot;tier2b-structural&quot;,
+      &quot;gap&quot;: true,
+      &quot;semanticClass&quot;: {
+        &quot;class&quot;: &quot;自然·水火&quot;,
+        &quot;radical&quot;: &quot;冫&quot;,
+        &quot;radicalMeaning&quot;: &quot;本义：凍也。（说文解字）&quot;,
+        &quot;radicalSource&quot;: &quot;kangxi-shuowen-pkg&quot;
+      },
+      &quot;ids&quot;: {
+        &quot;primary&quot;: &quot;⿰冫乚&quot;,
+        &quot;structure&quot;: &quot;左右(「冫」, 「乚」)&quot;,
+        &quot;components&quot;: [
+          &quot;冫&quot;,
+          &quot;乚&quot;
+        ],
+        &quot;radicalInComponents&quot;: true
+      },
+      &quot;composition&quot;: null,
+      &quot;liushu&quot;: {
+        &quot;type&quot;: &quot;会意&quot;,
+        &quot;source&quot;: &quot;structural-rule-v3&quot;,
+        &quot;confidence&quot;: &quot;low&quot;,
+        &quot;measuredAccuracy&quot;: 0.6563,
+        &quot;reason&quot;: &quot;no-phonetic&quot;
+      },
+      &quot;liushuFinal&quot;: {
+        &quot;type&quot;: &quot;会意&quot;,
+        &quot;from&quot;: &quot;structural&quot;
+      },
+      &quot;phoneticCandidate&quot;: null,
+      &quot;kangxiRef&quot;: &quot;0131.151&quot;,
+      &quot;hanyuDazidianRef&quot;: &quot;10295.020&quot;
+    },
+    {
+      &quot;char&quot;: &quot;𣱱&quot;,
+      &quot;cp&quot;: &quot;U+23C71&quot;,
+      &quot;radical&quot;: &quot;水&quot;,
+      &quot;strokes&quot;: 3,
+      &quot;pinyin&quot;: &quot;chá&quot;,
+      &quot;meaning&quot;: null,
+      &quot;meaningSource&quot;: &quot;tier2b-structural&quot;,
+      &quot;gap&quot;: true,
+      &quot;semanticClass&quot;: {
+        &quot;class&quot;: &quot;自然·水火&quot;,
+        &quot;radical&quot;: &quot;水&quot;,
+        &quot;radicalMeaning&quot;: &quot;本义：準也。北方之行，象衆水𠀤流，中有微陽之氣也。（说文解字）&quot;,
+        &quot;radicalSource&quot;: &quot;kangxi-shuowen-pkg&quot;
+      },
+      &quot;ids&quot;: {
+        &quot;primary&quot;: &quot;⿰丿𰛅&quot;,
+        &quot;structure&quot;: &quot;左右(「丿」, 「𰛅」)&quot;,
+        &quot;components&quot;: [
+          &quot;丿&quot;,
+          &quot;𰛅&quot;
+        ],
+        &quot;radicalInComponents&quot;: false
+      },
+      &quot;composition&quot;: null,
+      &quot;liushu&quot;: {
+        &quot;type&quot;: &quot;会意&quot;,
+        &quot;source&quot;: &quot;structural-rule-v3&quot;,
+        &quot;confidence&quot;: &quot;low&quot;,
+        &quot;measuredAccuracy&quot;: 0.6563,
+        &quot;reason&quot;: &quot;no-phonetic&quot;
+      },
+      &quot;liushuFinal&quot;: {
+        &quot;type&quot;: &quot;会意&quot;,
+        &quot;from&quot;: &quot;structural&quot;
+      },
+      &quot;phoneticCandidate&quot;: null,
+      &quot;kangxiRef&quot;: &quot;0603.011&quot;,
+      &quot;hanyuDazidianRef&quot;: &quot;31546.010&quot;
+    }
+  ]
+}</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
+    <ul class="notes"><li>至少给一个筛选条件，否则 400 并回 available 列表。</li><li>limit 上限 500；越界 offset 返回空页且 hasMore=false、nextOffset=null。</li><li>format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。</li></ul>
+  </section>
+
+<h2>义类（17 类，覆盖 214 部首）</h2>
+<p>义类由「康熙部首 → 义类」静态映射得到，来源是 <code>data/radical-semantic-class.json</code>（CC0-1.0），
+214 个部首全部有归属。义类一致率 78.30%
+（95% 区间 [75.89%, 80.70%]，n=1129），因此只能用来<b>缩小检索范围</b>，不能当结论。</p>
+<div class="tw"><table class="classes">
+    <thead><tr><th>义类</th><th>部首数</th><th>部首（字形）</th></tr></thead>
+    <tbody><tr>
+      <td><strong>人体·形躯</strong></td>
+      <td class="muted">36</td>
+      <td class="radicals">人 口 儿 卩 又 大 女 子 尢 尸 己 廾 牙 疒 皮 自 舌 面 耳 肉 骨 身 頁 首 鼻 齒 足 髟 老 父 比 士 臣 毋 氏 血</td>
+    </tr>
+<tr>
+      <td><strong>人体·动作</strong></td>
+      <td class="muted">20</td>
+      <td class="radicals">手 支 攴 殳 爪 釆 行 彳 辵 走 止 疋 癶 夂 夊 入 廴 立 至 鬥</td>
+    </tr>
+<tr>
+      <td><strong>心理·情志</strong></td>
+      <td class="muted">1</td>
+      <td class="radicals">心</td>
+    </tr>
+<tr>
+      <td><strong>言语·声音</strong></td>
+      <td class="muted">6</td>
+      <td class="radicals">口 言 曰 欠 音 舌</td>
+    </tr>
+<tr>
+      <td><strong>感知·视听</strong></td>
+      <td class="muted">4</td>
+      <td class="radicals">目 見 耳 卜</td>
+    </tr>
+<tr>
+      <td><strong>饮食·气味</strong></td>
+      <td class="muted">6</td>
+      <td class="radicals">食 甘 酉 香 鬯 米</td>
+    </tr>
+<tr>
+      <td><strong>服饰·纺织</strong></td>
+      <td class="muted">7</td>
+      <td class="radicals">衣 巾 糸 革 韋 黹 毛</td>
+    </tr>
+<tr>
+      <td><strong>器物·工具</strong></td>
+      <td class="muted">43</td>
+      <td class="radicals">刀 力 匕 几 凵 匚 匸 工 弋 弓 戈 斤 方 斗 用 瓦 皿 矛 矢 石 示 耒 臼 舟 豆 貝 車 金 長 門 隶 阜 鼎 鼓 龠 爿 片 玉 干 缶 网 聿 鬲</td>
+    </tr>
+<tr>
+      <td><strong>建筑·居所</strong></td>
+      <td class="muted">7</td>
+      <td class="radicals">宀 冖 广 戶 穴 門 囗</td>
+    </tr>
+<tr>
+      <td><strong>自然·天象</strong></td>
+      <td class="muted">6</td>
+      <td class="radicals">日 夕 月 雨 風 辰</td>
+    </tr>
+<tr>
+      <td><strong>自然·地理</strong></td>
+      <td class="muted">8</td>
+      <td class="radicals">土 山 厂 田 谷 里 鹵 邑</td>
+    </tr>
+<tr>
+      <td><strong>自然·水火</strong></td>
+      <td class="muted">5</td>
+      <td class="radicals">水 火 冫 巛 气</td>
+    </tr>
+<tr>
+      <td><strong>植物</strong></td>
+      <td class="muted">10</td>
+      <td class="radicals">木 艸 竹 禾 瓜 韭 麥 麻 黍 屮</td>
+    </tr>
+<tr>
+      <td><strong>动物</strong></td>
+      <td class="muted">19</td>
+      <td class="radicals">牛 犬 羊 虍 虫 豕 豸 隹 魚 鳥 鹿 馬 鼠 龍 龜 飛 角 羽 黽</td>
+    </tr>
+<tr>
+      <td><strong>数量·度量</strong></td>
+      <td class="muted">8</td>
+      <td class="radicals">一 二 八 十 一 丨 寸 斗</td>
+    </tr>
+<tr>
+      <td><strong>颜色</strong></td>
+      <td class="muted">6</td>
+      <td class="radicals">白 赤 黃 靑 黑 色</td>
+    </tr>
+<tr>
+      <td><strong>抽象·其他</strong></td>
+      <td class="muted">34</td>
+      <td class="radicals">丶 丿 乙 亅 亠 入 冂 勹 厶 小 工 幺 彐 彡 文 无 毋 爻 禸 而 舛 艮 襾 辛 靑 非 高 鬼 二 牙 歹 玄 生 齊</td>
+    </tr></tbody>
+  </table></div>
+
+<h2>缓存与条件请求</h2>
+<p><code>/char/…</code> 与 <code>/find?…</code> 的完整响应串走进程内 LRU（默认 4,096 条目 / 32MiB，条目与字节双上限）。响应头：</p>
+<div class="tw"><table class="params">
+  <thead><tr><th>响应头</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td><code>x-cache</code></td><td><code>HIT</code> 表示复用缓存未回源；<code>MISS</code> 表示本次真算了一遍</td></tr>
+    <tr><td><code>etag</code></td><td>响应体的 sha1 摘要（强 ETag）。带上 <code>If-None-Match</code> 可拿 <code>304</code></td></tr>
+    <tr><td><code>cache-control</code></td><td>成功响应 <code>no-cache</code>（可存但每次回源校验）；错误响应 <code>no-store</code></td></tr>
+  </tbody>
+</table></div>
+<p>缓存键是<b>规范化之后</b>的查询：<code>limit=9999</code> 被夹紧成 500 后与 <code>limit=500</code> 共享同一条缓存，
+<code>pretty=0</code> 与默认缩进版是两条不同缓存。实时命中率在 <code>/health</code> 的 <code>cache</code> 字段里。</p>
+
+<h2>压测基线</h2>
+<div class="tw"><table class="bench">
+    <thead><tr><th>场景</th><th>QPS</th><th>P50 (ms)</th><th>P95 (ms)</th><th>P99 (ms)</th><th>平均响应字节</th><th>缓存命中</th><th>错误</th></tr></thead>
+    <tbody><tr>
+      <td><code>char-hot</code></td>
+      <td>13061.5</td><td>0.47</td><td>1.14</td><td>2.04</td>
+      <td>1418</td><td>26033/26123</td><td>0</td>
+    </tr>
+<tr>
+      <td><code>char-cold</code></td>
+      <td>7621.5</td><td>0.68</td><td>2.13</td><td>2.56</td>
+      <td>1420</td><td>9/15243</td><td>0</td>
+    </tr>
+<tr>
+      <td><code>find-hot</code></td>
+      <td>810.2</td><td>7.04</td><td>29.47</td><td>47.74</td>
+      <td>163903</td><td>1630/1635</td><td>0</td>
+    </tr>
+<tr>
+      <td><code>find-unique</code></td>
+      <td>166.1</td><td>6.67</td><td>135.02</td><td>142.39</td>
+      <td>30463</td><td>215/334</td><td>0</td>
+    </tr></tbody>
+  </table></div>
+  <p class="muted">并发 8，每场景 2000ms，冷启动 337.2ms（含读 51MB 释义表）。
+  <code>char-hot</code> 全部命中缓存，<code>char-cold</code> 几乎全部未命中（最坏情况）。
+  本机实测（win32 x64，Node v24.22.2），仅作数量级参考，不是 SLA 承诺。</p>
+
+<h2>数据来源与许可</h2>
+<div class="tw"><table class="params">
+  <thead><tr><th>制品</th><th>规模</th><th>来源</th><th>许可</th></tr></thead>
+  <tbody>
+    <tr><td>字级基</td><td>55,000 字</td><td>Unihan 18.0</td><td>Unicode License</td></tr>
+    <tr><td>释义主表</td><td>26,720 字</td><td>康熙字典 / 说文解字 / 集韻 / 龍龕手鑑（维基文库校勘本）</td><td>PD + CC BY-SA</td></tr>
+    <tr><td>释义扩展档</td><td>28,280 字</td><td>同上（扩展 B 及以后）</td><td>PD + CC BY-SA</td></tr>
+    <tr><td>康熙全集条目</td><td>46,816 条</td><td>kangxi-full-mit</td><td>MIT</td></tr>
+    <tr><td>部首义类表</td><td>214 部首 → 17 类</td><td>本项目编制</td><td>CC0-1.0</td></tr>
+    <tr><td>IDS 构形分解</td><td>55,000 字</td><td>yi-bai/ids</td><td>MIT</td></tr>
+  </tbody>
+</table></div>
+<p class="muted">未采用的源：cjkvi-ids 与 chise/ids（均无 LICENSE）、殆知閣（无 LICENSE）、ctext.org（明禁抓取）、
+CBETA（CC BY-NC-SA，非商用）、教育部異體字字典（CC BY-ND）。商用红线是「许可明确允许商用」，含糊的一律排除。</p>
+
+<footer>
+  本文档由 <code>scripts/gen-api-docs.mjs</code> 从 <code>src/api-spec.mjs</code> 自动生成，请勿手改。<br>
+  重新生成：<code>node scripts/gen-api-docs.mjs</code>
+</footer>
+
+</div>
+</body>
+</html>

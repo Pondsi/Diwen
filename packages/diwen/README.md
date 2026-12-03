@@ -149,6 +149,20 @@ export DIWEN_PRIVATE_LEXICON=my-private.json  # load
 ```
 Set `DIWEN_PRIVATE_CANDIDATES` for private WSD senses. Your private file is your own data (plain JSON, not uploaded/redistributed). See [docs/PACKAGE-USAGE.md](https://github.com/Pondsi/dsh-diwen/blob/main/docs/PACKAGE-USAGE.md) §5.
 
+### Character-level glossary service (L0 meanings)
+
+Per-character meanings, semantic classes, IDS composition and 六书 come from public-domain dictionaries (Kangxi, Shuowen, Jiyun, Longkan), kept **physically separate** from the concept ontology. Where no gloss exists the field stays empty — nothing is fabricated (`semanticApproval=false`).
+
+```bash
+diwen char 水                                  # one character: gloss, class, IDS, liushu, page refs
+diwen find --radical 水 --gap --format csv --out gap.csv   # export: tsv / csv / jsonl / json
+diwen serve --port 7788                        # HTTP: /health /stats /char/<char> /find?...
+```
+
+`find` exports never truncate silently: without `--limit` an export writes **all** matches, and CSV carries a UTF-8 BOM so Excel opens Chinese correctly (`--no-bom` to disable). Endpoints page with `offset`/`nextOffset`; responses are cached in-process (LRU + ETag, `304` on `If-None-Match`). API reference: [docs/api/index.html](https://github.com/Pondsi/dsh-diwen/blob/main/docs/api/index.html) (generated from `src/api-spec.mjs`). Benchmarks: `npm run bench:serve`.
+
+Coverage is reported on two scopes, never merged: main table **26,720 chars / 99.57%** glossed (BMP + Ext-A), extension scope **28,280 chars / 60.45%** (Ext-B and beyond). Semantic anchor rate is 100.00% but *as an anchor only* — it is the union of gloss and radical class, not a gloss.
+
 ### MCP server (core via npm `diwen`)
 ```bash
 npm install diwen-mcp

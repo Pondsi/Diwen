@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // 迪文命令行入口
 // 用法：node src/cli.js <command> [args]
-import { readFileSync, writeFileSync } from 'node:fs';
-import { basename } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { basename, dirname, resolve as resolvePath } from 'node:path';
 import { validateDocument } from './schema/index.js';
 import { loadLexicon } from './lexicon/index.js';
 import { PRIVATE_ID_MIN, privateLexiconPath, loadPrivateRoots, freeCoordinates, privateTemplate } from './lexicon/private.js';
@@ -19,6 +19,7 @@ import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 import { evaluateMapping, formatMappingReport } from './mapping/index.js';
 import { mapChinese, describeConcept, fillContractToDoc } from './mapping/pipeline.js';
 import { describeChar, findChars } from './grounding.mjs';
+import { slimFindChar, serializeRows, EXPORT_FORMATS } from './find-view.mjs';
 import { mapChineseNoise } from './mapping/noise-gate.js';
 import { auditSchemaKeywords } from './gcd/index.js';
 import { runPerfSuite, formatPerfReport } from './bench/perf.js';
@@ -55,11 +56,13 @@ function usage() {
   node src/cli.js char <汉字>                   单字档案：字义/字形/接地/康熙与汉语大字典页码（义阙照实标）
   node src/cli.js serve [--port N] [--host h]
                                                 启动字义 HTTP 服务（默认 127.0.0.1:7788）
-  node src/cli.js find [筛选] [--limit N] [--offset N] [--json]
+  node src/cli.js find [筛选] [--limit N] [--offset N] [--format F] [--out f]
                                                 按义类/部首/声旁/构形/六书检索
       --class <义类>  --radical <部首>  --phonetic <声旁字>  --from <部首>
       --liushu <形声|会意|象形>  --liushu-source <shuowen-marker|structural-rule>
       --gap（只看义阙） --meaning（只看有释义） --scope <main|ext|all>
+      --format table|tsv|csv|jsonl|json   导出格式（默认 table；csv 默认带 BOM 利于 Excel，--no-bom 关掉）
+      --out <file>                        写文件；非 table 格式不给 --limit 时导出全部命中
   node src/cli.js private template [-o f]      生成私有迪文模板（用户自定义概念，id≥699051）
   node src/cli.js private free-coords [N]      列出空闲字形坐标（供私有概念挑选 s3a,s3b）
   node src/cli.js private validate [path]      校验私有迪文文件（id 分区/坐标碰撞/ schema）
@@ -647,32 +650,52 @@ export async function run(argv = process.argv.slice(2)) {
       }
       if (rest.includes('--gap')) filters.gap = true;
       if (rest.includes('--meaning')) filters.meaning = true;
-      const lim = argOf(rest, '--limit');
-      const limit = lim ? Number(lim) : 50;
-      const off = argOf(rest, '--offset');
-      const offset = off ? Number(off) : 0;
       if (!Object.keys(filters).length) {
         throw new Error('至少给一个筛选条件：--class / --radical / --phonetic / --from / --liushu / --gap / --meaning');
       }
+
+      const format = argOf(rest, '--format') || (rest.includes('--json') ? 'json' : 'table');
+      if (!EXPORT_FORMATS.includes(format)) {
+        throw new Error(`未支持的格式: ${format}（可选 ${EXPORT_FORMATS.join(' / ')}）`);
+      }
+      const out = argOf(rest, '--out');
+      const off = argOf(rest, '--offset');
+      const offset = off ? Number(off) : 0;
+      const lim = argOf(rest, '--limit');
+      // 导出格式没显式给 --limit 就导出全部命中：默认 50 条会静默截断文件。
+      const limit = format === 'json' || format === 'table'
+        ? (lim ? Number(lim) : 50)
+        : (lim ? Number(lim) : null);
+
       const r = findChars({ ...filters, limit, offset });
-      const json = rest.includes('--json');
-      if (json) {
-        console.log(JSON.stringify({ total: r.total, offset: r.offset, returned: r.returned, hasMore: r.hasMore, nextOffset: r.nextOffset, filters: r.filters, chars: r.chars.map(c => ({
-          char: c.char, cp: c.cp, radical: c.radicalZh, strokes: c.strokes, pinyin: c.pinyin,
-          class: c.semanticClass?.class, composition: c.composition?.text,
-          phonetic: c.phoneticCandidate?.char, liushu: c.liushuClass?.type, source: c.source,
-          meaning: ['tier2b-structural', 'kangxi-pron-only'].includes(c.source) ? null : c.meaningZh,
-        })) }, null, 1));
+      const rows = r.chars.map(slimFindChar);
+
+      if (format !== 'table') {
+        // Excel 在 Windows 上按 GBK 解无 BOM 的 UTF-8 CSV，中文会成乱码；csv 默认带 BOM，--no-bom 可关。
+        const bom = format === 'csv' && !rest.includes('--no-bom');
+        const payload = format === 'json'
+          ? JSON.stringify({ total: r.total, offset: r.offset, returned: r.returned, hasMore: r.hasMore, nextOffset: r.nextOffset, filters: r.filters, chars: rows }, null, 1) + '\n'
+          : serializeRows(rows, format, { bom });
+        if (out) {
+          const dir = dirname(resolvePath(out));
+          mkdirSync(dir, { recursive: true });
+          writeFileSync(out, payload, 'utf8');
+          const n = format === 'json' ? rows.length : payload.trimEnd().split(/\r?\n/).length - 1;
+          process.stderr.write(`已写入 ${out}：${n} 行（共命中 ${r.total} 字，${format.toUpperCase()}）\n`);
+        } else {
+          process.stdout.write(payload);
+        }
+        if (r.hasMore) process.stderr.write(`注意：只导出了本页 ${r.returned} 字，共命中 ${r.total}；用 --offset ${r.nextOffset} 取下一页。\n`);
         return 0;
       }
+
       console.log(`命中 ${r.total} 字，本页 ${r.returned} 条（offset ${r.offset}）`);
       console.log('字\t码位\t部首\t画\t读音\t义类\t六书\t构形\t释义');
-      for (const c of r.chars) {
-        const gap = ['tier2b-structural', 'kangxi-pron-only'].includes(c.source);
+      for (const c of rows) {
         console.log([
-          c.char, c.cp || '', c.radicalZh || '', c.strokes || '', c.pinyin || '',
-          c.semanticClass?.class || '', c.liushuClass?.type || '', c.composition?.text || '',
-          gap ? '（义阙）' : String(c.meaningZh || '').replace(/\t/g, ' ').slice(0, 28),
+          c.char, c.cp || '', c.radical || '', c.strokes || '', c.pinyin || '',
+          c.semanticClass?.class || '', c.liushu?.type || '', c.composition?.text || '',
+          c.gap ? '（义阙）' : String(c.meaning || '').replace(/\t/g, ' ').slice(0, 28),
         ].join('\t'));
       }
       if (r.hasMore) console.log(`… 还有 ${r.total - r.offset - r.returned} 字，用 --offset ${r.nextOffset} 翻页`);

@@ -3,124 +3,228 @@
 // 把 L0 字义层的四张档（释义 / 义类 / 构形 / 六书）暴露为 HTTP 接口，
 // 供外部按字查询与按轴检索。默认只绑 127.0.0.1，不对外网暴露。
 //
-// 端点：
-//   GET /health                     健康检查 + 数据版本
-//   GET /stats                      覆盖率与统计口径
-//   GET /char/<汉字>                 单字档案（含义阙照实标、页码引用、可靠性标注）
-//   GET /find?class=&radical=&phonetic=&from=&liushu=&gap=1&meaning=1&scope=&limit=
-//   GET /                      接口说明
+// 端点契约的唯一来源是 src/api-spec.mjs（本文的 / 帮助与 docs/api 都从它生成）。
+//
+// 性能：/char 与 /find 的完整响应字符串走进程内 LRU。命中后省掉 slim 映射与
+// JSON.stringify——/find?limit=500 未缓存时约 70ms（664KB 序列化），命中约 1ms。
 
 import http from 'node:http';
-import { describeChar, findChars, langInfo } from '../src/grounding.mjs';
+import { createHash } from 'node:crypto';
+import { describeChar, findChars, langInfo } from './grounding.mjs';
+import { slimFindChar, serializeRows, FORMAT_MIME, EXPORT_FORMATS } from './find-view.mjs';
+import { SERVICE, helpText } from './api-spec.mjs';
 
 const MAX_LIMIT = 500;
-const GAP_SOURCES = new Set(['tier2b-structural', 'kangxi-pron-only']);
+const DEFAULT_LIMIT = 50;
 
-function json(res, code, body) {
-  const s = JSON.stringify(body, null, 2);
-  res.writeHead(code, {
-    'content-type': 'application/json; charset=utf-8',
-    'content-length': Buffer.byteLength(s),
-    'cache-control': 'no-store',
-  });
-  res.end(s);
+// ── 进程内 LRU（同时按条目数与字节数封顶）─────────────────────
+export class ResponseCache {
+  constructor({ maxEntries = 4096, maxBytes = 32 * 1024 * 1024 } = {}) {
+    this.maxEntries = maxEntries;
+    this.maxBytes = maxBytes;
+    this.map = new Map();
+    this.bytes = 0;
+    this.hits = 0;
+    this.misses = 0;
+    this.evictions = 0;
+  }
+
+  get(key) {
+    const hit = this.map.get(key);
+    if (hit === undefined) { this.misses += 1; return null; }
+    // 刷新到队尾（Map 迭代顺序即插入顺序）
+    this.map.delete(key);
+    this.map.set(key, hit);
+    this.hits += 1;
+    return hit;
+  }
+
+  set(key, entry) {
+    const size = entry.bytes;
+    if (size > this.maxBytes) return;            // 单条就超总预算：不缓存
+    const old = this.map.get(key);
+    if (old) { this.map.delete(key); this.bytes -= old.bytes; }
+    this.map.set(key, entry);
+    this.bytes += size;
+    while (this.map.size > this.maxEntries || this.bytes > this.maxBytes) {
+      const oldest = this.map.keys().next().value;
+      if (oldest === undefined) break;
+      const ev = this.map.get(oldest);
+      this.map.delete(oldest);
+      this.bytes -= ev.bytes;
+      this.evictions += 1;
+    }
+  }
+
+  stats() {
+    const total = this.hits + this.misses;
+    return {
+      entries: this.map.size,
+      hits: this.hits,
+      misses: this.misses,
+      evictions: this.evictions,
+      hitRate: total ? Number((this.hits / total).toFixed(4)) : 0,
+      bytes: this.bytes,
+      maxEntries: this.maxEntries,
+      maxBytes: this.maxBytes,
+    };
+  }
 }
 
-const HELP = `迪文字义服务（L0 字义层）
-GET /health
-GET /stats
-GET /char/<汉字>
-GET /find?class=<义类>&radical=<部首>&phonetic=<声旁字>&from=<形旁>&liushu=<形声|会意|象形>&gap=1&meaning=1&scope=<main|ext|all>&limit=<1-500>&offset=<N>
-`;
+const cache = new ResponseCache();
 
-function slim(rec) {
-  const gap = GAP_SOURCES.has(rec.source);
-  return {
-    char: rec.char, cp: rec.cp, radical: rec.radicalZh ?? null, strokes: rec.strokes ?? null,
-    pinyin: rec.pinyin ?? null,
-    meaning: gap ? null : rec.meaningZh,
-    meaningSource: rec.source,
-    gap,
-    semanticClass: rec.semanticClass ?? null,
-    ids: rec.ids ?? null,
-    composition: rec.composition ?? null,
-    liushu: rec.liushuClass ?? null,
-    liushuFinal: rec.liushuFinal ?? null,
-    phoneticCandidate: rec.phoneticCandidate ?? null,
-    kangxiRef: rec.kangxiRef ?? null,
-    hanyuDazidianRef: rec.hanyuDazidianRef ?? null,
+function etagOf(buf) {
+  return '"' + createHash('sha1').update(buf).digest('base64url').slice(0, 20) + '"';
+}
+
+// 统一出口。buf 与 etag 由调用方给出：缓存命中时直接复用，不重算摘要。
+function sendBuf(res, { status = 200, buf, type, etag, cacheState = null, extraHeaders = {} }) {
+  const headers = {
+    'content-type': type,
+    // no-cache = 允许存但每次回源校验；配合 ETag 可拿 304，省掉重复传输。
+    'cache-control': status === 200 ? 'no-cache' : 'no-store',
+    etag,
+    ...extraHeaders,
   };
+  if (cacheState) headers['x-cache'] = cacheState;
+  headers['content-length'] = buf.length;
+  res.writeHead(status, headers);
+  res.end(buf);
 }
+
+function jsonString(obj, pretty) {
+  return pretty ? JSON.stringify(obj, null, 2) : JSON.stringify(obj);
+}
+
+function sendJson(res, status, obj, pretty, extraHeaders = {}) {
+  const buf = Buffer.from(jsonString(obj, pretty), 'utf8');
+  sendBuf(res, { status, buf, type: JSON_TYPE, etag: etagOf(buf), extraHeaders });
+}
+
+function sendText(res, status, text) {
+  const buf = Buffer.from(text, 'utf8');
+  sendBuf(res, { status, buf, type: 'text/plain; charset=utf-8', etag: etagOf(buf) });
+}
+
+// 可缓存端点：查 LRU → 未命中则算一次 → 存 buffer/etag/headers，命中时零重算。
+function cached(req, res, key, build) {
+  const hit = cache.get(key);
+  const entry = hit || (() => {
+    const r = build();
+    const buf = r.buf || Buffer.from(r.body ?? '', 'utf8');
+    const e = {
+      status: r.status, buf, type: r.type, bytes: buf.length,
+      etag: etagOf(buf), headers: r.headers || {},
+    };
+    if (r.status === 200 && r.cacheable !== false) cache.set(key, e);
+    return e;
+  })();
+
+  const inm = req.headers['if-none-match'];
+  if (entry.status === 200 && inm && inm.split(',').some(t => t.trim() === entry.etag)) {
+    res.writeHead(304, {
+      'content-type': entry.type,
+      'cache-control': 'no-cache',
+      etag: entry.etag,
+      'x-cache': hit ? 'HIT' : 'MISS',
+    });
+    return res.end();
+  }
+  sendBuf(res, {
+    status: entry.status, buf: entry.buf, type: entry.type, etag: entry.etag,
+    cacheState: hit ? 'HIT' : 'MISS', extraHeaders: entry.headers,
+  });
+}
+
+const JSON_TYPE = 'application/json; charset=utf-8';
 
 export function createServer() {
   return http.createServer((req, res) => {
     let url;
     try { url = new URL(req.url, 'http://localhost'); }
-    catch { return json(res, 400, { error: 'bad url' }); }
+    catch { return sendJson(res, 400, { error: 'bad url' }, true); }
 
-    if (req.method !== 'GET') return json(res, 405, { error: 'method not allowed' });
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      return sendJson(res, 405, { error: 'method not allowed' }, true);
+    }
 
-    const p = decodeURIComponent(url.pathname);
+    // 畸形百分号编码（如 /char/%E0%A4%A）会让 decodeURIComponent 抛错。
+    // 不接住的话整个服务进程会被一个坏 URL 打死。
+    let p;
+    try { p = decodeURIComponent(url.pathname); }
+    catch { return sendJson(res, 400, { error: 'bad url encoding' }, true); }
+    const q = url.searchParams;
+    const pretty = q.get('pretty') !== '0';
 
     if (p === '/' || p === '') {
-      res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
-      return res.end(HELP);
+      return sendText(res, 200, helpText());
     }
 
     if (p === '/health') {
       const li = langInfo('zh');
-      return json(res, 200, {
+      return sendJson(res, 200, {
         ok: true,
-        service: 'diwen-char-service',
+        service: SERVICE.name,
         l0Chars: li.l0Chars,
         charMeanings: li.charMeanings,
         semanticApproval: false,
-      });
+        cache: cache.stats(),
+      }, pretty);
     }
 
     if (p === '/stats') {
       const li = langInfo('zh');
       const m = li.meaningStats, e = li.extMeaningStats;
-      return json(res, 200, {
+      return sendJson(res, 200, {
         semanticApproval: false,
         main: m && { scope: m.scope, total: m.total, coverageByMeaning: m.coverageByMeaning, semanticAnchor: m.semanticClass, compositions: m.compositions, liushu: m.liushuResolution },
         extension: e && { scope: e.scope, total: e.total, coverageByMeaning: e.coverageByMeaning, semanticAnchor: e.semanticClass, compositions: e.compositions, liushu: e.liushuResolution },
         note: '释义覆盖率是古籍事实；语义锚点=释义∪部首义类，不等于释义。',
-      });
+      }, pretty);
     }
 
     if (p.startsWith('/char/')) {
-      const q = p.slice('/char/'.length);
-      const chars = [...q];
-      if (chars.length !== 1) return json(res, 400, { error: '一次查一个字' });
-      const d = describeChar(chars[0]);
-      if (!d.ok) return json(res, 404, { error: d.error });
-      return json(res, 200, {
-        char: d.char, cp: d.cp, scope: d.scope,
-        form: { radical: d.radicalZh, strokes: d.strokes, pinyin: d.pinyin, liushu_v6: d.liushu },
-        meaning: d.hasMeaning ? d.meaningZh : null,
-        meaningSource: d.meaningSource,
-        gap: !d.hasMeaning,
-        gapNote: d.notAvailable,
-        grounding: d.grounding,
-        primitives: d.primitives,
-        semanticClass: d.semanticClass,
-        ids: d.ids,
-        composition: d.composition,
-        liushuClass: d.liushuClass,
-        phoneticCandidate: d.phoneticCandidate,
-        refs: { kangxi: d.kangxiRef, kangxiPath: d.kangxiPath, hanyuDazidian: d.hanyuDazidianRef },
-        reliability: {
-          semanticClassAccuracy: 0.7830,
-          compositionAccuracy: d.composition?.measuredAccuracy ?? null,
-          liushuAccuracy: d.liushuClass?.measuredAccuracy ?? null,
-          note: '义类/构形/六书都不是释义，各有实测准确率，不可当结论。',
-        },
+      const raw = p.slice('/char/'.length);
+      const chars = [...raw];
+      if (chars.length !== 1) {
+        return sendJson(res, 400, { error: '一次查一个字' }, pretty);
+      }
+      const ch = chars[0];
+      return cached(req, res, `char:${ch}:${pretty ? 1 : 0}`, () => {
+        const d = describeChar(ch);
+        if (!d.ok) {
+          return { status: 404, body: jsonString({ error: d.error }, pretty), type: JSON_TYPE, cacheable: false };
+        }
+        return {
+          status: 200,
+          type: JSON_TYPE,
+          body: jsonString({
+            char: d.char, cp: d.cp, scope: d.scope,
+            form: { radical: d.radicalZh, strokes: d.strokes, pinyin: d.pinyin, liushu_v6: d.liushu },
+            meaning: d.hasMeaning ? d.meaningZh : null,
+            meaningSource: d.meaningSource,
+            gap: !d.hasMeaning,
+            gapNote: d.notAvailable,
+            grounding: d.grounding,
+            primitives: d.primitives,
+            semanticClass: d.semanticClass,
+            ids: d.ids,
+            composition: d.composition,
+            liushuClass: d.liushuClass,
+            phoneticCandidate: d.phoneticCandidate,
+            refs: { kangxi: d.kangxiRef, kangxiPath: d.kangxiPath, hanyuDazidian: d.hanyuDazidianRef },
+            reliability: {
+              semanticClassAccuracy: 0.7830,
+              compositionAccuracy: d.composition?.measuredAccuracy ?? null,
+              liushuAccuracy: d.liushuClass?.measuredAccuracy ?? null,
+              note: '义类/构形/六书都不是释义，各有实测准确率，不可当结论。',
+            },
+          }, pretty),
+        };
       });
     }
 
     if (p === '/find') {
-      const q = url.searchParams;
       const filters = {};
       for (const k of ['class', 'radical', 'phonetic', 'from', 'liushu']) {
         const v = q.get(k);
@@ -130,26 +234,69 @@ export function createServer() {
       if (scope) filters.scope = scope;
       if (q.get('gap')) filters.gap = true;
       if (q.get('meaning')) filters.meaning = true;
-      const limit = Math.min(MAX_LIMIT, Math.max(0, Number(q.get('limit') || 50)));
-      const offset = Math.max(0, Number(q.get('offset') || 0));
+
       if (!Object.keys(filters).length) {
-        return json(res, 400, { error: '至少给一个筛选条件', available: ['class', 'radical', 'phonetic', 'from', 'liushu', 'gap', 'meaning', 'scope'] });
+        return sendJson(res, 400, { error: '至少给一个筛选条件', available: ['class', 'radical', 'phonetic', 'from', 'liushu', 'gap', 'meaning', 'scope'] }, pretty);
       }
-      const r = findChars({ ...filters, limit, offset });
-      return json(res, 200, {
-        total: r.total,
-        offset: r.offset,
-        limit: r.limit,
-        returned: r.returned,
-        hasMore: r.hasMore,
-        nextOffset: r.nextOffset,
-        filters,
-        chars: r.chars.map(slim),
+
+      const format = q.get('format') || 'json';
+      if (!EXPORT_FORMATS.includes(format) || format === 'table') {
+        return sendJson(res, 400, { error: `不支持的 format: ${format}`, available: ['json', 'tsv', 'csv', 'jsonl'] }, pretty);
+      }
+
+      // 导出格式：没显式给 limit 就导出全部命中（默认 50 条会静默截断文件）。
+      const limitGiven = q.has('limit');
+      const limit = format === 'json'
+        ? Math.min(MAX_LIMIT, Math.max(0, Number(q.get('limit') || DEFAULT_LIMIT)))
+        : (limitGiven ? Math.min(MAX_LIMIT, Math.max(0, Number(q.get('limit') || DEFAULT_LIMIT))) : null);
+      const offset = Math.max(0, Number(q.get('offset') || 0));
+
+      // 规范化后的 key：limit 夹紧后同样的查询共享缓存，不受参数写法影响。
+      const key = 'find:' + JSON.stringify({ filters, limit, offset, format, pretty: pretty ? 1 : 0 });
+
+      return cached(req, res, key, () => {
+        const r = findChars({ ...filters, limit, offset });
+        const rows = r.chars.map(slimFindChar);
+
+        if (format !== 'json') {
+          const body = serializeRows(rows, format);
+          return {
+            status: 200,
+            type: FORMAT_MIME[format],
+            body,
+            headers: { 'content-disposition': `attachment; filename="diwen-find.${format}"` },
+          };
+        }
+
+        return {
+          status: 200,
+          type: JSON_TYPE,
+          body: jsonString({
+            total: r.total,
+            offset: r.offset,
+            limit: r.limit,
+            returned: r.returned,
+            hasMore: r.hasMore,
+            nextOffset: r.nextOffset,
+            filters,
+            chars: rows,
+          }, pretty),
+        };
       });
     }
 
-    return json(res, 404, { error: 'not found', see: '/' });
+    return sendJson(res, 404, { error: 'not found', see: '/' }, pretty);
   });
+}
+
+// 导出缓存用于压测/测试观察，不参与业务逻辑
+export function cacheStats() { return cache.stats(); }
+export function resetCache() {
+  cache.map.clear();
+  cache.bytes = 0;
+  cache.hits = 0;
+  cache.misses = 0;
+  cache.evictions = 0;
 }
 
 export function startServer({ port = 7788, host = '127.0.0.1' } = {}) {

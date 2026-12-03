@@ -1,6 +1,7 @@
 // char-server.mjs —— 字义服务端点回归
 // 启动临时端口，验证 /health /stats /char /find 的契约与边界行为。
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import { startServer } from '../src/server.mjs';
 
 let passed = 0;
@@ -8,6 +9,7 @@ const ok = () => { passed += 1; };
 
 const { server, url } = await startServer({ port: 0, host: '127.0.0.1' });
 const base = url.replace(/\/$/, '');
+const PORT = Number(base.match(/:(\d+)$/)[1]);
 const get = async (path) => {
   const r = await fetch(base + path);
   const text = await r.text();
@@ -15,6 +17,15 @@ const get = async (path) => {
   try { body = JSON.parse(text); } catch { body = text; }
   return { status: r.status, body, headers: r.headers };
 };
+// 发原样路径（不经 URL 规范化），用于测畸形编码这类边界
+const rawPath = (path) => new Promise((resolve, reject) => {
+  const req = http.request({ host: '127.0.0.1', port: PORT, path, method: 'GET' }, (res) => {
+    res.resume();
+    res.on('end', () => resolve({ status: res.statusCode }));
+  });
+  req.on('error', reject);
+  req.end();
+});
 
 try {
   // 1) /health
@@ -150,6 +161,16 @@ try {
     ok();
   }
 
+  // 11b) 畸形百分号编码不得打死服务（decodeURIComponent 会抛，必须接住）
+  //      用 http.request 直发原始路径——fetch 会把 % 规范成 %25，测不到 decode 那一层。
+  {
+    const r = await rawPath('/char/%E0%A4%A');
+    assert.equal(r.status, 400);
+    const alive = await get('/health');
+    assert.equal(alive.status, 200, '一个坏 URL 不能让服务进程崩');
+    ok();
+  }
+
   // 12) JSON content-type 与 UTF-8
   {
     const r = await get('/char/' + encodeURIComponent('水'));
@@ -162,4 +183,4 @@ try {
 }
 
 console.log(`字义服务端点通过 ${passed} 项`);
-if (passed !== 14) { console.error(`期望 14 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 15) { console.error(`期望 15 项，实为 ${passed} 项`); process.exit(1); }
