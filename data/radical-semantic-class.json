@@ -1,0 +1,1564 @@
+{
+ "format": "diwen-radical-semantic-class/1",
+ "language": "zh-Hant",
+ "license": "CC0-1.0",
+ "note": "康熙 214 部首 → 义类的映射。分类依据为传统小学对部首的语义归并，不是数据挖掘产物；每类成员清单在文件内可审。用途：为无释义的生僻字提供可推导的语义锚点（形旁即义类）。radicalMeaning 取自主表该部首的字典释义，来源见 radicalSource。",
+ "classes": {
+  "人体·形躯": [
+   "人",
+   "口",
+   "儿",
+   "卩",
+   "又",
+   "大",
+   "女",
+   "子",
+   "尢",
+   "尸",
+   "己",
+   "廾",
+   "牙",
+   "疒",
+   "皮",
+   "目",
+   "自",
+   "舌",
+   "面",
+   "耳",
+   "肉",
+   "骨",
+   "身",
+   "頁",
+   "首",
+   "鼻",
+   "齒",
+   "心",
+   "足",
+   "髟",
+   "老",
+   "父",
+   "比",
+   "士",
+   "臣",
+   "毋",
+   "氏",
+   "血"
+  ],
+  "人体·动作": [
+   "手",
+   "支",
+   "攴",
+   "殳",
+   "爪",
+   "釆",
+   "行",
+   "彳",
+   "辵",
+   "走",
+   "止",
+   "疋",
+   "癶",
+   "夂",
+   "夊",
+   "入",
+   "廴",
+   "立",
+   "至",
+   "鬥"
+  ],
+  "心理·情志": [
+   "心"
+  ],
+  "言语·声音": [
+   "口",
+   "言",
+   "曰",
+   "欠",
+   "音",
+   "舌"
+  ],
+  "感知·视听": [
+   "目",
+   "見",
+   "耳",
+   "卜"
+  ],
+  "饮食·气味": [
+   "食",
+   "甘",
+   "酉",
+   "香",
+   "鬯",
+   "米"
+  ],
+  "服饰·纺织": [
+   "衣",
+   "巾",
+   "糸",
+   "革",
+   "韋",
+   "黹",
+   "毛"
+  ],
+  "器物·工具": [
+   "刀",
+   "力",
+   "匕",
+   "几",
+   "凵",
+   "匚",
+   "匸",
+   "工",
+   "弋",
+   "弓",
+   "戈",
+   "斤",
+   "方",
+   "斗",
+   "用",
+   "瓦",
+   "皿",
+   "矛",
+   "矢",
+   "石",
+   "示",
+   "耒",
+   "臼",
+   "舟",
+   "豆",
+   "貝",
+   "車",
+   "金",
+   "長",
+   "門",
+   "隶",
+   "阜",
+   "鼎",
+   "鼓",
+   "龠",
+   "爿",
+   "片",
+   "玉",
+   "干",
+   "缶",
+   "网",
+   "聿",
+   "鬲"
+  ],
+  "建筑·居所": [
+   "宀",
+   "冖",
+   "广",
+   "戶",
+   "穴",
+   "門",
+   "囗"
+  ],
+  "自然·天象": [
+   "日",
+   "夕",
+   "月",
+   "雨",
+   "風",
+   "辰"
+  ],
+  "自然·地理": [
+   "土",
+   "山",
+   "厂",
+   "田",
+   "石",
+   "谷",
+   "里",
+   "阜",
+   "鹵",
+   "邑"
+  ],
+  "自然·水火": [
+   "水",
+   "火",
+   "冫",
+   "巛",
+   "气"
+  ],
+  "植物": [
+   "木",
+   "艸",
+   "竹",
+   "禾",
+   "瓜",
+   "韭",
+   "麥",
+   "麻",
+   "黍",
+   "屮"
+  ],
+  "动物": [
+   "牛",
+   "犬",
+   "羊",
+   "虍",
+   "虫",
+   "豕",
+   "豸",
+   "隹",
+   "魚",
+   "鳥",
+   "鹿",
+   "馬",
+   "鼠",
+   "龍",
+   "龜",
+   "飛",
+   "角",
+   "羽",
+   "黽"
+  ],
+  "数量·度量": [
+   "一",
+   "二",
+   "八",
+   "十",
+   "一",
+   "丨",
+   "寸",
+   "斗"
+  ],
+  "颜色": [
+   "白",
+   "赤",
+   "黃",
+   "靑",
+   "黑",
+   "色"
+  ],
+  "抽象·其他": [
+   "丶",
+   "丿",
+   "乙",
+   "亅",
+   "亠",
+   "入",
+   "冂",
+   "勹",
+   "厶",
+   "小",
+   "工",
+   "幺",
+   "彐",
+   "彡",
+   "文",
+   "无",
+   "毋",
+   "爻",
+   "禸",
+   "而",
+   "舛",
+   "艮",
+   "襾",
+   "辛",
+   "靑",
+   "非",
+   "高",
+   "鬼",
+   "二",
+   "牙",
+   "歹",
+   "玄",
+   "生",
+   "齊"
+  ]
+ },
+ "unmapped": [],
+ "stats": {
+  "radicals": 214,
+  "mapped": 214,
+  "classes": 17
+ },
+ "radicals": {
+  "一": {
+   "class": "数量·度量",
+   "count": 90,
+   "radicalMeaning": "本义：惟初大始，道立於一。造分天地，化成萬物。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "大": {
+   "class": "人体·形躯",
+   "count": 220,
+   "radicalMeaning": "本义：天大，地大，人亦大。象人形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "卜": {
+   "class": "感知·视听",
+   "count": 61,
+   "radicalMeaning": "本义：灼剝龜也。象炙龜之形。一曰象龜兆之縱橫也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "口": {
+   "class": "人体·形躯",
+   "count": 1620,
+   "radicalMeaning": "本义：人所以言食也。象形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "夊": {
+   "class": "人体·动作",
+   "count": 41,
+   "radicalMeaning": "本义：夊夊，象人兩脛有所躧也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "几": {
+   "class": "器物·工具",
+   "count": 77,
+   "radicalMeaning": "本义：踞几也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "丨": {
+   "class": "数量·度量",
+   "count": 25,
+   "radicalMeaning": "本义：上下通也。引而上行讀若囟，引而下行讀若𨓆。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "丶": {
+   "class": "抽象·其他",
+   "count": 9,
+   "radicalMeaning": "康熙字典：有所絕止，丶而識之也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "丿": {
+   "class": "抽象·其他",
+   "count": 61,
+   "radicalMeaning": "本义：右戾也。象左引之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "乙": {
+   "class": "抽象·其他",
+   "count": 69,
+   "radicalMeaning": "康熙字典：東方木行也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "田": {
+   "class": "自然·地理",
+   "count": 84,
+   "radicalMeaning": "本义：𨻰也。樹穀曰田，象四口。十，阡陌之制也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "亅": {
+   "class": "抽象·其他",
+   "count": 18,
+   "radicalMeaning": "本义：鉤逆者謂之亅。象形。凡亅之屬皆从亅。讀若橜。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "二": {
+   "class": "数量·度量",
+   "count": 36,
+   "radicalMeaning": "康熙字典：地數之始，卽偶之兩畫而變之也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "亠": {
+   "class": "抽象·其他",
+   "count": 87,
+   "radicalMeaning": "汉字部首。",
+   "radicalSource": "kangxi-pkg-defs"
+  },
+  "夕": {
+   "class": "自然·天象",
+   "count": 89,
+   "radicalMeaning": "本义：从月半見。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "幺": {
+   "class": "抽象·其他",
+   "count": 38,
+   "radicalMeaning": "本义：幺，小也。象子初生之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "日": {
+   "class": "自然·天象",
+   "count": 497,
+   "radicalMeaning": "本义：實也。太陽之精不虧。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "人": {
+   "class": "人体·形躯",
+   "count": 735,
+   "radicalMeaning": "本义：天地之性最貴者也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "力": {
+   "class": "器物·工具",
+   "count": 159,
+   "radicalMeaning": "本义：筋也。象人筋之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "十": {
+   "class": "数量·度量",
+   "count": 90,
+   "radicalMeaning": "本义：十，數之具也。一爲東西，丨爲南北，則四方中央具矣。易，數生于一，成于十。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "广": {
+   "class": "建筑·居所",
+   "count": 332,
+   "radicalMeaning": "本义：因广爲屋。象對刺高屋之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "入": {
+   "class": "人体·动作",
+   "count": 39,
+   "radicalMeaning": "本义：內也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "小": {
+   "class": "抽象·其他",
+   "count": 114,
+   "radicalMeaning": "本义：物之微也。从八从亅。見而分之。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "白": {
+   "class": "颜色",
+   "count": 47,
+   "radicalMeaning": "本义：西方色也。隂用事，物色白。从入合二，二隂數也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "目": {
+   "class": "人体·形躯",
+   "count": 301,
+   "radicalMeaning": "本义：人眼，象形，重童子也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "戈": {
+   "class": "器物·工具",
+   "count": 152,
+   "radicalMeaning": "本义：平頭戟也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "曰": {
+   "class": "言语·声音",
+   "count": 62,
+   "radicalMeaning": "本义：詞也。从口乙聲。亦象口气出也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "虫": {
+   "class": "动物",
+   "count": 415,
+   "radicalMeaning": "本义：一名蝮，博三寸，首大如擘指，象其臥形，物之微細，或行、或毛、或蠃、或介、或鱗，以虫爲象。凡虫之屬皆从虫。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "儿": {
+   "class": "人体·形躯",
+   "count": 102,
+   "radicalMeaning": "本义：人也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "八": {
+   "class": "数量·度量",
+   "count": 58,
+   "radicalMeaning": "本义：別也。象分別相背之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "厶": {
+   "class": "抽象·其他",
+   "count": 72,
+   "radicalMeaning": "本义：姦衺也。韓非曰：倉頡造字，自營爲厶。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "冂": {
+   "class": "抽象·其他",
+   "count": 53,
+   "radicalMeaning": "本义：邑外謂之郊，郊外謂之野，野外謂之林，林外謂之冂。象遠界也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "冖": {
+   "class": "建筑·居所",
+   "count": 59,
+   "radicalMeaning": "本义：覆也。从一下垂。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "示": {
+   "class": "器物·工具",
+   "count": 85,
+   "radicalMeaning": "本义：天垂象，見吉凶，所以示人也。从二，三垂，日月星也。觀乎天文，以察時變。示神事也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "冫": {
+   "class": "自然·水火",
+   "count": 129,
+   "radicalMeaning": "本义：凍也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "風": {
+   "class": "自然·天象",
+   "count": 116,
+   "radicalMeaning": "本义：風動蟲生，故蟲八日而化。从虫凡聲。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "凵": {
+   "class": "器物·工具",
+   "count": 47,
+   "radicalMeaning": "本义：張口也。象形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "刀": {
+   "class": "器物·工具",
+   "count": 410,
+   "radicalMeaning": "本义：兵也。象形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "貝": {
+   "class": "器物·工具",
+   "count": 87,
+   "radicalMeaning": "本义：海介蟲也。古者貨貝而寶龜，周而有泉，至秦廢貝行錢。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "勹": {
+   "class": "抽象·其他",
+   "count": 67,
+   "radicalMeaning": "本义：裹也。勹，象人曲形，有所包裹。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "匕": {
+   "class": "器物·工具",
+   "count": 28,
+   "radicalMeaning": "本义：匕，相與比敘也。亦所以用取飯。一名柶。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "臼": {
+   "class": "器物·工具",
+   "count": 43,
+   "radicalMeaning": "本义：舂也。本作𠚒，隷省作臼。古者掘地爲臼，其後穿木石。象形，中象米。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "匚": {
+   "class": "器物·工具",
+   "count": 65,
+   "radicalMeaning": "本义：受物之器。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "匸": {
+   "class": "器物·工具",
+   "count": 16,
+   "radicalMeaning": "本义：衺徯有所挾藏也。从𠃊有一覆之。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "卩": {
+   "class": "人体·形躯",
+   "count": 32,
+   "radicalMeaning": "本义：作𢎛。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "厂": {
+   "class": "自然·地理",
+   "count": 171,
+   "radicalMeaning": "本义：山石之厓巖，人可居。象形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "又": {
+   "class": "人体·形躯",
+   "count": 127,
+   "radicalMeaning": "本义：手也。象形。三指者，手之𠛱多，略不過三也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "玉": {
+   "class": "器物·工具",
+   "count": 123,
+   "radicalMeaning": "本义：石之美者。玉有五德，潤澤以溫，仁之方也。䚡理自外，可以知中，義之方也。其聲舒楊，專以遠聞，智之方也。不撓而折，勇之方也。銳廉而不技，絜之方也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "士": {
+   "class": "人体·形躯",
+   "count": 52,
+   "radicalMeaning": "本义：士，事也。數始于一，終于十，从一从十。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "羊": {
+   "class": "动物",
+   "count": 73,
+   "radicalMeaning": "本义：羊，祥也。从𦫳，象頭角尾之形。孔子曰：牛羊之字，以形舉也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "囗": {
+   "class": "建筑·居所",
+   "count": 159,
+   "radicalMeaning": "本义：回也，象回帀之形也。註詳九畫。 又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "土": {
+   "class": "自然·地理",
+   "count": 805,
+   "radicalMeaning": "本义：地之吐生物者也。二象地之下，地之中，土物出形也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "子": {
+   "class": "人体·形躯",
+   "count": 129,
+   "radicalMeaning": "本义：十一月陽氣動，萬物滋入，以爲稱。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "食": {
+   "class": "饮食·气味",
+   "count": 169,
+   "radicalMeaning": "本义：一米也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "夂": {
+   "class": "人体·动作",
+   "count": 13,
+   "radicalMeaning": "本义：从後至也。象人兩脛後有推致之者。○按與夊字不同，夊右畫長出于外，夂右畫短縮于中。 又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "女": {
+   "class": "人体·形躯",
+   "count": 701,
+   "radicalMeaning": "康熙字典：女，如也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "里": {
+   "class": "自然·地理",
+   "count": 9,
+   "radicalMeaning": "康熙字典：里，邑也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "宀": {
+   "class": "建筑·居所",
+   "count": 360,
+   "radicalMeaning": "本义：交覆深屋也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "寸": {
+   "class": "数量·度量",
+   "count": 57,
+   "radicalMeaning": "本义：十分也，人手卻一寸，動𧖴謂之寸口。从又从一。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "尢": {
+   "class": "人体·形躯",
+   "count": 100,
+   "radicalMeaning": "本义：尤在乙部，異也。从乙又聲。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "尸": {
+   "class": "人体·形躯",
+   "count": 223,
+   "radicalMeaning": "本义：尸，𨻰也。象臥之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "屮": {
+   "class": "植物",
+   "count": 47,
+   "radicalMeaning": "本义：艸木初生也。象丨出形，有枝莖也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "山": {
+   "class": "自然·地理",
+   "count": 742,
+   "radicalMeaning": "本义：山宣也。宣氣散生萬物，有石而高也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "用": {
+   "class": "器物·工具",
+   "count": 8,
+   "radicalMeaning": "本义：可施行也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "巛": {
+   "class": "自然·水火",
+   "count": 43,
+   "radicalMeaning": "本义：巛，貫穿通流水也。虞書曰：濬𡿨巜距巛。言深𡿨巜之水會爲巛也○按（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "工": {
+   "class": "器物·工具",
+   "count": 36,
+   "radicalMeaning": "本义：巧飾也，象人有䂓榘也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "己": {
+   "class": "人体·形躯",
+   "count": 31,
+   "radicalMeaning": "本义：己，中宮也，象萬物辟藏詘形也。己承戊，象人腹。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "巾": {
+   "class": "服饰·纺织",
+   "count": 322,
+   "radicalMeaning": "本义：佩巾也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "干": {
+   "class": "器物·工具",
+   "count": 36,
+   "radicalMeaning": "本义：干，犯也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "廴": {
+   "class": "人体·动作",
+   "count": 23,
+   "radicalMeaning": "本义：廴，長行也。从彳，引之。 又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "廾": {
+   "class": "人体·形躯",
+   "count": 78,
+   "radicalMeaning": "本义：竦手也。从从又。今變作廾。揚雄說，廾，从兩手。 又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "弋": {
+   "class": "器物·工具",
+   "count": 30,
+   "radicalMeaning": "康熙字典：繳射也",
+   "radicalSource": "kangxi-classic-pkg"
+  },
+  "弓": {
+   "class": "器物·工具",
+   "count": 188,
+   "radicalMeaning": "本义：弓，以近窮遠。象形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "米": {
+   "class": "饮食·气味",
+   "count": 126,
+   "radicalMeaning": "本义：粟實也。象禾實之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "彐": {
+   "class": "抽象·其他",
+   "count": 47,
+   "radicalMeaning": "康熙字典：彙頭也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "彡": {
+   "class": "抽象·其他",
+   "count": 61,
+   "radicalMeaning": "本义：彡，毛飾畫文也。象形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "彳": {
+   "class": "人体·动作",
+   "count": 234,
+   "radicalMeaning": "本义：小步也。象人脛三屬相連也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "行": {
+   "class": "人体·动作",
+   "count": 19,
+   "radicalMeaning": "本义：人之步趨也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "黑": {
+   "class": "颜色",
+   "count": 104,
+   "radicalMeaning": "本义：火所熏之色也。韓康伯曰：北方隂色。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "心": {
+   "class": "人体·形躯",
+   "count": 1038,
+   "radicalMeaning": "本义：人心，土藏，在身之中。象形。博士說以爲火藏。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "戶": {
+   "class": "建筑·居所",
+   "count": 66,
+   "radicalMeaning": "本义：護也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "手": {
+   "class": "人体·动作",
+   "count": 1161,
+   "radicalMeaning": "本义：拳也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "支": {
+   "class": "人体·动作",
+   "count": 54,
+   "radicalMeaning": "本义：去竹之枝也。从手，持半竹。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "攴": {
+   "class": "人体·动作",
+   "count": 349,
+   "radicalMeaning": "本义：小擊也。 又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "文": {
+   "class": "抽象·其他",
+   "count": 42,
+   "radicalMeaning": "本义：錯畫也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "斗": {
+   "class": "器物·工具",
+   "count": 37,
+   "radicalMeaning": "本义：大升也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "斤": {
+   "class": "器物·工具",
+   "count": 69,
+   "radicalMeaning": "本义：斫木也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "方": {
+   "class": "器物·工具",
+   "count": 88,
+   "radicalMeaning": "本义：倂船也。象兩舟省總頭形。或从水作汸。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "无": {
+   "class": "抽象·其他",
+   "count": 15,
+   "radicalMeaning": "本义：𣞣，亡也。奇字，无通𣞣。王育說，天屈西北爲无。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "言": {
+   "class": "言语·声音",
+   "count": 210,
+   "radicalMeaning": "本义：直言曰言，論難曰語。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "月": {
+   "class": "自然·天象",
+   "count": 94,
+   "radicalMeaning": "本义：闕也。太隂之精。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "木": {
+   "class": "植物",
+   "count": 1289,
+   "radicalMeaning": "本义：冒也。冒地而生，東方之行。从屮，下象其根。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "禸": {
+   "class": "抽象·其他",
+   "count": 7,
+   "radicalMeaning": "本义：獸足蹂地也。象形。九聲。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "欠": {
+   "class": "言语·声音",
+   "count": 203,
+   "radicalMeaning": "本义：作欠，張口气悟也。象氣从儿上出形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "止": {
+   "class": "人体·动作",
+   "count": 110,
+   "radicalMeaning": "本义：下基也。象艸木出有址，故以止爲足。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "歹": {
+   "class": "抽象·其他",
+   "count": 206,
+   "radicalMeaning": "康熙字典：同𣦵，俗省",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "殳": {
+   "class": "人体·动作",
+   "count": 103,
+   "radicalMeaning": "本义：以杸殊人也。 又兵器。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "毋": {
+   "class": "人体·形躯",
+   "count": 6,
+   "radicalMeaning": "本义：止之也。其字从女，內有一畫，象姦之形。禁止之，勿令姦。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "比": {
+   "class": "人体·形躯",
+   "count": 13,
+   "radicalMeaning": "本义：二人爲从，反从爲比。 考證（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "毛": {
+   "class": "服饰·纺织",
+   "count": 123,
+   "radicalMeaning": "本义：眉髮之屬，及獸毛也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "氏": {
+   "class": "人体·形躯",
+   "count": 5,
+   "radicalMeaning": "本义：巴蜀山名岸脅之旁著欲落墮者曰氏。氏崩，聞數百里。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "气": {
+   "class": "自然·水火",
+   "count": 7,
+   "radicalMeaning": "本义：雲气也。象形。一曰息也。或作氣、炁。又與人物也。今作乞。 又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "水": {
+   "class": "自然·水火",
+   "count": 372,
+   "radicalMeaning": "本义：準也。北方之行，象衆水𠀤流，中有微陽之氣也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "火": {
+   "class": "自然·水火",
+   "count": 187,
+   "radicalMeaning": "本义：火，燬也。南方之行炎而上。象形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "肉": {
+   "class": "人体·形躯",
+   "count": 264,
+   "radicalMeaning": "本义：胾肉，象形。本書作𠕎。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "爪": {
+   "class": "人体·动作",
+   "count": 22,
+   "radicalMeaning": "本义：覆手曰爪。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "父": {
+   "class": "人体·形躯",
+   "count": 4,
+   "radicalMeaning": "本义：矩也。家長率敎者。从又，舉杖。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "爻": {
+   "class": "抽象·其他",
+   "count": 8,
+   "radicalMeaning": "本义：交也。象易六爻頭交也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "爿": {
+   "class": "器物·工具",
+   "count": 18,
+   "radicalMeaning": "本义：牀从木爿聲。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "片": {
+   "class": "器物·工具",
+   "count": 49,
+   "radicalMeaning": "本义：判木也。从半木。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "牙": {
+   "class": "人体·形躯",
+   "count": 6,
+   "radicalMeaning": "本义：牡齒也。象上下相錯之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "牛": {
+   "class": "动物",
+   "count": 130,
+   "radicalMeaning": "本义：大牲也。牛，件也。件，事理也。象角頭三封尾之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "犬": {
+   "class": "动物",
+   "count": 221,
+   "radicalMeaning": "本义：狗之有縣蹏者也。象形。孔子曰：視犬之字，如畫狗也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "玄": {
+   "class": "抽象·其他",
+   "count": 1,
+   "radicalMeaning": "康熙字典：伭字从𤣥，避諱字",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "瓜": {
+   "class": "植物",
+   "count": 25,
+   "radicalMeaning": "本义：㼌也。象形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "瓦": {
+   "class": "器物·工具",
+   "count": 68,
+   "radicalMeaning": "本义：土器已燒之總名。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "甘": {
+   "class": "饮食·气味",
+   "count": 6,
+   "radicalMeaning": "本义：美也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "生": {
+   "class": "抽象·其他",
+   "count": 10,
+   "radicalMeaning": "本义：進也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "疋": {
+   "class": "人体·动作",
+   "count": 7,
+   "radicalMeaning": "本义：足也。弟子職，問疋何止。 又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "疒": {
+   "class": "人体·形躯",
+   "count": 234,
+   "radicalMeaning": "本义：倚也。人有疾病，象倚著之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "癶": {
+   "class": "人体·动作",
+   "count": 4,
+   "radicalMeaning": "本义：足刺癶也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "皮": {
+   "class": "人体·形躯",
+   "count": 66,
+   "radicalMeaning": "本义：剝取獸革者，謂之皮。从又，爲省聲。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "鼓": {
+   "class": "器物·工具",
+   "count": 25,
+   "radicalMeaning": "本义：鼓，郭也。春分之音，萬物郭皮甲而出，故謂之鼓。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "皿": {
+   "class": "器物·工具",
+   "count": 50,
+   "radicalMeaning": "本义：飯食之器也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "矛": {
+   "class": "器物·工具",
+   "count": 49,
+   "radicalMeaning": "本义：酋矛也。建於兵車，長二丈，象形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "矢": {
+   "class": "器物·工具",
+   "count": 42,
+   "radicalMeaning": "本义：弓弩矢也。从入，象鏑括羽之形。古者夷牟初作矢。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "石": {
+   "class": "器物·工具",
+   "count": 212,
+   "radicalMeaning": "康熙字典：山骨也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "香": {
+   "class": "饮食·气味",
+   "count": 20,
+   "radicalMeaning": "康熙字典：芳也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "禾": {
+   "class": "植物",
+   "count": 166,
+   "radicalMeaning": "本义：嘉穀也。二月始生，八月而孰，得時之中，故謂之禾。禾，木也。木王而生，从木从𠂹省，𠂹象其穗。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "穴": {
+   "class": "建筑·居所",
+   "count": 106,
+   "radicalMeaning": "本义：土室也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "立": {
+   "class": "人体·动作",
+   "count": 39,
+   "radicalMeaning": "本义：立，住也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "竹": {
+   "class": "植物",
+   "count": 371,
+   "radicalMeaning": "本义：冬生靑艸，象形。下垂箁箬也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "糸": {
+   "class": "服饰·纺织",
+   "count": 196,
+   "radicalMeaning": "本义：細絲也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "缶": {
+   "class": "器物·工具",
+   "count": 29,
+   "radicalMeaning": "本义：瓦器，所以盛酒漿，秦人鼓之以節歌。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "网": {
+   "class": "器物·工具",
+   "count": 73,
+   "radicalMeaning": "本义：庖犧所結繩以漁。从冂，下象網交文。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "羽": {
+   "class": "动物",
+   "count": 82,
+   "radicalMeaning": "本义：鳥長毛也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "老": {
+   "class": "人体·形躯",
+   "count": 7,
+   "radicalMeaning": "本义：考也。七十曰老。从人毛匕，言須髮變白也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "而": {
+   "class": "抽象·其他",
+   "count": 7,
+   "radicalMeaning": "本义：頰毛也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "耒": {
+   "class": "器物·工具",
+   "count": 41,
+   "radicalMeaning": "本义：手耕曲木也。从木推丯。古者𡍮作耒㭒以振民也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "耳": {
+   "class": "人体·形躯",
+   "count": 77,
+   "radicalMeaning": "本义：主聽也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "聿": {
+   "class": "器物·工具",
+   "count": 1,
+   "radicalMeaning": "本义：所以書之器也。楚謂之聿，吳謂之不律，燕謂之弗，秦謂之筆。又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "臣": {
+   "class": "人体·形躯",
+   "count": 10,
+   "radicalMeaning": "本义：臣，牽也，事君也。象屈服之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "自": {
+   "class": "人体·形躯",
+   "count": 23,
+   "radicalMeaning": "康熙字典：由也",
+   "radicalSource": "kangxi-classic-pkg"
+  },
+  "至": {
+   "class": "人体·动作",
+   "count": 11,
+   "radicalMeaning": "本义：飛鳥从高下至地也。从一，一猶地也。象形。不上去而至下來也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "舌": {
+   "class": "人体·形躯",
+   "count": 33,
+   "radicalMeaning": "本义：舌在口，所以言也，別味者也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "舛": {
+   "class": "抽象·其他",
+   "count": 1,
+   "radicalMeaning": "本义：對臥也。从夕㐄相背。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "舟": {
+   "class": "器物·工具",
+   "count": 102,
+   "radicalMeaning": "本义：船也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "艮": {
+   "class": "抽象·其他",
+   "count": 1,
+   "radicalMeaning": "本义：艮，很也。从匕目。匕目，猶目相匕不相下。匕目爲𥃩，很戾不進之意。 又卦名。止也，限也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "色": {
+   "class": "颜色",
+   "count": 12,
+   "radicalMeaning": "本义：顏氣也。人之憂喜，皆著於顏，故謂色爲顏氣。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "艸": {
+   "class": "植物",
+   "count": 619,
+   "radicalMeaning": "本义：从二屮。凡艸之屬皆从艸。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "虍": {
+   "class": "动物",
+   "count": 59,
+   "radicalMeaning": "康熙字典：虎文也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "鳥": {
+   "class": "动物",
+   "count": 290,
+   "radicalMeaning": "本义：長尾禽總名也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "血": {
+   "class": "人体·形躯",
+   "count": 18,
+   "radicalMeaning": "康熙字典：血，濊也，出于肉，流而濊濊也",
+   "radicalSource": "kangxi-classic-pkg"
+  },
+  "衣": {
+   "class": "服饰·纺织",
+   "count": 182,
+   "radicalMeaning": "本义：上曰衣，下曰裳。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "襾": {
+   "class": "抽象·其他",
+   "count": 9,
+   "radicalMeaning": "本义：覆也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "見": {
+   "class": "感知·视听",
+   "count": 75,
+   "radicalMeaning": "本义：視也。从目从儿。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "角": {
+   "class": "动物",
+   "count": 79,
+   "radicalMeaning": "本义：角，獸角也。本作𧢲，从力从肉。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "谷": {
+   "class": "自然·地理",
+   "count": 32,
+   "radicalMeaning": "本义：泉出通川爲谷。从水半見，出於口。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "豆": {
+   "class": "器物·工具",
+   "count": 29,
+   "radicalMeaning": "本义：古食肉器也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "豕": {
+   "class": "动物",
+   "count": 59,
+   "radicalMeaning": "本义：彘也。竭其尾，故謂之豕，象毛足而後有尾。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "豸": {
+   "class": "动物",
+   "count": 76,
+   "radicalMeaning": "本义：獸長𦟝，行豸豸然，欲有所司殺形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "赤": {
+   "class": "颜色",
+   "count": 16,
+   "radicalMeaning": "本义：南方色也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "走": {
+   "class": "人体·动作",
+   "count": 163,
+   "radicalMeaning": "本义：趨也。从夭从止。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "足": {
+   "class": "人体·形躯",
+   "count": 268,
+   "radicalMeaning": "本义：人之足也。在下，从止口。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "身": {
+   "class": "人体·形躯",
+   "count": 60,
+   "radicalMeaning": "本义：躬也，象人之身。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "車": {
+   "class": "器物·工具",
+   "count": 160,
+   "radicalMeaning": "本义：輿輪總名。 又牙車，牙所載也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "辛": {
+   "class": "抽象·其他",
+   "count": 19,
+   "radicalMeaning": "本义：秋時萬物成而熟，金剛味辛，辛痛卽泣出。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "辰": {
+   "class": "自然·天象",
+   "count": 3,
+   "radicalMeaning": "本义：辰，震也。三月陽氣動，雷𩃓振，民農時也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "辵": {
+   "class": "人体·动作",
+   "count": 156,
+   "radicalMeaning": "本义：乍行乍止也。 又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "邑": {
+   "class": "自然·地理",
+   "count": 178,
+   "radicalMeaning": "本义：國也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "酉": {
+   "class": "饮食·气味",
+   "count": 141,
+   "radicalMeaning": "本义：就也。八月黍成，可爲酎酒。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "釆": {
+   "class": "人体·动作",
+   "count": 6,
+   "radicalMeaning": "本义：辨別也。象獸指爪分別也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "金": {
+   "class": "器物·工具",
+   "count": 174,
+   "radicalMeaning": "本义：五色金，黃爲之，長久薶，不生衣。百煉不輕，從革不違，西方之行，生於土。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "長": {
+   "class": "器物·工具",
+   "count": 58,
+   "radicalMeaning": "康熙字典：短之對也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "門": {
+   "class": "器物·工具",
+   "count": 144,
+   "radicalMeaning": "本义：聞也。从二戸，象形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "阜": {
+   "class": "器物·工具",
+   "count": 149,
+   "radicalMeaning": "本义：山無石者。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "隶": {
+   "class": "器物·工具",
+   "count": 6,
+   "radicalMeaning": "本义：及也。从又，从尾省。又，持尾者，从後及之也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "隹": {
+   "class": "动物",
+   "count": 47,
+   "radicalMeaning": "本义：鳥之短尾總名也。象形。 又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "雨": {
+   "class": "自然·天象",
+   "count": 164,
+   "radicalMeaning": "本义：水从雲下也。一象天，冂象雲，水霝其閒也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "靑": {
+   "class": "颜色",
+   "count": 7,
+   "radicalMeaning": "本义：東方色也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "非": {
+   "class": "抽象·其他",
+   "count": 10,
+   "radicalMeaning": "本义：違也。从飛下翄，取其相背。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "面": {
+   "class": "人体·形躯",
+   "count": 54,
+   "radicalMeaning": "本义：本作𠚑，顏前也。从𦣻，象人面形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "革": {
+   "class": "服饰·纺织",
+   "count": 181,
+   "radicalMeaning": "本义：獸皮治去其毛。革更之。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "鬲": {
+   "class": "器物·工具",
+   "count": 45,
+   "radicalMeaning": "本义：鼎屬，實五觳，斗二升曰觳。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "韋": {
+   "class": "服饰·纺织",
+   "count": 61,
+   "radicalMeaning": "本义：相背也。从舛口聲。獸皮之韋，可以束枉戾相韋背，故借以爲皮韋。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "韭": {
+   "class": "植物",
+   "count": 8,
+   "radicalMeaning": "本义：菜名。一種而久者，故謂之韭。象形。在一之上。一，地也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "音": {
+   "class": "言语·声音",
+   "count": 37,
+   "radicalMeaning": "本义：聲也。生於心，有節於外，謂之音。宮商角徵羽，聲。絲竹金石匏土革木，音也。从言，含一。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "頁": {
+   "class": "人体·形躯",
+   "count": 166,
+   "radicalMeaning": "本义：頭也。从𦣻从儿。 又（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "飛": {
+   "class": "动物",
+   "count": 5,
+   "radicalMeaning": "康熙字典：西羌反，應募佽飛射士",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "首": {
+   "class": "人体·形躯",
+   "count": 9,
+   "radicalMeaning": "本义：頭也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "馬": {
+   "class": "动物",
+   "count": 160,
+   "radicalMeaning": "本义：怒也，武也。象馬頭髦尾四足之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "骨": {
+   "class": "人体·形躯",
+   "count": 93,
+   "radicalMeaning": "本义：肉之覈也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "高": {
+   "class": "抽象·其他",
+   "count": 16,
+   "radicalMeaning": "本义：崇也。象臺觀高之形。从冂口。與倉舍同意。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "髟": {
+   "class": "人体·形躯",
+   "count": 137,
+   "radicalMeaning": "本义：長髮猋猋也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "鬥": {
+   "class": "人体·动作",
+   "count": 7,
+   "radicalMeaning": "本义：兩士相對，兵杖在後，象鬥之形。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "鬯": {
+   "class": "饮食·气味",
+   "count": 5,
+   "radicalMeaning": "本义：以秬釀𩰪艸，芬芳攸服以降神也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "鬼": {
+   "class": "抽象·其他",
+   "count": 105,
+   "radicalMeaning": "本义：人所歸爲鬼。从人，象鬼頭。鬼隂气賊害，从厶。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "魚": {
+   "class": "动物",
+   "count": 187,
+   "radicalMeaning": "本义：本作𤋳，水蟲也。象形，與燕尾相似。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "鹵": {
+   "class": "自然·地理",
+   "count": 24,
+   "radicalMeaning": "本义：西方鹹地也。東方謂之㡿，西方謂之鹵。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "鹿": {
+   "class": "动物",
+   "count": 42,
+   "radicalMeaning": "本义：獸也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "麥": {
+   "class": "植物",
+   "count": 74,
+   "radicalMeaning": "本义：麥，芒穀，秋種厚薶麥金也。金王而生，火王而死。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "麻": {
+   "class": "植物",
+   "count": 14,
+   "radicalMeaning": "康熙字典：枲屬也",
+   "radicalSource": "kangxi-text-pkg"
+  },
+  "黃": {
+   "class": "颜色",
+   "count": 37,
+   "radicalMeaning": "本义：地之色也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "黍": {
+   "class": "植物",
+   "count": 28,
+   "radicalMeaning": "本义：禾屬而黏者也。以大暑而種，故謂之黍，从禾，雨省聲。孔子曰：黍可爲酒，禾入水也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "黹": {
+   "class": "服饰·纺织",
+   "count": 3,
+   "radicalMeaning": "本义：箴縷所紩衣。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "黽": {
+   "class": "动物",
+   "count": 12,
+   "radicalMeaning": "本义：鼃黽也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "龜": {
+   "class": "动物",
+   "count": 14,
+   "radicalMeaning": "本义：龜，外骨內肉者也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "鼎": {
+   "class": "器物·工具",
+   "count": 5,
+   "radicalMeaning": "本义：鼎三足兩耳，和五味之寶器也。昔禹收九牧之金，鑄鼎荆山之下。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "鼠": {
+   "class": "动物",
+   "count": 44,
+   "radicalMeaning": "本义：穴蟲之總名也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "鼻": {
+   "class": "人体·形躯",
+   "count": 20,
+   "radicalMeaning": "本义：鼻，引气自畀也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "齊": {
+   "class": "抽象·其他",
+   "count": 10,
+   "radicalMeaning": "本义：禾麥吐穗上平也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "齒": {
+   "class": "人体·形躯",
+   "count": 78,
+   "radicalMeaning": "本义：口齗骨也。象口齒之形。牙，牡齒也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "龍": {
+   "class": "动物",
+   "count": 7,
+   "radicalMeaning": "本义：龍，鱗蟲之長，能幽能明，能細能巨，能短能長，春分而登天，秋分而潛淵。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  },
+  "龠": {
+   "class": "器物·工具",
+   "count": 4,
+   "radicalMeaning": "本义：樂之竹管，三孔，以和衆聲也。从品侖。侖，理也。（说文解字）",
+   "radicalSource": "kangxi-shuowen-pkg"
+  }
+ }
+}

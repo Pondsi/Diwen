@@ -116,9 +116,9 @@ export function strictGrounding(roots, defByConcept) {
   return {
     total,
     criteria: {
-      lenient: '定义中出现任一原语字（含虚词原语与出处标注）—— 已证虚高，不可作对外指标',
-      strict: '剥离来源标注后，至少出现一个 42 实义原语之一 —— 保守下界',
-      aligned: '剥离来源标注后，至少出现一个「42 实义原语 ∪ 规范 NSM 65 项中文形态」之一 —— 推荐口径',
+      lenient: '定义中出现任一原语字（含虚词原语与出处标注）—— 已证虚高，仅留作历史对比',
+      strict: '剥离来源标注后，至少出现一个 64 实义原语之一 —— 保守下界（连 NSM 合法虚词原语也排除）',
+      aligned: '剥离来源标注后，至少出现一个「64 实义原语 ∪ 规范 NSM 65 项中文单字原语」之一 —— 对外口径',
     },
     lenient: {
       ...lenient,
@@ -131,8 +131,20 @@ export function strictGrounding(roots, defByConcept) {
     trueRange: {
       low: rate(strict.total),
       high: rate(lenientEffective),
-      note: '下界为 42 实义原语 + 去标注；上界为原判据。因原语集含「也」「文」等高噪声字，'
-        + '凡说文体释义均以「…也。」结尾、凡引《说文》皆带「文」，上界不可信；推荐取 aligned。',
+      note: '下界为 64 实义原语 + 去标注；上界为原判据。因原判据把虚词与出处标注也算接地证据，'
+        + '上界不可信；对外取 headline（aligned）。',
+    },
+    // 对外唯一口径
+    headline: {
+      criterion: 'aligned',
+      rate: rate(aligned.total),
+      effective: aligned.total,
+      total,
+      basis: '剥离来源标注后，至少命中一个「64 实义原语 ∪ 规范 NSM 65 项中文单字原语」之一。'
+        + '既排除了「或/的/而/之」这类纯语法黏着字与「文」这类出处标注，'
+        + '又保留了 NSM 认定为语义原语的 一(ONE)/有(EXIST)/不(NOT)。',
+      conservativeFloor: rate(strict.total),
+      deprecatedUpperBound: rate(lenientEffective),
     },
     nsmAlignment: {
       added: [...ALIGNED].filter(c => !CONTENT.has(c)),

@@ -581,6 +581,16 @@ export async function run(argv = process.argv.slice(2)) {
         console.log(`释义: （${d.notAvailable}）`);
         console.log(`字义接地: ${d.grounding}`);
       }
+      if (d.semanticClass) {
+        const sc = d.semanticClass;
+        const rm = sc.radicalMeaning ? `：${String(sc.radicalMeaning).slice(0, 40)}` : '';
+        console.log(`义类: ${sc.class}（形旁「${sc.radical}」${rm}）`);
+      }
+      if (d.ids) {
+        const st = d.ids.structure ? ` = ${d.ids.structure}` : '';
+        const comps = (d.ids.components || []).join('');
+        console.log(`构形: ${d.ids.primary || '(无)'}${st}${comps ? `   构件 ${comps}` : ''}`);
+      }
       const refs = [
         d.kangxiRef ? `康熙 ${d.kangxiRef}` : null,
         d.kangxiPath ? `字典路径 ${d.kangxiPath}` : null,
@@ -590,7 +600,11 @@ export async function run(argv = process.argv.slice(2)) {
       if (d.variantOf) console.log(`异体: 同「${d.variantOf}」`);
       const st = d.stats || {};
       if (st.main && st.extension) {
-        console.log(`口径: 主表 ${(st.main.coverageByMeaning * 100).toFixed(2)}%（${st.main.remainderNoMeaning} 字义阙）· 扩展区 ${(st.extension.coverageByMeaning * 100).toFixed(2)}%（${st.extension.remainderNoMeaning} 字义阙）`);
+        const f = (s) => {
+          const sc = s.semanticClass || {};
+          return `释义 ${(s.coverageByMeaning * 100).toFixed(2)}% · 语义锚点 ${((sc.anchorRate ?? 0) * 100).toFixed(2)}%`;
+        };
+        console.log(`口径: 主表 ${f(st.main)}；扩展区 ${f(st.extension)}`);
       }
       if (!d.hasMeaning) console.log('语义审批: semanticApproval=false（义阙不回退为猜测，只给字形档与页码引用）');
       return 0;

@@ -1,13 +1,13 @@
 {
  "format": "diwen-grounding-report/2",
  "language": "zh",
- "generatedAt": "2026-12-03T06:07:26.758Z",
+ "generatedAt": "2026-12-03T08:11:21.880Z",
  "basis": {
   "l0Chars": 55000,
   "l0Source": "Unicode Unihan 18.0.0 (UCD)",
-  "primitives": 42,
+  "primitives": 64,
   "particles": 20,
-  "primitiveMethod": "hybrid-empirical-category-v2",
+  "primitiveMethod": "hybrid-empirical-category-v3-nsm-aligned",
   "fields": 193,
   "charMeanings": {
    "main": {
@@ -15,14 +15,32 @@
     "total": 26720,
     "meaningBearing": 26604,
     "coverage": 0.9957,
-    "remainderNoMeaning": 116
+    "remainderNoMeaning": 116,
+    "semanticAnchor": {
+     "withClass": 26718,
+     "noRadical": 2,
+     "anchored": 26720,
+     "anchorRate": 1
+    }
    },
    "extension": {
     "scope": "ExtB+",
     "total": 28280,
     "meaningBearing": 17096,
     "coverage": 0.6045,
-    "remainderNoMeaning": 11184
+    "remainderNoMeaning": 11184,
+    "semanticAnchor": {
+     "withClass": 28280,
+     "noRadical": 0,
+     "anchored": 28280,
+     "anchorRate": 1
+    }
+   },
+   "semanticClassLegend": {
+    "source": "data/radical-semantic-class.json",
+    "classes": 17,
+    "radicals": 214,
+    "note": "部首在形声/会意字中为形旁，承载义类。义类是可推导的语义锚点，不等同于释义；义阙字仍标义阙，只是多一条可核验的类属线索。"
    },
    "combined": {
     "total": 55000,
@@ -60,9 +78,9 @@
  "strictGrounding": {
   "total": 218365,
   "criteria": {
-   "lenient": "定义中出现任一原语字（含虚词原语与出处标注）—— 已证虚高，不可作对外指标",
-   "strict": "剥离来源标注后，至少出现一个 42 实义原语之一 —— 保守下界",
-   "aligned": "剥离来源标注后，至少出现一个「42 实义原语 ∪ 规范 NSM 65 项中文形态」之一 —— 推荐口径"
+   "lenient": "定义中出现任一原语字（含虚词原语与出处标注）—— 已证虚高，仅留作历史对比",
+   "strict": "剥离来源标注后，至少出现一个 64 实义原语之一 —— 保守下界（连 NSM 合法虚词原语也排除）",
+   "aligned": "剥离来源标注后，至少出现一个「64 实义原语 ∪ 规范 NSM 65 项中文单字原语」之一 —— 对外口径"
   },
   "lenient": {
    "grounded": 42483,
@@ -73,10 +91,10 @@
    "rate": 0.973
   },
   "strict": {
-   "direct": 33549,
-   "viaDef": 146034,
-   "total": 179583,
-   "rate": 0.8224
+   "direct": 38643,
+   "viaDef": 147649,
+   "total": 186292,
+   "rate": 0.8531
   },
   "aligned": {
    "direct": 43485,
@@ -85,56 +103,43 @@
    "rate": 0.8827
   },
   "trueRange": {
-   "low": 0.8224,
+   "low": 0.8531,
    "high": 0.973,
-   "note": "下界为 42 实义原语 + 去标注；上界为原判据。因原语集含「也」「文」等高噪声字，凡说文体释义均以「…也。」结尾、凡引《说文》皆带「文」，上界不可信；推荐取 aligned。"
+   "note": "下界为 64 实义原语 + 去标注；上界为原判据。因原判据把虚词与出处标注也算接地证据，上界不可信；对外取 headline（aligned）。"
+  },
+  "headline": {
+   "criterion": "aligned",
+   "rate": 0.8827,
+   "effective": 192753,
+   "total": 218365,
+   "basis": "剥离来源标注后，至少命中一个「64 实义原语 ∪ 规范 NSM 65 项中文单字原语」之一。既排除了「或/的/而/之」这类纯语法黏着字与「文」这类出处标注，又保留了 NSM 认定为语义原语的 一(ONE)/有(EXIST)/不(NOT)。",
+   "conservativeFloor": 0.8531,
+   "deprecatedUpperBound": 0.973
   },
   "nsmAlignment": {
    "added": [
-    "我",
-    "你",
     "一",
-    "二",
-    "坏",
-    "想",
-    "看",
-    "听",
-    "说",
-    "词",
-    "真",
-    "做",
     "有",
-    "活",
-    "死",
-    "下",
-    "远",
-    "近",
-    "侧",
-    "内",
-    "不",
-    "能",
-    "很",
-    "更",
-    "像"
+    "不"
    ],
    "note": "现行 data/zh-primitives.json 的 42 内容原语只覆盖规范 NSM 65 项中文单字形态的 7/29，缺 22 个（想/看/听/说/真/做/死/内/能 等）。补齐属原语基座覆盖缺陷的修复，但会重设场置信度与 conformal 等已认证指标，故本模块只在报告层给出对齐测量，不动物理文件。"
   },
   "particleOnlyCombos": {
-   "或的": 7285,
-   "或": 3718,
-   "的": 3262,
-   "不": 1203,
-   "不或的": 717,
-   "一": 690,
-   "或而": 579,
-   "或有的": 570,
-   "不或": 510,
-   "之": 480,
-   "与的": 466,
-   "或的而": 461,
-   "以或": 433,
-   "和的": 427,
-   "一的": 413
+   "或的": 5959,
+   "或": 3062,
+   "的": 2670,
+   "不": 858,
+   "不或的": 611,
+   "或有的": 500,
+   "或而": 499,
+   "与的": 411,
+   "或的而": 396,
+   "一": 393,
+   "不或": 383,
+   "之": 376,
+   "和的": 359,
+   "以或": 359,
+   "与或的": 343
   },
   "downgraded": [
    {
@@ -186,12 +191,6 @@
     "definition": ""
    },
    {
-    "id": 146,
-    "lemma": "未来",
-    "recordedPrimitives": "一不也的",
-    "definition": "不远的将来；日后；也指今天的下一天。"
-   },
-   {
     "id": 151,
     "lemma": "现在",
     "recordedPrimitives": "在",
@@ -208,66 +207,27 @@
     "lemma": "没有",
     "recordedPrimitives": "有",
     "definition": ""
+   },
+   {
+    "id": 173,
+    "lemma": "一半",
+    "recordedPrimitives": "一",
+    "definition": ""
    }
   ],
   "charMeaningReference": {
-   "covered": 205051,
-   "rate": 0.939,
+   "covered": 207449,
+   "rate": 0.95,
    "note": "仅作参考，不计入任何一级判据：原语含「也」「文」等高噪声字，该判据几乎恒真。"
   },
   "nsmAlignmentResult": {
    "candidates": 29,
    "added": [
-    "我",
-    "你",
     "一",
-    "二",
-    "坏",
-    "想",
-    "看",
-    "听",
-    "说",
-    "词",
-    "真",
-    "做",
     "有",
-    "活",
-    "死",
-    "下",
-    "远",
-    "近",
-    "侧",
-    "内",
-    "不",
-    "能",
-    "很",
-    "更",
-    "像"
+    "不"
    ],
-   "missing": [
-    "我",
-    "你",
-    "二",
-    "坏",
-    "想",
-    "看",
-    "听",
-    "说",
-    "词",
-    "真",
-    "做",
-    "活",
-    "死",
-    "下",
-    "远",
-    "近",
-    "侧",
-    "内",
-    "能",
-    "很",
-    "更",
-    "像"
-   ]
+   "missing": []
   }
  },
  "topPrimitives": [

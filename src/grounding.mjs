@@ -223,6 +223,11 @@ export function describeChar(ch, lang = 'zh') {
     meaningSource: src.source || null,
     grounding: g.status,
     primitives: g.primitives,
+    // 语义锚点：部首义类（无释义的字也有）
+    semanticClass: src.semanticClass || null,
+    radicalSource: src.radicalSource || null,
+    // 构形：IDS 构件分解（客观字形事实）
+    ids: src.ids || null,
     // 义阙时要给的可查证线索
     notAvailable: hasMeaning ? null : '义阙：康熙字典与古韵书原文均只记读音，未给训释',
     kangxiRef: src.kangxiRef ?? null,

@@ -68,6 +68,8 @@ const report = {
         meaningBearing: meanings.stats.meaningBearing,
         coverage: meanings.stats.coverageByMeaning,
         remainderNoMeaning: meanings.stats.remainderNoMeaning,
+        // 语义锚点：释义 ∪ 部首义类。无释义的字也有义类，故锚点覆盖可到 100%
+        semanticAnchor: meanings.stats.semanticClass || null,
       },
       extension: {
         scope: meaningsExt.scope,
@@ -75,7 +77,9 @@ const report = {
         meaningBearing: meaningsExt.stats.meaningBearing,
         coverage: meaningsExt.stats.coverageByMeaning,
         remainderNoMeaning: meaningsExt.stats.remainderNoMeaning,
+        semanticAnchor: meaningsExt.stats.semanticClass || null,
       },
+      semanticClassLegend: meanings.semanticClassLegend || null,
       combined: {
         total: meanings.stats.total + meaningsExt.stats.total,
         meaningBearing: meanings.stats.meaningBearing + meaningsExt.stats.meaningBearing,
