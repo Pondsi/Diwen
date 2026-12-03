@@ -9,7 +9,9 @@
 | ① 预建索引压 `find` 尾延迟 | ✅ `src/find-index.mjs` 六轴倒排索引 + 懒建；单轴查询 ×1,040–3,672，多条件 ×11.7–18.4；HTTP `find-unique` P95 **135.02 → 2.54ms** |
 | ② 响应加 `schemaVersion` + 快照测试 | ✅ 版本 `1.0.0` 进响应体（含 400/404）与 `x-schema-version` 响应头（含 CSV）；`tests/api-snapshot.mjs` 7 项 + 12 份形状快照 |
 | ③ `pretty` 默认值待定 | ✅ 已判定并**改为紧凑**：配对取样 150 对、紧凑版 118 胜 32 负（p<0.001）、中位差 2.35ms、字节 −31.3% |
-| ④ GitHub Pages 上线 | ✅ 站点与 workflow 就位、Pages 已开启（见第五节） |
+| ④ GitHub Pages 上线 | ✅ 站点与 workflow 就位、Pages 已开启并部署成功：<https://pondsi.github.io/Diwen/>（见第七节） |
+
+版本 **8.14.0**，包已构建、发布冒烟 9/9；`npm publish` 需要 npm 登录，本环境不支持交互式终端，留给用户亲手跑一次（命令与验证清单见 `docs/HANDOVER-ROUND250.md` 第四节）。
 
 `worker_threads` 分片这条路**没做**，理由在第四节——索引做完之后排队问题自己消失了。
 
