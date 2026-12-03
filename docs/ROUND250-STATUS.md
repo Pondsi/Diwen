@@ -11,7 +11,7 @@
 | ③ `pretty` 默认值待定 | ✅ 已判定并**改为紧凑**：配对取样 150 对、紧凑版 118 胜 32 负（p<0.001）、中位差 2.35ms、字节 −31.3% |
 | ④ GitHub Pages 上线 | ✅ 站点与 workflow 就位、Pages 已开启并部署成功：<https://pondsi.github.io/Diwen/>（见第七节） |
 
-版本 **8.14.0**，包已构建、发布冒烟 9/9；`npm publish` 需要 npm 登录，本环境不支持交互式终端，留给用户亲手跑一次（命令与验证清单见 `docs/HANDOVER-ROUND250.md` 第四节）。
+版本 **8.14.0 已发布到 npm**：`npm view diwen version` → 8.14.0，`dist-tags.latest` → 8.14.0（版本列表里没有 8.13.0，那是上轮没发出去、被本轮合并掉的号）。发布后在隔离目录 `npm install diwen@8.14.0` 实测：`/health` 返回 `l0Chars=55000` / `semanticApproval=false` / `findIndex.built=false`，首次 `/find` 后 `findIndex.built=true`（建表 42ms），响应头 `x-schema-version: 1.0.0`、响应体默认紧凑（1736B），`pretty=1` 才缩进（2479B）。
 
 `worker_threads` 分片这条路**没做**，理由在第四节——索引做完之后排队问题自己消失了。
 
@@ -119,6 +119,7 @@ round249 的结论是「测不出稳定收益，两轮结论相反，别凭直�
 | `tests/char-server.mjs` | 15 / 15 |
 | `tests/find-export.mjs` | 9 / 9 |
 | `tests/publish-smoke.mjs` | 9 / 9（8.14.0 包内容 + 隔离目录实跑） |
+| 发布后实测 | `npm install diwen@8.14.0` → serve 起得来，`/health`、`/find`、`x-schema-version`、默认紧凑全部符合 |
 | 诚实性闸门 | OK（11,300 无义字全为 STRUCTURAL_ONLY，越界 0） |
 | 数据完整性 | OK（主表 99.57%，扩展 60.45%，无义 11,300 自洽） |
 | `scripts/typecheck.js` | 跳过（本机未装 typescript，与上轮同） |
