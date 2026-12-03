@@ -1,4 +1,4 @@
-# 迪文路线图（2026-11-25 更新）
+# 迪文路线图（2026-12-04 更新）
 
 ## 当前状态
 
@@ -7,9 +7,10 @@
 | 概念数 | 218,529（194 语义场） |
 | 语义审定覆盖 | verified **149,596** / 待定 67,353 ≈ **69.0%** |
 | abstract1 场占比 | 37.5%（两族一致写场 6,642 后） |
-| npm | `diwen@6.16.0` 起为**开放版**（数据 `dist/data.gz`，无需许可） |
+| npm | `diwen@8.12.0` 在线，**8.14.0 已构建待发布**；6.16.0 起为**开放版**（数据 `dist/data.enc`，无需许可） |
 | 许可 | 署名即用：任何使用/修改/再分发/引用片段都须保留作者 **Pondsi** |
-| 回归 | run-all 720/0 + SELFTEST OK、standalone 62/62、typecheck 0 |
+| API 文档站 | <https://pondsi.github.io/Diwen/>（GitHub Pages，由 `.github/workflows/pages.yml` 发布 `docs/api`） |
+| 回归 | run-all 720/0 + SELFTEST OK、standalone 70/70、typecheck 0（本机未装 tsc 时跳过） |
 
 ## 仓库拓扑（2026-11-25 起）
 
@@ -40,6 +41,15 @@
 - S1–S6 优美渲染（设计存档）
 - 噪声 NL 的 P1/P2/P4/P5
 - 分发渠道：Gitee / 镜像站 / 插件市场
+
+## P3 工程（round250 更新）
+
+- ✅ `find` 预建倒排索引：单轴查询 O(命中数)，端到端 P95 135ms → 2.54ms（round250）
+- ✅ 响应契约 `schemaVersion` + 形状快照（round250）
+- ✅ API 文档站上线 GitHub Pages（round250）
+- ⬜ `liushuSource` 暴露到 HTTP `/find`（CLI 已有，服务端未开）
+- ⬜ 索引持久化（需先做数据指纹校验，否则陈旧索引会静默出错）
+- ⬜ `/find` 按轴聚合视图（索引已分好桶，聚合几乎免费）
 
 ## 工程纪律（不变）
 
