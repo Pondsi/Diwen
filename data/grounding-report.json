@@ -1,7 +1,7 @@
 {
  "format": "diwen-grounding-report/2",
  "language": "zh",
- "generatedAt": "2026-12-03T09:00:48.787Z",
+ "generatedAt": "2026-12-03T10:04:12.181Z",
  "basis": {
   "l0Chars": 55000,
   "l0Source": "Unicode Unihan 18.0.0 (UCD)",
@@ -66,48 +66,55 @@
    },
    "reliabilityLegend": {
     "classEvidence": {
-     "note": "义类证据来源，仅作描述性标记。在《说文》真值集（形旁唯一、n=1129）上实测：radical-in-components 一致率 80.84% [77.9, 83.8]，radical-absent 76.46% [72.4, 80.5]，两者差异 z=1.73 不显著（p>0.05）。因此本字段不可当置信度分级用，只陈述「部首是否出现在 IDS 构件里」这一客观事实。",
+     "note": "义类证据来源，仅作描述性标记，不可当置信度分级（分层差异 z=1.73 不显著）。",
      "measuredAccuracy": 0.7883,
      "ci95": [
       0.7645,
       0.8121
      ],
-     "tierAccuracy": {
-      "radical-in-components": {
-       "rate": 0.8084,
-       "ci95": [
-        0.779,
-        0.838
-       ],
-       "n": 689
-      },
-      "radical-absent": {
-       "rate": 0.7646,
-       "ci95": [
-        0.724,
-        0.805
-       ],
-       "n": 429
-      },
-      "no-ids": {
-       "rate": 0.4545,
-       "ci95": [
-        0.16,
-        0.749
-       ],
-       "n": 11
+     "sampleSize": 1129,
+     "classConflictRate": {
+      "rate": 0.2117,
+      "ci95": [
+       0.1879,
+       0.2355
+      ],
+      "note": "义类冲突率 = 1 - 一致率，实测 21.17%。该值含三部分：康熙部首先于说文体系造成的归部差异、省形/讹变、以及假借与记号字。**不能**直接等同于假借率——我们没有任何可核验的假借标注来源，无法单独分离。",
+      "decomposition": {
+       "formInIdsButNotRadical": 202,
+       "formNotInIds": 451,
+       "denominator": 1489
       }
      },
-     "tierDifference": {
-      "z": 1.73,
-      "significant": false,
-      "note": "两层差异不显著，不可当置信度用"
+     "noFormEvidence": {
+      "charsWithShuowen": 11502,
+      "charsWithCongX": 1941,
+      "note": "11,502 个有《说文》释文的字里，只有 1,941（16.9%）给出「从X」形旁。其余 83.1% 多为象形/指事/会意或假借，对这些字用部首当义类的可靠性更低——这是义类档的结构性弱区，已在证明文档第四节列明。"
      }
     },
     "phoneticCandidate": {
-     "note": "声旁候选，规则为「IDS 构件中与整字拼音完全相同者」。在《说文》「Y聲」真值上实测：精确率 68.22%、召回率 25.38%。因此它只是一个候选，不是结论；未标出的字不代表没有声旁，只代表规则未命中。",
-     "measuredPrecision": 0.6822,
-     "measuredRecall": 0.2538
+     "note": "声旁候选。两条规则：①kPhonetic 音系列内且出现在 IDS 构件中，取笔画最少者；②IDS 构件中与整字拼音完全相同者。真值 = 《说文》「Y聲」，可测 n=962。",
+     "measuredPrecision": 0.6961,
+     "measuredRecall": 0.4595,
+     "tiers": {
+      "series+pinyin": {
+       "precision": 0.7621,
+       "n": 227,
+       "level": "high"
+      },
+      "phonetic-series": {
+       "precision": 0.704,
+       "n": 321,
+       "level": "medium"
+      },
+      "pinyin-identical": {
+       "precision": 0.4943,
+       "n": 87,
+       "level": "low"
+      }
+     },
+     "coverageNote": "扩展区义阙 11,184 字中可给候选者 2,364 字（21.14%）。缺省不代表没有声旁，只代表两条规则均未命中。pinyin-identical 层精确率仅 49.43%，接近随机，标注为 low，建议消费方忽略或仅作提示。",
+     "ceilingNote": "说文声旁出现在 IDS 构件内的比例仅 57.10%，这是「用构件定位声旁」方法的理论上限。"
     }
    },
    "combined": {
