@@ -33,7 +33,13 @@ for (const rec of doc.chars) {
   let body = String(e.gloss).replace(/｜/g, '；').replace(/\s+/g, '');
   if (body.length > MAX_MEANING) body = body.slice(0, MAX_MEANING) + '…';
   const label = BOOK_ZH[e.book] || e.book;
-  const viaNote = e.via === 'variant' ? '（重文）' : '';
+  const VIA_ZH = {
+    direct: '',
+    variant: '（重文）',
+    reverse: '（反查）',
+    'reverse-variant': '（异体）',
+  };
+  const viaNote = VIA_ZH[e.via] ?? '';
   rec.meaningZh = (e.kind === 'gloss' ? `${label}${viaNote}：` : `${label}${viaNote}（引证）：`) + body;
   rec.source = e.kind === 'gloss'
     ? `p3-${e.book}-gloss`

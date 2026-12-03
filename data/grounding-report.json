@@ -1,7 +1,7 @@
 {
  "format": "diwen-grounding-report/1",
  "language": "zh",
- "generatedAt": "2026-12-02T12:46:05.954Z",
+ "generatedAt": "2026-12-03T04:32:42.884Z",
  "basis": {
   "l0Chars": 55000,
   "l0Source": "Unicode Unihan 18.0.0 (UCD)",
@@ -9,23 +9,43 @@
   "particles": 20,
   "primitiveMethod": "hybrid-empirical-category-v2",
   "fields": 193,
-  "charMeanings": 55000,
-  "charMeaningCoverage": 0.6904,
-  "charMeaningTiers": {
-   "kangxi-shuowen-ws": 2253,
-   "variant-propagated": 2040,
-   "tier2b-structural": 14964,
-   "kangxi-text-ws": 9640,
-   "unihan-alignment": 2897,
-   "kangxi-pron-only": 2066,
-   "kangxi-classic-ws": 342,
-   "kangxi-variant-ref": 150,
-   "kangxi-text-pkg": 6808,
-   "kangxi-shuowen-pkg": 7568,
-   "kangxi-pkg-defs": 5587,
-   "kangxi-classic-pkg": 685,
-   "meaningBearing": 37970,
-   "variantPropagated": 2040
+  "charMeanings": {
+   "main": {
+    "scope": "BMP+ExtA",
+    "total": 26720,
+    "meaningBearing": 26604,
+    "coverage": 0.9957,
+    "remainderNoMeaning": 116
+   },
+   "extension": {
+    "scope": "ExtB+",
+    "total": 28280,
+    "meaningBearing": 17096,
+    "coverage": 0.6045,
+    "remainderNoMeaning": 11184
+   },
+   "combined": {
+    "total": 55000,
+    "meaningBearing": 43700,
+    "coverageForReference": 0.7945
+   },
+   "byUnicodeBlock": {
+    "bmp": {
+     "covered": 20870,
+     "total": 20927,
+     "rate": 0.9973
+    },
+    "bmpExtA": {
+     "covered": 26603,
+     "total": 26719,
+     "rate": 0.9957
+    },
+    "extBplus": {
+     "covered": 17096,
+     "total": 28280,
+     "rate": 0.6045
+    }
+   }
   }
  },
  "grounding": {

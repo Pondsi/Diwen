@@ -1,5 +1,5 @@
 {
- "format": "diwen-p3-classic-glosses/1",
+ "format": "diwen-p3-classic-glosses/2",
  "language": "zh-Hant",
  "license": "ALL-COMMERCIAL-SAFE",
  "sources": [
@@ -26,11 +26,21 @@
    "variantHeadwords": 3308
   }
  ],
- "note": "只收对 v7 缺口有增量的字。kind=gloss 为含训释标记的释义，kind=text-only 为有实质文字但无典型训释标记（引经据典）。via=variant 表示该字在同串中作重文出现，释义可经异体关系传递。",
+ "note": "只收对 L0 缺口有增量的字。via=direct 为字头本身；via=variant 为同串重文；via=reverse 为「⟪X也⟫」单字训释反查（X 与字头同义）；via=reverse-variant 为「與X通」「俗作X」等显式异体表述反查，evidence 保留原文依据。kind=gloss 含训释标记，kind=text-only 为引经据典但无典型训释标记。",
+ "ceiling": {
+  "method": "统计缺口字在集韻/龍龕手鑑原始正文中出现过的数量",
+  "appearedInText": 344,
+  "recoveredByReverseLookup": 9,
+  "note": "出现的 344 字中多数仅作他字释文内的词组成分（如「邏𠉀」），无法独立成义；解析器已到天花板。"
+ },
  "stats": {
-  "entries": 458,
-  "gloss": 258,
-  "textOnly": 200
+  "entries": 467,
+  "gloss": 267,
+  "textOnly": 200,
+  "viaDirect": 253,
+  "viaVariant": 205,
+  "viaReverse": 4,
+  "viaReverseVariant": 5
  },
  "entries": {
   "𠊾": {
@@ -3238,6 +3248,78 @@
    "via": "direct",
    "book": "jiyun",
    "gloss": "闕單于名｜闕單于名"
+  },
+  "𠯁": {
+   "cp": "U+20BC1",
+   "kind": "gloss",
+   "via": "reverse",
+   "book": "jiyun",
+   "gloss": "同「趾」",
+   "evidence": "𠯁也"
+  },
+  "𡡾": {
+   "cp": "U+2187E",
+   "kind": "gloss",
+   "via": "reverse",
+   "book": "jiyun",
+   "gloss": "同「娩」",
+   "evidence": "𡡾也"
+  },
+  "𥶈": {
+   "cp": "U+25D88",
+   "kind": "gloss",
+   "via": "reverse",
+   "book": "jiyun",
+   "gloss": "同「䇢」",
+   "evidence": "𥶈也"
+  },
+  "𡊿": {
+   "cp": "U+212BF",
+   "kind": "gloss",
+   "via": "reverse",
+   "book": "jiyun",
+   "gloss": "同「塹」",
+   "evidence": "𡊿也"
+  },
+  "𠉀": {
+   "cp": "U+20240",
+   "kind": "gloss",
+   "via": "reverse-variant",
+   "book": "jiyun",
+   "gloss": "「宥」的异体",
+   "evidence": "尤救切與𠉀㓜通"
+  },
+  "𢬆": {
+   "cp": "U+22B06",
+   "kind": "gloss",
+   "via": "reverse-variant",
+   "book": "jiyun",
+   "gloss": "「搊」的异体",
+   "evidence": "初尤切博雅搊拘也俗作𢬆非是文十"
+  },
+  "𡘫": {
+   "cp": "U+2162B",
+   "kind": "gloss",
+   "via": "reverse-variant",
+   "book": "jiyun",
+   "gloss": "「㒚」的异体",
+   "evidence": "安也或从𠯁通作穏俗作𡘫非是"
+  },
+  "𦥚": {
+   "cp": "U+2695A",
+   "kind": "gloss",
+   "via": "reverse-variant",
+   "book": "jiyun",
+   "gloss": "「甹」的异体",
+   "evidence": "說文亟詞也一曰甹俠也三輔謂輕財者曰甹俗作𦥚非是"
+  },
+  "𢀿": {
+   "cp": "U+2203F",
+   "kind": "gloss",
+   "via": "reverse-variant",
+   "book": "jiyun",
+   "gloss": "「𧯷」的异体",
+   "evidence": "説文盠也一曰瓢也或作𢀿"
   }
  }
 }

@@ -6,6 +6,7 @@ const l0 = JSON.parse(fs.readFileSync(CWD + '/data/l0-zh-chars.json', 'utf8'));
 const prim = JSON.parse(fs.readFileSync(CWD + '/data/zh-primitives.json', 'utf8'));
 const fmap = JSON.parse(fs.readFileSync(CWD + '/data/field-zh-map.json', 'utf8'));
 const meanings = JSON.parse(fs.readFileSync(CWD + '/data/l0-zh-meanings.json', 'utf8'));
+const meaningsExt = JSON.parse(fs.readFileSync(CWD + '/data/l0-zh-meanings-ext.json', 'utf8'));
 
 const stat = {};
 const fieldStat = new Map();
@@ -38,11 +39,32 @@ const report = {
     particles: prim.particles.length,
     primitiveMethod: prim.method,
     fields: fmap.totalFields,
-    charMeanings: meanings.stats.total,
-    charMeaningCoverage: meanings.stats.coverageByMeaning,
-    charMeaningTiers: Object.fromEntries(
-      Object.entries(meanings.stats).filter(([k]) => k !== 'total' && k !== 'coverageByMeaning')
-    )
+    // 字义覆盖分三层报，不再给「全部 55000」的单一数字：
+    // 主表是现代汉语实际用字范围，扩展区是生僻异体字，硬合成一个数会误导。
+    charMeanings: {
+      main: {
+        scope: meanings.scope,
+        total: meanings.stats.total,
+        meaningBearing: meanings.stats.meaningBearing,
+        coverage: meanings.stats.coverageByMeaning,
+        remainderNoMeaning: meanings.stats.remainderNoMeaning,
+      },
+      extension: {
+        scope: meaningsExt.scope,
+        total: meaningsExt.stats.total,
+        meaningBearing: meaningsExt.stats.meaningBearing,
+        coverage: meaningsExt.stats.coverageByMeaning,
+        remainderNoMeaning: meaningsExt.stats.remainderNoMeaning,
+      },
+      combined: {
+        total: meanings.stats.total + meaningsExt.stats.total,
+        meaningBearing: meanings.stats.meaningBearing + meaningsExt.stats.meaningBearing,
+        // 合并口径仅供参考，不作为对外指标
+        coverageForReference: Number(((meanings.stats.meaningBearing + meaningsExt.stats.meaningBearing)
+          / (meanings.stats.total + meaningsExt.stats.total)).toFixed(4)),
+      },
+      byUnicodeBlock: meanings.stats.tieredCoverage,
+    }
   },
   grounding: {
     total,

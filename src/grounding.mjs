@@ -13,6 +13,7 @@ const LANG_REGISTRY = {
     l0File: 'l0-zh-chars.json',
     primitivesFile: 'zh-primitives.json',
     meaningsFile: 'l0-zh-meanings.json',
+    meaningsExtFile: 'l0-zh-meanings-ext.json',
     // 构词算子（中文词法，可扩充）
     operators: ['化', '性', '感', '非', '超', '微', '半', '反', '总', '分', '的', '子', '头', '儿', '者', '员', '家', '师', '法', '学'],
     charPredicate: (ch) => {
@@ -47,14 +48,25 @@ export function loadLangBase(lang = 'zh') {
     ...prim.particles.map(p => p.ch)
   ]);
   // L0 字义层（可选：存在则加载）
+  // 主表收现代汉语实际用字（基本区+扩展A），扩展区参考档收扩B及以后的生僻字。
+  // 两表合并成同一 meaningMap，消费方无感；stats 分开暴露，避免单一覆盖率被扩展区稀释。
   let meaningMap = new Map();
   let meaningStats = null;
+  let extMeaningStats = null;
   if (reg.meaningsFile) {
     const mp = path.join(DATA, reg.meaningsFile);
     if (fs.existsSync(mp)) {
       const mdoc = JSON.parse(fs.readFileSync(mp, 'utf8'));
       for (const c of mdoc.chars || []) meaningMap.set(c.char, c);
       meaningStats = mdoc.stats || null;
+    }
+  }
+  if (reg.meaningsExtFile) {
+    const ep = path.join(DATA, reg.meaningsExtFile);
+    if (fs.existsSync(ep)) {
+      const edoc = JSON.parse(fs.readFileSync(ep, 'utf8'));
+      for (const c of edoc.chars || []) meaningMap.set(c.char, c);
+      extMeaningStats = edoc.stats || null;
     }
   }
   const base = {
@@ -71,7 +83,8 @@ export function loadLangBase(lang = 'zh') {
       l0Format: l0.format,
       primFormat: prim.format,
       primMethod: prim.method,
-      meaningStats
+      meaningStats,
+      extMeaningStats
     }
   };
   cache.set(lang, base);
