@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SERVICE, ENDPOINTS } from '../src/api-spec.mjs';
+import { SERVICE, ENDPOINTS, SCHEMA_VERSION, SCHEMA_POLICY } from '../src/api-spec.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -42,6 +42,20 @@ const extStats = statsOf('l0-zh-meanings-ext.json');
 
 const benchPath = path.join(ROOT, 'docs', 'bench-serve.json');
 const bench = fs.existsSync(benchPath) ? JSON.parse(fs.readFileSync(benchPath, 'utf8')) : null;
+const prettyPath = path.join(ROOT, 'docs', 'bench-pretty.json');
+const prettyBench = fs.existsSync(prettyPath) ? JSON.parse(fs.readFileSync(prettyPath, 'utf8')) : null;
+
+// pretty 默认值不是拍出来的，是测出来的：这段文字从 docs/bench-pretty.json 读，
+// 免得文档里写死一个数字、下次重测后两边对不上。
+function prettyVerdict() {
+  const cold = prettyBench?.results?.find(r => r.label === 'cold-MISS');
+  if (!cold) return '';
+  const p = cold.signTest.p === 0 ? '<0.001' : cold.signTest.p;
+  return `500 条的 <code>/find</code> 响应缩进版 ${Math.round(cold.prettyBytes / 1024)}KB、`
+    + `紧凑版 ${Math.round(cold.compactBytes / 1024)}KB（−${cold.bytesSavedPct}%）；`
+    + `配对取样 ${cold.pairs} 对里紧凑版 ${cold.compactWins} 胜 ${cold.compactLosses} 负`
+    + `（符号检验 p&lt;${p}）、中位差 ${cold.medianDiffMs}ms。`;
+}
 
 // 响应示例优先用「本机实跑抓回来」的真响应，而不是 api-spec 里手写的占位样例。
 // 手写样例迟早和实现漂移，实跑抓取不会。--offline 可退回 spec 里的样例。
@@ -128,19 +142,27 @@ function classTable() {
 }
 
 function benchTable() {
-  if (!bench) return '<p class="muted">本次构建未附带压测数据（缺 <code>docs/bench-serve.json</code>）。可运行 <code>node scripts/bench-serve.mjs --json &gt; docs/bench-serve.json</code> 后重新生成。</p>';
-  const rows = bench.scenarios.map((s) => `<tr>
+  if (!bench) return '<p class="muted">本次构建未附带压测数据（缺 <code>docs/bench-serve.json</code>）。可运行 <code>node scripts/bench-serve.mjs --out docs/bench-serve.json</code> 后重新生成。</p>';
+  const repeat = bench.repeat || 1;
+  const rows = bench.scenarios.map((s) => {
+    const spread = s.qpsSpread && s.qpsSpread[0] !== s.qpsSpread[1]
+      ? `<span class="muted">（${s.qpsSpread[0]}–${s.qpsSpread[1]}）</span>` : '';
+    return `<tr>
       <td><code>${esc(s.scenario)}</code></td>
-      <td>${s.qps}</td><td>${s.p50}</td><td>${s.p95}</td><td>${s.p99}</td>
+      <td>${s.qps}${spread}</td><td>${s.p50}</td><td>${s.p95}</td><td>${s.p99}</td>
       <td>${s.avgBytes}</td><td>${s.cacheHits}/${s.cacheHits + s.cacheMisses}</td><td>${s.errors}</td>
-    </tr>`).join('\n');
+    </tr>`;
+  }).join('\n');
   return `<div class="tw"><table class="bench">
-    <thead><tr><th>场景</th><th>QPS</th><th>P50 (ms)</th><th>P95 (ms)</th><th>P99 (ms)</th><th>平均响应字节</th><th>缓存命中</th><th>错误</th></tr></thead>
+    <thead><tr><th>场景</th><th>QPS（极差）</th><th>P50 (ms)</th><th>P95 (ms)</th><th>P99 (ms)</th><th>平均响应字节</th><th>缓存命中</th><th>错误</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>
-  <p class="muted">并发 ${bench.concurrency}，每场景 ${bench.durationMs}ms，冷启动 ${bench.coldStartMs}ms（含读 51MB 释义表）。
-  <code>char-hot</code> 全部命中缓存，<code>char-cold</code> 几乎全部未命中（最坏情况）。
-  本机实测（${esc(bench.platform)}，Node ${esc(bench.node)}），仅作数量级参考，不是 SLA 承诺。</p>`;
+  <p class="muted">并发 ${bench.concurrency}，每场景 ${bench.durationMs}ms，${repeat} 轮取中位数，
+  冷启动 ${bench.coldStartMs}ms（含读 51MB 释义表），倒排索引建表另计 ${bench.indexBuildMs ?? '—'}ms（首次 <code>/find</code>）。
+  <code>char-hot</code> 全部命中缓存，<code>char-cold</code> 几乎全部未命中（最坏情况）。</p>
+  <p class="muted">本机实测（${esc(bench.platform)}，Node ${esc(bench.node)}），仅作数量级参考，不是 SLA 承诺。
+  <b>别拿不同时刻的 QPS 直接比</b>：这台机器上同一份代码连跑 5 轮，char-hot 的 QPS 能在 11,755 与 19,069 之间跳，
+  背景负载比代码差异更能左右绝对值。要比实现就得靠同进程内交替取样的 <code>scripts/bench-find.mjs</code>。</p>`;
 }
 
 // ── 页面 ──────────────────────────────────────────────────────
@@ -243,6 +265,7 @@ const html = `<!doctype html>
   默认 <code>http://127.0.0.1:7788</code>，只绑回环地址，不对外网暴露</p>
   <div class="badges">
     <span class="badge warn">semanticApproval = false</span>
+    <span class="badge">schemaVersion ${esc(SCHEMA_VERSION)}</span>
     <span class="badge">${mainStats ? `${mainStats.total.toLocaleString('en-US')} 字主表` : '主表'} + ${extStats ? `${extStats.total.toLocaleString('en-US')} 字扩展档` : '扩展档'}</span>
     <span class="badge">${classes.length} 个义类 / 214 部首</span>
     <span class="badge">进程内 LRU + ETag</span>
@@ -296,7 +319,20 @@ ${classTable()}
   </tbody>
 </table></div>
 <p>缓存键是<b>规范化之后</b>的查询：<code>limit=9999</code> 被夹紧成 500 后与 <code>limit=500</code> 共享同一条缓存，
-<code>pretty=0</code> 与默认缩进版是两条不同缓存。实时命中率在 <code>/health</code> 的 <code>cache</code> 字段里。</p>
+<code>pretty=1</code>（缩进）与默认紧凑版是两条不同缓存。实时命中率在 <code>/health</code> 的 <code>cache</code> 字段里。</p>
+<p><b>默认紧凑</b>：${prettyVerdict()}
+需要人读就传 <code>pretty=1</code>。测量脚本是 <code>scripts/bench-pretty.mjs</code>，原始数据在
+<code>docs/bench-pretty.json</code>——它逐对比较同一查询的两种格式，把「这一刻机器多忙」这个共同项抵消掉；
+拿两次独立运行的平均值去比，会被噪声翻成相反结论（round249 就是这么两头都没结论的）。</p>
+
+<h2>响应契约版本</h2>
+<p>当前 <code>schemaVersion = ${esc(SCHEMA_VERSION)}</code>。每个 JSON 响应体的第一个字段就是它，
+所有响应（含 400/404）的响应头也带 <code>x-schema-version</code>——CSV/TSV 这类非 JSON 体里没地方写版本号，
+只能靠响应头。</p>
+<p>${esc(SCHEMA_POLICY)}</p>
+<p class="muted">字段形状被 <code>tests/api-snapshot.mjs</code> 冻结在 <code>tests/snapshots/api/</code> 里：
+改了字段名、嵌套结构或叶子类型却不更新快照，回归就会失败。快照只记形状不记取值——释义原文和覆盖率每天都在动，
+把它们写进快照只会得到一堆无意义的 diff。</p>
 
 <h2>压测基线</h2>
 ${benchTable()}

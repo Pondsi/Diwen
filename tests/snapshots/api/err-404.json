@@ -1,0 +1,15 @@
+{
+ "id": "err-404",
+ "path": "/nope",
+ "status": 404,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.0.0",
+ "bodySchemaVersion": "1.0.0",
+ "shape": {
+  "object": {
+   "error": "string",
+   "schemaVersion": "string",
+   "see": "string"
+  }
+ }
+}

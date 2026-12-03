@@ -1,0 +1,91 @@
+{
+ "id": "stats",
+ "path": "/stats",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.0.0",
+ "bodySchemaVersion": "1.0.0",
+ "shape": {
+  "object": {
+   "extension": {
+    "object": {
+     "compositions": {
+      "object": {
+       "coverage": "number",
+       "high": "number",
+       "medium": "number",
+       "noCandidate": "number",
+       "skippedLowConfidence": "number",
+       "skippedPhoneticIsRadical": "number",
+       "total": "number"
+      }
+     },
+     "coverageByMeaning": "number",
+     "liushu": {
+      "object": {
+       "agreed": "number",
+       "conflicts": "number",
+       "resolvedFrom": {
+        "object": {
+         "composition": "number",
+         "shuowen": "number",
+         "structural": "number"
+        }
+       }
+      }
+     },
+     "semanticAnchor": {
+      "object": {
+       "anchorRate": "number",
+       "anchored": "number",
+       "noRadical": "number",
+       "withClass": "number"
+      }
+     },
+     "total": "number"
+    }
+   },
+   "main": {
+    "object": {
+     "compositions": {
+      "object": {
+       "coverage": "number",
+       "high": "number",
+       "medium": "number",
+       "noCandidate": "number",
+       "skippedLowConfidence": "number",
+       "skippedPhoneticIsRadical": "number",
+       "total": "number"
+      }
+     },
+     "coverageByMeaning": "number",
+     "liushu": {
+      "object": {
+       "agreed": "number",
+       "conflicts": "number",
+       "resolvedFrom": {
+        "object": {
+         "composition": "number",
+         "shuowen": "number",
+         "structural": "number"
+        }
+       }
+      }
+     },
+     "semanticAnchor": {
+      "object": {
+       "anchorRate": "number",
+       "anchored": "number",
+       "noRadical": "number",
+       "withClass": "number"
+      }
+     },
+     "total": "number"
+    }
+   },
+   "note": "string",
+   "schemaVersion": "string",
+   "semanticApproval": "boolean"
+  }
+ }
+}

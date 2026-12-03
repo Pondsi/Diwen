@@ -1,0 +1,100 @@
+{
+ "generatedAt": "2026-12-03T22:01:34.627Z",
+ "node": "v24.22.2",
+ "platform": "win32 x64",
+ "rounds": 100,
+ "note": "每个查询交替跑索引版与扫描版各 rounds 次，取中位数（ms）。同一进程内同批查询，可直接对比。",
+ "indexBuildMs": 43.2,
+ "rows": [
+  {
+   "query": "radical=水 limit=50",
+   "total": 1639,
+   "returned": 50,
+   "indexMs": 0.006,
+   "scanMs": 6.961,
+   "speedup": 1096.2,
+   "identical": true
+  },
+  {
+   "query": "radical=水 limit=500",
+   "total": 1639,
+   "returned": 500,
+   "indexMs": 0.006,
+   "scanMs": 6.504,
+   "speedup": 1040.7,
+   "identical": true
+  },
+  {
+   "query": "class=自然·水火 limit=500",
+   "total": 2653,
+   "returned": 500,
+   "indexMs": 0.006,
+   "scanMs": 8.473,
+   "speedup": 1334.3,
+   "identical": true
+  },
+  {
+   "query": "liushu=形声 limit=500",
+   "total": 32775,
+   "returned": 500,
+   "indexMs": 0.009,
+   "scanMs": 24.02,
+   "speedup": 2683.8,
+   "identical": true
+  },
+  {
+   "query": "phonetic 单字 limit=50",
+   "total": 7,
+   "returned": 7,
+   "indexMs": 0.007,
+   "scanMs": 9.36,
+   "speedup": 1291,
+   "identical": true
+  },
+  {
+   "query": "gap=1 scope=ext limit=500",
+   "total": 11184,
+   "returned": 500,
+   "indexMs": 0.294,
+   "scanMs": 5.412,
+   "speedup": 18.4,
+   "identical": true
+  },
+  {
+   "query": "meaning=1 scope=main limit=500",
+   "total": 26604,
+   "returned": 500,
+   "indexMs": 1.091,
+   "scanMs": 12.711,
+   "speedup": 11.7,
+   "identical": true
+  },
+  {
+   "query": "class+gap+scope ext limit=50",
+   "total": 219,
+   "returned": 50,
+   "indexMs": 0.038,
+   "scanMs": 4.717,
+   "speedup": 124,
+   "identical": true
+  },
+  {
+   "query": "from=水 limit=50",
+   "total": 6,
+   "returned": 6,
+   "indexMs": 0.004,
+   "scanMs": 10.427,
+   "speedup": 2818,
+   "identical": true
+  },
+  {
+   "query": "无筛选 limit=500",
+   "total": 55000,
+   "returned": 500,
+   "indexMs": 0.006,
+   "scanMs": 21.48,
+   "speedup": 3671.8,
+   "identical": true
+  }
+ ]
+}

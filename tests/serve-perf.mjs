@@ -97,12 +97,12 @@ try {
   assert.equal(c.bytes, 0, '304 不得带响应体');
   ok();
 
-  // 3) pretty=0 是独立缓存条目，体更小
-  const compact = await raw(p1 + '?pretty=0');
-  assert.equal(compact.status, 200);
-  assert.ok(compact.bytes < a.bytes, '紧凑 JSON 应更小');
-  assert.equal(compact.headers['x-cache'], 'MISS', 'pretty 不同不得复用缩进版的缓存');
-  assert.notEqual(compact.headers.etag, a.headers.etag);
+  // 3) pretty 是独立缓存条目：缩进版更大，且不与默认（紧凑）共用缓存
+  const indented = await raw(p1 + '?pretty=1');
+  assert.equal(indented.status, 200);
+  assert.ok(indented.bytes > a.bytes, '缩进 JSON 应比默认紧凑版更大');
+  assert.equal(indented.headers['x-cache'], 'MISS', 'pretty 不同不得复用紧凑版的缓存');
+  assert.notEqual(indented.headers.etag, a.headers.etag);
   ok();
 
   // 4) limit 被夹紧后共享缓存：9999 与 500 是同一个条目

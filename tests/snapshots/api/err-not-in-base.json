@@ -1,0 +1,14 @@
+{
+ "id": "err-not-in-base",
+ "path": "/char/A",
+ "status": 404,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.0.0",
+ "bodySchemaVersion": "1.0.0",
+ "shape": {
+  "object": {
+   "error": "string",
+   "schemaVersion": "string"
+  }
+ }
+}

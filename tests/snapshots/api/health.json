@@ -1,0 +1,35 @@
+{
+ "id": "health",
+ "path": "/health",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.0.0",
+ "bodySchemaVersion": "1.0.0",
+ "shape": {
+  "object": {
+   "cache": {
+    "object": {
+     "bytes": "number",
+     "entries": "number",
+     "evictions": "number",
+     "hitRate": "number",
+     "hits": "number",
+     "maxBytes": "number",
+     "maxEntries": "number",
+     "misses": "number"
+    }
+   },
+   "charMeanings": "number",
+   "findIndex": {
+    "object": {
+     "built": "boolean"
+    }
+   },
+   "l0Chars": "number",
+   "ok": "boolean",
+   "schemaVersion": "string",
+   "semanticApproval": "boolean",
+   "service": "string"
+  }
+ }
+}

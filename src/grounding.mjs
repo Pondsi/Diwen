@@ -2,6 +2,7 @@
 // 设计原则：每种语言用自身字级基接地；跨语言对齐是独立层，不参与语义接地
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildFindIndex, searchFindIndex, indexStats } from './find-index.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 // 与 src/core/data-dir.js 同一约定：open-core 打包后由 env.cjs 把解密目录写进
@@ -263,41 +264,41 @@ export function describeChar(ch, lang = 'zh') {
 
 // ── 检索轴：按义类/部首/声旁/构形/六书检索 ──────────────────
 // 这是把字级四张档（释义、义类、构形、六书）变成可检索索引的入口。
-export function findChars(filters = {}, lang = 'zh') {
+// 查询走预建倒排索引（find-index.mjs）：桶已按最终排序键排好，查询时既不扫全表也不排序。
+// 索引是按语言基懒建的——第一次 find 付一次 5 万条排序的钱，之后每次只碰候选桶。
+const findIndexCache = new WeakMap();
+
+export function findIndexFor(lang = 'zh') {
   const base = loadLangBase(lang);
-  const scope = filters.scope || 'all';
-  const out = [];
-  for (const [ch, rec] of base.meaningMap) {
-    const sc = base.meaningScope.get(ch);
-    if (scope === 'main' && sc !== 'main') continue;
-    if (scope === 'ext' && sc !== 'extension') continue;
-
-    const hasMeaning = !NO_MEANING_SOURCES.has(rec.source);
-    if (filters.gap && hasMeaning) continue;
-    if (filters.meaning && !hasMeaning) continue;
-
-    if (filters.class && rec.semanticClass?.class !== filters.class) continue;
-    if (filters.radical && (rec.radicalZh || rec.semanticClass?.radical) !== filters.radical) continue;
-    if (filters.phonetic && rec.phoneticCandidate?.char !== filters.phonetic) continue;
-    if (filters.compositionFrom && rec.composition?.radical !== filters.compositionFrom) continue;
-    if (filters.liushu && rec.liushuClass?.type !== filters.liushu) continue;
-    if (filters.liushuSource && rec.liushuClass?.source !== filters.liushuSource) continue;
-
-    out.push(rec);
+  let idx = findIndexCache.get(base);
+  if (!idx) {
+    idx = buildFindIndex(base.meaningMap, base.meaningScope);
+    findIndexCache.set(base, idx);
   }
-  out.sort((a, b) => (a.strokes || 0) - (b.strokes || 0) || (a.char < b.char ? -1 : 1));
+  return idx;
+}
+
+export function findIndexInfo(lang = 'zh') {
+  const base = loadLangBase(lang);
+  const idx = findIndexCache.get(base);
+  return idx ? indexStats(idx) : { built: false };
+}
+
+export function findChars(filters = {}, lang = 'zh') {
+  const idx = findIndexFor(lang);
+  const scope = filters.scope || 'all';
   // 分页：offset 为稳定排序后的游标位置。总命中数固定在 total，
   // 调用方据 total 与 offset 自行翻页，不会因 limit 变化而错位。
   const offset = Math.max(0, Number(filters.offset) || 0);
   const limit = filters.limit ? Math.max(0, Number(filters.limit)) : null;
-  const page = limit === null ? out.slice(offset) : out.slice(offset, offset + limit);
+  const { total, page } = searchFindIndex(idx, filters, { offset, limit });
   return {
-    total: out.length,
+    total,
     offset,
     limit,
     returned: page.length,
-    hasMore: offset + page.length < out.length,
-    nextOffset: offset + page.length < out.length ? offset + page.length : null,
+    hasMore: offset + page.length < total,
+    nextOffset: offset + page.length < total ? offset + page.length : null,
     scope,
     filters,
     chars: page,

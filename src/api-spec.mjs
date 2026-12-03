@@ -14,6 +14,20 @@ export const SERVICE = {
     '构形描述实测准确率与六书准确率各自单列在响应的 reliability 字段里——三者都不是释义，不能当结论用。',
 };
 
+// 响应契约版本。每个 JSON 响应体的第一个字段就是它，响应头另有 x-schema-version。
+//
+// 递增规则（只有破坏性变更才动）：
+//   +1 主版本：删字段 / 改字段类型 / 改字段语义（同名不同义）
+//   次版本：已有字段的取值范围或精度变化（客户端可能需要重新校验）
+//   修订号：新增可选字段、修文档错误（客户端应忽略未知字段）
+// 也就是说，只要客户端忽略未知字段并按主版本兜底，字段演进不会突然打断它们。
+// 冻结的字段形状由 tests/api-snapshot.mjs 把关，改了形状必须同步 tests/snapshots/。
+export const SCHEMA_VERSION = '1.0.0';
+
+export const SCHEMA_POLICY =
+  '响应体恒带 schemaVersion（含错误响应）。新增字段递增修订号，删字段或改类型递增主版本；' +
+  '客户端应忽略未知字段，并在主版本不匹配时显式报错而不是猜。';
+
 // type: 'string' | 'int' | 'bool' | 'enum'
 export const ENDPOINTS = [
   {
@@ -33,6 +47,7 @@ export const ENDPOINTS = [
     params: [],
     responseType: 'application/json',
     response: {
+      schemaVersion: SCHEMA_VERSION,
       ok: true,
       service: 'diwen-char-service',
       l0Chars: 55000,
@@ -41,7 +56,10 @@ export const ENDPOINTS = [
       cache: { entries: 2, hits: 0, misses: 1, evictions: 0, hitRate: 0, bytes: 1444, maxEntries: 4096, maxBytes: 33554432 },
     },
     example: '/health',
-    notes: ['cache 是进程内 LRU 的实时计数，只统计 /char 与 /find 两个可缓存端点。'],
+    notes: [
+      'cache 是进程内 LRU 的实时计数，只统计 /char 与 /find 两个可缓存端点。',
+      'findIndex 是检索倒排索引的状态：首次 /find 之前是 { built: false }，建好后给出各轴分桶规模与建表耗时。',
+    ],
   },
   {
     method: 'GET',
@@ -53,6 +71,7 @@ export const ENDPOINTS = [
     params: [],
     responseType: 'application/json',
     response: {
+      schemaVersion: SCHEMA_VERSION,
       semanticApproval: false,
       main: { scope: 'main', total: 26720, coverageByMeaning: 0.9957, semanticAnchor: { anchorRate: 1 }, compositions: {}, liushu: {} },
       extension: { scope: 'extension', total: 28280, coverageByMeaning: 0.6045, semanticAnchor: { anchorRate: 1 }, compositions: {}, liushu: {} },
@@ -70,6 +89,7 @@ export const ENDPOINTS = [
     params: [{ name: '汉字', in: 'path', type: 'string', required: true, description: '单个汉字，多字返回 400。' }],
     responseType: 'application/json',
     response: {
+      schemaVersion: SCHEMA_VERSION,
       char: '水',
       cp: 'U+6C34',
       scope: 'main',
@@ -116,10 +136,11 @@ export const ENDPOINTS = [
       { name: 'limit', in: 'query', type: 'int', description: '每页条数，默认 50，上限 500（超出被夹紧）' },
       { name: 'offset', in: 'query', type: 'int', description: '游标位置，配合 nextOffset 翻页' },
       { name: 'format', in: 'query', type: 'enum', enum: ['json', 'tsv', 'csv', 'jsonl'], description: '返回格式，非 json 时改为附件下载' },
-      { name: 'pretty', in: 'query', type: 'bool', description: 'JSON 是否缩进，默认 1；传 0 得紧凑 JSON' },
+      { name: 'pretty', in: 'query', type: 'bool', description: 'JSON 缩进输出。默认 0（紧凑）；传 1 得两空格缩进版，便于人读' },
     ],
     responseType: 'application/json',
     response: {
+      schemaVersion: SCHEMA_VERSION,
       total: 1639, offset: 0, limit: 500, returned: 500, hasMore: true, nextOffset: 500,
       filters: { radical: '水' },
       chars: [{ char: '氹', cp: 'U+6C39', radical: '水', strokes: 5, pinyin: 'dang4', meaning: '（释义）', meaningSource: 'kangxi', gap: false, semanticClass: { class: '自然·水火' }, ids: { primary: '⿱' }, composition: null, liushu: null, liushuFinal: null, phoneticCandidate: null, kangxiRef: '...', hanyuDazidianRef: null }],
@@ -142,5 +163,6 @@ export function helpText() {
     return `${p.name}=<${p.type === 'enum' ? p.enum.join('|') : p.type}>`;
   }).join('&');
   lines.push(`  /find?${q}`);
+  lines.push(`响应契约版本 schemaVersion=${SCHEMA_VERSION}（响应体首字段，另见响应头 x-schema-version）`);
   return lines.join('\n') + '\n';
 }

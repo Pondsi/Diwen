@@ -1,0 +1,246 @@
+// find-index.mjs —— find 倒排索引的差分等价回归
+//
+// 索引改了「怎么找到记录」，但绝不能改「找到哪些记录、按什么顺序」。
+// 所以这里不信任何手工挑的样例：把旧的全表扫描算法原样抄一份当参照实现，
+// 然后拿几百组随机筛选条件逐条比对字符序列（含顺序）与 total。
+//
+// 采样用固定种子的 PRNG，失败可复现。
+
+import assert from 'node:assert/strict';
+import { loadLangBase, findChars, findIndexFor, findIndexInfo } from '../src/grounding.mjs';
+import { compareRecord } from '../src/find-index.mjs';
+
+let passed = 0;
+const ok = () => { passed += 1; };
+
+const NO_MEANING_SOURCES = new Set(['tier2b-structural', 'kangxi-pron-only']);
+
+// ── 参照实现：即 round249 之前的全表扫描 + 排序 ────────────────
+function referenceFind(base, filters) {
+  const scope = filters.scope || 'all';
+  const out = [];
+  for (const [ch, rec] of base.meaningMap) {
+    const sc = base.meaningScope.get(ch);
+    if (scope === 'main' && sc !== 'main') continue;
+    if (scope === 'ext' && sc !== 'extension') continue;
+    const hasMeaning = !NO_MEANING_SOURCES.has(rec.source);
+    if (filters.gap && hasMeaning) continue;
+    if (filters.meaning && !hasMeaning) continue;
+    if (filters.class && rec.semanticClass?.class !== filters.class) continue;
+    if (filters.radical && (rec.radicalZh || rec.semanticClass?.radical) !== filters.radical) continue;
+    if (filters.phonetic && rec.phoneticCandidate?.char !== filters.phonetic) continue;
+    if (filters.compositionFrom && rec.composition?.radical !== filters.compositionFrom) continue;
+    if (filters.liushu && rec.liushuClass?.type !== filters.liushu) continue;
+    if (filters.liushuSource && rec.liushuClass?.source !== filters.liushuSource) continue;
+    out.push(rec);
+  }
+  out.sort((a, b) => (a.strokes || 0) - (b.strokes || 0) || (a.char < b.char ? -1 : 1));
+  return out;
+}
+
+// 固定种子 PRNG，失败可复现
+function mulberry32(a) {
+  return () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const base = loadLangBase('zh');
+const records = [...base.meaningMap.values()];
+
+// ── 1. 索引是懒建的，且只建一次 ───────────────────────────────
+{
+  assert.deepEqual(findIndexInfo(), { built: false }, '未查询前不该建索引');
+  const idx1 = findIndexFor();
+  assert.equal(findIndexInfo().built, true);
+  assert.equal(findIndexFor(), idx1, '第二次必须复用同一份索引');
+  assert.ok(idx1.all.length === base.meaningMap.size, '索引必须覆盖全部记录');
+  assert.equal(idx1.all.length, 55000);
+  ok();
+}
+
+// ── 2. 索引桶本身有序（这是「查询不用再排序」的前提）──────────
+{
+  const idx = findIndexFor();
+  for (const [name, list] of [
+    ['all', idx.all], ['gap', idx.gap], ['meaning', idx.meaning],
+    ['scopeMain', idx.scopeMain], ['scopeExt', idx.scopeExt],
+    ...[...idx.byClass.values()].map((l, i) => [`class#${i}`, l]),
+    ...[...idx.byLiushu.values()].map((l, i) => [`liushu#${i}`, l]),
+  ]) {
+    for (let i = 1; i < list.length; i += 1) {
+      if (compareRecord(list[i - 1], list[i]) > 0) {
+        assert.fail(`${name} 桶第 ${i} 项乱序：${list[i - 1].char} 在 ${list[i].char} 之前`);
+      }
+    }
+  }
+  ok();
+}
+
+// ── 3. 单轴：每个取值都必须与参照实现逐条相同 ─────────────────
+{
+  const idx = findIndexFor();
+  let checked = 0;
+  for (const [cls, bucket] of idx.byClass) {
+    const got = findChars({ class: cls }, 'zh');
+    const want = referenceFind(base, { class: cls });
+    assert.equal(got.total, want.length, `义类 ${cls} 命中数不符`);
+    assert.equal(bucket.length, want.length, `义类 ${cls} 桶大小与参照不符`);
+    assert.deepEqual(got.chars.map((r) => r.char), want.map((r) => r.char), `义类 ${cls} 顺序不符`);
+    checked += 1;
+  }
+  assert.ok(checked >= 10, `义类取值太少了（${checked}）`);
+  ok();
+}
+{
+  const idx = findIndexFor();
+  const axes = [
+    ['liushu', idx.byLiushu],
+    ['radical', idx.byRadical],
+    ['phonetic', idx.byPhonetic],
+    ['compositionFrom', idx.byCompositionFrom],
+    ['liushuSource', idx.byLiushuSource],
+  ];
+  for (const [key, map] of axes) {
+    for (const [val, list] of map) {
+      const filters = { [key]: val };
+      const got = findChars(filters, 'zh');
+      const want = referenceFind(base, filters);
+      assert.equal(got.total, want.length, `${key}=${val} 命中数不符`);
+      assert.equal(list.length, want.length, `${key}=${val} 桶大小与参照不符`);
+      assert.deepEqual(got.chars.map((r) => r.char), want.map((r) => r.char), `${key}=${val} 顺序不符`);
+    }
+  }
+  ok();
+}
+
+// ── 4. 开关与 scope ───────────────────────────────────────────
+{
+  for (const filters of [{ gap: true }, { meaning: true }, { gap: true, scope: 'ext' },
+    { meaning: true, scope: 'main' }, { scope: 'main' }, { scope: 'ext' }, {}]) {
+    const got = findChars(filters, 'zh');
+    const want = referenceFind(base, filters);
+    assert.equal(got.total, want.length, `开关 ${JSON.stringify(filters)} 命中数不符`);
+    assert.deepEqual(got.chars.map((r) => r.char), want.map((r) => r.char), `开关 ${JSON.stringify(filters)} 顺序不符`);
+  }
+  ok();
+}
+
+// ── 5. 随机组合：400 组筛选条件全量比对 ───────────────────────
+{
+  const idx = findIndexFor();
+  const rnd = mulberry32(20261204);
+  const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+  const classVals = [...idx.byClass.keys()];
+  const radicalVals = [...idx.byRadical.keys()];
+  const liushuVals = [...idx.byLiushu.keys()];
+  const phoneticVals = [...idx.byPhonetic.keys()];
+  const fromVals = [...idx.byCompositionFrom.keys()];
+  const sourceVals = [...idx.byLiushuSource.keys()];
+
+  let strictOrderChecked = 0;
+  for (let i = 0; i < 400; i += 1) {
+    const filters = {};
+    // 随机挑 1–3 个轴，故意让组合互相收窄，测「最小桶 + 剩余谓词复核」这条路径
+    const axes = ['class', 'radical', 'liushu', 'phonetic', 'from', 'liushuSource', 'scope', 'gap', 'meaning'];
+    const n = 1 + Math.floor(rnd() * 3);
+    for (let k = 0; k < n; k += 1) {
+      const axis = pick(axes);
+      if (axis === 'class') filters.class = pick(classVals);
+      else if (axis === 'radical') filters.radical = pick(radicalVals);
+      else if (axis === 'liushu') filters.liushu = pick(liushuVals);
+      else if (axis === 'phonetic') filters.phonetic = pick(phoneticVals);
+      else if (axis === 'from') filters.compositionFrom = pick(fromVals);
+      else if (axis === 'liushuSource') filters.liushuSource = pick(sourceVals);
+      else if (axis === 'scope') filters.scope = pick(['main', 'ext', 'all']);
+      else if (axis === 'gap') filters.gap = true;
+      else if (axis === 'meaning') filters.meaning = true;
+    }
+    const got = findChars(filters, 'zh');
+    const want = referenceFind(base, filters);
+    assert.equal(got.total, want.length, `随机第 ${i} 组 ${JSON.stringify(filters)} 命中数不符`);
+    if (want.length <= 3000) {
+      assert.deepEqual(got.chars.map((r) => r.char), want.map((r) => r.char), `随机第 ${i} 组 ${JSON.stringify(filters)} 顺序不符`);
+      strictOrderChecked += 1;
+    } else {
+      // 大结果集只比首尾与总数，避免每次断言都拷 3 万个字符
+      const gc = got.chars;
+      const wc = want;
+      assert.equal(gc[0]?.char, wc[0]?.char, `随机第 ${i} 组首项不符`);
+      assert.equal(gc[gc.length - 1]?.char, wc[wc.length - 1]?.char, `随机第 ${i} 组末项不符`);
+    }
+  }
+  assert.ok(strictOrderChecked > 300, `严格比对组数偏少（${strictOrderChecked}/400）`);
+  ok();
+}
+
+// ── 6. 分页：offset/limit 与 total 语义不受索引影响 ───────────
+{
+  const filters = { radical: '水' };
+  const full = findChars(filters, 'zh');
+  let cursor = null;
+  const seen = [];
+  let pageNo = 0;
+  do {
+    const p = findChars({ ...filters, limit: 250, offset: cursor === null ? 0 : cursor }, 'zh');
+    assert.equal(p.total, full.total, '翻页时 total 必须恒定');
+    seen.push(...p.chars.map((r) => r.char));
+    cursor = p.nextOffset;
+    pageNo += 1;
+    assert.ok(pageNo < 50, '翻页没有终止');
+  } while (cursor !== null);
+  assert.deepEqual(seen, full.chars.map((r) => r.char), '逐页拼接必须等于整页结果');
+  ok();
+}
+
+// ── 7. 不存在的取值：必须回空集，且不许退回全表扫描 ───────────
+{
+  for (const filters of [{ class: '不存在的义类' }, { radical: '龘' }, { liushu: '不存在的六书' },
+    { phonetic: '不存在的声旁' }, { compositionFrom: '不存在的形旁' }]) {
+    const got = findChars(filters, 'zh');
+    assert.equal(got.total, 0, `${JSON.stringify(filters)} 应无命中`);
+    assert.equal(got.returned, 0);
+    assert.equal(got.hasMore, false);
+    assert.equal(got.nextOffset, null);
+  }
+  ok();
+}
+
+// ── 8. 单轴查询不做过滤遍历：候选桶大小 == 命中数 ─────────────
+// 这是「O(命中数) 而不是 O(55,000)」的可观测形式：单轴查询的候选桶本身就是结果，
+// 桶长度与命中数相等说明没有在 5 万条上再走一遍过滤。
+{
+  const idx = findIndexFor();
+  for (const [axis, val, bucket] of [
+    ['liushu', '形声', idx.byLiushu.get('形声')],
+    ['class', [...idx.byClass.keys()][0], idx.byClass.get([...idx.byClass.keys()][0])],
+    ['gap', null, idx.gap],
+  ]) {
+    const filters = axis === 'gap' ? { gap: true } : { [axis]: val };
+    const got = findChars(filters, 'zh');
+    assert.equal(bucket.length, got.total, `${axis} 候选桶与命中数应相等`);
+  }
+  // 最小桶策略：两个轴同时给出时，候选桶取较小的那个
+  const small = idx.byPhonetic.get([...idx.byPhonetic.keys()][0]);
+  assert.ok(small.length < idx.all.length / 100, '声旁桶应远小于全表');
+  ok();
+}
+
+// ── 9. 索引导出不泄露可变量（stats 是纯数据）──────────────────
+{
+  const info = findIndexInfo();
+  assert.equal(info.built, true);
+  assert.equal(info.records, 55000);
+  assert.equal(info.mainChars + info.extChars, 55000);
+  assert.equal(info.gapChars + info.meaningChars, 55000);
+  assert.equal(info.gapChars, 11300, '义阙字数必须仍是 11,300');
+  assert.ok(info.buildMs > 0 && info.buildMs < 5000);
+  assert.equal(typeof info.radicalKeys, 'number');
+  ok();
+}
+
+console.log(`find 倒排索引通过 ${passed} 项`);
+if (passed !== 10) { console.error(`期望 10 项，实为 ${passed} 项`); process.exit(1); }

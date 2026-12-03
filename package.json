@@ -1,6 +1,6 @@
 {
   "name": "diwen",
-  "version": "8.13.0",
+  "version": "8.14.0",
   "private": true,
   "description": "迪文（Diwen）—— 分层可验证的形式化知识表示系统。本体=抽象结构规范；9格图像/JSON/GCF/发音=可替换表现形式。",
   "type": "module",
@@ -32,8 +32,8 @@
     "test": "node tests/run-all.js && node tests/run-standalone.mjs",
     "selftest": "node tests/selftest.js",
     "bench": "node scripts/bench.js",
-  "bench:serve": "node scripts/bench-serve.mjs",
-  "docs:api": "node scripts/gen-api-docs.mjs",
+    "bench:serve": "node scripts/bench-serve.mjs --repeat 3 --out docs/bench-serve.json",
+    "docs:api": "node scripts/gen-api-docs.mjs",
     "mutation": "node scripts/mutation.js",
     "typecheck": "node scripts/typecheck.js",
     "demo": "node src/cli.js demo",
@@ -45,7 +45,9 @@
     "ontology": "node scripts/export-ontology.mjs",
     "mapping:holdout": "node scripts/mapping-holdout.mjs",
     "perf": "node scripts/perf-report.mjs",
-    "benefits": "node scripts/qa/benefits-measure.mjs"
+    "benefits": "node scripts/qa/benefits-measure.mjs",
+    "bench:find": "node scripts/bench-find.mjs --rounds 100 --out docs/bench-find.json",
+    "bench:pretty": "node scripts/bench-pretty.mjs --pairs 150 --out docs/bench-pretty.json"
   },
   "engines": {
     "node": ">=18"

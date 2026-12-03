@@ -1,0 +1,40 @@
+# 把已生成的 API 参考站（docs/api/index.html）发布到 GitHub Pages。
+#
+# 只上传 docs/api 这一个目录，不在 CI 里重新生成：页面由 scripts/gen-api-docs.mjs
+# 在本机从真实数据与服务实跑抓取生成，CI 里没有那 55,000 条数据（也不该有）。
+# 页面是否与接口契约同步由 tests/api-docs.mjs 在回归里守，不靠部署时重算。
+#
+# 前置：仓库 Settings → Pages → Source 需选 "GitHub Actions"。
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/api/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/api
+      - id: deployment
+        uses: actions/deploy-pages@v4

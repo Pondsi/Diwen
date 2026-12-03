@@ -97,6 +97,7 @@
   默认 <code>http://127.0.0.1:7788</code>，只绑回环地址，不对外网暴露</p>
   <div class="badges">
     <span class="badge warn">semanticApproval = false</span>
+    <span class="badge">schemaVersion 1.0.0</span>
     <span class="badge">26,720 字主表 + 28,280 字扩展档</span>
     <span class="badge">17 个义类 / 214 部首</span>
     <span class="badge">进程内 LRU + ETag</span>
@@ -155,6 +156,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/health"</pre>
     <h4>响应示例</h4><pre class="code">{
+  &quot;schemaVersion&quot;: &quot;1.0.0&quot;,
   &quot;ok&quot;: true,
   &quot;service&quot;: &quot;diwen-char-service&quot;,
   &quot;l0Chars&quot;: 55000,
@@ -169,9 +171,12 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     &quot;bytes&quot;: 0,
     &quot;maxEntries&quot;: 4096,
     &quot;maxBytes&quot;: 33554432
+  },
+  &quot;findIndex&quot;: {
+    &quot;built&quot;: false
   }
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
-    <ul class="notes"><li>cache 是进程内 LRU 的实时计数，只统计 /char 与 /find 两个可缓存端点。</li></ul>
+    <ul class="notes"><li>cache 是进程内 LRU 的实时计数，只统计 /char 与 /find 两个可缓存端点。</li><li>findIndex 是检索倒排索引的状态：首次 /find 之前是 { built: false }，建好后给出各轴分桶规模与建表耗时。</li></ul>
   </section>
 <section class="ep" id="ep-3">
     <h3><span class="method">GET</span><code class="path">/stats</code></h3>
@@ -182,6 +187,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/stats"</pre>
     <h4>响应示例</h4><pre class="code">{
+  &quot;schemaVersion&quot;: &quot;1.0.0&quot;,
   &quot;semanticApproval&quot;: false,
   &quot;main&quot;: {
     &quot;total&quot;: 26720,
@@ -260,6 +266,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/char/%E6%B0%B4"</pre>
     <h4>响应示例</h4><pre class="code">{
+  &quot;schemaVersion&quot;: &quot;1.0.0&quot;,
   &quot;char&quot;: &quot;水&quot;,
   &quot;cp&quot;: &quot;U+6C34&quot;,
   &quot;scope&quot;: &quot;main&quot;,
@@ -398,12 +405,13 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       <td><code>pretty</code></td>
       <td class="muted">query</td>
       <td class="muted">bool</td>
-      <td>JSON 是否缩进，默认 1；传 0 得紧凑 JSON</td>
+      <td>JSON 缩进输出。默认 0（紧凑）；传 1 得两空格缩进版，便于人读</td>
     </tr></tbody>
   </table></div>
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%E7%81%AB&amp;gap=1&amp;scope=ext&amp;limit=5"</pre>
     <h4>响应示例</h4><pre class="code">{
+  &quot;schemaVersion&quot;: &quot;1.0.0&quot;,
   &quot;total&quot;: 210,
   &quot;offset&quot;: 0,
   &quot;limit&quot;: 5,
@@ -605,35 +613,51 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
   </tbody>
 </table></div>
 <p>缓存键是<b>规范化之后</b>的查询：<code>limit=9999</code> 被夹紧成 500 后与 <code>limit=500</code> 共享同一条缓存，
-<code>pretty=0</code> 与默认缩进版是两条不同缓存。实时命中率在 <code>/health</code> 的 <code>cache</code> 字段里。</p>
+<code>pretty=1</code>（缩进）与默认紧凑版是两条不同缓存。实时命中率在 <code>/health</code> 的 <code>cache</code> 字段里。</p>
+<p><b>默认紧凑</b>：500 条的 <code>/find</code> 响应缩进版 599KB、紧凑版 412KB（−31.3%）；配对取样 150 对里紧凑版 118 胜 32 负（符号检验 p&lt;<0.001）、中位差 2.352ms。
+需要人读就传 <code>pretty=1</code>。测量脚本是 <code>scripts/bench-pretty.mjs</code>，原始数据在
+<code>docs/bench-pretty.json</code>——它逐对比较同一查询的两种格式，把「这一刻机器多忙」这个共同项抵消掉；
+拿两次独立运行的平均值去比，会被噪声翻成相反结论（round249 就是这么两头都没结论的）。</p>
+
+<h2>响应契约版本</h2>
+<p>当前 <code>schemaVersion = 1.0.0</code>。每个 JSON 响应体的第一个字段就是它，
+所有响应（含 400/404）的响应头也带 <code>x-schema-version</code>——CSV/TSV 这类非 JSON 体里没地方写版本号，
+只能靠响应头。</p>
+<p>响应体恒带 schemaVersion（含错误响应）。新增字段递增修订号，删字段或改类型递增主版本；客户端应忽略未知字段，并在主版本不匹配时显式报错而不是猜。</p>
+<p class="muted">字段形状被 <code>tests/api-snapshot.mjs</code> 冻结在 <code>tests/snapshots/api/</code> 里：
+改了字段名、嵌套结构或叶子类型却不更新快照，回归就会失败。快照只记形状不记取值——释义原文和覆盖率每天都在动，
+把它们写进快照只会得到一堆无意义的 diff。</p>
 
 <h2>压测基线</h2>
 <div class="tw"><table class="bench">
-    <thead><tr><th>场景</th><th>QPS</th><th>P50 (ms)</th><th>P95 (ms)</th><th>P99 (ms)</th><th>平均响应字节</th><th>缓存命中</th><th>错误</th></tr></thead>
+    <thead><tr><th>场景</th><th>QPS（极差）</th><th>P50 (ms)</th><th>P95 (ms)</th><th>P99 (ms)</th><th>平均响应字节</th><th>缓存命中</th><th>错误</th></tr></thead>
     <tbody><tr>
       <td><code>char-hot</code></td>
-      <td>13061.5</td><td>0.47</td><td>1.14</td><td>2.04</td>
-      <td>1418</td><td>26033/26123</td><td>0</td>
+      <td>13688<span class="muted">（11755.5–19069）</span></td><td>0.34</td><td>1.35</td><td>1.71</td>
+      <td>1418</td><td>27289/27376</td><td>0</td>
     </tr>
 <tr>
       <td><code>char-cold</code></td>
-      <td>7621.5</td><td>0.68</td><td>2.13</td><td>2.56</td>
-      <td>1420</td><td>9/15243</td><td>0</td>
+      <td>9636<span class="muted">（8267–10751）</span></td><td>0.51</td><td>1.83</td><td>2.26</td>
+      <td>1421</td><td>9/19272</td><td>0</td>
     </tr>
 <tr>
       <td><code>find-hot</code></td>
-      <td>810.2</td><td>7.04</td><td>29.47</td><td>47.74</td>
-      <td>163903</td><td>1630/1635</td><td>0</td>
+      <td>1996.5<span class="muted">（1580.2–2286.1）</span></td><td>2.81</td><td>10.94</td><td>22.04</td>
+      <td>164186</td><td>4006/4011</td><td>0</td>
     </tr>
 <tr>
       <td><code>find-unique</code></td>
-      <td>166.1</td><td>6.67</td><td>135.02</td><td>142.39</td>
-      <td>30463</td><td>215/334</td><td>0</td>
+      <td>6218<span class="muted">（5031–7087.5）</span></td><td>0.98</td><td>2.54</td><td>3.88</td>
+      <td>30077</td><td>12317/12436</td><td>0</td>
     </tr></tbody>
   </table></div>
-  <p class="muted">并发 8，每场景 2000ms，冷启动 337.2ms（含读 51MB 释义表）。
-  <code>char-hot</code> 全部命中缓存，<code>char-cold</code> 几乎全部未命中（最坏情况）。
-  本机实测（win32 x64，Node v24.22.2），仅作数量级参考，不是 SLA 承诺。</p>
+  <p class="muted">并发 8，每场景 2000ms，5 轮取中位数，
+  冷启动 363.8ms（含读 51MB 释义表），倒排索引建表另计 46.5ms（首次 <code>/find</code>）。
+  <code>char-hot</code> 全部命中缓存，<code>char-cold</code> 几乎全部未命中（最坏情况）。</p>
+  <p class="muted">本机实测（win32 x64，Node v24.22.2），仅作数量级参考，不是 SLA 承诺。
+  <b>别拿不同时刻的 QPS 直接比</b>：这台机器上同一份代码连跑 5 轮，char-hot 的 QPS 能在 11,755 与 19,069 之间跳，
+  背景负载比代码差异更能左右绝对值。要比实现就得靠同进程内交替取样的 <code>scripts/bench-find.mjs</code>。</p>
 
 <h2>数据来源与许可</h2>
 <div class="tw"><table class="params">

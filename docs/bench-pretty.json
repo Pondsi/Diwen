@@ -1,0 +1,49 @@
+{
+ "generatedAt": "2026-12-03T22:31:28.318Z",
+ "node": "v24.22.2",
+ "platform": "win32 x64",
+ "query": "/find?meaning=1&scope=main&limit=500",
+ "note": "配对取样：同一轮内先后请求两种格式，比较对内的延迟差。diffMs>0 表示紧凑版更快。signTest 是紧凑版胜/负的符号检验，p 大说明胜负接近一半=没有系统性差异。",
+ "results": [
+  {
+   "label": "cold-MISS",
+   "pairs": 150,
+   "prettyMs": 14.167,
+   "compactMs": 12.212,
+   "medianDiffMs": 2.352,
+   "prettyBytes": 613362.5,
+   "compactBytes": 421477,
+   "bytesSavedPct": 31.3,
+   "compactWins": 118,
+   "compactLosses": 32,
+   "ties": 0,
+   "signTest": {
+    "n": 150,
+    "wins": 118,
+    "losses": 32,
+    "z": 7.02,
+    "p": 0
+   }
+  },
+  {
+   "label": "hot-HIT",
+   "pairs": 150,
+   "prettyMs": 14.946,
+   "compactMs": 13.955,
+   "medianDiffMs": 1.051,
+   "prettyBytes": 583184,
+   "compactBytes": 403746,
+   "bytesSavedPct": 30.8,
+   "compactWins": 111,
+   "compactLosses": 36,
+   "ties": 3,
+   "signTest": {
+    "n": 147,
+    "wins": 111,
+    "losses": 36,
+    "z": 6.19,
+    "p": 0
+   }
+  }
+ ]
+}
