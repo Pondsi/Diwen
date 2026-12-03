@@ -598,7 +598,7 @@ export async function run(argv = process.argv.slice(2)) {
       }
       if (d.semanticClass) {
         const EV = { 'radical-in-components': '部首在构件内', 'radical-absent': '部首不在构件内', 'no-ids': '无 IDS' };
-        console.log(`义类证据: ${EV[d.classEvidence] || d.classEvidence || '—'}（义类一致率 78.83% [76.45, 81.21]，仅供缩小检索，不作结论）`);
+        console.log(`义类证据: ${EV[d.classEvidence] || d.classEvidence || '—'}（义类一致率 78.30% [75.89, 80.70]，仅供缩小检索，不作结论）`);
       }
       const refs = [
         d.kangxiRef ? `康熙 ${d.kangxiRef}` : null,
