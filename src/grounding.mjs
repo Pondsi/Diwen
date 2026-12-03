@@ -53,11 +53,12 @@ export function loadLangBase(lang = 'zh') {
   let meaningMap = new Map();
   let meaningStats = null;
   let extMeaningStats = null;
+  const meaningScope = new Map();   // 字 -> 'main' | 'extension'
   if (reg.meaningsFile) {
     const mp = path.join(DATA, reg.meaningsFile);
     if (fs.existsSync(mp)) {
       const mdoc = JSON.parse(fs.readFileSync(mp, 'utf8'));
-      for (const c of mdoc.chars || []) meaningMap.set(c.char, c);
+      for (const c of mdoc.chars || []) { meaningMap.set(c.char, c); meaningScope.set(c.char, 'main'); }
       meaningStats = mdoc.stats || null;
     }
   }
@@ -65,7 +66,7 @@ export function loadLangBase(lang = 'zh') {
     const ep = path.join(DATA, reg.meaningsExtFile);
     if (fs.existsSync(ep)) {
       const edoc = JSON.parse(fs.readFileSync(ep, 'utf8'));
-      for (const c of edoc.chars || []) meaningMap.set(c.char, c);
+      for (const c of edoc.chars || []) { meaningMap.set(c.char, c); meaningScope.set(c.char, 'extension'); }
       extMeaningStats = edoc.stats || null;
     }
   }
@@ -75,6 +76,7 @@ export function loadLangBase(lang = 'zh') {
     charMap,
     primSet,
     meaningMap,
+    meaningScope,
     charCount: l0.chars.length,
     primCount: primSet.size,
     meaningCount: meaningMap.size,
@@ -191,6 +193,46 @@ export function classifyCharMeaningGrounding(ch, lang = 'zh') {
   else if (uniq.length) status = 'MEANING_GROUNDED';
   else status = 'MEANING_UNGROUNDED';
   return { status, meaning: rec.meaningZh, source: rec.source, primitives: uniq };
+}
+
+// ── 逐字档案：字义 / 字形档 / 归属表 ────────────────────────
+// 扩展区参考档里有 11,184 个字只有字形与读音、没有可考释义（见 docs/DECISION-CHAR-MEANING-CEILING.md）。
+// 本函数把这些字连同康熙/汉语大字典页码一起暴露出来，供「查生僻字字形档」使用；
+// 义阙就是义阙，不回退成猜测。
+export function describeChar(ch, lang = 'zh') {
+  const base = loadLangBase(lang);
+  const rec = base.meaningMap.get(ch);
+  const l0 = base.charMap.get(ch);
+  if (!rec && !l0) return { ok: false, char: ch, error: `「${ch}」不在 L0 字级基内` };
+
+  const src = rec || {};
+  const g = classifyCharMeaningGrounding(ch, lang);
+  const hasMeaning = rec && !NO_MEANING_SOURCES.has(src.source);
+  return {
+    ok: true,
+    char: ch,
+    cp: src.cp || (l0 ? l0.cp : undefined),
+    scope: base.meaningScope.get(ch) || (l0 ? 'l0-only' : 'unknown'),
+    radicalZh: src.radicalZh ?? l0?.radicalZh ?? null,
+    strokes: src.strokes ?? l0?.strokes ?? null,
+    pinyin: src.pinyin ?? l0?.pinyin ?? null,
+    liushu: src.liushu ?? null,
+    // 释义
+    hasMeaning,
+    meaningZh: hasMeaning ? src.meaningZh : null,
+    meaningSource: src.source || null,
+    grounding: g.status,
+    primitives: g.primitives,
+    // 义阙时要给的可查证线索
+    notAvailable: hasMeaning ? null : '义阙：康熙字典与古韵书原文均只记读音，未给训释',
+    kangxiRef: src.kangxiRef ?? null,
+    kangxiPath: src.kangxiPath ?? null,
+    hanyuDazidianRef: src.hanyuDazidianRef ?? null,
+    classicBook: src.classicBook ?? null,
+    classicalEvidence: src.classicVia === 'reverse' || src.classicalVia === 'reverse-variant' ? src.meaningZh : null,
+    variantOf: src.variantOf ?? null,
+    stats: { main: base.meta.meaningStats, extension: base.meta.extMeaningStats },
+  };
 }
 
 // ── 语言基信息 ────────────────────────────────────────────────

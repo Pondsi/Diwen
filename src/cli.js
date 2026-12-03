@@ -18,6 +18,7 @@ import { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSn
 import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 import { evaluateMapping, formatMappingReport } from './mapping/index.js';
 import { mapChinese, describeConcept, fillContractToDoc } from './mapping/pipeline.js';
+import { describeChar } from './grounding.mjs';
 import { mapChineseNoise } from './mapping/noise-gate.js';
 import { auditSchemaKeywords } from './gcd/index.js';
 import { runPerfSuite, formatPerfReport } from './bench/perf.js';
@@ -51,6 +52,7 @@ function usage() {
   node src/cli.js map <text|--file f> [--model auto|deterministic|off] [--provider p] [--noise] [--svg out.svg] [--json]
                                                 中文文本 → 迪文§5填空契约（模型理解→填空，机械保规范；公理②）
   node src/cli.js concept <id> [--svg out.svg]  迪文概念 → 中文唯一释义 + 可选渲染（公理①）
+  node src/cli.js char <汉字>                   单字档案：字义/字形/接地/康熙与汉语大字典页码（义阙照实标）
   node src/cli.js private template [-o f]      生成私有迪文模板（用户自定义概念，id≥699051）
   node src/cli.js private free-coords [N]      列出空闲字形坐标（供私有概念挑选 s3a,s3b）
   node src/cli.js private validate [path]      校验私有迪文文件（id 分区/坐标碰撞/ schema）
@@ -558,6 +560,41 @@ export async function run(argv = process.argv.slice(2)) {
     case undefined:
       process.stdout.write(usage());
       return 0;
+
+    case 'char': {
+      const q = rest[0];
+      if (!q) throw new Error('缺少汉字参数');
+      const chars = [...q];
+      if (chars.length !== 1) throw new Error(`一次查一个字，「${q}」是 ${chars.length} 个字符`);
+      const d = describeChar(chars[0]);
+      if (!d.ok) { console.log(d.error); return 1; }
+      const SCOPE = { main: '主表（基本区+扩展A）', extension: '扩展区参考档（扩展B及以后）', 'l0-only': '仅字级基' };
+      console.log(`「${d.char}」 ${d.cp || ''}`);
+      console.log(`归属: ${SCOPE[d.scope] || d.scope}`);
+      const form = [d.radicalZh ? `部首 ${d.radicalZh}` : null, d.strokes ? `${d.strokes} 画` : null, d.pinyin ? `读 ${d.pinyin}` : null, d.liushu || null]
+        .filter(Boolean).join(' · ');
+      if (form) console.log(`字形: ${form}`);
+      if (d.hasMeaning) {
+        console.log(`释义: ${d.meaningZh}`);
+        console.log(`来源: ${d.meaningSource}   字义接地: ${d.grounding}${d.primitives.length ? `（原语 ${d.primitives.join('')}）` : ''}`);
+      } else {
+        console.log(`释义: （${d.notAvailable}）`);
+        console.log(`字义接地: ${d.grounding}`);
+      }
+      const refs = [
+        d.kangxiRef ? `康熙 ${d.kangxiRef}` : null,
+        d.kangxiPath ? `字典路径 ${d.kangxiPath}` : null,
+        d.hanyuDazidianRef ? `汉语大字典 ${d.hanyuDazidianRef}` : null,
+      ].filter(Boolean);
+      if (refs.length) console.log(`可查证: ${refs.join(' · ')}`);
+      if (d.variantOf) console.log(`异体: 同「${d.variantOf}」`);
+      const st = d.stats || {};
+      if (st.main && st.extension) {
+        console.log(`口径: 主表 ${(st.main.coverageByMeaning * 100).toFixed(2)}%（${st.main.remainderNoMeaning} 字义阙）· 扩展区 ${(st.extension.coverageByMeaning * 100).toFixed(2)}%（${st.extension.remainderNoMeaning} 字义阙）`);
+      }
+      if (!d.hasMeaning) console.log('语义审批: semanticApproval=false（义阙不回退为猜测，只给字形档与页码引用）');
+      return 0;
+    }
 
     default:
       process.stderr.write(`未知命令: ${cmd}\n\n${usage()}`);

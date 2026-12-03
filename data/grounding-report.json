@@ -1,7 +1,7 @@
 {
- "format": "diwen-grounding-report/1",
+ "format": "diwen-grounding-report/2",
  "language": "zh",
- "generatedAt": "2026-12-03T04:32:42.884Z",
+ "generatedAt": "2026-12-03T06:07:26.758Z",
  "basis": {
   "l0Chars": 55000,
   "l0Source": "Unicode Unihan 18.0.0 (UCD)",
@@ -56,6 +56,219 @@
   "UNKNOWN": 2,
   "effectiveRate": 0.973,
   "meanPurity": 1
+ },
+ "strictGrounding": {
+  "total": 218365,
+  "criteria": {
+   "lenient": "定义中出现任一原语字（含虚词原语与出处标注）—— 已证虚高，不可作对外指标",
+   "strict": "剥离来源标注后，至少出现一个 42 实义原语之一 —— 保守下界",
+   "aligned": "剥离来源标注后，至少出现一个「42 实义原语 ∪ 规范 NSM 65 项中文形态」之一 —— 推荐口径"
+  },
+  "lenient": {
+   "grounded": 42483,
+   "chainGrounded": 169989,
+   "decomposed": 5891,
+   "unknown": 2,
+   "effective": 212472,
+   "rate": 0.973
+  },
+  "strict": {
+   "direct": 33549,
+   "viaDef": 146034,
+   "total": 179583,
+   "rate": 0.8224
+  },
+  "aligned": {
+   "direct": 43485,
+   "viaDef": 149268,
+   "total": 192753,
+   "rate": 0.8827
+  },
+  "trueRange": {
+   "low": 0.8224,
+   "high": 0.973,
+   "note": "下界为 42 实义原语 + 去标注；上界为原判据。因原语集含「也」「文」等高噪声字，凡说文体释义均以「…也。」结尾、凡引《说文》皆带「文」，上界不可信；推荐取 aligned。"
+  },
+  "nsmAlignment": {
+   "added": [
+    "我",
+    "你",
+    "一",
+    "二",
+    "坏",
+    "想",
+    "看",
+    "听",
+    "说",
+    "词",
+    "真",
+    "做",
+    "有",
+    "活",
+    "死",
+    "下",
+    "远",
+    "近",
+    "侧",
+    "内",
+    "不",
+    "能",
+    "很",
+    "更",
+    "像"
+   ],
+   "note": "现行 data/zh-primitives.json 的 42 内容原语只覆盖规范 NSM 65 项中文单字形态的 7/29，缺 22 个（想/看/听/说/真/做/死/内/能 等）。补齐属原语基座覆盖缺陷的修复，但会重设场置信度与 conformal 等已认证指标，故本模块只在报告层给出对齐测量，不动物理文件。"
+  },
+  "particleOnlyCombos": {
+   "或的": 7285,
+   "或": 3718,
+   "的": 3262,
+   "不": 1203,
+   "不或的": 717,
+   "一": 690,
+   "或而": 579,
+   "或有的": 570,
+   "不或": 510,
+   "之": 480,
+   "与的": 466,
+   "或的而": 461,
+   "以或": 433,
+   "和的": 427,
+   "一的": 413
+  },
+  "downgraded": [
+   {
+    "id": 1,
+    "lemma": "存在",
+    "recordedPrimitives": "在",
+    "definition": ""
+   },
+   {
+    "id": 9,
+    "lemma": "同一",
+    "recordedPrimitives": "一",
+    "definition": ""
+   },
+   {
+    "id": 25,
+    "lemma": "知道",
+    "recordedPrimitives": "对或有",
+    "definition": "对事实、道理或情况有所认识。"
+   },
+   {
+    "id": 56,
+    "lemma": "不同",
+    "recordedPrimitives": "不",
+    "definition": ""
+   },
+   {
+    "id": 75,
+    "lemma": "理解",
+    "recordedPrimitives": "其对或",
+    "definition": "对事物知道得清楚，明白其含义或道理。"
+   },
+   {
+    "id": 86,
+    "lemma": "拒绝",
+    "recordedPrimitives": "不",
+    "definition": "推托拒绝；借故不答应。"
+   },
+   {
+    "id": 141,
+    "lemma": "之前",
+    "recordedPrimitives": "之",
+    "definition": ""
+   },
+   {
+    "id": 142,
+    "lemma": "之后",
+    "recordedPrimitives": "之",
+    "definition": ""
+   },
+   {
+    "id": 146,
+    "lemma": "未来",
+    "recordedPrimitives": "一不也的",
+    "definition": "不远的将来；日后；也指今天的下一天。"
+   },
+   {
+    "id": 151,
+    "lemma": "现在",
+    "recordedPrimitives": "在",
+    "definition": ""
+   },
+   {
+    "id": 157,
+    "lemma": "从不",
+    "recordedPrimitives": "不从",
+    "definition": ""
+   },
+   {
+    "id": 164,
+    "lemma": "没有",
+    "recordedPrimitives": "有",
+    "definition": ""
+   }
+  ],
+  "charMeaningReference": {
+   "covered": 205051,
+   "rate": 0.939,
+   "note": "仅作参考，不计入任何一级判据：原语含「也」「文」等高噪声字，该判据几乎恒真。"
+  },
+  "nsmAlignmentResult": {
+   "candidates": 29,
+   "added": [
+    "我",
+    "你",
+    "一",
+    "二",
+    "坏",
+    "想",
+    "看",
+    "听",
+    "说",
+    "词",
+    "真",
+    "做",
+    "有",
+    "活",
+    "死",
+    "下",
+    "远",
+    "近",
+    "侧",
+    "内",
+    "不",
+    "能",
+    "很",
+    "更",
+    "像"
+   ],
+   "missing": [
+    "我",
+    "你",
+    "二",
+    "坏",
+    "想",
+    "看",
+    "听",
+    "说",
+    "词",
+    "真",
+    "做",
+    "活",
+    "死",
+    "下",
+    "远",
+    "近",
+    "侧",
+    "内",
+    "能",
+    "很",
+    "更",
+    "像"
+   ]
+  }
  },
  "topPrimitives": [
   {
@@ -312,8 +525,8 @@
   }
  ],
  "honestBoundary": {
-  "note": "DECOMPOSED 表示字在 L0 基内但定义链未触及原语；UNKNOWN 表示含 L0 之外字符",
+  "note": "DECOMPOSED 表示字在 L0 基内但定义链未触及原语；UNKNOWN 表示含 L0 之外字符。strictGrounding 给出去噪后的严判据结果：原判据把虚词原语（或/的/而/之）与出处标注（说文解字的「文」）也算作接地证据，导致 effectiveRate 虚高。对外报告应同时给出两个数字。",
   "policy": "UNKNOWN 一律走原文引用回退，不猜测语义",
-  "closureStatus": "L1 定义级接地闭合；L0 字义本义层待补（55000 字 × 本义）"
+  "closureStatus": "L1 定义级接地闭合；L0 字义层主表已建（基本区+扩展A 99.57%），扩展区参考档单独统计"
  }
 }
