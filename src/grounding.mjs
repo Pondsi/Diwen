@@ -228,6 +228,8 @@ export function describeChar(ch, lang = 'zh') {
     radicalSource: src.radicalSource || null,
     // 构形：IDS 构件分解（客观字形事实）
     ids: src.ids || null,
+    classEvidence: src.classEvidence || null,
+    phoneticCandidate: src.phoneticCandidate || null,
     // 义阙时要给的可查证线索
     notAvailable: hasMeaning ? null : '义阙：康熙字典与古韵书原文均只记读音，未给训释',
     kangxiRef: src.kangxiRef ?? null,

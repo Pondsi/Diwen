@@ -591,6 +591,11 @@ export async function run(argv = process.argv.slice(2)) {
         const comps = (d.ids.components || []).join('');
         console.log(`构形: ${d.ids.primary || '(无)'}${st}${comps ? `   构件 ${comps}` : ''}`);
       }
+      if (d.phoneticCandidate) console.log(`声旁候选: 「${d.phoneticCandidate.char}」（规则命中，实测精确率 68%）`);
+      if (d.semanticClass) {
+        const EV = { 'radical-in-components': '部首在构件内', 'radical-absent': '部首不在构件内', 'no-ids': '无 IDS' };
+        console.log(`义类证据: ${EV[d.classEvidence] || d.classEvidence || '—'}（义类一致率 78.83% [76.45, 81.21]，仅供缩小检索，不作结论）`);
+      }
       const refs = [
         d.kangxiRef ? `康熙 ${d.kangxiRef}` : null,
         d.kangxiPath ? `字典路径 ${d.kangxiPath}` : null,

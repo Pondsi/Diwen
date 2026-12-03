@@ -1,7 +1,7 @@
 {
  "format": "diwen-grounding-report/2",
  "language": "zh",
- "generatedAt": "2026-12-03T08:11:21.880Z",
+ "generatedAt": "2026-12-03T09:00:48.787Z",
  "basis": {
   "l0Chars": 55000,
   "l0Source": "Unicode Unihan 18.0.0 (UCD)",
@@ -41,6 +41,74 @@
     "classes": 17,
     "radicals": 214,
     "note": "部首在形声/会意字中为形旁，承载义类。义类是可推导的语义锚点，不等同于释义；义阙字仍标义阙，只是多一条可核验的类属线索。"
+   },
+   "idsLegend": {
+    "source": "yi-bai/ids (ids_lv0.txt)",
+    "license": "MIT (Copyright 2021 Yi Bai)",
+    "licenseNote": "业界两个「正统」IDS 源 cjkvi/cjkvi-ids 与 chise/ids 均无 LICENSE 声明，不可商用；yi-bai/ids 是唯一许可干净的替代，实测覆盖 102,034 字。",
+    "note": "IDS 是字形构件分解，属客观字形事实，不是释义。structure 把算子译成中文方位词，形式接近《说文》「从X，Y声」体例，但缺声旁标注——我们手上没有声旁识别数据。",
+    "ops": {
+     "⿰": "左右",
+     "⿱": "上下",
+     "⿲": "左中右",
+     "⿳": "上中下",
+     "⿴": "全包围",
+     "⿵": "上三包围",
+     "⿶": "下三包围",
+     "⿷": "左三包围",
+     "⿸": "左上包围",
+     "⿹": "右上包围",
+     "⿺": "左下包围",
+     "⿻": "重叠",
+     "⿼": "未知",
+     "⿽": "未知"
+    }
+   },
+   "reliabilityLegend": {
+    "classEvidence": {
+     "note": "义类证据来源，仅作描述性标记。在《说文》真值集（形旁唯一、n=1129）上实测：radical-in-components 一致率 80.84% [77.9, 83.8]，radical-absent 76.46% [72.4, 80.5]，两者差异 z=1.73 不显著（p>0.05）。因此本字段不可当置信度分级用，只陈述「部首是否出现在 IDS 构件里」这一客观事实。",
+     "measuredAccuracy": 0.7883,
+     "ci95": [
+      0.7645,
+      0.8121
+     ],
+     "tierAccuracy": {
+      "radical-in-components": {
+       "rate": 0.8084,
+       "ci95": [
+        0.779,
+        0.838
+       ],
+       "n": 689
+      },
+      "radical-absent": {
+       "rate": 0.7646,
+       "ci95": [
+        0.724,
+        0.805
+       ],
+       "n": 429
+      },
+      "no-ids": {
+       "rate": 0.4545,
+       "ci95": [
+        0.16,
+        0.749
+       ],
+       "n": 11
+      }
+     },
+     "tierDifference": {
+      "z": 1.73,
+      "significant": false,
+      "note": "两层差异不显著，不可当置信度用"
+     }
+    },
+    "phoneticCandidate": {
+     "note": "声旁候选，规则为「IDS 构件中与整字拼音完全相同者」。在《说文》「Y聲」真值上实测：精确率 68.22%、召回率 25.38%。因此它只是一个候选，不是结论；未标出的字不代表没有声旁，只代表规则未命中。",
+     "measuredPrecision": 0.6822,
+     "measuredRecall": 0.2538
+    }
    },
    "combined": {
     "total": 55000,

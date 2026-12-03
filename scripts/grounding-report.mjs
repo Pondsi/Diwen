@@ -80,6 +80,8 @@ const report = {
         semanticAnchor: meaningsExt.stats.semanticClass || null,
       },
       semanticClassLegend: meanings.semanticClassLegend || null,
+      idsLegend: meanings.idsLegend || null,
+      reliabilityLegend: meanings.reliabilityLegend || null,
       combined: {
         total: meanings.stats.total + meaningsExt.stats.total,
         meaningBearing: meanings.stats.meaningBearing + meaningsExt.stats.meaningBearing,
