@@ -1,8 +1,7 @@
 # 迪文路线图（2026-12-04 更新）
 
 ## 当前状态
-
-| 维度 | 数值 |
+| npm | diwen@8.23.0 / diwen-mcp@8.23.0 / diwen-dsh@8.23.0（下游依赖核心 ^8.23.0；契约 schemaVersion 1.4.0） | 维度 | 数值 |
 |---|---|
 | 概念数 | 218,529（194 语义场） |
 | 语义审定覆盖 | verified **149,596** / 待定 67,353 ≈ **69.0%** |
@@ -54,7 +53,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - **噪声 NL 的 P1/P2/P4/P5**：设计文档自带「为什么暂缓：五个实际原因」；需 pycorrector/MacBERT4CSC、Erlangshen、SummaC 等外部模型权重，「实施按需立项」（P0 符号门与 L1/L2/L3 已实现）
 - 分发渠道：Gitee ✅ / npmmirror 镜像 ✅ / 插件市场 = `diwen-dsh` 经 npm（真机验证需 dsh CLI，本机未装）
 
-## P3 工程（round258 更新）
+## P3 工程（round259 更新）
 
 - ✅ `find` 预建倒排索引：单轴查询 O(命中数)，端到端 P95 135ms → 2.54ms（round250）
 - ✅ 响应契约 `schemaVersion` + 形状快照（round250，1.1.0 起含聚合例字）
@@ -80,7 +79,12 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ sync 并入发版流程：`publish-npm --with-downstream` 自动同步 dsh 仓（round258）
 - ✅ `/schema` 枚举补全到 21 个 + 修「混合形状丢子字段」缺陷（round258，字段 185→204）
 - ✅ dsh 仓历史清理为单根提交（round258，`--fresh-history`）
+- ✅ /schema 字段引入版本 since + 导出列裁剪 columns=（round259）
+- ✅ dsh 文档站版本徽章 + sync 先刷文档（round259）
+- ✅ sync 正向校验：11 个必需文件 + package.json name（round259）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
+
+**工程侧可执行计划已收口**（round259）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND259.md 第五节；真正的下一步是数据侧（P1 语义审定 / P1.2 gold），需要可用的模型投票环境。
 
 ## 工程纪律（不变）
 

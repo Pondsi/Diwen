@@ -168,5 +168,18 @@ ok();
   ok();
 }
 
+// 9) 版本徽章必须来自 package.json（生成物跟版本走，不会过期）
+{
+  const pkg = JSON.parse(read(path.join(ROOT, 'packages', 'diwen-dsh', 'package.json')));
+  for (const f of [INDEX, FORCE]) {
+    const html = read(f);
+    assert.ok(html.includes(`diwen-dsh v${pkg.version}`), `${f} 缺版本徽章 diwen-dsh v${pkg.version}`);
+    // 页面上不该出现别的版本号（徽章是唯一来源）
+    const badges = html.match(/badge">([^<]+)</g) || [];
+    assert.ok(badges.some(b => b.includes(`v${pkg.version}`)), `${f} 徽章里找不到当前版本`);
+  }
+  ok();
+}
+
 console.log(`dsh 文档站通过 ${passed} 项`);
-if (passed !== 8) { console.error(`期望 8 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 9) { console.error(`期望 9 项，实为 ${passed} 项`); process.exit(1); }

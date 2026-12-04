@@ -169,6 +169,9 @@ const fields = [...observed.entries()]
   .map(([p, v]) => ({
     path: p,
     type: v.entry.type,
+    // 该字段首次出现在哪个 schemaVersion。默认 1.0.0 = 初版契约即有（含未单列的历史字段）；
+    // 后加的字段在 src/api-spec.mjs 里标 since。客户端可据此判断最低兼容版本。
+    since: v.entry.since || '1.0.0',
     // null 不再混在 type 里，客户端不用去 split('|') 才知道能不能为 null
     ...(v.entry.nullable ? { nullable: true } : {}),
     // 该键在某些响应里可能整个不出现（与「出现但为 null」是两件事）

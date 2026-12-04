@@ -317,9 +317,29 @@ try {
     ok();
   }
 
+  // 22) columns 导出列裁剪（HTTP）
+  {
+    const cut = await get('/find?radical=' + encodeURIComponent('水') + '&limit=3&format=csv&columns=char,class,meaning');
+    assert.equal(cut.status, 200);
+    const lines = cut.body.replace(/\r\n$/, '').split('\r\n');
+    assert.equal(lines[0].split(',').length, 3, '裁剪后列数必须是 3');
+    assert.equal(lines[0], '字,义类,释义', '表头必须按请求的列');
+    for (const line of lines.slice(1)) assert.equal(line.split(',').length, 3);
+
+    // 与 format=json 互斥（json 用 fields 投影行键）
+    const conflict = await get('/find?radical=' + encodeURIComponent('水') + '&columns=char');
+    assert.equal(conflict.status, 400);
+    assert.ok(conflict.body.error.includes('columns 只能与导出格式一起用'));
+
+    const bad = await get('/find?radical=' + encodeURIComponent('水') + '&columns=nope&format=csv');
+    assert.equal(bad.status, 400);
+    assert.ok(bad.body.available.includes('char'), '应回可用列清单');
+    ok();
+  }
+
 } finally {
   await new Promise(res => server.close(res));
 }
 
 console.log(`字义服务端点通过 ${passed} 项`);
-if (passed !== 24) { console.error(`期望 24 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 25) { console.error(`期望 25 项，实为 ${passed} 项`); process.exit(1); }

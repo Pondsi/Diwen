@@ -196,8 +196,13 @@ export const RESPONSE_FIELDS = {
   returned: { type: 'number', desc: '本页实际返回条数' },
   hasMore: { type: 'boolean', desc: '是否还有下一页' },
   nextOffset: { type: 'number', nullable: true, desc: '行号游标：下一页的 offset；没有下一页、或正在用 after 游标时为 null' },
-  nextCursor: { type: 'string', nullable: true, desc: '排序键游标：传回 after 即可取下一页；没有下一页时为 null。形如 strokes|4|U+6C34（字形段是码位，保证能放进响应头），前缀锁定排序键' },
-  fields: { type: 'array', mayBeAbsent: true, desc: '本次投影请求的行键（只在给了 fields 参数时出现，顺序即响应里的键顺序）' },
+  nextCursor: { type: 'string', nullable: true, since: '1.3.0', desc: '排序键游标：传回 after 即可取下一页；没有下一页时为 null。形如 strokes|4|U+6C34（字形段是码位，保证能放进响应头），前缀锁定排序键' },
+  // 同名两义，故合并成一条并写清两种含义：/find 的投影回显（给了 fields 参数才出现），
+  // 与 /schema 的响应字段表。为一个名字造端点级查找机制不值当，这里写明即可。
+  fields: {
+    type: 'array', mayBeAbsent: true, since: '1.3.0',
+    desc: '在 /find 是本次投影请求的行键（给了 fields 参数才出现，顺序即响应里的键顺序）；在 /schema 是响应字段表（每项含 path/type/since/description）',
+  },
   filters: { type: 'object', desc: '服务端实际生效的筛选条件（规范化之后）' },
   // 轴的筛选回显：单值回字符串、多值回数组（同轴「或」）。这种「一个字段两种形态」
   // 不写成 type: 'string|array' —— 那会让客户端又得去 split('|')，正是这轮要消掉的东西。
@@ -208,12 +213,12 @@ export const RESPONSE_FIELDS = {
   'filters.scope': { type: 'string', enum: ['main', 'ext', 'all'], desc: '限定主表或扩展档' },
   'filters.gap': { type: 'boolean', desc: '只看义阙字' },
   groupBy: { type: 'string', enum: ['class', 'radical', 'phonetic', 'compositionFrom', 'liushu', 'liushuSource', 'scope', 'gap'], desc: '本次聚合用的轴；只在聚合响应里出现' },
-  sample: { type: 'number', desc: '每组例字个数；0 表示不带例字' },
-  sort: { type: 'string', enum: ['strokes', 'char', 'cp', 'meaning-first'], desc: '本次使用的排序键（回显请求值，默认 strokes）' },
+  sample: { type: 'number', since: '1.1.0', desc: '每组例字个数；0 表示不带例字' },
+  sort: { type: 'string', since: '1.2.0', enum: ['strokes', 'char', 'cp', 'meaning-first'], desc: '本次使用的排序键（回显请求值，默认 strokes）' },
   groups: { type: 'array', desc: '聚合结果：每组一条 { value, count, sample? }' },
   'groups[].value': { type: 'string', nullable: true, desc: '该组的取值；字段缺失的字归入 null 组，永远排在最后' },
   'groups[].count': { type: 'number', desc: '该组命中数' },
-  'groups[].sample': { type: 'array', mayBeAbsent: true, desc: '该组例字（只在 sample>0 时出现）' },
+  'groups[].sample': { type: 'array', mayBeAbsent: true, since: '1.1.0', desc: '该组例字（只在 sample>0 时出现）' },
 
   // ── /schema 自述结构（schema 描述 schema，到这里就闭包了）──
   endpoints: { type: 'array', desc: '端点清单' },
@@ -228,12 +233,12 @@ export const RESPONSE_FIELDS = {
   'params[].required': { type: 'boolean', desc: '是否必填' },
   'params[].description': { type: 'string', desc: '参数说明' },
   'params[].enum': { type: 'array', mayBeAbsent: true, desc: '枚举取值（仅 type=enum 时出现）' },
-  fields: { type: 'array', desc: '响应字段表：每个字段的路径、类型与含义' },
   'fields[].path': { type: 'string', desc: '字段路径，嵌套用点号，数组用 []' },
   'fields[].type': { type: 'string', desc: '声明类型（null 不混在这里，见 nullable）' },
   'fields[].nullable': { type: 'boolean', mayBeAbsent: true, desc: '该字段可能为 null（只有可空字段才出现这个键）' },
   'fields[].mayBeAbsent': { type: 'boolean', mayBeAbsent: true, desc: '该键在某些响应里可能整个不出现（与「出现但为 null」是两件事）' },
   'fields[].mayBeArray': { type: 'boolean', mayBeAbsent: true, desc: '该字段单值是字符串、多值（同轴「或」）时是数组' },
+  'fields[].since': { type: 'string', desc: '该字段首次出现在哪个 schemaVersion（1.0.0 表示初版即有，含未单列的历史字段）' },
   'fields[].enum': { type: 'array', mayBeAbsent: true, desc: '闭集取值（只有枚举字段才出现这个键）' },
   'fields[].description': { type: 'string', desc: '字段含义' },
 };
@@ -367,6 +372,7 @@ export const ENDPOINTS = [
       { name: 'scope', in: 'query', type: 'enum', enum: ['main', 'ext', 'all'], description: '限定主表 / 扩展档，默认 all' },
       { name: 'sort', in: 'query', type: 'enum', enum: ['strokes', 'char', 'cp', 'meaning-first'], description: '排序键：笔画升序（默认）/ 字序 / 码位 / 有义优先' },
       { name: 'fields', in: 'query', type: 'string', description: '行投影：逗号分隔的行键（如 char,pinyin,meaning），只回这些键且按给定顺序；仅限 format=json' },
+      { name: 'columns', in: 'query', type: 'string', description: '导出列裁剪：逗号分隔的列名（FIND_COLUMNS 的 key，如 char,class,meaning），表头与数据列同步收窄；仅限导出格式' },
       { name: 'after', in: 'query', type: 'string', description: '排序键游标：传上一页的 nextCursor，从该键之后继续；与 offset 互斥' },
       { name: 'limit', in: 'query', type: 'int', description: '每页条数，默认 50，上限 500（超出被夹紧）' },
       { name: 'offset', in: 'query', type: 'int', description: '游标位置，配合 nextOffset 翻页' },
@@ -396,6 +402,7 @@ export const ENDPOINTS = [
       '分页有两种游标：offset（第几行）与 after（上一页最后一条的排序键）。after 对数据变动更稳——新字入库不会让行号指错位置；两者互斥，混用返回 400。游标模式下 nextOffset 为 null、改用 nextCursor。',
       'after 可以与导出格式（tsv/csv/jsonl）一起用。导出响应的体里没有地方放游标，所以游标走响应头 x-next-cursor（json 响应里体和头都有）。跨页拼接时客户端要去掉第 2 页起的表头——每一页都带表头。',
       'fields 只回请求的键、按请求的顺序，且只对 format=json 生效；导出格式的列由共享列定义定死，传 fields 会 400。',
+      'columns 与 fields 是两套键：fields 用行键（JSON 顶层字段名），columns 用导出列名（FIND_COLUMNS 的 key，可能取嵌套值如 class ← semanticClass.class）。导出格式要少几列就用 columns，表头与数据列同步收窄；默认仍是全列（导出列契约不变）。',
       'groupBy 的 sort 只影响每组例字 sample 的取样顺序，**不影响分组排序**——分组恒按 count 降序（同数按 value 升序，缺值最后）。',
     ],
   },

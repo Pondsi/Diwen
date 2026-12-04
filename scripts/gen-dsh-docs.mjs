@@ -116,6 +116,9 @@ function mdToHtml(md) {
   return out.join('\n');
 }
 
+// 版本从 package.json 读（单一来源）——文档站上写死版本会过期，但生成物不会。
+const PKG_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages', 'diwen-dsh', 'package.json'), 'utf8')).version;
+
 function page({ title, subtitle, bodyHtml, footerNote }) {
   return `<!doctype html>
 <html lang="zh-CN">
@@ -131,7 +134,7 @@ function page({ title, subtitle, bodyHtml, footerNote }) {
   <h1>${esc(title)}</h1>
   <p class="sub">${subtitle}</p>
   <div class="badges">
-    <span class="badge">diwen-dsh</span>
+    <span class="badge">diwen-dsh v${esc(PKG_VERSION)}</span>
     <span class="badge">DeepSeek Harness Cordis 插件</span>
     <span class="badge warn">semanticApproval = false</span>
   </div>

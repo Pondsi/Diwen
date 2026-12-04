@@ -1,6 +1,6 @@
 {
   "name": "diwen",
-  "version": "8.22.0",
+  "version": "8.23.0",
   "private": true,
   "description": "迪文（Diwen）—— 分层可验证的形式化知识表示系统。本体=抽象结构规范；9格图像/JSON/GCF/发音=可替换表现形式。",
   "type": "module",
@@ -74,7 +74,7 @@
   "homepage": "https://github.com/Pondsi/Diwen#readme",
   "dependencies": {
     "@node-rs/jieba": "^2.0.4",
-    "diwen": "^8.22.0"
+    "diwen": "^8.23.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

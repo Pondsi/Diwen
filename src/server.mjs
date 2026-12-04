@@ -11,7 +11,7 @@
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { describeChar, findChars, langInfo, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './grounding.mjs';
-import { slimFindChar, serializeRows, FORMAT_MIME, EXPORT_FORMATS, FIND_ROW_KEYS, projectRows } from './find-view.mjs';
+import { slimFindChar, serializeRows, FORMAT_MIME, EXPORT_FORMATS, FIND_ROW_KEYS, FIND_COLUMNS, projectRows } from './find-view.mjs';
 import { parseCursor } from './find-index.mjs';
 import { SERVICE, SCHEMA_VERSION, helpText } from './api-spec.mjs';
 import { RESPONSE_SCHEMA } from './response-schema.mjs';
@@ -324,7 +324,7 @@ export function createServer() {
       if (fieldsRaw) {
         if (format !== 'json') {
           return sendJson(res, 400, {
-            error: 'fields 只能与 format=json 一起用（导出列由共享列定义定死，不接受投影）',
+            error: 'fields 只能与 format=json 一起用（导出格式请用 columns 裁剪列）',
             available: FIND_ROW_KEYS,
           }, pretty);
         }
@@ -334,6 +334,28 @@ export function createServer() {
           return sendJson(res, 400, {
             error: unknown.length ? `未知的字段名: ${unknown.join(', ')}` : 'fields 不能为空',
             available: FIND_ROW_KEYS,
+          }, pretty);
+        }
+      }
+
+      // 导出列裁剪：columns=char,meaning 只导出这些列。与 fields 是两套键——
+      // 导出列（FIND_COLUMNS）可能取嵌套值（class ← semanticClass.class），
+      // 行键（FIND_ROW_KEYS）是 JSON 里的顶层字段名。混用会拼错路径。
+      let columns = null;
+      const columnsRaw = q.get('columns');
+      if (columnsRaw) {
+        if (format === 'json') {
+          return sendJson(res, 400, {
+            error: 'columns 只能与导出格式一起用（json 请用 fields 投影行键）',
+            available: FIND_COLUMNS.map(c => c.key),
+          }, pretty);
+        }
+        columns = [...new Set(columnsRaw.split(',').map(s => s.trim()).filter(Boolean))];
+        const unknown = columns.filter(k => !FIND_COLUMNS.some(c => c.key === k));
+        if (!columns.length || unknown.length) {
+          return sendJson(res, 400, {
+            error: unknown.length ? `未知的列名: ${unknown.join(', ')}` : 'columns 不能为空',
+            available: FIND_COLUMNS.map(c => c.key),
           }, pretty);
         }
       }
@@ -354,7 +376,7 @@ export function createServer() {
       const offset = after ? 0 : Math.max(0, Number(q.get('offset') || 0));
 
       // 规范化后的 key：limit 夹紧后同样的查询共享缓存，不受参数写法影响。
-      const key = 'find:' + JSON.stringify({ filters, limit, offset, after, fields, format, sort, pretty: pretty ? 1 : 0 });
+      const key = 'find:' + JSON.stringify({ filters, limit, offset, after, fields, columns, format, sort, pretty: pretty ? 1 : 0 });
 
       return cached(req, res, key, () => {
         const r = findChars({ ...filters, limit, offset, after, sort });
@@ -362,7 +384,7 @@ export function createServer() {
         if (fields) rows = projectRows(rows, fields);
 
         if (format !== 'json') {
-          const body = serializeRows(rows, format);
+          const body = serializeRows(rows, format, { columns });
           return {
             status: 200,
             type: FORMAT_MIME[format],

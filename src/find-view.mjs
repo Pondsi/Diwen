@@ -78,16 +78,21 @@ function tsvCell(v) {
   return String(v ?? '').replace(/[\t\r\n]+/g, ' ');
 }
 
-// rows 是 slimFindChar 的数组；format=table/json 由调用方自己处理
-export function serializeRows(rows, format, { bom = false } = {}) {
+// rows 是 slimFindChar 的数组；format=table/json 由调用方自己处理。
+// columns：只导出这些列（FIND_COLUMNS 的 key），默认全列。导出列契约是「全列」，
+// 裁剪是显式 opt-in——默认形态不变，Excel 用户要少几列时不用先拉全表再删列。
+export function serializeRows(rows, format, { bom = false, columns = null } = {}) {
+  const cols = columns
+    ? columns.map(k => FIND_COLUMNS.find(c => c.key === k)).filter(Boolean)
+    : FIND_COLUMNS;
   if (format === 'csv') {
-    const head = FIND_COLUMNS.map(c => csvCell(c.label)).join(',');
-    const body = rows.map(r => FIND_COLUMNS.map(c => csvCell(c.get(r))).join(','));
+    const head = cols.map(c => csvCell(c.label)).join(',');
+    const body = rows.map(r => cols.map(c => csvCell(c.get(r))).join(','));
     return (bom ? '\ufeff' : '') + [head, ...body].join('\r\n') + '\r\n';
   }
   if (format === 'tsv') {
-    const head = FIND_COLUMNS.map(c => tsvCell(c.label)).join('\t');
-    const body = rows.map(r => FIND_COLUMNS.map(c => tsvCell(c.get(r))).join('\t'));
+    const head = cols.map(c => tsvCell(c.label)).join('\t');
+    const body = rows.map(r => cols.map(c => tsvCell(c.get(r))).join('\t'));
     return [head, ...body].join('\n') + '\n';
   }
   if (format === 'jsonl') {

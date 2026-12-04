@@ -226,19 +226,22 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     {
       &quot;path&quot;: &quot;available&quot;,
       &quot;type&quot;: &quot;array&quot;,
+      &quot;since&quot;: &quot;1.0.0&quot;,
       &quot;description&quot;: &quot;该接口可接受的取值/参数清单，便于调用方自纠&quot;
     },
     {
       &quot;path&quot;: &quot;cache&quot;,
       &quot;type&quot;: &quot;object&quot;,
+      &quot;since&quot;: &quot;1.0.0&quot;,
       &quot;description&quot;: &quot;进程内 LRU 的实时计数&quot;
     },
     {
       &quot;path&quot;: &quot;cache.bytes&quot;,
       &quot;type&quot;: &quot;number&quot;,
+      &quot;since&quot;: &quot;1.0.0&quot;,
       &quot;description&quot;: &quot;当前缓存占用字节&quot;
     },
-    &quot;…（共 204 条，完整内容见响应本身）&quot;
+    &quot;…（共 205 条，完整内容见响应本身）&quot;
   ]
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
     <ul class="notes"><li>字段表由 scripts/gen-response-schema.mjs 生成到 src/response-schema.mjs，不要手改生成物。</li></ul>
@@ -467,6 +470,12 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       <td>行投影：逗号分隔的行键（如 char,pinyin,meaning），只回这些键且按给定顺序；仅限 format=json</td>
     </tr>
 <tr>
+      <td><code>columns</code></td>
+      <td class="muted">query</td>
+      <td class="muted">string</td>
+      <td>导出列裁剪：逗号分隔的列名（FIND_COLUMNS 的 key，如 char,class,meaning），表头与数据列同步收窄；仅限导出格式</td>
+    </tr>
+<tr>
       <td><code>after</code></td>
       <td class="muted">query</td>
       <td class="muted">string</td>
@@ -610,7 +619,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     &quot;…（共 5 条，完整内容见响应本身）&quot;
   ]
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
-    <ul class="notes"><li>至少给一个筛选条件，否则 400 并回 available 列表。</li><li>limit 上限 500；越界 offset 返回空页且 hasMore=false、nextOffset=null。</li><li>format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。</li><li>liushuSource 的取值以数据为准：当前是 structural-rule-v3（53,545 字，结构规则推断）与 shuowen-marker（1,455 字，说文直接标注），后者不该混进前者的准确率里宣传。</li><li>groupBy 与 format/limit/offset 互斥：给了 groupBy 就只回计数，忽略分页与导出格式。</li><li>聚合响应的 sample 字段是「每组带几个例字」的请求值；sample=0 时每组对象里没有 sample 数组，省掉成千上万个空数组。</li><li>例字按与 /find 行相同的顺序取最先遇到的几个——两处不会给出不同的「前三个」。</li><li>同一个轴可以给逗号分隔的多个值表示「或」（class=甲,乙）；跨轴仍是「且」。多值结果的顺序仍是全局排序（笔画升序），翻页游标照常可用。</li><li>sort 换成非默认键时，每次查询要在该顺序的全局数组上过一遍谓词（实测约 0.6ms，O(55,000)）；备用顺序首次用到才建（7–14ms，之后 O(1) 取用）。默认的 strokes 走索引桶，不做额外排序（0.005ms 量级）。</li><li>分页有两种游标：offset（第几行）与 after（上一页最后一条的排序键）。after 对数据变动更稳——新字入库不会让行号指错位置；两者互斥，混用返回 400。游标模式下 nextOffset 为 null、改用 nextCursor。</li><li>after 可以与导出格式（tsv/csv/jsonl）一起用。导出响应的体里没有地方放游标，所以游标走响应头 x-next-cursor（json 响应里体和头都有）。跨页拼接时客户端要去掉第 2 页起的表头——每一页都带表头。</li><li>fields 只回请求的键、按请求的顺序，且只对 format=json 生效；导出格式的列由共享列定义定死，传 fields 会 400。</li><li>groupBy 的 sort 只影响每组例字 sample 的取样顺序，**不影响分组排序**——分组恒按 count 降序（同数按 value 升序，缺值最后）。</li></ul>
+    <ul class="notes"><li>至少给一个筛选条件，否则 400 并回 available 列表。</li><li>limit 上限 500；越界 offset 返回空页且 hasMore=false、nextOffset=null。</li><li>format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。</li><li>liushuSource 的取值以数据为准：当前是 structural-rule-v3（53,545 字，结构规则推断）与 shuowen-marker（1,455 字，说文直接标注），后者不该混进前者的准确率里宣传。</li><li>groupBy 与 format/limit/offset 互斥：给了 groupBy 就只回计数，忽略分页与导出格式。</li><li>聚合响应的 sample 字段是「每组带几个例字」的请求值；sample=0 时每组对象里没有 sample 数组，省掉成千上万个空数组。</li><li>例字按与 /find 行相同的顺序取最先遇到的几个——两处不会给出不同的「前三个」。</li><li>同一个轴可以给逗号分隔的多个值表示「或」（class=甲,乙）；跨轴仍是「且」。多值结果的顺序仍是全局排序（笔画升序），翻页游标照常可用。</li><li>sort 换成非默认键时，每次查询要在该顺序的全局数组上过一遍谓词（实测约 0.6ms，O(55,000)）；备用顺序首次用到才建（7–14ms，之后 O(1) 取用）。默认的 strokes 走索引桶，不做额外排序（0.005ms 量级）。</li><li>分页有两种游标：offset（第几行）与 after（上一页最后一条的排序键）。after 对数据变动更稳——新字入库不会让行号指错位置；两者互斥，混用返回 400。游标模式下 nextOffset 为 null、改用 nextCursor。</li><li>after 可以与导出格式（tsv/csv/jsonl）一起用。导出响应的体里没有地方放游标，所以游标走响应头 x-next-cursor（json 响应里体和头都有）。跨页拼接时客户端要去掉第 2 页起的表头——每一页都带表头。</li><li>fields 只回请求的键、按请求的顺序，且只对 format=json 生效；导出格式的列由共享列定义定死，传 fields 会 400。</li><li>columns 与 fields 是两套键：fields 用行键（JSON 顶层字段名），columns 用导出列名（FIND_COLUMNS 的 key，可能取嵌套值如 class ← semanticClass.class）。导出格式要少几列就用 columns，表头与数据列同步收窄；默认仍是全列（导出列契约不变）。</li><li>groupBy 的 sort 只影响每组例字 sample 的取样顺序，**不影响分组排序**——分组恒按 count 降序（同数按 value 升序，缺值最后）。</li></ul>
   </section>
 
 <h2>义类（17 类，覆盖 214 部首）</h2>
@@ -732,7 +741,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 改了字段名、嵌套结构或叶子类型却不更新快照，回归就会失败。快照只记形状不记取值——释义原文和覆盖率每天都在动，
 把它们写进快照只会得到一堆无意义的 diff。</p>
 <p>要机器可读的版本就请求 <code>/schema</code>：它返回全部端点、每个参数，以及响应里每个字段的<strong>类型与含义</strong>
-（当前 204 个字段）。这份自述不是手写的第二份文档——它由
+（当前 205 个字段）。这份自述不是手写的第二份文档——它由
 <code>scripts/gen-response-schema.mjs</code> 从「契约 + 17 份实测快照」生成，
 <strong>缺说明或类型与实际响应不符都会让生成失败</strong>。字段类型必须手写（<code>composition</code> 在「水」上是 null、
 在「江」上是对象，从单次响应推断只会得到假类型），再由快照反向核对。</p>

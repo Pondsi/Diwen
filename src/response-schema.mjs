@@ -163,6 +163,13 @@ export const RESPONSE_SCHEMA = {
           "description": "行投影：逗号分隔的行键（如 char,pinyin,meaning），只回这些键且按给定顺序；仅限 format=json"
         },
         {
+          "name": "columns",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "导出列裁剪：逗号分隔的列名（FIND_COLUMNS 的 key，如 char,class,meaning），表头与数据列同步收窄；仅限导出格式"
+        },
+        {
           "name": "after",
           "in": "query",
           "type": "string",
@@ -252,82 +259,98 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "available",
       "type": "array",
+      "since": "1.0.0",
       "description": "该接口可接受的取值/参数清单，便于调用方自纠"
     },
     {
       "path": "cache",
       "type": "object",
+      "since": "1.0.0",
       "description": "进程内 LRU 的实时计数"
     },
     {
       "path": "cache.bytes",
       "type": "number",
+      "since": "1.0.0",
       "description": "当前缓存占用字节"
     },
     {
       "path": "cache.entries",
       "type": "number",
+      "since": "1.0.0",
       "description": "当前缓存条目数"
     },
     {
       "path": "cache.evictions",
       "type": "number",
+      "since": "1.0.0",
       "description": "累计淘汰次数"
     },
     {
       "path": "cache.hitRate",
       "type": "number",
+      "since": "1.0.0",
       "description": "命中率（0–1）"
     },
     {
       "path": "cache.hits",
       "type": "number",
+      "since": "1.0.0",
       "description": "累计命中次数"
     },
     {
       "path": "cache.maxBytes",
       "type": "number",
+      "since": "1.0.0",
       "description": "字节上限"
     },
     {
       "path": "cache.maxEntries",
       "type": "number",
+      "since": "1.0.0",
       "description": "条目上限"
     },
     {
       "path": "cache.misses",
       "type": "number",
+      "since": "1.0.0",
       "description": "累计回源次数"
     },
     {
       "path": "char",
       "type": "string",
+      "since": "1.0.0",
       "description": "该字的字符本身"
     },
     {
       "path": "charMeanings",
       "type": "number",
+      "since": "1.0.0",
       "description": "释义表规模（主表 + 扩展档）"
     },
     {
       "path": "chars",
       "type": "array",
+      "since": "1.0.0",
       "description": "命中的字档案（slim 视图，列定义与 CLI 导出共用）"
     },
     {
       "path": "chars[].char",
       "type": "string",
+      "since": "1.0.0",
       "description": "单字"
     },
     {
       "path": "chars[].composition",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "构形描述"
     },
     {
       "path": "chars[].composition.confidence",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "high",
         "medium",
@@ -338,81 +361,96 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "chars[].composition.measuredAccuracy",
       "type": "number",
+      "since": "1.0.0",
       "description": "该置信档的实测准确率"
     },
     {
       "path": "chars[].composition.phonetic",
       "type": "string",
+      "since": "1.0.0",
       "description": "描述里用到的声旁字"
     },
     {
       "path": "chars[].composition.radical",
       "type": "string",
+      "since": "1.0.0",
       "description": "描述里用到的形旁字"
     },
     {
       "path": "chars[].composition.text",
       "type": "string",
+      "since": "1.0.0",
       "description": "构形描述正文，如「从丨，人声」"
     },
     {
       "path": "chars[].cp",
       "type": "string",
+      "since": "1.0.0",
       "description": "码位"
     },
     {
       "path": "chars[].gap",
       "type": "boolean",
+      "since": "1.0.0",
       "description": "是否义阙"
     },
     {
       "path": "chars[].hanyuDazidianRef",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "汉语大字典页码"
     },
     {
       "path": "chars[].ids",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "IDS 构形分解"
     },
     {
       "path": "chars[].ids.components",
       "type": "array",
+      "since": "1.0.0",
       "description": "构件字符列表"
     },
     {
       "path": "chars[].ids.primary",
       "type": "string",
+      "since": "1.0.0",
       "description": "IDS 主分解式"
     },
     {
       "path": "chars[].ids.radicalInComponents",
       "type": "boolean",
+      "since": "1.0.0",
       "description": "部首是否出现在构件里（义类证据）"
     },
     {
       "path": "chars[].ids.structure",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "结构描述（IDS 主分解式已含结构时可能为 null）"
     },
     {
       "path": "chars[].kangxiRef",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "康熙字典卷次·部首"
     },
     {
       "path": "chars[].liushu",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "六书判定（结构规则层）"
     },
     {
       "path": "chars[].liushu.confidence",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "high",
         "medium",
@@ -423,16 +461,19 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "chars[].liushu.measuredAccuracy",
       "type": "number",
+      "since": "1.0.0",
       "description": "该来源层的实测准确率"
     },
     {
       "path": "chars[].liushu.reason",
       "type": "string",
+      "since": "1.0.0",
       "description": "判定理由"
     },
     {
       "path": "chars[].liushu.source",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "structural-rule-v3",
         "shuowen-marker"
@@ -442,6 +483,7 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "chars[].liushu.type",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "形声",
         "会意",
@@ -455,12 +497,14 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "chars[].liushuFinal",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "六书定论（两轨冲突消解后）"
     },
     {
       "path": "chars[].liushuFinal.from",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "structural",
         "composition",
@@ -471,6 +515,7 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "chars[].liushuFinal.type",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "形声",
         "会意",
@@ -484,28 +529,33 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "chars[].meaning",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "释义；义阙字恒为 null"
     },
     {
       "path": "chars[].meaningSource",
       "type": "string",
+      "since": "1.0.0",
       "description": "释义来源层"
     },
     {
       "path": "chars[].phoneticCandidate",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "声旁候选"
     },
     {
       "path": "chars[].phoneticCandidate.char",
       "type": "string",
+      "since": "1.0.0",
       "description": "声旁候选字"
     },
     {
       "path": "chars[].phoneticCandidate.confidence",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "high",
         "medium",
@@ -516,11 +566,13 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "chars[].phoneticCandidate.measuredPrecision",
       "type": "number",
+      "since": "1.0.0",
       "description": "该方法的实测精确率"
     },
     {
       "path": "chars[].phoneticCandidate.method",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "phonetic-series",
         "pinyin-identical",
@@ -531,56 +583,66 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "chars[].pinyin",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "拼音"
     },
     {
       "path": "chars[].radical",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "部首"
     },
     {
       "path": "chars[].semanticClass",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "语义锚点（部首义类）"
     },
     {
       "path": "chars[].semanticClass.class",
       "type": "string",
+      "since": "1.0.0",
       "description": "义类名（17 类之一）"
     },
     {
       "path": "chars[].semanticClass.radical",
       "type": "string",
+      "since": "1.0.0",
       "description": "推出该义类的部首"
     },
     {
       "path": "chars[].semanticClass.radicalMeaning",
       "type": "string",
+      "since": "1.0.0",
       "description": "部首义的原文"
     },
     {
       "path": "chars[].semanticClass.radicalSource",
       "type": "string",
+      "since": "1.0.0",
       "description": "部首义的出处"
     },
     {
       "path": "chars[].strokes",
       "type": "number",
+      "since": "1.0.0",
       "nullable": true,
       "description": "笔画数（排序键）"
     },
     {
       "path": "composition",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "构形描述（从 X，Y声），带实测准确率"
     },
     {
       "path": "composition.confidence",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "high",
         "medium",
@@ -591,36 +653,43 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "composition.measuredAccuracy",
       "type": "number",
+      "since": "1.0.0",
       "description": "该置信档的实测准确率"
     },
     {
       "path": "composition.phonetic",
       "type": "string",
+      "since": "1.0.0",
       "description": "描述里用到的声旁字"
     },
     {
       "path": "composition.radical",
       "type": "string",
+      "since": "1.0.0",
       "description": "描述里用到的形旁字"
     },
     {
       "path": "composition.text",
       "type": "string",
+      "since": "1.0.0",
       "description": "构形描述正文，如「从丨，人声」"
     },
     {
       "path": "cp",
       "type": "string",
+      "since": "1.0.0",
       "description": "码位，形如 U+6C34"
     },
     {
       "path": "endpoints",
       "type": "array",
+      "since": "1.0.0",
       "description": "端点清单"
     },
     {
       "path": "endpoints[].method",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "GET"
       ],
@@ -629,218 +698,267 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "endpoints[].params",
       "type": "array",
+      "since": "1.0.0",
       "description": "该端点的参数清单"
     },
     {
       "path": "endpoints[].path",
       "type": "string",
+      "since": "1.0.0",
       "description": "路径模板，{汉字} 表示占位"
     },
     {
       "path": "endpoints[].snapshots",
       "type": "array",
+      "since": "1.0.0",
       "description": "覆盖该端点的形状快照 id"
     },
     {
       "path": "endpoints[].summary",
       "type": "string",
+      "since": "1.0.0",
       "description": "一句话说明"
     },
     {
       "path": "error",
       "type": "string",
+      "since": "1.0.0",
       "description": "错误说明；只在 4xx 响应里出现"
     },
     {
       "path": "extension",
       "type": "object",
+      "since": "1.0.0",
       "description": "扩展档口径（扩B 及以后），与主表分开报，不合并"
     },
     {
       "path": "extension.compositions",
       "type": "object",
+      "since": "1.0.0",
       "description": "构形描述的覆盖与置信分布"
     },
     {
       "path": "extension.compositions.coverage",
       "type": "number",
+      "since": "1.0.0",
       "description": "构形描述覆盖率（0–1）"
     },
     {
       "path": "extension.compositions.high",
       "type": "number",
+      "since": "1.0.0",
       "description": "高置信构形描述条数"
     },
     {
       "path": "extension.compositions.medium",
       "type": "number",
+      "since": "1.0.0",
       "description": "中置信构形描述条数"
     },
     {
       "path": "extension.compositions.noCandidate",
       "type": "number",
+      "since": "1.0.0",
       "description": "无候选构件的字数"
     },
     {
       "path": "extension.compositions.skippedLowConfidence",
       "type": "number",
+      "since": "1.0.0",
       "description": "因低置信被跳过的字数"
     },
     {
       "path": "extension.compositions.skippedPhoneticIsRadical",
       "type": "number",
+      "since": "1.0.0",
       "description": "声旁即部首而被跳过的字数"
     },
     {
       "path": "extension.compositions.total",
       "type": "number",
+      "since": "1.0.0",
       "description": "参与构形描述统计的字数"
     },
     {
       "path": "extension.coverageByMeaning",
       "type": "number",
+      "since": "1.0.0",
       "description": "该范围内有释义的比例（0–1）"
     },
     {
       "path": "extension.liushu",
       "type": "object",
+      "since": "1.0.0",
       "description": "六书判定的两轨对照"
     },
     {
       "path": "extension.liushu.agreed",
       "type": "number",
+      "since": "1.0.0",
       "description": "两轨一致的六书判定数"
     },
     {
       "path": "extension.liushu.conflicts",
       "type": "number",
+      "since": "1.0.0",
       "description": "两轨冲突数（冲突时以 liushuFinal 为准）"
     },
     {
       "path": "extension.liushu.resolvedFrom",
       "type": "object",
+      "since": "1.0.0",
       "description": "冲突消解时各轨道被采纳的次数"
     },
     {
       "path": "extension.liushu.resolvedFrom.composition",
       "type": "number",
+      "since": "1.0.0",
       "description": "冲突时采纳「构形描述」的次数"
     },
     {
       "path": "extension.liushu.resolvedFrom.shuowen",
       "type": "number",
+      "since": "1.0.0",
       "description": "冲突时采纳「说文直读」的次数"
     },
     {
       "path": "extension.liushu.resolvedFrom.structural",
       "type": "number",
+      "since": "1.0.0",
       "description": "冲突时采纳「结构规则」的次数"
     },
     {
       "path": "extension.semanticAnchor",
       "type": "object",
+      "since": "1.0.0",
       "description": "语义锚点（释义 ∪ 部首义类）的覆盖统计"
     },
     {
       "path": "extension.semanticAnchor.anchorRate",
       "type": "number",
+      "since": "1.0.0",
       "description": "语义锚点覆盖率（释义 ∪ 部首义类）"
     },
     {
       "path": "extension.semanticAnchor.anchored",
       "type": "number",
+      "since": "1.0.0",
       "description": "有锚点的字数"
     },
     {
       "path": "extension.semanticAnchor.noRadical",
       "type": "number",
+      "since": "1.0.0",
       "description": "既无释义也无部首义类的字数"
     },
     {
       "path": "extension.semanticAnchor.withClass",
       "type": "number",
+      "since": "1.0.0",
       "description": "有义类的字数"
     },
     {
       "path": "extension.total",
       "type": "number",
+      "since": "1.0.0",
       "description": "该范围内的字数"
     },
     {
       "path": "fields",
       "type": "array",
-      "description": "响应字段表：每个字段的路径、类型与含义"
+      "since": "1.3.0",
+      "mayBeAbsent": true,
+      "description": "在 /find 是本次投影请求的行键（给了 fields 参数才出现，顺序即响应里的键顺序）；在 /schema 是响应字段表（每项含 path/type/since/description）"
     },
     {
       "path": "fields[].description",
       "type": "string",
+      "since": "1.0.0",
       "description": "字段含义"
     },
     {
       "path": "fields[].enum",
       "type": "array",
+      "since": "1.0.0",
       "mayBeAbsent": true,
       "description": "闭集取值（只有枚举字段才出现这个键）"
     },
     {
       "path": "fields[].mayBeAbsent",
       "type": "boolean",
+      "since": "1.0.0",
       "mayBeAbsent": true,
       "description": "该键在某些响应里可能整个不出现（与「出现但为 null」是两件事）"
     },
     {
       "path": "fields[].mayBeArray",
       "type": "boolean",
+      "since": "1.0.0",
       "mayBeAbsent": true,
       "description": "该字段单值是字符串、多值（同轴「或」）时是数组"
     },
     {
       "path": "fields[].nullable",
       "type": "boolean",
+      "since": "1.0.0",
       "mayBeAbsent": true,
       "description": "该字段可能为 null（只有可空字段才出现这个键）"
     },
     {
       "path": "fields[].path",
       "type": "string",
+      "since": "1.0.0",
       "description": "字段路径，嵌套用点号，数组用 []"
+    },
+    {
+      "path": "fields[].since",
+      "type": "string",
+      "since": "1.0.0",
+      "description": "该字段首次出现在哪个 schemaVersion（1.0.0 表示初版即有，含未单列的历史字段）"
     },
     {
       "path": "fields[].type",
       "type": "string",
+      "since": "1.0.0",
       "description": "声明类型（null 不混在这里，见 nullable）"
     },
     {
       "path": "filters",
       "type": "object",
+      "since": "1.0.0",
       "description": "服务端实际生效的筛选条件（规范化之后）"
     },
     {
       "path": "filters.class",
       "type": "string",
+      "since": "1.0.0",
       "mayBeArray": true,
       "description": "按义类筛选；多值时是数组（同轴「或」）"
     },
     {
       "path": "filters.gap",
       "type": "boolean",
+      "since": "1.0.0",
       "description": "只看义阙字"
     },
     {
       "path": "filters.liushuSource",
       "type": "string",
+      "since": "1.0.0",
       "mayBeArray": true,
       "description": "按六书来源层筛选；多值时是数组"
     },
     {
       "path": "filters.radical",
       "type": "string",
+      "since": "1.0.0",
       "mayBeArray": true,
       "description": "按部首筛选；多值时是数组"
     },
     {
       "path": "filters.scope",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "main",
         "ext",
@@ -851,6 +969,7 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "filters.sort",
       "type": "string",
+      "since": "1.2.0",
       "enum": [
         "strokes",
         "char",
@@ -862,108 +981,129 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "findIndex",
       "type": "object",
+      "since": "1.0.0",
       "description": "检索倒排索引的状态（懒建，首次 /find 才建）"
     },
     {
       "path": "findIndex.buildMs",
       "type": "number",
+      "since": "1.0.0",
       "mayBeAbsent": true,
       "description": "建表耗时；索引未建时不出现"
     },
     {
       "path": "findIndex.built",
       "type": "boolean",
+      "since": "1.0.0",
       "description": "检索倒排索引是否已建（懒建：首次 /find 才建）"
     },
     {
       "path": "findIndex.classKeys",
       "type": "number",
+      "since": "1.0.0",
       "description": "义类桶个数（该轴有多少个不同取值）"
     },
     {
       "path": "findIndex.compositionKeys",
       "type": "number",
+      "since": "1.0.0",
       "description": "构形形旁桶个数"
     },
     {
       "path": "findIndex.extChars",
       "type": "number",
+      "since": "1.0.0",
       "description": "扩展档条数"
     },
     {
       "path": "findIndex.gapChars",
       "type": "number",
+      "since": "1.0.0",
       "description": "义阙字条数（该桶的规模）"
     },
     {
       "path": "findIndex.liushuKeys",
       "type": "number",
+      "since": "1.0.0",
       "description": "六书类型桶个数"
     },
     {
       "path": "findIndex.mainChars",
       "type": "number",
+      "since": "1.0.0",
       "description": "主表条数"
     },
     {
       "path": "findIndex.meaningChars",
       "type": "number",
+      "since": "1.0.0",
       "description": "有释义字条数"
     },
     {
       "path": "findIndex.phoneticKeys",
       "type": "number",
+      "since": "1.0.0",
       "description": "声旁桶个数"
     },
     {
       "path": "findIndex.radicalKeys",
       "type": "number",
+      "since": "1.0.0",
       "description": "部首桶个数"
     },
     {
       "path": "findIndex.records",
       "type": "number",
+      "since": "1.0.0",
       "description": "索引覆盖的记录数"
     },
     {
       "path": "form",
       "type": "object",
+      "since": "1.0.0",
       "description": "字形档：部首、笔画、读音、六书"
     },
     {
       "path": "form.liushu_v6",
       "type": "string",
+      "since": "1.0.0",
       "description": "六书（v6 口径，历史字段，保留兼容）"
     },
     {
       "path": "form.pinyin",
       "type": "string",
+      "since": "1.0.0",
       "description": "拼音（带声调数字）"
     },
     {
       "path": "form.radical",
       "type": "string",
+      "since": "1.0.0",
       "description": "康熙部首"
     },
     {
       "path": "form.strokes",
       "type": "number",
+      "since": "1.0.0",
       "description": "笔画数"
     },
     {
       "path": "gap",
       "type": "boolean",
+      "since": "1.0.0",
       "description": "是否义阙（古籍只记读音未给训释）"
     },
     {
       "path": "gapNote",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "义阙时给的可查证说明"
     },
     {
       "path": "grounding",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "MEANING_GROUNDED",
         "MEANING_UNGROUNDED",
@@ -974,6 +1114,7 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "groupBy",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "class",
         "radical",
@@ -989,77 +1130,91 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "groups",
       "type": "array",
+      "since": "1.0.0",
       "description": "聚合结果：每组一条 { value, count, sample? }"
     },
     {
       "path": "groups[].count",
       "type": "number",
+      "since": "1.0.0",
       "description": "该组命中数"
     },
     {
       "path": "groups[].sample",
       "type": "array",
+      "since": "1.1.0",
       "mayBeAbsent": true,
       "description": "该组例字（只在 sample>0 时出现）"
     },
     {
       "path": "groups[].value",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "该组的取值；字段缺失的字归入 null 组，永远排在最后"
     },
     {
       "path": "hasMore",
       "type": "boolean",
+      "since": "1.0.0",
       "description": "是否还有下一页"
     },
     {
       "path": "ids",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "IDS 构形分解（客观字形事实）"
     },
     {
       "path": "ids.components",
       "type": "array",
+      "since": "1.0.0",
       "description": "构件字符列表"
     },
     {
       "path": "ids.primary",
       "type": "string",
+      "since": "1.0.0",
       "description": "IDS 主分解式"
     },
     {
       "path": "ids.radicalInComponents",
       "type": "boolean",
+      "since": "1.0.0",
       "description": "部首是否出现在构件里（义类证据）"
     },
     {
       "path": "ids.structure",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "结构描述（IDS 主分解式已含结构时可能为 null）"
     },
     {
       "path": "l0Chars",
       "type": "number",
+      "since": "1.0.0",
       "description": "字级基规模（Unihan 收字）"
     },
     {
       "path": "limit",
       "type": "number",
+      "since": "1.0.0",
       "nullable": true,
       "description": "本页条数上限；导出格式未给 limit 时为 null（表示全部）"
     },
     {
       "path": "liushuClass",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "六书判定（结构规则层），带来源与实测准确率"
     },
     {
       "path": "liushuClass.confidence",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "high",
         "medium",
@@ -1070,16 +1225,19 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "liushuClass.measuredAccuracy",
       "type": "number",
+      "since": "1.0.0",
       "description": "该来源层的实测准确率"
     },
     {
       "path": "liushuClass.reason",
       "type": "string",
+      "since": "1.0.0",
       "description": "判定理由"
     },
     {
       "path": "liushuClass.source",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "structural-rule-v3",
         "shuowen-marker"
@@ -1089,6 +1247,7 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "liushuClass.type",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "形声",
         "会意",
@@ -1102,170 +1261,203 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "main",
       "type": "object",
+      "since": "1.0.0",
       "description": "主表口径（基本区 + 扩展A）"
     },
     {
       "path": "main.compositions",
       "type": "object",
+      "since": "1.0.0",
       "description": "构形描述的覆盖与置信分布"
     },
     {
       "path": "main.compositions.coverage",
       "type": "number",
+      "since": "1.0.0",
       "description": "构形描述覆盖率（0–1）"
     },
     {
       "path": "main.compositions.high",
       "type": "number",
+      "since": "1.0.0",
       "description": "高置信构形描述条数"
     },
     {
       "path": "main.compositions.medium",
       "type": "number",
+      "since": "1.0.0",
       "description": "中置信构形描述条数"
     },
     {
       "path": "main.compositions.noCandidate",
       "type": "number",
+      "since": "1.0.0",
       "description": "无候选构件的字数"
     },
     {
       "path": "main.compositions.skippedLowConfidence",
       "type": "number",
+      "since": "1.0.0",
       "description": "因低置信被跳过的字数"
     },
     {
       "path": "main.compositions.skippedPhoneticIsRadical",
       "type": "number",
+      "since": "1.0.0",
       "description": "声旁即部首而被跳过的字数"
     },
     {
       "path": "main.compositions.total",
       "type": "number",
+      "since": "1.0.0",
       "description": "参与构形描述统计的字数"
     },
     {
       "path": "main.coverageByMeaning",
       "type": "number",
+      "since": "1.0.0",
       "description": "该范围内有释义的比例（0–1）"
     },
     {
       "path": "main.liushu",
       "type": "object",
+      "since": "1.0.0",
       "description": "六书判定的两轨对照"
     },
     {
       "path": "main.liushu.agreed",
       "type": "number",
+      "since": "1.0.0",
       "description": "两轨一致的六书判定数"
     },
     {
       "path": "main.liushu.conflicts",
       "type": "number",
+      "since": "1.0.0",
       "description": "两轨冲突数（冲突时以 liushuFinal 为准）"
     },
     {
       "path": "main.liushu.resolvedFrom",
       "type": "object",
+      "since": "1.0.0",
       "description": "冲突消解时各轨道被采纳的次数"
     },
     {
       "path": "main.liushu.resolvedFrom.composition",
       "type": "number",
+      "since": "1.0.0",
       "description": "冲突时采纳「构形描述」的次数"
     },
     {
       "path": "main.liushu.resolvedFrom.shuowen",
       "type": "number",
+      "since": "1.0.0",
       "description": "冲突时采纳「说文直读」的次数"
     },
     {
       "path": "main.liushu.resolvedFrom.structural",
       "type": "number",
+      "since": "1.0.0",
       "description": "冲突时采纳「结构规则」的次数"
     },
     {
       "path": "main.semanticAnchor",
       "type": "object",
+      "since": "1.0.0",
       "description": "语义锚点（释义 ∪ 部首义类）的覆盖统计"
     },
     {
       "path": "main.semanticAnchor.anchorRate",
       "type": "number",
+      "since": "1.0.0",
       "description": "语义锚点覆盖率（释义 ∪ 部首义类）"
     },
     {
       "path": "main.semanticAnchor.anchored",
       "type": "number",
+      "since": "1.0.0",
       "description": "有锚点的字数"
     },
     {
       "path": "main.semanticAnchor.noRadical",
       "type": "number",
+      "since": "1.0.0",
       "description": "既无释义也无部首义类的字数"
     },
     {
       "path": "main.semanticAnchor.withClass",
       "type": "number",
+      "since": "1.0.0",
       "description": "有义类的字数"
     },
     {
       "path": "main.total",
       "type": "number",
+      "since": "1.0.0",
       "description": "该范围内的字数"
     },
     {
       "path": "meaning",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "释义原文；义阙字恒为 null，绝不回退成猜测"
     },
     {
       "path": "meaningSource",
       "type": "string",
+      "since": "1.0.0",
       "description": "释义来源层（shuowen / kangxi / 集韻 …）"
     },
     {
       "path": "nextCursor",
       "type": "string",
+      "since": "1.3.0",
       "nullable": true,
       "description": "排序键游标：传回 after 即可取下一页；没有下一页时为 null。形如 strokes|4|U+6C34（字形段是码位，保证能放进响应头），前缀锁定排序键"
     },
     {
       "path": "nextOffset",
       "type": "number",
+      "since": "1.0.0",
       "nullable": true,
       "description": "行号游标：下一页的 offset；没有下一页、或正在用 after 游标时为 null"
     },
     {
       "path": "note",
       "type": "string",
+      "since": "1.0.0",
       "description": "口径说明（覆盖率是古籍事实、语义锚点不等于释义等）"
     },
     {
       "path": "offset",
       "type": "number",
+      "since": "1.0.0",
       "description": "本页起始游标"
     },
     {
       "path": "ok",
       "type": "boolean",
+      "since": "1.0.0",
       "description": "探活结果，恒为 true"
     },
     {
       "path": "phoneticCandidate",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "声旁候选，带方法与实测精确率"
     },
     {
       "path": "phoneticCandidate.char",
       "type": "string",
+      "since": "1.0.0",
       "description": "声旁候选字"
     },
     {
       "path": "phoneticCandidate.confidence",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "high",
         "medium",
@@ -1276,11 +1468,13 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "phoneticCandidate.measuredPrecision",
       "type": "number",
+      "since": "1.0.0",
       "description": "该方法的实测精确率"
     },
     {
       "path": "phoneticCandidate.method",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "phonetic-series",
         "pinyin-identical",
@@ -1291,74 +1485,88 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "primitives",
       "type": "array",
+      "since": "1.0.0",
       "description": "释义中触及的 NSM 原语"
     },
     {
       "path": "refs",
       "type": "object",
+      "since": "1.0.0",
       "description": "古籍页码引用，义阙字也照样给，供自己去查原书"
     },
     {
       "path": "refs.hanyuDazidian",
       "type": "string",
+      "since": "1.0.0",
       "description": "汉语大字典页码"
     },
     {
       "path": "refs.kangxi",
       "type": "string",
+      "since": "1.0.0",
       "description": "康熙字典卷次·部首"
     },
     {
       "path": "refs.kangxiPath",
       "type": "string",
+      "since": "1.0.0",
       "nullable": true,
       "description": "康熙字典条目路径"
     },
     {
       "path": "reliability",
       "type": "object",
+      "since": "1.0.0",
       "description": "三张推断档各自的实测准确率——都不是释义"
     },
     {
       "path": "reliability.compositionAccuracy",
       "type": "number",
+      "since": "1.0.0",
       "nullable": true,
       "description": "构形描述准确率"
     },
     {
       "path": "reliability.liushuAccuracy",
       "type": "number",
+      "since": "1.0.0",
       "nullable": true,
       "description": "六书准确率"
     },
     {
       "path": "reliability.note",
       "type": "string",
+      "since": "1.0.0",
       "description": "口径提醒：三者都不是释义，不可当结论"
     },
     {
       "path": "reliability.semanticClassAccuracy",
       "type": "number",
+      "since": "1.0.0",
       "description": "义类一致率"
     },
     {
       "path": "returned",
       "type": "number",
+      "since": "1.0.0",
       "description": "本页实际返回条数"
     },
     {
       "path": "sample",
       "type": "number",
+      "since": "1.1.0",
       "description": "每组例字个数；0 表示不带例字"
     },
     {
       "path": "schemaVersion",
       "type": "string",
+      "since": "1.0.0",
       "description": "响应契约版本。字段增删类型变化都体现在这里"
     },
     {
       "path": "scope",
       "type": "string",
+      "since": "1.0.0",
       "enum": [
         "main",
         "ext",
@@ -1371,47 +1579,56 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "see",
       "type": "string",
+      "since": "1.0.0",
       "description": "404 时给出的入口路径"
     },
     {
       "path": "semanticApproval",
       "type": "boolean",
+      "since": "1.0.0",
       "description": "恒为 false：机械共识不等于语义批准"
     },
     {
       "path": "semanticClass",
       "type": "object",
+      "since": "1.0.0",
       "nullable": true,
       "description": "语义锚点：由部首推出的义类（不是释义）"
     },
     {
       "path": "semanticClass.class",
       "type": "string",
+      "since": "1.0.0",
       "description": "义类名（17 类之一）"
     },
     {
       "path": "semanticClass.radical",
       "type": "string",
+      "since": "1.0.0",
       "description": "推出该义类的部首"
     },
     {
       "path": "semanticClass.radicalMeaning",
       "type": "string",
+      "since": "1.0.0",
       "description": "部首义的原文"
     },
     {
       "path": "semanticClass.radicalSource",
       "type": "string",
+      "since": "1.0.0",
       "description": "部首义的出处"
     },
     {
       "path": "service",
       "type": "string",
+      "since": "1.0.0",
       "description": "服务标识"
     },
     {
       "path": "sort",
       "type": "string",
+      "since": "1.2.0",
       "enum": [
         "strokes",
         "char",
@@ -1423,6 +1640,7 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "total",
       "type": "number",
+      "since": "1.0.0",
       "description": "命中总数（不随 limit 变化）"
     }
   ]

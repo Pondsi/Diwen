@@ -189,5 +189,37 @@ try {
   ok();
 }
 
+// 13) --columns 导出列裁剪：表头与数据列同步收窄，默认仍是全列
+{
+  const all = run(['--radical', '水', '--format', 'csv', '--limit', '5', '--out', path.join(TMP, 'all.csv'), '--no-bom']);
+  assert.equal(all.code, 0, all.err.slice(0, 200));
+  const allHead = fs.readFileSync(path.join(TMP, 'all.csv'), 'utf8').split('\r\n')[0];
+  assert.equal(allHead.split(',').length, FIND_COLUMNS.length, '默认必须是全列');
+
+  const cutPath = path.join(TMP, 'cut.csv');
+  const cut = run(['--radical', '水', '--format', 'csv', '--limit', '5', '--out', cutPath, '--no-bom', '--columns', 'char,class,meaning']);
+  assert.equal(cut.code, 0, cut.err.slice(0, 200));
+  const cutLines = fs.readFileSync(cutPath, 'utf8').replace(/\r\n$/, '').split('\r\n');
+  const cutHead = cutLines[0].split(',');
+  assert.equal(cutHead.length, 3, '裁剪后列数必须是 3');
+  assert.deepEqual(cutHead, ['字', '义类', '释义'], '表头必须按请求的列与顺序');
+  for (const line of cutLines.slice(1)) {
+    assert.equal(line.split(',').length, 3, '数据行列数必须与表头一致');
+  }
+  ok();
+
+  // 与 --fields 互斥（两套键，不能混着用）
+  const conflict = run(['--radical', '水', '--columns', 'char', '--format', 'json']);
+  assert.notEqual(conflict.code, 0);
+  assert.ok(conflict.err.includes('columns 只能与导出格式一起用'), conflict.err.slice(0, 120));
+
+  // 未知列名：报错并回可用列清单
+  const bad = run(['--radical', '水', '--columns', 'nope', '--format', 'csv']);
+  assert.notEqual(bad.code, 0);
+  assert.ok(bad.err.includes('未知的列名'));
+  assert.ok(bad.err.includes('char'), '错误信息里应回可用列');
+  ok();
+}
+
 console.log(`find 导出格式通过 ${passed} 项`);
-if (passed !== 12) { console.error(`期望 12 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 14) { console.error(`期望 14 项，实为 ${passed} 项`); process.exit(1); }

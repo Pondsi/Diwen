@@ -53,6 +53,7 @@
       "mayBeArray": "absent|boolean",
       "nullable": "absent|boolean",
       "path": "string",
+      "since": "string",
       "type": "string"
      }
     }

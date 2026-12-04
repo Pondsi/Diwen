@@ -19,7 +19,7 @@ import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 import { evaluateMapping, formatMappingReport } from './mapping/index.js';
 import { mapChinese, describeConcept, fillContractToDoc } from './mapping/pipeline.js';
 import { describeChar, findChars, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './grounding.mjs';
-import { slimFindChar, serializeRows, EXPORT_FORMATS, FIND_ROW_KEYS, projectRows } from './find-view.mjs';
+import { slimFindChar, serializeRows, EXPORT_FORMATS, FIND_ROW_KEYS, FIND_COLUMNS, projectRows } from './find-view.mjs';
 import { mapChineseNoise } from './mapping/noise-gate.js';
 import { auditSchemaKeywords } from './gcd/index.js';
 import { runPerfSuite, formatPerfReport } from './bench/perf.js';
@@ -705,7 +705,7 @@ export async function run(argv = process.argv.slice(2)) {
       const fieldsArg = argOf(rest, '--fields');
       if (fieldsArg) {
         if (format !== 'json') {
-          throw new Error('fields 只能与 --format json 一起用（导出列由共享列定义定死，不接受投影）');
+          throw new Error('fields 只能与 --format json 一起用（导出格式请用 --columns 裁剪列）');
         }
         fields = [...new Set(fieldsArg.split(',').map(s => s.trim()).filter(Boolean))];
         const unknown = fields.filter(k => !FIND_ROW_KEYS.includes(k));
@@ -713,6 +713,23 @@ export async function run(argv = process.argv.slice(2)) {
           throw new Error(unknown.length
             ? `未知的字段名: ${unknown.join(', ')}（可选 ${FIND_ROW_KEYS.join(' / ')}）`
             : 'fields 不能为空');
+        }
+      }
+
+      // 导出列裁剪：--columns char,meaning。与 --fields 是两套键——
+      // 导出列可能取嵌套值（class ← semanticClass.class），行键是 JSON 顶层字段名。
+      let columns = null;
+      const columnsArg = argOf(rest, '--columns');
+      if (columnsArg) {
+        if (format === 'json') {
+          throw new Error('columns 只能与导出格式一起用（json 请用 --fields 投影行键）');
+        }
+        columns = [...new Set(columnsArg.split(',').map(s => s.trim()).filter(Boolean))];
+        const unknown = columns.filter(k => !FIND_COLUMNS.some(c => c.key === k));
+        if (!columns.length || unknown.length) {
+          throw new Error(unknown.length
+            ? `未知的列名: ${unknown.join(', ')}（可选 ${FIND_COLUMNS.map(c => c.key).join(' / ')}）`
+            : 'columns 不能为空');
         }
       }
 
@@ -745,7 +762,7 @@ export async function run(argv = process.argv.slice(2)) {
             nextOffset: r.nextOffset, nextCursor: r.nextCursor,
             filters: r.filters, chars: rows,
           }, null, 1) + '\n'
-          : serializeRows(rows, format, { bom });
+          : serializeRows(rows, format, { bom, columns });
         if (out) {
           const dir = dirname(resolvePath(out));
           mkdirSync(dir, { recursive: true });

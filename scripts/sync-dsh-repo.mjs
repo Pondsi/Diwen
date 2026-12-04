@@ -114,6 +114,18 @@ jobs:
 `;
 }
 
+// ⓪ 先刷文档站：版本徽章要跟 package.json 走，而它在每次 bump 后都会变。
+// 以前这是「改源文档 → gen-dsh-docs → sync-dsh-repo」三步，漏第二步就同步了旧文档——
+// 现在 sync 自己先跑生成，顺序不会再错。
+console.log('⓪ 重新生成 docs/dsh 文档站 …');
+const gen = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'gen-dsh-docs.mjs')], {
+  cwd: ROOT, stdio: 'inherit',
+});
+if (gen.status !== 0) {
+  console.error('   文档站生成失败，中止同步（否则 dsh 仓会拿到过期文档）');
+  process.exit(gen.status ?? 1);
+}
+
 console.log('① 取 dsh 远端最新引用 …');
 git(['fetch', 'dsh', 'main', 'delivery']);
 
@@ -149,13 +161,34 @@ try {
   fs.writeFileSync(path.join(work, '.github', 'workflows', 'pages.yml'), dshWorkflow(), 'utf8');
   console.log('   + .github/workflows/pages.yml（插件专属版，发 docs/）');
 
-  // 自检：不该出现的目录
+  // 自检①：不该出现的目录
   for (const bad of ['node_modules', 'package-lock.json', 'data', 'src', 'tests', 'scripts']) {
     if (fs.existsSync(path.join(work, bad))) {
       console.error(`   ✗ 组装结果里出现了 ${bad}——组装规则错了`);
       process.exit(1);
     }
   }
+  // 自检②：该出现的文件必须都在。只查「不该有的没有」会漏掉一种错——
+  // 拷贝规则写错（比如路径拼错）导致该有的没拷进去，仓库还是「干净」的，
+  // 但用户 clone 下来跑不起来。这里逐个点名，少一个就中止。
+  const REQUIRED = [
+    'index.js', 'package.json', 'cordis.patch.yml', 'selftest.mjs', 'README.md', 'LICENSE',
+    path.join('skills', 'diwen', 'SKILL.md'),
+    path.join('docs', 'index.html'), path.join('docs', 'force-usage.html'), path.join('docs', 'DSH-FORCE-USAGE.md'),
+    path.join('.github', 'workflows', 'pages.yml'),
+  ];
+  const missing = REQUIRED.filter(f => !fs.existsSync(path.join(work, f)));
+  if (missing.length) {
+    console.error(`   ✗ 组装结果缺这些文件：${missing.join(', ')}`);
+    process.exit(1);
+  }
+  // 自检③：package.json 必须是插件包（名字对得上），别把主仓的 package.json 拷进来了
+  const assembled = JSON.parse(fs.readFileSync(path.join(work, 'package.json'), 'utf8'));
+  if (assembled.name !== 'diwen-dsh') {
+    console.error(`   ✗ 组装进来的 package.json 是 ${assembled.name}，应是 diwen-dsh`);
+    process.exit(1);
+  }
+  console.log(`   ✓ 自检通过（${REQUIRED.length} 个必需文件齐全，无越界内容）`);
 
   git(['add', '-A'], work);
   const status = git(['status', '--porcelain'], work);
