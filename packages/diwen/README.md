@@ -1,10 +1,10 @@
-> npm 包页。完整说明与当前状态以仓库 README 为准：https://github.com/Pondsi/dsh-diwen
+> npm 包页。完整说明与当前状态以仓库 README 为准：https://github.com/Pondsi/Diwen
 
-# dsh-diwen — Diwen (迪文) Concept Coordinate System
+# Diwen (迪文) Concept Coordinate System
 
 > Published to npm as **`diwen`**. The registry is authoritative — check with `npm view diwen version`.
 >
-> 中文概要见 [说明.md](https://github.com/Pondsi/dsh-diwen/blob/main/说明.md)。
+> 中文概要见 [说明.md](https://github.com/Pondsi/Diwen/blob/main/说明.md)。
 
 ## What Diwen is: a communication language for machines
 
@@ -147,7 +147,7 @@ diwen private free-coords 20                 # list free coordinates
 diwen private validate my-private.json       # validate partition / collisions / schema
 export DIWEN_PRIVATE_LEXICON=my-private.json  # load
 ```
-Set `DIWEN_PRIVATE_CANDIDATES` for private WSD senses. Your private file is your own data (plain JSON, not uploaded/redistributed). See [docs/PACKAGE-USAGE.md](https://github.com/Pondsi/dsh-diwen/blob/main/docs/PACKAGE-USAGE.md) §5.
+Set `DIWEN_PRIVATE_CANDIDATES` for private WSD senses. Your private file is your own data (plain JSON, not uploaded/redistributed). See [docs/PACKAGE-USAGE.md](https://github.com/Pondsi/Diwen/blob/main/docs/PACKAGE-USAGE.md) §5.
 
 ### Character-level glossary service (L0 meanings)
 
@@ -159,7 +159,7 @@ diwen find --radical 水 --gap --format csv --out gap.csv   # export: tsv / csv 
 diwen serve --port 7788                        # HTTP: /health /stats /char/<char> /find?...
 ```
 
-`find` exports never truncate silently: without `--limit` an export writes **all** matches, and CSV carries a UTF-8 BOM so Excel opens Chinese correctly (`--no-bom` to disable). Endpoints page with `offset`/`nextOffset`; responses are cached in-process (LRU + ETag, `304` on `If-None-Match`) and every response carries `schemaVersion` (body + `x-schema-version` header) — currently `1.3.0`, frozen by shape snapshots in `tests/snapshots/api/`. `GET /schema` returns the machine-readable contract: every param, and every response field with its type plus `nullable` / `mayBeAbsent` / `mayBeArray` / `enum` flags (185 fields). Axes accept comma-separated values for OR within one axis (`class=自然·水火,植物`); `sort` takes `strokes` (default) / `char` / `cp` / `meaning-first`; `fields=char,pinyin` projects rows (86% smaller for a 500-row page, json only); `after=<nextCursor>` pages by sort key instead of row number (immune to data changes, mutually exclusive with `offset`). JSON is **compact by default**; pass `pretty=1` for indented output. API reference: [docs/api/index.html](https://github.com/Pondsi/dsh-diwen/blob/main/docs/api/index.html) (generated from `src/api-spec.mjs`) or <https://pondsi.github.io/Diwen/>. Benchmarks: `npm run bench:serve` / `bench:find` / `bench:pretty` / `bench:index-persist`.
+`find` exports never truncate silently: without `--limit` an export writes **all** matches, and CSV carries a UTF-8 BOM so Excel opens Chinese correctly (`--no-bom` to disable). Endpoints page with `offset`/`nextOffset`; responses are cached in-process (LRU + ETag, `304` on `If-None-Match`) and every response carries `schemaVersion` (body + `x-schema-version` header) — currently `1.4.0`, frozen by shape snapshots in `tests/snapshots/api/`. `GET /schema` returns the machine-readable contract: every param, and every response field with its type plus `nullable` / `mayBeAbsent` / `mayBeArray` / `enum` flags (185 fields). Axes accept comma-separated values for OR within one axis (`class=自然·水火,植物`); `sort` takes `strokes` (default) / `char` / `cp` / `meaning-first`; `fields=char,pinyin` projects rows (86% smaller for a 500-row page, json only); `after=<nextCursor>` pages by sort key instead of row number (immune to data changes, mutually exclusive with `offset`); export responses carry the cursor in the `x-next-cursor` header (ASCII `U+XXXX` form). CLI has matching `--fields` / `--after`. JSON is **compact by default**; pass `pretty=1` for indented output. API reference: [docs/api/index.html](https://github.com/Pondsi/Diwen/blob/main/docs/api/index.html) (generated from `src/api-spec.mjs`) or <https://pondsi.github.io/Diwen/>. Benchmarks: `npm run bench:serve` / `bench:find` / `bench:pretty` / `bench:index-persist`.
 
 Coverage is reported on two scopes, never merged: main table **26,720 chars / 99.57%** glossed (BMP + Ext-A), extension scope **28,280 chars / 60.45%** (Ext-B and beyond). Semantic anchor rate is 100.00% but *as an anchor only* — it is the union of gloss and radical class, not a gloss.
 
@@ -184,7 +184,7 @@ npx diwen-mcp
 Configure your MCP client with `command=node, args=[<absolute path>/diwen-mcp/server.mjs]`; **3 tools**: `diwen_map`, `diwen_describe`, `diwen_select`. Self-test: `node packages/diwen-mcp/selftest.mjs` (**45/45**).
 
 ### DeepSeek Harness (dsh) plugin
-Cordis shell + npm `diwen` core + deterministic force layer (diwen-dsh@0.3.2): registers `diwen_map`/`diwen_describe` + skill `diwen`; force-layer seams each have settings toggles (`forceSystemPrompt`/`forcePreStep`/`forcePostExecute`). See docs/DSH-FORCE-USAGE.md.
+Cordis shell + npm `diwen` core + deterministic force layer ([`diwen-dsh`](https://www.npmjs.com/package/diwen-dsh), version from its `package.json`): registers `diwen_map`/`diwen_describe` + skill `diwen`; force-layer seams each have settings toggles (`forceSystemPrompt`/`forcePreStep`/`forcePostExecute`). See docs/DSH-FORCE-USAGE.md.
 
 ## Data artifacts in the private repo
 
@@ -197,9 +197,9 @@ node scripts/unpack-data.mjs     # verifies SHA256 and restores data/roots.json 
 The npm package ships its own encrypted `data.enc` and needs none of this.
 
 ## Manuals
-- [docs/USAGE-MANUAL.md](https://github.com/Pondsi/dsh-diwen/blob/main/docs/USAGE-MANUAL.md): non-technical usage manual.
-- [docs/PACKAGE-USAGE.md](https://github.com/Pondsi/dsh-diwen/blob/main/docs/PACKAGE-USAGE.md): npm / MCP / dsh integration guide.
-- [说明.md](https://github.com/Pondsi/dsh-diwen/blob/main/说明.md): Chinese overview.
+- [docs/USAGE-MANUAL.md](https://github.com/Pondsi/Diwen/blob/main/docs/USAGE-MANUAL.md): non-technical usage manual.
+- [docs/PACKAGE-USAGE.md](https://github.com/Pondsi/Diwen/blob/main/docs/PACKAGE-USAGE.md): npm / MCP / dsh integration guide.
+- [说明.md](https://github.com/Pondsi/Diwen/blob/main/说明.md): Chinese overview.
 
 ## Repository layout
 ```
@@ -212,11 +212,11 @@ LICENSE               license
 ```
 
 ## License
-**Commercial use permitted (free, no separate authorization), redistribution permitted, attribution required**: credit Diwen / 迪文 + author **Pondsi** + repository link. Full terms in [LICENSE](https://github.com/Pondsi/dsh-diwen/blob/main/LICENSE).
+**Commercial use permitted (free, no separate authorization), redistribution permitted, attribution required**: credit Diwen / 迪文 + author **Pondsi** + repository link. Full terms in [LICENSE](https://github.com/Pondsi/Diwen/blob/main/LICENSE).
 
 ## Limitations
 - Deliverable scripts: **Simplified Chinese (zh) + Traditional Chinese (zh-TW)** sharing the same concept coordinates. The other 25 languages remain roadmap (Axiom ⑤: language-independent mapping, no pivot).
 - Coverage is not 100% (by Axiom ④ design); words without a concept are preserved verbatim, never fabricated.
 - Most of the 218k concepts are **machine-curated (`semanticApproval=false`)**: the mechanically enforced invariants (id contiguity, form ownership, cross-pack agreement, field-share gate, round-trip determinism) bound the data’s *consistency*, not its *semantic truth*. Semantic approval is a separate, slower process.
 
-Author: Pondsi · https://github.com/Pondsi/dsh-diwen
+Author: Pondsi · https://github.com/Pondsi/Diwen

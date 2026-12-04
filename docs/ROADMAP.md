@@ -7,18 +7,21 @@
 | 概念数 | 218,529（194 语义场） |
 | 语义审定覆盖 | verified **149,596** / 待定 67,353 ≈ **69.0%** |
 | abstract1 场占比 | 37.5%（两族一致写场 6,642 后） |
-| npm | `diwen@8.19.0` / `diwen-mcp@8.19.0` / `diwen-dsh@8.19.0`（下游依赖核心 `^8.19.0`；契约 schemaVersion 1.4.0） |
+| npm | `diwen@8.20.1` / `diwen-mcp@8.20.1` / `diwen-dsh@8.20.1`（下游依赖核心 `^8.20.0`；契约 schemaVersion 1.4.0） |
 | 许可 | 署名即用：任何使用/修改/再分发/引用片段都须保留作者 **Pondsi** |
 | API 文档站 | <https://pondsi.github.io/Diwen/>（GitHub Pages，由 `.github/workflows/pages.yml` 发布 `docs/api`） |
-| 回归 | run-all 720/0 + SELFTEST OK、standalone 71/71、typecheck 0（本机未装 tsc 时跳过） |
+| 回归 | run-all 720/0 + SELFTEST OK、standalone 72/72、typecheck 0（本机未装 tsc 时跳过） |
 
-## 仓库拓扑（2026-11-25 起）
+## 仓库拓扑（2026-12-04 更新）
 
 | 仓库 | 角色 | 内容 |
 |---|---|---|
-| 本地 `Diwen` + Gitee `pondsi/diwen` | **全量仓 / 控制面** | 全部源码、数据、技术文档、测试、路线图、签发与构建工具 |
-| GitHub `Pondsi/Diwen` | **用户仓（公开）** | 仅代码 + README + 说明 + LICENSE + 赞助 |
-| GitHub `Pondsi/dsh-diwen` | **已弃用（归档）** | 保留历史，不再更新 |
+| 本地 `Diwen` + Gitee `pondsi/Diwen` | **全量仓 / 控制面** | 全部源码、数据、技术文档、测试、路线图、签发与构建工具 |
+| GitHub `Pondsi/Diwen` | **主仓（公开）** | 与全量仓同 commit；核心包 `diwen` 的文档源，Pages 发布 `docs/api`（字义 API 参考） |
+| GitHub `Pondsi/dsh-diwen` | **dsh 插件专用仓（公开）** | 与主仓同 commit；面向 dsh 插件用户，Pages 发布 `docs/dsh`（插件安装、强制层开关） |
+
+三仓六处（两分支 × 三远端）保持同一 commit；**站点内容按仓库挑目录**（`pages.yml` 的
+`github.repository` 分支），不是同一份页面放三处。dsh-diwen 不是主仓的镜像——它是 dsh 插件的门面。
 
 ## P1 数据质量（进行中）
 
@@ -42,7 +45,7 @@
 - 噪声 NL 的 P1/P2/P4/P5
 - 分发渠道：Gitee / 镜像站 / 插件市场
 
-## P3 工程（round255 更新）
+## P3 工程（round256 更新）
 
 - ✅ `find` 预建倒排索引：单轴查询 O(命中数)，端到端 P95 135ms → 2.54ms（round250）
 - ✅ 响应契约 `schemaVersion` + 形状快照（round250，1.1.0 起含聚合例字）
@@ -68,6 +71,6 @@
 
 - `semanticApproval=false`；机械共识 ≠ 语义批准，分歧诚实悬置
 - 改数据必先备份 + SHA256；共享 data/src/tests 仅主线串行写
-- 回归必须全绿：run-all 720/0 + standalone 62/62 + typecheck 0
+- 回归必须全绿：run-all 720/0 + standalone 72/72 + typecheck 0
 - holdout 116 条冻结
 - 凭据只入内存/临时文件，不落仓库，用毕即删

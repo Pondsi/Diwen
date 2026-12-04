@@ -100,11 +100,12 @@ fs.copyFileSync(path.join(ROOT, 'LICENSE'), path.join(OUT, 'LICENSE'));
 // 包页 README 每次构建都从仓库 README 生成（单一真相）：相对链接转 GitHub 绝对地址，npm 页不出现 404 链接。
 // 旧实现只在缺失时写占位符，导致 npm 包页长期停在 1.6KB 的过时样例（2026-11-23 复核发现）。
 {
-  const GH = 'https://github.com/Pondsi/dsh-diwen/blob/main/';
+  // 文档链接指向主仓 Pondsi/Diwen（dsh-diwen 是 dsh 插件专用仓，不是核心包的文档源）
+  const GH = 'https://github.com/Pondsi/Diwen/blob/main/';
   let rdm = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   rdm = rdm.replace(/\]\((docs\/[^)]+)\)/g, '](' + GH + '$1)')
     .replace(/\]\((LICENSE|说明\.md|SPONSORS\.md)\)/g, '](' + GH + '$1)');
-  rdm = '> npm 包页。完整说明与当前状态以仓库 README 为准：https://github.com/Pondsi/dsh-diwen\n\n' + rdm;
+  rdm = '> npm 包页。完整说明与当前状态以仓库 README 为准：https://github.com/Pondsi/Diwen\n\n' + rdm;
   fs.writeFileSync(path.join(OUT, 'README.md'), rdm);
 }
 console.log('npm package built:', OUT, 'data files encrypted:', Object.keys(enc).length);

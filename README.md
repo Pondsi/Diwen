@@ -1,4 +1,4 @@
-# dsh-diwen — Diwen (迪文) Concept Coordinate System
+# Diwen (迪文) Concept Coordinate System
 
 > Published to npm as **`diwen`**. The registry is authoritative — check with `npm view diwen version`.
 >
@@ -182,7 +182,7 @@ npx diwen-mcp
 Configure your MCP client with `command=node, args=[<absolute path>/diwen-mcp/server.mjs]`; **3 tools**: `diwen_map`, `diwen_describe`, `diwen_select`. Self-test: `node packages/diwen-mcp/selftest.mjs` (**45/45**).
 
 ### DeepSeek Harness (dsh) plugin
-Cordis shell + npm `diwen` core + deterministic force layer (diwen-dsh@0.3.2): registers `diwen_map`/`diwen_describe` + skill `diwen`; force-layer seams each have settings toggles (`forceSystemPrompt`/`forcePreStep`/`forcePostExecute`). See docs/DSH-FORCE-USAGE.md.
+Cordis shell + npm `diwen` core + deterministic force layer ([`diwen-dsh`](https://www.npmjs.com/package/diwen-dsh), version from its `package.json`): registers `diwen_map`/`diwen_describe` + skill `diwen`; force-layer seams each have settings toggles (`forceSystemPrompt`/`forcePreStep`/`forcePostExecute`). See docs/DSH-FORCE-USAGE.md.
 
 ## Data artifacts in the private repo
 
@@ -217,4 +217,4 @@ LICENSE               license
 - Coverage is not 100% (by Axiom ④ design); words without a concept are preserved verbatim, never fabricated.
 - Most of the 218k concepts are **machine-curated (`semanticApproval=false`)**: the mechanically enforced invariants (id contiguity, form ownership, cross-pack agreement, field-share gate, round-trip determinism) bound the data’s *consistency*, not its *semantic truth*. Semantic approval is a separate, slower process.
 
-Author: Pondsi · https://github.com/Pondsi/dsh-diwen
+Author: Pondsi · https://github.com/Pondsi/Diwen

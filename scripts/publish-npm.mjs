@@ -28,6 +28,20 @@ const DRY = argv.includes('--dry-run');
 const WITH_DOWNSTREAM = argv.includes('--with-downstream');
 const WAIT_SECONDS = Number(argOf('--wait', 600));
 
+// `^x.y.z` 是否盖得住版本 v（只支持 ^ 与 ~ 前缀，本仓只用到这两种）。
+// ^8.20.0 盖 8.20.1 与 8.99.0，不盖 9.0.0；~8.20.0 只盖 8.20.x。
+function caretCovers(range, version) {
+  const m = String(range).match(/^([\^~]?)(\d+)\.(\d+)\.(\d+)/);
+  const v = String(version).match(/^(\d+)\.(\d+)\.(\d+)/);
+  if (!m || !v) return false;
+  const op = m[1];
+  const [rMaj, rMin, rPat] = [Number(m[2]), Number(m[3]), Number(m[4])];
+  const [cMaj, cMin, cPat] = [Number(v[1]), Number(v[2]), Number(v[3])];
+  if (cMaj !== rMaj) return false;
+  if (op === '~') return cMin === rMin && cPat >= rPat;
+  return cMin > rMin || (cMin === rMin && cPat >= rPat);
+}
+
 const token = process.env.NPM_TOKEN || process.env.npm_config_//registry.npmjs.org/:_authToken;
 if (!DRY && !token) {
   console.error('缺少 NPM_TOKEN 环境变量（--dry-run 也需要能解析包内容，但不需要 token）');
@@ -70,10 +84,18 @@ async function waitForVersion(name, version) {
   return false;
 }
 
-const targets = [{ rel: 'packages/diwen', name: 'diwen' }];
-if (WITH_DOWNSTREAM) {
-  targets.push({ rel: 'packages/diwen-mcp', name: 'diwen-mcp' });
-  targets.push({ rel: 'packages/diwen-dsh', name: 'diwen-dsh' });
+// 发布目标：默认核心包；--with-downstream 按依赖顺序连发下游；
+// --dir 只发指定那一个（补发单个包时用，避免重发已发布的包——npm 不允许覆盖同版本）。
+const DIR_ONLY = argOf('--dir', null);
+const targets = [];
+if (DIR_ONLY) {
+  targets.push({ rel: DIR_ONLY, name: JSON.parse(fs.readFileSync(path.join(ROOT, DIR_ONLY, 'package.json'), 'utf8')).name });
+} else {
+  targets.push({ rel: 'packages/diwen', name: 'diwen' });
+  if (WITH_DOWNSTREAM) {
+    targets.push({ rel: 'packages/diwen-mcp', name: 'diwen-mcp' });
+    targets.push({ rel: 'packages/diwen-dsh', name: 'diwen-dsh' });
+  }
 }
 
 for (const t of targets) {
@@ -81,11 +103,12 @@ for (const t of targets) {
   console.log(`\n== ${pkg.name}@${pkg.version}（${t.rel}）==`);
   if (pkg.dependencies?.diwen) {
     const range = pkg.dependencies.diwen;
-    const want = range.replace(/^[\^~]/, '');
     const core = pkgOf('packages/diwen').version;
     console.log(`   依赖 diwen ${range}（本地核心 ${core}）`);
-    if (want !== core) {
-      console.error(`   本地核心版本 ${core} 与下游声明的 ${range} 不一致，先改 package.json 再发`);
+    // 守卫的本意是「下游声明的范围必须盖得住本地核心」，不是「范围下限 == 核心版本」。
+    // ^8.20.0 盖得住 8.20.1；拿字符串相等去比，补丁版就会被误判成不一致。
+    if (!caretCovers(range, core)) {
+      console.error(`   本地核心版本 ${core} 不在下游声明的 ${range} 范围内，先改 package.json 再发`);
       process.exit(1);
     }
   }

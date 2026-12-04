@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>迪文字义服务（L0 字义层） · API 参考</title>
 <style>
+
   :root {
     --paper: #fbfaf7;
     --ink: #23201c;
@@ -58,6 +59,23 @@
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
   th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
   td.muted, .muted { color: var(--muted); }
+  blockquote {
+    border-left: 3px solid var(--zhu); background: var(--zhu-soft);
+    padding: 12px 18px; margin: 18px 0; border-radius: 0 6px 6px 0;
+  }
+  blockquote p { margin: 6px 0; font-size: 14px; }
+  ul, ol { padding-left: 22px; margin: 10px 0; }
+  li { margin: 5px 0; }
+  a { color: var(--zhu); text-decoration: none; border-bottom: 1px solid rgba(168,65,44,.3); }
+  a:hover { border-bottom-color: var(--zhu); }
+  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 640px) {
+    .wrap { padding: 32px 16px 64px; }
+    h1 { font-size: 24px; }
+  }
+  @media print { body { background: #fff; } }
+
+  /* API 文档页特有（端点卡片、方法标签、目录） */
   td.radicals { font-family: "Songti SC", "SimSun", serif; letter-spacing: .12em; line-height: 1.9; }
   .callout {
     border-left: 3px solid var(--zhu); background: var(--zhu-soft);
@@ -77,15 +95,8 @@
   ul.notes li { margin: 4px 0; }
   .toc { font-size: 13.5px; columns: 2; column-gap: 28px; padding-left: 18px; }
   .toc li { margin: 5px 0; break-inside: avoid; }
-  a { color: var(--zhu); text-decoration: none; border-bottom: 1px solid rgba(168,65,44,.3); }
-  a:hover { border-bottom-color: var(--zhu); }
-  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--muted); }
-  @media (max-width: 640px) {
-    .wrap { padding: 32px 16px 64px; }
-    h1 { font-size: 24px; }
-    .toc { columns: 1; }
-  }
-  @media print { .ep { break-inside: avoid; } body { background: #fff; } }
+  @media (max-width: 640px) { .toc { columns: 1; } }
+  @media print { .ep { break-inside: avoid; } }
 </style>
 </head>
 <body>

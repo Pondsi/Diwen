@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SERVICE, ENDPOINTS, SCHEMA_VERSION, SCHEMA_POLICY } from '../src/api-spec.mjs';
 import { RESPONSE_SCHEMA } from '../src/response-schema.mjs';
+import { DOCS_CSS } from './docs-style.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -190,59 +191,8 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(SERVICE.title)} · API 参考</title>
 <style>
-  :root {
-    --paper: #fbfaf7;
-    --ink: #23201c;
-    --muted: #7d766c;
-    --rule: #e3ddd2;
-    --zhu: #a8412c;
-    --zhu-soft: #f3e7e2;
-    --code-bg: #f4f1ea;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 15px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-  }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 56px 24px 96px; }
-  header.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 36px; }
-  h1 {
-    font-family: "Songti SC", "SimSun", "Source Han Serif SC", serif;
-    font-size: 30px; line-height: 1.3; margin: 0 0 10px; font-weight: 600; letter-spacing: .01em;
-  }
-  .sub { color: var(--muted); font-size: 14px; margin: 0; }
-  .badges { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .badge {
-    font-size: 12px; padding: 2px 10px; border: 1px solid var(--rule); border-radius: 999px;
-    color: var(--muted); background: #fff;
-  }
-  .badge.warn { color: var(--zhu); border-color: var(--zhu); background: var(--zhu-soft); }
-  h2 {
-    font-family: "Songti SC", "SimSun", "Source Han Serif SC", serif;
-    font-size: 20px; margin: 52px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule);
-    font-weight: 600;
-  }
-  h3 { font-size: 16px; margin: 34px 0 8px; font-weight: 600; }
-  h4 { font-size: 13px; margin: 22px 0 6px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
-  p { margin: 10px 0; }
-  code {
-    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
-    font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
-  }
-  pre.code {
-    font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
-    font-size: 12.5px; line-height: 1.6; background: var(--code-bg);
-    border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px;
-    overflow-x: auto; margin: 8px 0 4px;
-  }
-  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
-  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
-  td.muted, .muted { color: var(--muted); }
+${DOCS_CSS}
+  /* API 文档页特有（端点卡片、方法标签、目录） */
   td.radicals { font-family: "Songti SC", "SimSun", serif; letter-spacing: .12em; line-height: 1.9; }
   .callout {
     border-left: 3px solid var(--zhu); background: var(--zhu-soft);
@@ -262,15 +212,8 @@ const html = `<!doctype html>
   ul.notes li { margin: 4px 0; }
   .toc { font-size: 13.5px; columns: 2; column-gap: 28px; padding-left: 18px; }
   .toc li { margin: 5px 0; break-inside: avoid; }
-  a { color: var(--zhu); text-decoration: none; border-bottom: 1px solid rgba(168,65,44,.3); }
-  a:hover { border-bottom-color: var(--zhu); }
-  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--muted); }
-  @media (max-width: 640px) {
-    .wrap { padding: 32px 16px 64px; }
-    h1 { font-size: 24px; }
-    .toc { columns: 1; }
-  }
-  @media print { .ep { break-inside: avoid; } body { background: #fff; } }
+  @media (max-width: 640px) { .toc { columns: 1; } }
+  @media print { .ep { break-inside: avoid; } }
 </style>
 </head>
 <body>
