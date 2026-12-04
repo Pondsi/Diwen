@@ -909,6 +909,141 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 <code>docs/bench-pretty.json</code>——它逐对比较同一查询的两种格式，把「这一刻机器多忙」这个共同项抵消掉；
 拿两次独立运行的平均值去比，会被噪声翻成相反结论（round249 就是这么两头都没结论的）。</p>
 
+<h2>行键 ↔ 导出列对照</h2>
+<p><code>fields=</code>（JSON 行键）与 <code>columns=</code>（导出列名）是两套键：导出列可能取嵌套值
+（如 <code>class</code> ← <code>semanticClass.class</code>）。想要「JSON 里要 meaning、semanticClass，
+导出对应 meaning、class 两列」的客户端查下表换算，不用猜嵌套路径。</p>
+<div class="tw"><table class="params">
+  <thead><tr><th>导出列（columns=）</th><th>表头</th><th>取值路径（JSON 行内）</th></tr></thead>
+  <tbody><tr>
+      <td><code>char</code></td><td>字</td>
+      <td><code>char</code></td>
+    </tr>
+<tr>
+      <td><code>cp</code></td><td>码位</td>
+      <td><code>cp</code></td>
+    </tr>
+<tr>
+      <td><code>radical</code></td><td>部首</td>
+      <td><code>radical</code></td>
+    </tr>
+<tr>
+      <td><code>strokes</code></td><td>笔画</td>
+      <td><code>strokes</code></td>
+    </tr>
+<tr>
+      <td><code>pinyin</code></td><td>读音</td>
+      <td><code>pinyin</code></td>
+    </tr>
+<tr>
+      <td><code>class</code></td><td>义类</td>
+      <td><code>semanticClass.class</code></td>
+    </tr>
+<tr>
+      <td><code>liushuClass</code></td><td>六书</td>
+      <td><code>liushu.type</code></td>
+    </tr>
+<tr>
+      <td><code>liushuSource</code></td><td>六书来源</td>
+      <td><code>liushu.source</code></td>
+    </tr>
+<tr>
+      <td><code>liushuFinal</code></td><td>六书定论</td>
+      <td><code>liushuFinal.type</code></td>
+    </tr>
+<tr>
+      <td><code>composition</code></td><td>构形</td>
+      <td><code>composition.text</code></td>
+    </tr>
+<tr>
+      <td><code>ids</code></td><td>IDS</td>
+      <td><code>ids.primary</code></td>
+    </tr>
+<tr>
+      <td><code>phonetic</code></td><td>声旁</td>
+      <td><code>phoneticCandidate.char</code></td>
+    </tr>
+<tr>
+      <td><code>meaningSource</code></td><td>释义来源</td>
+      <td><code>meaningSource</code></td>
+    </tr>
+<tr>
+      <td><code>meaning</code></td><td>释义</td>
+      <td><code>meaning</code></td>
+    </tr></tbody>
+  <tfoot><tr><td colspan="3" class="muted">列序即导出表头列序；路径的首段就是 fields= 的行键。</td></tr></tfoot>
+</table></div>
+<div class="tw"><table class="params">
+  <thead><tr><th>JSON 行键（fields=）</th><th>对应导出列（columns=）</th></tr></thead>
+  <tbody><tr>
+      <td><code>char</code></td>
+      <td><code>char</code></td>
+    </tr>
+<tr>
+      <td><code>cp</code></td>
+      <td><code>cp</code></td>
+    </tr>
+<tr>
+      <td><code>radical</code></td>
+      <td><code>radical</code></td>
+    </tr>
+<tr>
+      <td><code>strokes</code></td>
+      <td><code>strokes</code></td>
+    </tr>
+<tr>
+      <td><code>pinyin</code></td>
+      <td><code>pinyin</code></td>
+    </tr>
+<tr>
+      <td><code>meaning</code></td>
+      <td><code>meaning</code></td>
+    </tr>
+<tr>
+      <td><code>meaningSource</code></td>
+      <td><code>meaningSource</code></td>
+    </tr>
+<tr>
+      <td><code>gap</code></td>
+      <td><span class="muted">（无导出列）</span></td>
+    </tr>
+<tr>
+      <td><code>semanticClass</code></td>
+      <td><code>class</code></td>
+    </tr>
+<tr>
+      <td><code>ids</code></td>
+      <td><code>ids</code></td>
+    </tr>
+<tr>
+      <td><code>composition</code></td>
+      <td><code>composition</code></td>
+    </tr>
+<tr>
+      <td><code>liushu</code></td>
+      <td><code>liushuClass</code>、<code>liushuSource</code></td>
+    </tr>
+<tr>
+      <td><code>liushuFinal</code></td>
+      <td><code>liushuFinal</code></td>
+    </tr>
+<tr>
+      <td><code>phoneticCandidate</code></td>
+      <td><code>phonetic</code></td>
+    </tr>
+<tr>
+      <td><code>kangxiRef</code></td>
+      <td><span class="muted">（无导出列）</span></td>
+    </tr>
+<tr>
+      <td><code>hanyuDazidianRef</code></td>
+      <td><span class="muted">（无导出列）</span></td>
+    </tr></tbody>
+</table></div>
+<p class="muted">空数组表示该行键没有导出列（如 <code>gap</code> 只存在于 JSON）。
+机器可读版见 <code>/schema</code> 的 <code>exportColumns</code>（由 <code>src/find-view.mjs</code> 的
+<code>FIND_COLUMNS[].from</code> 生成，单一事实来源）。</p>
+
 <h2>响应契约版本</h2>
 <p>当前 <code>schemaVersion = 1.4.0</code>。每个 JSON 响应体的第一个字段就是它，
 所有响应（含 400/404）的响应头也带 <code>x-schema-version</code>——CSV/TSV 这类非 JSON 体里没地方写版本号，

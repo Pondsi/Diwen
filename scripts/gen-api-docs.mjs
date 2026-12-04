@@ -185,6 +185,37 @@ function benchTable() {
   背景负载比代码差异更能左右绝对值。要比实现就得靠同进程内交替取样的 <code>scripts/bench-find.mjs</code>。</p>`;
 }
 
+// 行键 ↔ 导出列对照：/find 的 fields= 与 columns= 是两套键（列可能取嵌套值），
+// 表格由 RESPONSE_SCHEMA.exportColumns 渲染，与 /schema 端点同一数据源。
+function exportColumnsTable() {
+  const ec = RESPONSE_SCHEMA.exportColumns;
+  if (!ec || !ec.columns) return '';
+  const colRows = ec.columns.map((c) => `<tr>
+      <td><code>${esc(c.key)}</code></td><td>${esc(c.label)}</td>
+      <td><code>${esc(c.from)}</code></td>
+    </tr>`).join('\n');
+  const rowRows = ec.rowToColumns.map((r) => `<tr>
+      <td><code>${esc(r.rowKey)}</code></td>
+      <td>${r.columns.length ? r.columns.map((k) => `<code>${esc(k)}</code>`).join('、') : '<span class="muted">（无导出列）</span>'}</td>
+    </tr>`).join('\n');
+  return `<h2>行键 ↔ 导出列对照</h2>
+<p><code>fields=</code>（JSON 行键）与 <code>columns=</code>（导出列名）是两套键：导出列可能取嵌套值
+（如 <code>class</code> ← <code>semanticClass.class</code>）。想要「JSON 里要 meaning、semanticClass，
+导出对应 meaning、class 两列」的客户端查下表换算，不用猜嵌套路径。</p>
+<div class="tw"><table class="params">
+  <thead><tr><th>导出列（columns=）</th><th>表头</th><th>取值路径（JSON 行内）</th></tr></thead>
+  <tbody>${colRows}</tbody>
+  <tfoot><tr><td colspan="3" class="muted">列序即导出表头列序；路径的首段就是 fields= 的行键。</td></tr></tfoot>
+</table></div>
+<div class="tw"><table class="params">
+  <thead><tr><th>JSON 行键（fields=）</th><th>对应导出列（columns=）</th></tr></thead>
+  <tbody>${rowRows}</tbody>
+</table></div>
+<p class="muted">空数组表示该行键没有导出列（如 <code>gap</code> 只存在于 JSON）。
+机器可读版见 <code>/schema</code> 的 <code>exportColumns</code>（由 <code>src/find-view.mjs</code> 的
+<code>FIND_COLUMNS[].from</code> 生成，单一事实来源）。</p>`;
+}
+
 // ── 页面 ──────────────────────────────────────────────────────
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -286,6 +317,8 @@ ${classTable()}
 需要人读就传 <code>pretty=1</code>。测量脚本是 <code>scripts/bench-pretty.mjs</code>，原始数据在
 <code>docs/bench-pretty.json</code>——它逐对比较同一查询的两种格式，把「这一刻机器多忙」这个共同项抵消掉；
 拿两次独立运行的平均值去比，会被噪声翻成相反结论（round249 就是这么两头都没结论的）。</p>
+
+${exportColumnsTable()}
 
 <h2>响应契约版本</h2>
 <p>当前 <code>schemaVersion = ${esc(SCHEMA_VERSION)}</code>。每个 JSON 响应体的第一个字段就是它，

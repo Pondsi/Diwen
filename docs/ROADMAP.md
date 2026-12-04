@@ -29,19 +29,21 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 历史已于 round258 清理为单根提交（`--fresh-history`），旧的 Diwen 全量内容在该仓不再可达
 （主仓与 Gitee 仍保留全部内容与历史）。
 
-## P1 数据质量（进行中）
+## P1 数据质量（round261 收口）
 
-1. **语义审定**：余 67,353 义。缺第二族票的由本地 35B 补票（余约 6 千），修复后义项走「修复后重投」（v5 规则：提出修正者不得自批）。
-2. **修复队列**：5,861 义已按双族一致 needs-fix 修好定义，待在 ollama 空窗用 qwen3:8b + mimo 双族复审后升级。
+> round261 核准：本节旧数（67,353 / 5,861 / 42 句）系 round221 之前的口径，已过期；以下为当前真相。
+
+1. **语义审定**：✅ **可升级队列清零**。round261 尾批 55 义用 gemma3:12b + qwen3:8b + mimo-v2.6-flash 三族盲审（评审者授权全 ollama 模型 + MiMo 族），52 一致 + 2 超多数 + 1 补票升级，0 拦截。verified 现 **215,122 义 / 213,900 面**。规则不变：v5/v6（2/3 非同族超多数；修复后重投；提出修正者不得自批；semanticApproval=false）。
+2. **修复队列**：✅ 清零（round221 mimo 复审收尾 + round261 共识重算 repairedWaiting=0）。
 3. **剔除台账**：`data/zh-sense-candidates-rejected.json` 214 义（生造词/污染词），保留可回滚。
-4. **概念合并候选**：多义面存在大量近义重复义项（如「论述并证明」vs「用论据表明为真」），已随弃权项记录，待出合并清单。
+4. **概念合并候选**：✅ 清单已出 **`docs/SENSE-MERGE-CANDIDATES.md`**（机械预筛 3 对定义全等 + mimo-v2.6-flash 单族语义筛查近重复义项对；仅候选清单，按 docs/CONCEPT-MERGE-DECISION.md 默认不合并、不执行任何合并）。
 
-## P1.2 gold 重建（进行中）
+## P1.2 gold 重建（✅ ±3pp 已达成，round181 权威复算）
 
-- 目标：把 gold 从 1,024 义扩到 1,061 对规模，重启 ±3pp 认证。
+- 原目标（gold 扩多义面规模 + CI 收紧 ±3pp）**已达成**：gold 2,889 句 / 1,024 义项，确定性基线 A_D=0.288（832/2889），义项 cluster 95% CI 半宽 **±2.81pp**（权威口径，ρ_anova≈0.549）；产品口径 ±3.07pp 已认证（冻结 holdout 116）。见 docs/DIWEN-ZH-USABILITY-PROOF.md §2/§3.3。
 - 方法：义项定义 → 受控生成句 → **异族盲标**（选项用义项定义、允许弃权）。
-- 现状：句源 96 对；盲标 42 句（36 判对 / 2 判错 / 4 弃权）；新 gold 上机械基线 0.2778（36 句，CI 宽）。
-- 下一步：扩到 792 个多义面义项对，用同词兄弟义项做干扰，收紧 CI 至 ±3pp。
+- 现状：gold-draft `data/zh-sense-gold-draft.json` 3,783 句 / 1,471 义面对（多义面 1,260，远超原 792 目标）；盲标库 qwen4 2,889 + mimo 3,325 句（另 deepseek 600 / qwen4-A 436）。
+- 旧数校准：原记「盲标 42 句 / 机械基线 0.2778」系 round129 早期口径，以 proof 文档 round181 复算为准。
 
 ## P2（已设计未实现 —— 三项均**不实施**，依据见下）
 
@@ -85,9 +87,11 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ /schema 字段按端点标注 usedIn（实测快照观测到的端点清单，round260）
 - ✅ /schema 行键↔导出列换算表 exportColumns（由 FIND_COLUMNS 单一来源生成，round260）
 - ✅ 性能基线复测 docs/bench-serve-2026-12.json（round260；绝对值跨会话不可比）
+- ✅ exportColumns 行键↔导出列对照表进 API 文档站（round261）
+- ✅ P1 语义审定尾批 55 义三族盲审清零 + 概念合并候选清单 docs/SENSE-MERGE-CANDIDATES.md（round261，数据侧）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
-**工程侧可执行计划已收口**（round260 收掉了 round259 交接文档 §六 的全部可执行建议）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND260.md 第五节；真正的下一步是数据侧（P1 语义审定 / P1.2 gold），需要可用的模型投票环境。
+**工程侧可执行计划已收口**（round261 数据侧也收口：P1 队列清零、P1.2 ±3pp 早已达成、合并候选清单已出）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND261.md 第五节。
 
 ## 工程纪律（不变）
 
