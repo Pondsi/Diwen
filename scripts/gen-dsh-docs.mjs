@@ -31,11 +31,13 @@ const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
 
-// 行内格式：`code`、**bold**、[text](url)。顺序：先转义，再补标记。
+// 行内格式：`code`、**bold**、*italic*、[text](url)。顺序：先转义，再补标记，
+// 粗体在斜体之前（否则 **a** 会被斜体规则吃掉一层星号）。
 function inline(s) {
   let out = esc(s);
   out = out.replace(/`([^`]+)`/g, (_, c) => `<code>${c}</code>`);
   out = out.replace(/\*\*([^*]+)\*\*/g, (_, b) => `<strong>${b}</strong>`);
+  out = out.replace(/\*([^*]+)\*/g, (_, b) => `<em>${b}</em>`);
   out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => {
     // 站内相对链接改写到本站页面：docs/DSH-FORCE-USAGE.md → force-usage.html
     let href = u;
@@ -45,18 +47,18 @@ function inline(s) {
   return out;
 }
 
-// markdown → HTML（只覆盖 README 用到的结构）
+// markdown → HTML（覆盖两份源文档用到的结构；新增结构时 tests/dsh-docs.mjs
+// 的「逐行片段必须出现在 HTML 里」会抓到丢内容，但抓不到格式降级——所以加结构要顺手补这里）
 function mdToHtml(md) {
   const lines = md.split('\n');
   const out = [];
   let inCode = false;
-  let codeLang = '';
   let codeBuf = [];
-  let inList = false;
+  let listType = null;   // null | 'ul' | 'ol'
   let inTable = false;
   let tableBuf = [];
 
-  const closeList = () => { if (inList) { out.push('</ul>'); inList = false; } };
+  const closeList = () => { if (listType) { out.push(`</${listType}>`); listType = null; } };
   const closeTable = () => {
     if (!inTable) return;
     out.push('<div class="tw"><table>');
@@ -71,6 +73,14 @@ function mdToHtml(md) {
     inTable = false;
     tableBuf = [];
   };
+  // 列表项：无序 / 有序 / 缩进的嵌套项都当列表项处理（不做多级缩进渲染——
+  // 那是格式降级不是丢内容，真需要时再补）
+  const openList = (want) => {
+    if (listType === want) return;
+    closeList();
+    out.push(`<${want}>`);
+    listType = want;
+  };
 
   for (const raw of lines) {
     const line = raw.replace(/\r$/, '');
@@ -81,19 +91,21 @@ function mdToHtml(md) {
       } else codeBuf.push(line);
       continue;
     }
-    if (/^```/.test(line)) { closeList(); closeTable(); inCode = true; codeLang = line.slice(3).trim(); continue; }
+    if (/^```/.test(line)) { closeList(); closeTable(); inCode = true; continue; }
     if (/^\|/.test(line)) { closeList(); inTable = true; tableBuf.push(line); continue; }
     closeTable();
 
     if (/^### /.test(line)) { closeList(); out.push(`<h4>${inline(line.slice(4))}</h4>`); continue; }
     if (/^## /.test(line)) { closeList(); out.push(`<h2>${inline(line.slice(3))}</h2>`); continue; }
     if (/^# /.test(line)) { closeList(); out.push(`<h3>${inline(line.slice(2))}</h3>`); continue; }
+    if (/^-{3,}\s*$/.test(line)) { closeList(); out.push('<hr>'); continue; }
     if (/^>/.test(line)) { closeList(); out.push(`<blockquote><p>${inline(line.replace(/^>\s?/, ''))}</p></blockquote>`); continue; }
-    if (/^[-*] /.test(line)) {
-      if (!inList) { out.push('<ul>'); inList = true; }
-      out.push(`<li>${inline(line.slice(2))}</li>`);
-      continue;
-    }
+
+    const ol = line.match(/^\s*(\d+)\.\s+(.*)$/);
+    const ul = line.match(/^\s*[-*]\s+(.*)$/);
+    if (ol) { openList('ol'); out.push(`<li>${inline(ol[2])}</li>`); continue; }
+    if (ul) { openList('ul'); out.push(`<li>${inline(ul[1])}</li>`); continue; }
+
     closeList();
     if (line.trim() === '') continue;
     out.push(`<p>${inline(line)}</p>`);

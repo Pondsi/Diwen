@@ -7,21 +7,27 @@
 | 概念数 | 218,529（194 语义场） |
 | 语义审定覆盖 | verified **149,596** / 待定 67,353 ≈ **69.0%** |
 | abstract1 场占比 | 37.5%（两族一致写场 6,642 后） |
-| npm | `diwen@8.20.1` / `diwen-mcp@8.20.1` / `diwen-dsh@8.20.1`（下游依赖核心 `^8.20.0`；契约 schemaVersion 1.4.0） |
+| npm | `diwen@8.21.0` / `diwen-mcp@8.21.0` / `diwen-dsh@8.21.0`（下游依赖核心 `^8.21.0`；契约 schemaVersion 1.4.0） |
 | 许可 | 署名即用：任何使用/修改/再分发/引用片段都须保留作者 **Pondsi** |
 | API 文档站 | <https://pondsi.github.io/Diwen/>（GitHub Pages，由 `.github/workflows/pages.yml` 发布 `docs/api`） |
 | 回归 | run-all 720/0 + SELFTEST OK、standalone 72/72、typecheck 0（本机未装 tsc 时跳过） |
 
-## 仓库拓扑（2026-12-04 更新）
+## 仓库拓扑（2026-12-04 真分仓）
 
-| 仓库 | 角色 | 内容 |
+| 仓库 | 角色 | 内容与站点 |
 |---|---|---|
-| 本地 `Diwen` + Gitee `pondsi/Diwen` | **全量仓 / 控制面** | 全部源码、数据、技术文档、测试、路线图、签发与构建工具 |
-| GitHub `Pondsi/Diwen` | **主仓（公开）** | 与全量仓同 commit；核心包 `diwen` 的文档源，Pages 发布 `docs/api`（字义 API 参考） |
-| GitHub `Pondsi/dsh-diwen` | **dsh 插件专用仓（公开）** | 与主仓同 commit；面向 dsh 插件用户，Pages 发布 `docs/dsh`（插件安装、强制层开关） |
+| 本地 `Diwen` + Gitee `pondsi/Diwen` + GitHub `Pondsi/Diwen` | **全量仓 / 控制面 / 主仓** | 全部源码、数据、文档、测试；Pages 发布 `docs/api`（字义 API 参考） |
+| GitHub `Pondsi/dsh-diwen` | **dsh 插件专属仓（真分仓）** | **只有插件**：`index.js`/`package.json`/`skills/`/`README.md` + `docs/`（插件文档站）；Pages 发布 `docs/` |
 
-三仓六处（两分支 × 三远端）保持同一 commit；**站点内容按仓库挑目录**（`pages.yml` 的
-`github.repository` 分支），不是同一份页面放三处。dsh-diwen 不是主仓的镜像——它是 dsh 插件的门面。
+**推送方式不同**（重要）：
+
+- 本地 → `origin`/`gitee`：`git push <remote> main delivery`（两仓四处同 commit）
+- 本地 → `dsh`：**只能走 `node scripts/sync-dsh-repo.mjs`**——它把「插件包 + 插件文档站」
+  组装成插件专属树，在 dsh/main 之上提交后推送。直接 `git push dsh` 会把全量内容推回去
+  （会被拒：非快进；若真要破坏需 force，别做）。
+
+dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克隆目录` 直接可用。
+历史里仍保留旧的 Diwen 内容（未 force-push）；要连历史一起清掉是单独的、不可逆的决定。
 
 ## P1 数据质量（进行中）
 
@@ -45,7 +51,7 @@
 - 噪声 NL 的 P1/P2/P4/P5
 - 分发渠道：Gitee / 镜像站 / 插件市场
 
-## P3 工程（round256 更新）
+## P3 工程（round257 更新）
 
 - ✅ `find` 预建倒排索引：单轴查询 O(命中数)，端到端 P95 135ms → 2.54ms（round250）
 - ✅ 响应契约 `schemaVersion` + 形状快照（round250，1.1.0 起含聚合例字）
@@ -65,6 +71,9 @@
 - ✅ CLI 的 `--fields` / `--after` 与 HTTP 对齐（round255）
 - ✅ 游标稳定性测试（合成索引，数据变更后旧游标仍正确，round255）
 - ✅ 导出响应 `x-next-cursor` 游标头（游标字形段改 U+XXXX 纯 ASCII，round255）
+- ✅ dsh-diwen 真分仓：`scripts/sync-dsh-repo.mjs` 组装插件专属树（round257）
+- ✅ 发版前自动查 README 硬编码版本号（`publish-smoke` A3，round257）
+- ✅ 游标稳定性测试升级到真数据（55,000 条真记录，round257）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 ## 工程纪律（不变）

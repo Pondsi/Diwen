@@ -1,14 +1,9 @@
-# 把文档站发布到 GitHub Pages。
+# 把 API 参考站（docs/api）发布到 GitHub Pages。
 #
-# **按仓库选内容**：这份 workflow 被推到三个仓（同一个 commit），但三个仓的用途不同——
-#   Pondsi/Diwen     = Diwen 主仓（核心包的文档源）→ docs/api（字义 API 参考）
-#   Pondsi/dsh-diwen = dsh 插件专用仓 → docs/dsh（插件安装、强制层开关）
-# 所以部署前先按 github.repository 挑目录。不是「同一份内容放三个地方」，
-# 而是「同一份代码，各自发布各自该讲的东西」。
-#
-# 页面都不在 CI 里重新生成：docs/api 由 scripts/gen-api-docs.mjs、docs/dsh 由
-# scripts/gen-dsh-docs.mjs 在本机生成并提交，CI 里没有那 55,000 条数据。
-# 页面与契约/README 是否同步由 tests/api-docs.mjs、tests/dsh-docs.mjs 守。
+# 只在 Pondsi/Diwen（主仓）跑：dsh-diwen 已是插件专属仓，有自己的 workflow
+# （由 scripts/sync-dsh-repo.mjs 生成，发 docs/），不再共用这一份。
+# 页面不在 CI 里重新生成：docs/api 由 scripts/gen-api-docs.mjs 在本机生成并提交，
+# CI 里没有那 55,000 条数据。与契约是否同步由 tests/api-docs.mjs 守。
 #
 # 两个踩过坑的细节：
 #   1) deploy-pages 与 upload-artifact 之间有竞态：artifact 刚上传完，元数据接口
@@ -24,7 +19,6 @@ on:
     branches: [main]
     paths:
       - 'docs/api/**'
-      - 'docs/dsh/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -46,22 +40,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select content by repository
-        id: content
-        run: |
-          if [ "$GITHUB_REPOSITORY" = "Pondsi/Diwen" ]; then
-            echo "path=docs/api" >> "$GITHUB_OUTPUT"
-            echo "Pondsi/Diwen → docs/api（字义 API 参考）"
-          else
-            echo "path=docs/dsh" >> "$GITHUB_OUTPUT"
-            echo "$GITHUB_REPOSITORY → docs/dsh（dsh 插件文档）"
-          fi
-
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ steps.content.outputs.path }}
+          path: docs/api
 
       # 等元数据接口能看见这份 artifact 再部署（见文件头第 1 条）
       - name: Wait for the pages artifact to be visible
@@ -96,3 +79,4 @@ jobs:
           done
           echo "::error::published site did not return 200"
           exit 1
+

@@ -184,7 +184,7 @@ npx diwen-mcp
 Configure your MCP client with `command=node, args=[<absolute path>/diwen-mcp/server.mjs]`; **3 tools**: `diwen_map`, `diwen_describe`, `diwen_select`. Self-test: `node packages/diwen-mcp/selftest.mjs` (**45/45**).
 
 ### DeepSeek Harness (dsh) plugin
-Cordis shell + npm `diwen` core + deterministic force layer ([`diwen-dsh`](https://www.npmjs.com/package/diwen-dsh), version from its `package.json`): registers `diwen_map`/`diwen_describe` + skill `diwen`; force-layer seams each have settings toggles (`forceSystemPrompt`/`forcePreStep`/`forcePostExecute`). See docs/DSH-FORCE-USAGE.md.
+Cordis shell + npm `diwen` core + deterministic force layer ([`diwen-dsh`](https://www.npmjs.com/package/diwen-dsh), version from its `package.json`): registers `diwen_map`/`diwen_describe` + skill `diwen`; force-layer seams each have settings toggles (`forceSystemPrompt`/`forcePreStep`/`forcePostExecute`). See [docs/DSH-FORCE-USAGE.md](https://github.com/Pondsi/Diwen/blob/main/docs/DSH-FORCE-USAGE.md).
 
 ## Data artifacts in the private repo
 

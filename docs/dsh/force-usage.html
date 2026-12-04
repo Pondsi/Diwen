@@ -117,12 +117,14 @@
 </ul>
 <h2>3. 推荐：确定性闭环（不替换循环）</h2>
 <p>组合多个 seam 形成&quot;迪文强制层&quot;，作用域化绑定子代理 preset：</p>
-<p>1. <strong>pre-step</strong>：把进入模型的语义内容先经 diwen_map 投影为概念坐标（改写输入）。</p>
-<p>2. <strong>post-execute + deferContext</strong>：每个工具结果追加迪文坐标，保证机器间传递确定性。</p>
-<p>3. <strong>compaction seam</strong>：上下文摘要强制走迪文（替换 ctx.compaction）。</p>
-<p>4. <strong>messageProjection</strong>：历史投影为迪文坐标，跨回合稳定。</p>
-<p>5. <strong>subagent outputSchema / 自定义 provider</strong>：子代理通讯强制迪文格式。</p>
-<p>6. <strong>systemPrompt required 段</strong>：硬指令兜底。</p>
+<ol>
+<li><strong>pre-step</strong>：把进入模型的语义内容先经 diwen_map 投影为概念坐标（改写输入）。</li>
+<li><strong>post-execute + deferContext</strong>：每个工具结果追加迪文坐标，保证机器间传递确定性。</li>
+<li><strong>compaction seam</strong>：上下文摘要强制走迪文（替换 ctx.compaction）。</li>
+<li><strong>messageProjection</strong>：历史投影为迪文坐标，跨回合稳定。</li>
+<li><strong>subagent outputSchema / 自定义 provider</strong>：子代理通讯强制迪文格式。</li>
+<li><strong>systemPrompt required 段</strong>：硬指令兜底。</li>
+</ol>
 <ul>
 <li>优点：不侵入循环、可作用域化（仅对需确定性的子代理/环节强制）、保留模型灵活性。</li>
 <li>缺点：需实现多个 seam 插件并测试；compaction/投影替换需跟进 dsh 版本演进。</li>

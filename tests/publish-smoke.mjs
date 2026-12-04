@@ -79,6 +79,35 @@ if (!fs.existsSync(path.join(PKG, 'package.json'))) {
   }
 }
 
+// ── A3. 发布版 README 不得硬编码版本号 ─────────────────────
+// 事故原型（同类错已犯三次）：`diwen-dsh@0.3.2`、`依赖 ^6.7.0`、日志示例 `v6.3.2 ready`
+// 全都写死在 README 里，包升到 8.x 后它们还在指着旧版本——而「写死必过期」没有自动闸。
+//
+// 规则只针对**会过期的当前态声明**：
+//   package@x.y.z（@8.1.0 这种包版本钉死）
+//   ^x.y.z / ~x.y.z（依赖范围钉死）
+//   vx.y.z（日志示例里的版本）
+//   「当前版本 x.y.z」
+// 不拦裸的 x.y.z：那是历史事实（「What's new in 6.15.0」「diwen 6.3.0 起含 X」），
+// 它们不会过期，拦了反而逼着人把历史改没。
+const STALE_VERSION = [
+  { re: /\b(diwen|diwen-mcp|diwen-dsh)@\d+\.\d+\.\d+/, why: '包版本钉死（应只提包名，版本看 npm）' },
+  { re: /[\^~]\d+\.\d+\.\d+/, why: '依赖范围钉死（应指向 package.json）' },
+  { re: /\bv\d+\.\d+\.\d+\b/, why: '日志示例里的版本钉死（应写 v<版本号>）' },
+  { re: /当前版本[^\d]*\d+\.\d+\.\d+/, why: '「当前版本 X.Y.Z」会过期（应指向 package.json / npm）' },
+];
+{
+  for (const name of ['diwen', 'diwen-mcp', 'diwen-dsh']) {
+    const rdm = fs.readFileSync(path.join(CWD, 'packages', name, 'README.md'), 'utf8');
+    const bad = [];
+    for (const { re, why } of STALE_VERSION) {
+      for (const m of rdm.matchAll(new RegExp(re.source, 'g'))) bad.push(`${JSON.stringify(m[0])} —— ${why}`);
+    }
+    if (bad.length) fail(`${name}: README 硬编码了版本号：${bad.join('；')}`);
+    else ok();
+  }
+}
+
 // ── B. 隔离目录运行 ──
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'diwen-smoke-'));
 const stage = path.join(tmpRoot, 'diwen');
@@ -150,4 +179,4 @@ try {
 }
 
 console.log(`发布形态冒烟通过 ${passed} 项`);
-if (passed !== 11) { console.error(`期望 11 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 14) { console.error(`期望 14 项，实为 ${passed} 项`); process.exit(1); }

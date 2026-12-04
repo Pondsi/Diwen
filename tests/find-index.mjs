@@ -573,5 +573,60 @@ const records = [...base.meaningMap.values()];
   ok();
 }
 
+// ── 18. 真数据上的游标稳定性（在 55,000 条真记录上做变更）──
+// 第 17 项用合成索引证明语义；这一项在**真数据分布**上再做一遍：
+// 真实的笔画分布、真实的义阙比例、真实的桶大小，合成数据造不出这些。
+// 做法：建索引 A → 取游标 → 临时改一条真记录的笔画（挪到队尾）→ 建索引 B
+// → 用 A 的旧游标在 B 上翻页，必须与「B 中该键之后的全部记录」逐条一致。
+// 临时改动用 try/finally 还原；本文件是独立进程，失败也不会污染别的测试。
+{
+  const realBase = loadLangBase('zh');
+  const idxA = buildFindIndex(realBase.meaningMap, realBase.meaningScope);
+  assert.equal(idxA.all.length, 55000);
+
+  const cursorRec = idxA.all[200];
+  const cursorStr = encodeCursor('strokes', cursorRec);
+  const parsed = parseCursor('strokes', cursorStr);
+  assert.equal(parsed.char, cursorRec.char);
+
+  // 取一条排在游标之前的真记录，改成大笔画——它会挪到队尾，行号整体位移
+  const victim = idxA.all[50];
+  const oldStrokes = victim.strokes;
+  assert.ok(compareRecord(victim, cursorRec) < 0, '受害者必须原本排在游标之前');
+
+  victim.strokes = 999;
+  try {
+    const idxB = buildFindIndex(realBase.meaningMap, realBase.meaningScope);
+    // 用旧游标翻完 B
+    const seen = [];
+    let after = parsed;
+    let pages = 0;
+    for (;;) {
+      const { page, more } = searchFindIndex(idxB, {}, { limit: 500, afterRec: after });
+      if (!page.length) break;
+      seen.push(...page.map(r => r.char));
+      after = parseCursor('strokes', encodeCursor('strokes', page[page.length - 1]));
+      pages += 1;
+      assert.ok(pages < 200, '真数据游标翻页不终止');
+      if (!more) break;
+    }
+    const expected = idxB.all.filter(r => compareRecord(r, cursorRec) > 0).map(r => r.char);
+    assert.deepEqual(seen, expected, '旧游标在真数据变更后必须给出「该键之后」的全部记录');
+    assert.equal(new Set(seen).size, seen.length, '不得重复');
+    assert.ok(seen.includes(victim.char), '受害者挪到游标之后，必须出现在结果里');
+    assert.ok(!seen.includes(cursorRec.char), '游标行本身不得再出现');
+
+    // 对照：行号游标在同样变更下必然错位（这正是要用 after 的理由）
+    const offsetPage = searchFindIndex(idxB, {}, { offset: 201, limit: 50 }).page.map(r => r.char);
+    assert.notDeepEqual(offsetPage, seen.slice(0, 50), '数据变更后 offset 与游标必须分叉');
+    ok();
+  } finally {
+    victim.strokes = oldStrokes;
+  }
+  // 还原后索引缓存里的排序仍指向旧顺序，但本文件到此为止；显式确认还原
+  assert.equal(victim.strokes, oldStrokes);
+  ok();
+}
+
 console.log(`find 倒排索引通过 ${passed} 项`);
-if (passed !== 24) { console.error(`期望 24 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 26) { console.error(`期望 26 项，实为 ${passed} 项`); process.exit(1); }

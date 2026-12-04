@@ -101,5 +101,72 @@ ok();
   ok();
 }
 
+// 7) 逐行片段必须出现在 HTML 里——转换器不能静默吞内容
+// 节标题比对只能抓「少了一节」，抓不住「某段被吞」。这里把源 markdown 每一行
+// 剥掉语法后当作文本片段，逐个去 HTML 里找；找不到就是丢了。
+//
+// 比对的是**剥掉标签后的纯文本**：HTML 里 `<code><a>diwen</a></code>` 这类
+// 标签会打断连续文本，拿片段直接子串匹配会误报「丢了」。
+{
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const stripInline = (s) => s
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  function fragmentsOf(md) {
+    const frags = [];
+    let inCode = false;
+    for (const raw of md.split('\n')) {
+      const line = raw.replace(/\r$/, '');
+      if (/^```/.test(line)) { inCode = !inCode; continue; }
+      if (inCode) { if (line.trim()) frags.push({ kind: 'code', text: line.trim() }); continue; }
+      let s = line.trim();
+      if (!s) continue;
+      if (/^\|/.test(s)) {
+        // 表格：逐格查（单元格在 HTML 里不连续），格内同样去行内语法
+        for (const c of s.split('|').map(x => x.trim())) {
+          const t = stripInline(c);
+          if (t && !/^:?-{2,}:?$/.test(t)) frags.push({ kind: 'cell', text: t.trim() });
+        }
+        continue;
+      }
+      s = s.replace(/^#+\s*/, '').replace(/^>\s*/, '').replace(/^[-*]\s+/, '')
+        .replace(/^\d+\.\s+/, '').replace(/^\s+[-*]\s+/, '').replace(/^---+\s*$/, '');
+      if (!s) continue;
+      s = stripInline(s);
+      if (s.trim()) frags.push({ kind: 'text', text: s.trim() });
+    }
+    return frags;
+  }
+
+  for (const [src, out] of [[README, INDEX], [FORCE_MD, FORCE]]) {
+    const md = read(src);
+    const html = read(out);
+    // 剥标签、保留实体——片段侧用 esc()，两侧都在「实体化」的同一空间里比
+    const plain = html.replace(/<[^>]*>/g, '');
+    const frags = fragmentsOf(md);
+    assert.ok(frags.length >= 20, `${src} 片段太少（${frags.length}），解析可能坏了`);
+    const lost = frags.filter(f => !plain.includes(esc(f.text))).map(f => `${f.kind}:${f.text.slice(0, 30)}`);
+    assert.deepEqual(lost, [], `${path.relative(ROOT, out)} 丢了这些内容片段：${lost.join(' | ')}`);
+
+    // 反向自检：把某个真实片段从纯文本里挖掉，必须被判定为「丢」——否则这条检查在空转
+    const sample = frags.find(f => f.kind === 'text' && f.text.length > 12);
+    assert.ok(sample, '应有可挖片段');
+    const plainWithout = plain.split(esc(sample.text)).join('');
+    assert.ok(!plainWithout.includes(esc(sample.text)), '挖掉后必须匹配不到');
+    assert.ok(plain.includes(esc(sample.text)), '原样必须匹配到');
+  }
+  ok();
+}
+
+// 8) 格式不能静默降级：有序列表必须是 <ol>（曾被当普通段落渲染）
+{
+  assert.ok(read(FORCE).includes('<ol>'), 'DSH-FORCE-USAGE.md 的有序列表必须渲染成 <ol>');
+  assert.ok(read(FORCE).includes('</ol>'), '<ol> 必须闭合');
+  assert.ok(read(INDEX).includes('<ul>'), 'README 的无序列表必须渲染成 <ul>');
+  ok();
+}
+
 console.log(`dsh 文档站通过 ${passed} 项`);
-if (passed !== 6) { console.error(`期望 6 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 8) { console.error(`期望 8 项，实为 ${passed} 项`); process.exit(1); }
