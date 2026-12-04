@@ -193,7 +193,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 <section class="ep" id="ep-3">
     <h3><span class="method">GET</span><code class="path">/schema</code></h3>
     <p class="ep-summary">机器可读的契约自述</p>
-    <p>返回全部端点、每个端点的参数，以及响应里每个字段的类型与含义。客户端可以据此自校验，不必把文档抄进代码。字段类型手写声明，再由 15 份实测形状快照反向核对——缺说明或类型与实际响应不符，生成脚本会直接失败，所以这里的内容不会悄悄过期。</p>
+    <p>返回全部端点、每个端点的参数，以及响应里每个字段的类型与含义。字段表带 usedIn（哪些端点实测出现过该字段），exportColumns 给出 fields= 行键与 columns= 导出列的换算表。客户端可以据此自校验，不必把文档抄进代码。字段类型手写声明，再由 15 份实测形状快照反向核对——缺说明或类型与实际响应不符，生成脚本会直接失败，所以这里的内容不会悄悄过期。</p>
     <h4>参数</h4>
     <p class="muted">无参数。</p>
     <h4>调用示例</h4>
@@ -227,24 +227,201 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       &quot;path&quot;: &quot;available&quot;,
       &quot;type&quot;: &quot;array&quot;,
       &quot;since&quot;: &quot;1.0.0&quot;,
+      &quot;usedIn&quot;: [
+        &quot;/find&quot;
+      ],
       &quot;description&quot;: &quot;该接口可接受的取值/参数清单，便于调用方自纠&quot;
     },
     {
       &quot;path&quot;: &quot;cache&quot;,
       &quot;type&quot;: &quot;object&quot;,
       &quot;since&quot;: &quot;1.0.0&quot;,
+      &quot;usedIn&quot;: [
+        &quot;/health&quot;
+      ],
       &quot;description&quot;: &quot;进程内 LRU 的实时计数&quot;
     },
     {
       &quot;path&quot;: &quot;cache.bytes&quot;,
       &quot;type&quot;: &quot;number&quot;,
       &quot;since&quot;: &quot;1.0.0&quot;,
+      &quot;usedIn&quot;: [
+        &quot;/health&quot;
+      ],
       &quot;description&quot;: &quot;当前缓存占用字节&quot;
     },
-    &quot;…（共 205 条，完整内容见响应本身）&quot;
-  ]
+    &quot;…（共 215 条，完整内容见响应本身）&quot;
+  ],
+  &quot;exportColumns&quot;: {
+    &quot;note&quot;: &quot;fields= 参数用 JSON 行键，columns= 参数用导出列名；导出列可能取嵌套值（如 class ← semanticClass.class）。按 columns 与 rowToColumns 两张表换算。&quot;,
+    &quot;columns&quot;: [
+      {
+        &quot;key&quot;: &quot;char&quot;,
+        &quot;label&quot;: &quot;字&quot;,
+        &quot;from&quot;: &quot;char&quot;
+      },
+      {
+        &quot;key&quot;: &quot;cp&quot;,
+        &quot;label&quot;: &quot;码位&quot;,
+        &quot;from&quot;: &quot;cp&quot;
+      },
+      {
+        &quot;key&quot;: &quot;radical&quot;,
+        &quot;label&quot;: &quot;部首&quot;,
+        &quot;from&quot;: &quot;radical&quot;
+      },
+      {
+        &quot;key&quot;: &quot;strokes&quot;,
+        &quot;label&quot;: &quot;笔画&quot;,
+        &quot;from&quot;: &quot;strokes&quot;
+      },
+      {
+        &quot;key&quot;: &quot;pinyin&quot;,
+        &quot;label&quot;: &quot;读音&quot;,
+        &quot;from&quot;: &quot;pinyin&quot;
+      },
+      {
+        &quot;key&quot;: &quot;class&quot;,
+        &quot;label&quot;: &quot;义类&quot;,
+        &quot;from&quot;: &quot;semanticClass.class&quot;
+      },
+      {
+        &quot;key&quot;: &quot;liushuClass&quot;,
+        &quot;label&quot;: &quot;六书&quot;,
+        &quot;from&quot;: &quot;liushu.type&quot;
+      },
+      {
+        &quot;key&quot;: &quot;liushuSource&quot;,
+        &quot;label&quot;: &quot;六书来源&quot;,
+        &quot;from&quot;: &quot;liushu.source&quot;
+      },
+      {
+        &quot;key&quot;: &quot;liushuFinal&quot;,
+        &quot;label&quot;: &quot;六书定论&quot;,
+        &quot;from&quot;: &quot;liushuFinal.type&quot;
+      },
+      {
+        &quot;key&quot;: &quot;composition&quot;,
+        &quot;label&quot;: &quot;构形&quot;,
+        &quot;from&quot;: &quot;composition.text&quot;
+      },
+      {
+        &quot;key&quot;: &quot;ids&quot;,
+        &quot;label&quot;: &quot;IDS&quot;,
+        &quot;from&quot;: &quot;ids.primary&quot;
+      },
+      {
+        &quot;key&quot;: &quot;phonetic&quot;,
+        &quot;label&quot;: &quot;声旁&quot;,
+        &quot;from&quot;: &quot;phoneticCandidate.char&quot;
+      },
+      {
+        &quot;key&quot;: &quot;meaningSource&quot;,
+        &quot;label&quot;: &quot;释义来源&quot;,
+        &quot;from&quot;: &quot;meaningSource&quot;
+      },
+      {
+        &quot;key&quot;: &quot;meaning&quot;,
+        &quot;label&quot;: &quot;释义&quot;,
+        &quot;from&quot;: &quot;meaning&quot;
+      }
+    ],
+    &quot;rowToColumns&quot;: [
+      {
+        &quot;rowKey&quot;: &quot;char&quot;,
+        &quot;columns&quot;: [
+          &quot;char&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;cp&quot;,
+        &quot;columns&quot;: [
+          &quot;cp&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;radical&quot;,
+        &quot;columns&quot;: [
+          &quot;radical&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;strokes&quot;,
+        &quot;columns&quot;: [
+          &quot;strokes&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;pinyin&quot;,
+        &quot;columns&quot;: [
+          &quot;pinyin&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;meaning&quot;,
+        &quot;columns&quot;: [
+          &quot;meaning&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;meaningSource&quot;,
+        &quot;columns&quot;: [
+          &quot;meaningSource&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;gap&quot;,
+        &quot;columns&quot;: []
+      },
+      {
+        &quot;rowKey&quot;: &quot;semanticClass&quot;,
+        &quot;columns&quot;: [
+          &quot;class&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;ids&quot;,
+        &quot;columns&quot;: [
+          &quot;ids&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;composition&quot;,
+        &quot;columns&quot;: [
+          &quot;composition&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;liushu&quot;,
+        &quot;columns&quot;: [
+          &quot;liushuClass&quot;,
+          &quot;liushuSource&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;liushuFinal&quot;,
+        &quot;columns&quot;: [
+          &quot;liushuFinal&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;phoneticCandidate&quot;,
+        &quot;columns&quot;: [
+          &quot;phonetic&quot;
+        ]
+      },
+      {
+        &quot;rowKey&quot;: &quot;kangxiRef&quot;,
+        &quot;columns&quot;: []
+      },
+      {
+        &quot;rowKey&quot;: &quot;hanyuDazidianRef&quot;,
+        &quot;columns&quot;: []
+      }
+    ]
+  }
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
-    <ul class="notes"><li>字段表由 scripts/gen-response-schema.mjs 生成到 src/response-schema.mjs，不要手改生成物。</li></ul>
+    <ul class="notes"><li>字段表由 scripts/gen-response-schema.mjs 生成到 src/response-schema.mjs，不要手改生成物。</li><li>exportColumns 由 src/find-view.mjs 的 FIND_COLUMNS 生成——导出列的取值路径只在那里定义一次。</li></ul>
   </section>
 <section class="ep" id="ep-4">
     <h3><span class="method">GET</span><code class="path">/stats</code></h3>
@@ -741,7 +918,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 改了字段名、嵌套结构或叶子类型却不更新快照，回归就会失败。快照只记形状不记取值——释义原文和覆盖率每天都在动，
 把它们写进快照只会得到一堆无意义的 diff。</p>
 <p>要机器可读的版本就请求 <code>/schema</code>：它返回全部端点、每个参数，以及响应里每个字段的<strong>类型与含义</strong>
-（当前 205 个字段）。这份自述不是手写的第二份文档——它由
+（当前 215 个字段）。这份自述不是手写的第二份文档——它由
 <code>scripts/gen-response-schema.mjs</code> 从「契约 + 17 份实测快照」生成，
 <strong>缺说明或类型与实际响应不符都会让生成失败</strong>。字段类型必须手写（<code>composition</code> 在「水」上是 null、
 在「江」上是对象，从单次响应推断只会得到假类型），再由快照反向核对。</p>

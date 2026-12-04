@@ -82,9 +82,12 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ /schema 字段引入版本 since + 导出列裁剪 columns=（round259）
 - ✅ dsh 文档站版本徽章 + sync 先刷文档（round259）
 - ✅ sync 正向校验：11 个必需文件 + package.json name（round259）
+- ✅ /schema 字段按端点标注 usedIn（实测快照观测到的端点清单，round260）
+- ✅ /schema 行键↔导出列换算表 exportColumns（由 FIND_COLUMNS 单一来源生成，round260）
+- ✅ 性能基线复测 docs/bench-serve-2026-12.json（round260；绝对值跨会话不可比）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
-**工程侧可执行计划已收口**（round259）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND259.md 第五节；真正的下一步是数据侧（P1 语义审定 / P1.2 gold），需要可用的模型投票环境。
+**工程侧可执行计划已收口**（round260 收掉了 round259 交接文档 §六 的全部可执行建议）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND260.md 第五节；真正的下一步是数据侧（P1 语义审定 / P1.2 gold），需要可用的模型投票环境。
 
 ## 工程纪律（不变）
 

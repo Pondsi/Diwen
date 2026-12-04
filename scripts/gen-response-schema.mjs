@@ -17,22 +17,46 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ENDPOINTS, SCHEMA_VERSION, RESPONSE_FIELDS, SERVICE } from '../src/api-spec.mjs';
+import { FIND_COLUMNS, FIND_ROW_KEYS } from '../src/find-view.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SNAP_DIR = path.join(ROOT, 'tests', 'snapshots', 'api');
 const OUT = path.join(ROOT, 'src', 'response-schema.mjs');
 const CHECK = process.argv.includes('--check');
 
+const snaps = fs.readdirSync(SNAP_DIR).filter(f => f.endsWith('.json'));
+
+// ── 0. 快照 → 端点归并（字段的 usedIn 与端点清单共用同一套匹配规则）──
+// 一个快照可能盖住多个端点前缀，也可能盖不住任何端点（如任意路径的 404 体）。
+const epSnapshots = new Map();   // endpointPath -> [snapshotId]
+const snapEndpoints = new Map(); // snapshot 文件名 -> [endpointPath]
+for (const f of snaps) {
+  const s = JSON.parse(fs.readFileSync(path.join(SNAP_DIR, f), 'utf8'));
+  const endpoints = [];
+  for (const e of ENDPOINTS) {
+    const base = e.path.split('{')[0];
+    if (s.path === e.example || (base !== '/' && s.path.startsWith(base))) {
+      endpoints.push(e.path);
+      if (!epSnapshots.has(e.path)) epSnapshots.set(e.path, []);
+      epSnapshots.get(e.path).push(s.id ?? f.replace(/\.json$/, ''));
+    }
+  }
+  snapEndpoints.set(f, endpoints);
+}
+
 // ── 1. 从快照里收集字段路径与观测类型 ────────────────────────
 // 深度 3 是刻意的：/schema 的 params[] 在第二层（endpoints[].params），
 // 它的 in/type/required 在第三层。只到 2 就会把整张参数表漏掉。
 const SCHEMA_DEPTH = 3;
 const observed = new Map();   // path -> Set(type)
-function record(p, type) {
+const usedIn = new Map();     // path -> Set(endpointPath)
+function record(p, type, endpoints) {
   if (!observed.has(p)) observed.set(p, new Set());
   observed.get(p).add(type);
+  if (!usedIn.has(p)) usedIn.set(p, new Set());
+  for (const ep of endpoints) usedIn.get(p).add(ep);
 }
-function walk(node, prefix, depth) {
+function walk(node, prefix, depth, endpoints) {
   if (depth > SCHEMA_DEPTH) return;
   if (node && node.object) {
     for (const [k, v] of Object.entries(node.object)) {
@@ -40,21 +64,20 @@ function walk(node, prefix, depth) {
       const t = typeof v === 'string'
         ? v                                    // 叶子：'string' / 'number' / 'null' / 'null|string'
         : (v.array !== undefined ? 'array' : 'object');
-      for (const part of String(t).split('|')) record(p, part.trim());
+      for (const part of String(t).split('|')) record(p, part.trim(), endpoints);
       // alt：「有的元素是对象、有的是 null」合并出来的可空标记（见 api-snapshot 的 merge）
-      if (typeof v === 'object' && v.alt) for (const a of v.alt) record(p, a);
-      walk(v, p, depth + 1);
+      if (typeof v === 'object' && v.alt) for (const a of v.alt) record(p, a, endpoints);
+      walk(v, p, depth + 1, endpoints);
     }
   } else if (node && node.array !== undefined) {
-    walk(node.array, `${prefix}[]`, depth + 1);
+    walk(node.array, `${prefix}[]`, depth + 1, endpoints);
   }
 }
 
-const snaps = fs.readdirSync(SNAP_DIR).filter(f => f.endsWith('.json'));
 for (const f of snaps) {
   const s = JSON.parse(fs.readFileSync(path.join(SNAP_DIR, f), 'utf8'));
   if (!s.shape) continue;
-  walk(s.shape, '', 0);
+  walk(s.shape, '', 0, snapEndpoints.get(f) ?? []);
 }
 
 // ── 2. 与契约里的字段说明对照 ────────────────────────────────
@@ -135,18 +158,6 @@ if (absentUndeclared.length) {
 }
 
 // ── 3. 组装：端点 → 参数 + 字段 ──────────────────────────────
-const epSnapshots = new Map();   // endpointPath -> [snapshotId]
-for (const f of snaps) {
-  const s = JSON.parse(fs.readFileSync(path.join(SNAP_DIR, f), 'utf8'));
-  for (const e of ENDPOINTS) {
-    const base = e.path.split('{')[0];
-    if (s.path === e.example || (base !== '/' && s.path.startsWith(base))) {
-      if (!epSnapshots.has(e.path)) epSnapshots.set(e.path, []);
-      epSnapshots.get(e.path).push(s.id ?? f.replace(/\.json$/, ''));
-    }
-  }
-}
-
 const endpoints = ENDPOINTS.map((e) => ({
   method: e.method,
   path: e.path,
@@ -179,20 +190,35 @@ const fields = [...observed.entries()]
     // 单值是字符串、多值（同轴「或」）时是数组
     ...(v.entry.mayBeArray ? { mayBeArray: true } : {}),
     ...(v.entry.enum ? { enum: v.entry.enum } : {}),
+    // 实测快照观测到该字段的端点（下界：没被快照盖住的端点也可能有）。
+    // 空数组 = 只出现在无法归属端点的响应里（如任意未知路径的 404 体）。
+    usedIn: [...(usedIn.get(p) ?? [])].sort(),
     description: v.entry.desc,
   }))
   .sort((a, b) => (a.path < b.path ? -1 : 1));
+
+// 「行键 → 导出列」换算表。from 是 src/find-view.mjs 的 FIND_COLUMNS 里写的取值路径
+// （单一事实来源）；这里只做反向归并，不重新定义映射。行键没有导出列时给空数组（如 gap）。
+const exportColumns = {
+  note: 'fields= 参数用 JSON 行键，columns= 参数用导出列名；导出列可能取嵌套值（如 class ← semanticClass.class）。按 columns 与 rowToColumns 两张表换算。',
+  columns: FIND_COLUMNS.map(c => ({ key: c.key, label: c.label, from: c.from })),
+  rowToColumns: FIND_ROW_KEYS.map(rowKey => ({
+    rowKey,
+    columns: FIND_COLUMNS.filter(c => c.from.split('.')[0] === rowKey).map(c => c.key),
+  })),
+};
 
 const doc = {
   service: SERVICE.name,
   note: '字段类型是手写声明，由 tests/api-snapshot.mjs 的形状快照反向核对；缺说明或类型不符会让生成脚本直接失败。',
   endpoints,
   fields,
+  exportColumns,
 };
 
 const src = `// response-schema.mjs —— 由 scripts/gen-response-schema.mjs 生成，请勿手改。
 // 重新生成：node scripts/gen-response-schema.mjs
-// 字段说明的唯一来源是 src/api-spec.mjs 的 RESPONSE_FIELDS；类型由 15 份形状快照反向核对。
+// 字段说明的唯一来源是 src/api-spec.mjs 的 RESPONSE_FIELDS；类型由 ${snaps.length} 份形状快照反向核对。
 export const RESPONSE_SCHEMA = ${JSON.stringify(doc, null, 2)};
 `;
 

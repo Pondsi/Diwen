@@ -219,7 +219,35 @@ try {
   assert.ok(bad.err.includes('未知的列名'));
   assert.ok(bad.err.includes('char'), '错误信息里应回可用列');
   ok();
+
+  // 15) FIND_COLUMNS 的 from 路径与 get 必须指同一处取值
+  // from 是「行键 → 导出列」映射（/schema 的 exportColumns）的单一事实来源；
+  // 它与 get 一旦漂移，文档教客户端换算出来的列值就是错的——逐列在满值行与稀疏行上核对。
+  {
+    const pathValue = (row, from) => from.split('.').reduce((v, k) => (v == null ? undefined : v[k]), row);
+    const full = {
+      char: '水', cp: 'U+6C34', radical: '水', strokes: 4, pinyin: 'shuǐ',
+      meaning: '释义', meaningSource: 'src', gap: false,
+      semanticClass: { class: '自然·水火' }, ids: { primary: 'IDS1' },
+      composition: { text: '构形' }, liushu: { type: '象形', source: 'shuowen' },
+      liushuFinal: { type: '会意' }, phoneticCandidate: { char: '每' },
+      kangxiRef: 'p1', hanyuDazidianRef: 'p2',
+    };
+    const sparse = { char: 'X', meaning: null };
+    for (const col of FIND_COLUMNS) {
+      assert.equal(col.get(full), pathValue(full, col.from),
+        `列 ${col.key} 的 get 与 from=${col.from} 取值不一致`);
+      assert.equal(col.get(sparse), pathValue(sparse, col.from) ?? '',
+        `列 ${col.key} 在稀疏行上 get 与 from=${col.from} 不一致（缺值应落空串）`);
+      assert.ok(FIND_ROW_KEYS.includes(col.from.split('.')[0]),
+        `列 ${col.key} 的 from 首段 ${col.from.split('.')[0]} 不在 FIND_ROW_KEYS 里`);
+    }
+    // 反向验证：把 class 的 from 改错，上面的核对必须能抓到（否则断言是空转）
+    const wrong = FIND_COLUMNS.find(c => c.key === 'class').get(full);
+    assert.notEqual(wrong, pathValue(full, 'liushu.type'), '改错 from 后必须与 get 对不上');
+    ok();
+  }
 }
 
 console.log(`find 导出格式通过 ${passed} 项`);
-if (passed !== 14) { console.error(`期望 14 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 15) { console.error(`期望 15 项，实为 ${passed} 项`); process.exit(1); }

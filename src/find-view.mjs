@@ -30,21 +30,24 @@ export function slimFindChar(rec) {
 }
 
 // 导出列（顺序即列序）。get 只读 slimFindChar 的形状。
+// from 是取值来源在 JSON 行里的点路径（如 class ← semanticClass.class），
+// 是「行键 → 导出列」映射的单一事实来源（/schema 的 exportColumns 由它生成）；
+// 它与 get 必须指同一处取值，tests/find-export.mjs 用真行数据逐列核对。
 export const FIND_COLUMNS = [
-  { key: 'char', label: '字', get: (r) => r.char },
-  { key: 'cp', label: '码位', get: (r) => r.cp ?? '' },
-  { key: 'radical', label: '部首', get: (r) => r.radical ?? '' },
-  { key: 'strokes', label: '笔画', get: (r) => r.strokes ?? '' },
-  { key: 'pinyin', label: '读音', get: (r) => r.pinyin ?? '' },
-  { key: 'class', label: '义类', get: (r) => r.semanticClass?.class ?? '' },
-  { key: 'liushuClass', label: '六书', get: (r) => r.liushu?.type ?? '' },
-  { key: 'liushuSource', label: '六书来源', get: (r) => r.liushu?.source ?? '' },
-  { key: 'liushuFinal', label: '六书定论', get: (r) => r.liushuFinal?.type ?? '' },
-  { key: 'composition', label: '构形', get: (r) => r.composition?.text ?? '' },
-  { key: 'ids', label: 'IDS', get: (r) => r.ids?.primary ?? '' },
-  { key: 'phonetic', label: '声旁', get: (r) => r.phoneticCandidate?.char ?? '' },
-  { key: 'meaningSource', label: '释义来源', get: (r) => r.meaningSource ?? '' },
-  { key: 'meaning', label: '释义', get: (r) => r.meaning ?? '' },
+  { key: 'char', label: '字', from: 'char', get: (r) => r.char },
+  { key: 'cp', label: '码位', from: 'cp', get: (r) => r.cp ?? '' },
+  { key: 'radical', label: '部首', from: 'radical', get: (r) => r.radical ?? '' },
+  { key: 'strokes', label: '笔画', from: 'strokes', get: (r) => r.strokes ?? '' },
+  { key: 'pinyin', label: '读音', from: 'pinyin', get: (r) => r.pinyin ?? '' },
+  { key: 'class', label: '义类', from: 'semanticClass.class', get: (r) => r.semanticClass?.class ?? '' },
+  { key: 'liushuClass', label: '六书', from: 'liushu.type', get: (r) => r.liushu?.type ?? '' },
+  { key: 'liushuSource', label: '六书来源', from: 'liushu.source', get: (r) => r.liushu?.source ?? '' },
+  { key: 'liushuFinal', label: '六书定论', from: 'liushuFinal.type', get: (r) => r.liushuFinal?.type ?? '' },
+  { key: 'composition', label: '构形', from: 'composition.text', get: (r) => r.composition?.text ?? '' },
+  { key: 'ids', label: 'IDS', from: 'ids.primary', get: (r) => r.ids?.primary ?? '' },
+  { key: 'phonetic', label: '声旁', from: 'phoneticCandidate.char', get: (r) => r.phoneticCandidate?.char ?? '' },
+  { key: 'meaningSource', label: '释义来源', from: 'meaningSource', get: (r) => r.meaningSource ?? '' },
+  { key: 'meaning', label: '释义', from: 'meaning', get: (r) => r.meaning ?? '' },
 ];
 
 // /find JSON 行的键（slimFindChar 的形状）。与 FIND_COLUMNS 不是一回事：

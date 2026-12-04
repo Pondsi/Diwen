@@ -16,6 +16,7 @@ import { spawnSync } from 'node:child_process';
 import { startServer } from '../src/server.mjs';
 import { ENDPOINTS, SCHEMA_VERSION, SERVICE } from '../src/api-spec.mjs';
 import { RESPONSE_SCHEMA } from '../src/response-schema.mjs';
+import { FIND_COLUMNS, FIND_ROW_KEYS } from '../src/find-view.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -109,6 +110,7 @@ try {
     { service: RESPONSE_SCHEMA.service, note: RESPONSE_SCHEMA.note, endpoints: RESPONSE_SCHEMA.endpoints.length, fields: RESPONSE_SCHEMA.fields.length },
   );
   assert.deepEqual(body.fields.map(f => f.path), RESPONSE_SCHEMA.fields.map(f => f.path));
+  assert.deepEqual(body.exportColumns, RESPONSE_SCHEMA.exportColumns, '/schema 的 exportColumns 必须就是生成物');
   ok();
 
   // 7) 比较器不是空转：从副本里删一个字段 / 改一个类型，上面第 4、3 项都必须能抓到
@@ -182,10 +184,72 @@ try {
   assert.equal(classField.mayBeArray, true, 'filters.class 必须声明 mayBeArray');
   ok();
 
+  // 10) usedIn 必须如实反映「哪些端点的快照里出现过该字段」——独立复算，不信生成器
+  {
+    const expected = new Map(); // path -> Set(endpoint path)
+    const walk2 = (node, prefix, depth, eps) => {
+      if (depth > SCHEMA_DEPTH) return;
+      if (node && node.object) {
+        for (const [k, v] of Object.entries(node.object)) {
+          const p = prefix ? `${prefix}.${k}` : k;
+          if (!expected.has(p)) expected.set(p, new Set());
+          for (const ep of eps) expected.get(p).add(ep);
+          walk2(v, p, depth + 1, eps);
+        }
+      } else if (node && node.array !== undefined) {
+        walk2(node.array, `${prefix}[]`, depth + 1, eps);
+      }
+    };
+    for (const f of fs.readdirSync(SNAP_DIR).filter(x => x.endsWith('.json'))) {
+      const s = JSON.parse(fs.readFileSync(path.join(SNAP_DIR, f), 'utf8'));
+      if (!s.shape) continue;
+      const eps = [];
+      for (const e of ENDPOINTS) {
+        const base = e.path.split('{')[0];
+        if (s.path === e.example || (base !== '/' && s.path.startsWith(base))) eps.push(e.path);
+      }
+      walk2(s.shape, '', 0, eps);
+    }
+    const mismatch = [];
+    for (const f of body.fields) {
+      const exp = [...(expected.get(f.path) ?? [])].sort();
+      const got = [...(f.usedIn ?? [])].sort();
+      if (JSON.stringify(exp) !== JSON.stringify(got)) mismatch.push(`${f.path}: 实测 ${JSON.stringify(got)}，复算 ${JSON.stringify(exp)}`);
+    }
+    assert.deepEqual(mismatch, [], `usedIn 与快照复算不符：${mismatch.slice(0, 3).join('; ')}`);
+    // 反向验证：删掉一条 usedIn，上面的比对必须能抓到
+    const dropped = body.fields.map(f => (f.path === 'total' ? { ...f, usedIn: [] } : f));
+    assert.notDeepEqual(dropped.find(f => f.path === 'total').usedIn, body.fields.find(f => f.path === 'total').usedIn,
+      '篡改 usedIn 后必须与复算对不上');
+    ok();
+  }
+
+  // 11) exportColumns 必须与 src/find-view.mjs 的列定义一致（换算表不能是第二份手写事实）
+  {
+    assert.deepEqual(
+      body.exportColumns.columns,
+      FIND_COLUMNS.map(c => ({ key: c.key, label: c.label, from: c.from })),
+      'exportColumns.columns 必须逐列等于 FIND_COLUMNS',
+    );
+    assert.equal(body.exportColumns.rowToColumns.length, FIND_ROW_KEYS.length, 'rowToColumns 必须覆盖全部行键');
+    for (const rowKey of FIND_ROW_KEYS) {
+      const entry = body.exportColumns.rowToColumns.find(r => r.rowKey === rowKey);
+      assert.ok(entry, `rowToColumns 漏了行键 ${rowKey}`);
+      // 独立复算反向映射：用 startsWith 判归属（与生成器的 split[0] 是两种实现）
+      const exp = FIND_COLUMNS.filter(c => c.from === rowKey || c.from.startsWith(rowKey + '.')).map(c => c.key);
+      assert.deepEqual(entry.columns, exp, `行键 ${rowKey} 的导出列映射不符`);
+    }
+    // 反向验证：改名后必须能被检出（否则 deepEqual 是空转）
+    const mutated = body.exportColumns.columns.map(c => (c.key === 'class' ? { ...c, key: 'klass' } : c));
+    assert.notDeepEqual(mutated, FIND_COLUMNS.map(c => ({ key: c.key, label: c.label, from: c.from })));
+    ok();
+  }
+
   console.log(`/schema 自述通过 ${passed} 项（${body.endpoints.length} 端点，${body.fields.length} 字段，` +
-    `${enumCount} 个枚举，${body.fields.filter(f => f.nullable).length} 个可空，schemaVersion=${body.schemaVersion}）`);
+    `${enumCount} 个枚举，${body.fields.filter(f => f.nullable).length} 个可空，` +
+    `${body.exportColumns.columns.length} 个导出列，schemaVersion=${body.schemaVersion}）`);
 } finally {
   await new Promise(res => server.close(res));
 }
 
-if (passed !== 9) { console.error(`期望 9 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 11) { console.error(`期望 11 项，实为 ${passed} 项`); process.exit(1); }

@@ -201,7 +201,7 @@ export const RESPONSE_FIELDS = {
   // 与 /schema 的响应字段表。为一个名字造端点级查找机制不值当，这里写明即可。
   fields: {
     type: 'array', mayBeAbsent: true, since: '1.3.0',
-    desc: '在 /find 是本次投影请求的行键（给了 fields 参数才出现，顺序即响应里的键顺序）；在 /schema 是响应字段表（每项含 path/type/since/description）',
+    desc: '在 /find 是本次投影请求的行键（给了 fields 参数才出现，顺序即响应里的键顺序）；在 /schema 是响应字段表（每项含 path/type/since/usedIn/description）',
   },
   filters: { type: 'object', desc: '服务端实际生效的筛选条件（规范化之后）' },
   // 轴的筛选回显：单值回字符串、多值回数组（同轴「或」）。这种「一个字段两种形态」
@@ -240,7 +240,25 @@ export const RESPONSE_FIELDS = {
   'fields[].mayBeArray': { type: 'boolean', mayBeAbsent: true, desc: '该字段单值是字符串、多值（同轴「或」）时是数组' },
   'fields[].since': { type: 'string', desc: '该字段首次出现在哪个 schemaVersion（1.0.0 表示初版即有，含未单列的历史字段）' },
   'fields[].enum': { type: 'array', mayBeAbsent: true, desc: '闭集取值（只有枚举字段才出现这个键）' },
+  'fields[].usedIn': {
+    type: 'array',
+    desc: '实测快照观测到该字段的端点路径模板清单（与 endpoints[].path 同键，可直接联查）；是下界——未被快照覆盖的端点也可能返回该字段。空数组表示只出现在无法归属端点的响应里（如未知路径的 404 体）。客户端可按它把平铺字段表分组到各端点',
+  },
   'fields[].description': { type: 'string', desc: '字段含义' },
+
+  // ── /schema 的行键↔导出列映射（fields= 与 columns= 是两套键，这里给换算表）──
+  exportColumns: {
+    type: 'object',
+    desc: '「行键 → 导出列」换算表：/find 的 fields= 用 JSON 行键，columns= 用导出列名（可能取嵌套值，如 class ← semanticClass.class）。想要「JSON 里要 meaning、semanticClass，导出对应 meaning、class 两列」的客户端查这里换算，不用猜嵌套路径',
+  },
+  'exportColumns.note': { type: 'string', desc: '换算说明' },
+  'exportColumns.columns': { type: 'array', desc: '导出列清单（顺序即导出表头列序，与 columns= 的可用取值一致）' },
+  'exportColumns.columns[].key': { type: 'string', desc: '导出列名（columns= 参数的取值）' },
+  'exportColumns.columns[].label': { type: 'string', desc: '导出表头的中文列名' },
+  'exportColumns.columns[].from': { type: 'string', desc: '该列的取值来源：JSON 行里的点路径（如 semanticClass.class）' },
+  'exportColumns.rowToColumns': { type: 'array', desc: '反向映射：每个 JSON 行键（fields= 的取值）对应哪些导出列；空数组表示该行键没有导出列' },
+  'exportColumns.rowToColumns[].rowKey': { type: 'string', desc: 'JSON 行键（fields= 参数的取值）' },
+  'exportColumns.rowToColumns[].columns': { type: 'array', desc: '该行键对应的导出列名列表（可能多个，如 liushu → liushuClass,liushuSource）' },
 };
 
 // type: 'string' | 'int' | 'bool' | 'enum'
@@ -282,6 +300,7 @@ export const ENDPOINTS = [
     summary: '机器可读的契约自述',
     description:
       '返回全部端点、每个端点的参数，以及响应里每个字段的类型与含义。' +
+      '字段表带 usedIn（哪些端点实测出现过该字段），exportColumns 给出 fields= 行键与 columns= 导出列的换算表。' +
       '客户端可以据此自校验，不必把文档抄进代码。字段类型手写声明，再由 15 份实测形状快照反向核对——' +
       '缺说明或类型与实际响应不符，生成脚本会直接失败，所以这里的内容不会悄悄过期。',
     params: [],
@@ -291,10 +310,18 @@ export const ENDPOINTS = [
       service: 'diwen-char-service',
       note: '（生成说明）',
       endpoints: [{ method: 'GET', path: '/health', summary: '健康检查 + 数据版本', params: [], snapshots: ['health'] }],
-      fields: [{ path: 'schemaVersion', type: 'string', description: '响应契约版本' }],
+      fields: [{ path: 'schemaVersion', type: 'string', since: '1.0.0', usedIn: ['/health', '/schema'], description: '响应契约版本' }],
+      exportColumns: {
+        note: '（换算说明）',
+        columns: [{ key: 'class', label: '义类', from: 'semanticClass.class' }],
+        rowToColumns: [{ rowKey: 'semanticClass', columns: ['class'] }],
+      },
     },
     example: '/schema',
-    notes: ['字段表由 scripts/gen-response-schema.mjs 生成到 src/response-schema.mjs，不要手改生成物。'],
+    notes: [
+      '字段表由 scripts/gen-response-schema.mjs 生成到 src/response-schema.mjs，不要手改生成物。',
+      'exportColumns 由 src/find-view.mjs 的 FIND_COLUMNS 生成——导出列的取值路径只在那里定义一次。',
+    ],
   },
   {
     method: 'GET',

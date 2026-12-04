@@ -39,6 +39,30 @@
      }
     }
    },
+   "exportColumns": {
+    "object": {
+     "columns": {
+      "array": {
+       "object": {
+        "from": "string",
+        "key": "string",
+        "label": "string"
+       }
+      }
+     },
+     "note": "string",
+     "rowToColumns": {
+      "array": {
+       "object": {
+        "columns": {
+         "array": "empty|string"
+        },
+        "rowKey": "string"
+       }
+      }
+     }
+    }
+   },
    "fields": {
     "array": {
      "object": {
@@ -54,7 +78,10 @@
       "nullable": "absent|boolean",
       "path": "string",
       "since": "string",
-      "type": "string"
+      "type": "string",
+      "usedIn": {
+       "array": "empty|string"
+      }
      }
     }
    },
