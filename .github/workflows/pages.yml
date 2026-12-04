@@ -4,7 +4,13 @@
 # 在本机从真实数据与服务实跑抓取生成，CI 里没有那 55,000 条数据（也不该有）。
 # 页面是否与接口契约同步由 tests/api-docs.mjs 在回归里守，不靠部署时重算。
 #
-# 前置：仓库 Settings → Pages → Source 需选 "GitHub Actions"。
+# 两个踩过坑的细节：
+#   1) deploy-pages 与 upload-artifact 之间有竞态：artifact 刚上传完，元数据接口
+#      有时还查不到，deploy-pages 会报 `No artifacts named "github-pages"` 而失败。
+#      所以部署前先轮询确认 artifact 可见。这不是权限问题。
+#   2) 失败后**不要**点 "Re-run jobs"：重跑会在同一个 run 里再传一份 artifact，
+#      deploy-pages 要求恰好一份，于是必失败（Multiple artifacts named "github-pages"）。
+#      要重试用 workflow_dispatch 新开一次 run，或再推一次代码。
 name: pages
 
 on:
@@ -32,9 +38,43 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/api
+
+      # 等元数据接口能看见这份 artifact 再部署（见文件头第 1 条）
+      - name: Wait for the pages artifact to be visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          for i in $(seq 1 20); do
+            count=$(gh api "/repos/$REPO/actions/runs/$RUN_ID/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages")] | length' 2>/dev/null || echo 0)
+            echo "attempt $i: github-pages artifacts visible = $count"
+            if [ "$count" -ge 1 ]; then exit 0; fi
+            sleep 3
+          done
+          echo "::error::github-pages artifact never became visible; not deploying"
+          exit 1
+
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      # 部署成功不等于站点可用：CDN 有传播延迟，这里给它最多 60 秒
+      - name: Verify the published site responds
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L "$PAGE_URL" || echo 000)
+            echo "attempt $i: $PAGE_URL -> $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::published site did not return 200"
+          exit 1
