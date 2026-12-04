@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-03T22:01:15.151Z",
+ "generatedAt": "2026-12-04T00:19:10.766Z",
  "node": "v24.22.2",
  "platform": "win32 x64",
- "coldStartMs": 363.8,
- "indexBuildMs": 46.5,
+ "coldStartMs": 333,
+ "indexBuildMs": 44.5,
  "index": {
   "built": true,
-  "buildMs": 43.6746,
+  "buildMs": 42.1536,
   "records": 55000,
   "classKeys": 17,
   "radicalKeys": 214,
@@ -25,83 +25,101 @@
   {
    "scenario": "char-hot",
    "concurrency": 8,
-   "requests": 27376,
+   "requests": 42359,
    "errors": 0,
-   "qps": 13688,
+   "qps": 21179.5,
    "qpsSpread": [
-    11755.5,
-    19069
+    20092,
+    22144
    ],
-   "p50": 0.34,
-   "p95": 1.35,
-   "p99": 1.71,
-   "meanMs": 0.58,
-   "avgBytes": 1418,
-   "cacheHits": 27289,
-   "cacheMisses": 87
+   "p50": 0.31,
+   "p95": 0.92,
+   "p99": 1.24,
+   "meanMs": 0.37,
+   "avgBytes": 1157,
+   "cacheHits": 42269,
+   "cacheMisses": 86
   },
   {
    "scenario": "char-cold",
    "concurrency": 8,
-   "requests": 19272,
+   "requests": 28672,
    "errors": 0,
-   "qps": 9636,
+   "qps": 14328.8,
    "qpsSpread": [
-    8267,
-    10751
+    12239.5,
+    15456
    ],
-   "p50": 0.51,
-   "p95": 1.83,
-   "p99": 2.26,
-   "meanMs": 0.82,
-   "avgBytes": 1421,
+   "p50": 0.43,
+   "p95": 1.4,
+   "p99": 1.75,
+   "meanMs": 0.55,
+   "avgBytes": 1159,
    "cacheHits": 9,
-   "cacheMisses": 19263
+   "cacheMisses": 28663
   },
   {
    "scenario": "find-hot",
    "concurrency": 8,
-   "requests": 4011,
+   "requests": 6451,
    "errors": 0,
-   "qps": 1996.5,
+   "qps": 3219.1,
    "qpsSpread": [
-    1580.2,
-    2286.1
+    1903.3,
+    3380.8
    ],
-   "p50": 2.81,
-   "p95": 10.94,
-   "p99": 22.04,
-   "meanMs": 3.98,
-   "avgBytes": 164186,
-   "cacheHits": 4006,
+   "p50": 1.78,
+   "p95": 6.31,
+   "p99": 13.57,
+   "meanMs": 2.47,
+   "avgBytes": 113541,
+   "cacheHits": 6446,
    "cacheMisses": 5
   },
   {
    "scenario": "find-unique",
    "concurrency": 8,
-   "requests": 12436,
+   "requests": 21444,
    "errors": 0,
-   "qps": 6218,
+   "qps": 10722,
    "qpsSpread": [
-    5031,
-    7087.5
+    9453.5,
+    11864
    ],
-   "p50": 0.98,
-   "p95": 2.54,
-   "p99": 3.88,
-   "meanMs": 1.28,
-   "avgBytes": 30077,
-   "cacheHits": 12317,
+   "p50": 0.55,
+   "p95": 1.71,
+   "p99": 2.27,
+   "meanMs": 0.74,
+   "avgBytes": 20654,
+   "cacheHits": 21325,
    "cacheMisses": 119
+  },
+  {
+   "scenario": "find-group",
+   "concurrency": 8,
+   "requests": 40688,
+   "errors": 0,
+   "qps": 20344,
+   "qpsSpread": [
+    18620,
+    20864.5
+   ],
+   "p50": 0.32,
+   "p95": 1,
+   "p99": 1.33,
+   "meanMs": 0.39,
+   "avgBytes": 472,
+   "cacheHits": 40684,
+   "cacheMisses": 4
   }
  ],
  "cache": {
   "entries": 4096,
-  "hits": 224253,
-  "misses": 97143,
-  "evictions": 93047,
-  "hitRate": 0.6977,
-  "bytes": 10023163,
+  "hits": 546913,
+  "misses": 141329,
+  "evictions": 137233,
+  "hitRate": 0.7947,
+  "bytes": 7596935,
   "maxEntries": 4096,
   "maxBytes": 33554432
  }

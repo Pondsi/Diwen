@@ -157,11 +157,22 @@ diwen find --radical 水 --gap --format csv --out gap.csv   # export: tsv / csv 
 diwen serve --port 7788                        # HTTP: /health /stats /char/<char> /find?...
 ```
 
-`find` exports never truncate silently: without `--limit` an export writes **all** matches, and CSV carries a UTF-8 BOM so Excel opens Chinese correctly (`--no-bom` to disable). Endpoints page with `offset`/`nextOffset`; responses are cached in-process (LRU + ETag, `304` on `If-None-Match`) and every response carries `schemaVersion` (body + `x-schema-version` header) — currently `1.0.0`, frozen by shape snapshots in `tests/snapshots/api/`. JSON is **compact by default**; pass `pretty=1` for indented output. API reference: [docs/api/index.html](docs/api/index.html) (generated from `src/api-spec.mjs`). Benchmarks: `npm run bench:serve` / `bench:find` / `bench:pretty`.
+`find` exports never truncate silently: without `--limit` an export writes **all** matches, and CSV carries a UTF-8 BOM so Excel opens Chinese correctly (`--no-bom` to disable). Endpoints page with `offset`/`nextOffset`; responses are cached in-process (LRU + ETag, `304` on `If-None-Match`) and every response carries `schemaVersion` (body + `x-schema-version` header) — currently `1.0.0`, frozen by shape snapshots in `tests/snapshots/api/`. JSON is **compact by default**; pass `pretty=1` for indented output. API reference: [docs/api/index.html](docs/api/index.html) (generated from `src/api-spec.mjs`) or <https://pondsi.github.io/Diwen/>. Benchmarks: `npm run bench:serve` / `bench:find` / `bench:pretty` / `bench:index-persist`.
 
 Coverage is reported on two scopes, never merged: main table **26,720 chars / 99.57%** glossed (BMP + Ext-A), extension scope **28,280 chars / 60.45%** (Ext-B and beyond). Semantic anchor rate is 100.00% but *as an anchor only* — it is the union of gloss and radical class, not a gloss.
 
 `find` walks a prebuilt inverted index (semantic class / radical / phonetic / composition / 六书 type / 六书 source). A single-axis query costs O(matches) instead of O(55,000): 0.004–0.01 ms per query versus 5–24 ms for the previous full scan, and multi-axis queries are 12–18× faster (`docs/bench-find.json`, paired in-process sampling). Results are byte-identical to the scan — `tests/find-index.mjs` diffs 400 random filter combinations against the old implementation.
+
+Two ways to ask questions the row API makes awkward:
+
+```bash
+diwen find --liushu-source shuowen-marker            # 1,455 chars where 六书 comes straight from Shuowen, not rules
+diwen find --radical 水 --group-by liushu            # counts per group instead of 500 rows
+```
+
+`groupBy` (HTTP) / `--group-by` (CLI) accepts `class` `radical` `phonetic` `compositionFrom` `liushu` `liushuSource` `scope` `gap` and returns `{ value, count }` groups sorted by count. It reuses the same candidate buckets as the row query, so the counts cannot disagree with the rows; with no filters it reads bucket sizes directly (O(#groups)), so `/find?groupBy=class` answers at ~20k QPS with a 472-byte body.
+
+The two 六书 tracks are kept separable on purpose: `liushuSource=shuowen-marker` (1,455 chars, written in the source book) versus `structural-rule-v3` (53,545 chars, rule-inferred at 65.63% measured accuracy). Never quote one number for "六书 accuracy" across both.
 
 ### MCP server (core via npm `diwen`)
 ```bash

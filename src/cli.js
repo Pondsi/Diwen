@@ -18,7 +18,7 @@ import { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSn
 import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 import { evaluateMapping, formatMappingReport } from './mapping/index.js';
 import { mapChinese, describeConcept, fillContractToDoc } from './mapping/pipeline.js';
-import { describeChar, findChars } from './grounding.mjs';
+import { describeChar, findChars, groupChars, GROUP_AXES } from './grounding.mjs';
 import { slimFindChar, serializeRows, EXPORT_FORMATS } from './find-view.mjs';
 import { mapChineseNoise } from './mapping/noise-gate.js';
 import { auditSchemaKeywords } from './gcd/index.js';
@@ -650,8 +650,35 @@ export async function run(argv = process.argv.slice(2)) {
       }
       if (rest.includes('--gap')) filters.gap = true;
       if (rest.includes('--meaning')) filters.meaning = true;
+
+      // 聚合模式：--group-by <轴>，与 HTTP 的 groupBy 同一套轴名（见 GROUP_AXES）。
+      // 给了它就不必再给筛选条件：全表按某个轴怎么分，本身就是常用问题。
+      const groupBy = argOf(rest, '--group-by');
+      if (groupBy) {
+        if (!GROUP_AXES.includes(groupBy)) {
+          throw new Error(`未支持的聚合轴: ${groupBy}（可选 ${GROUP_AXES.join(' / ')}）`);
+        }
+        const g = groupChars(filters, groupBy);
+        const outFile = argOf(rest, '--out');
+        const asJson = rest.includes('--json') || argOf(rest, '--format') === 'json';
+        const payload = asJson
+          ? JSON.stringify({ groupBy, total: g.total, groups: g.groups, filters }, null, 1) + '\n'
+          : [`按 ${groupBy} 聚合，命中 ${g.total} 字，${g.groups.length} 组`,
+            `${groupBy}\t命中数\t占比`]
+            .concat(g.groups.map(x => `${x.value ?? '(无)'}\t${x.count}\t${(x.count / (g.total || 1) * 100).toFixed(2)}%`))
+            .join('\n') + '\n';
+        if (outFile) {
+          mkdirSync(dirname(resolvePath(outFile)), { recursive: true });
+          writeFileSync(outFile, payload, 'utf8');
+          process.stderr.write(`已写入 ${outFile}：${g.groups.length} 组（共 ${g.total} 字）\n`);
+        } else {
+          process.stdout.write(payload);
+        }
+        return 0;
+      }
+
       if (!Object.keys(filters).length) {
-        throw new Error('至少给一个筛选条件：--class / --radical / --phonetic / --from / --liushu / --gap / --meaning');
+        throw new Error('至少给一个筛选条件：--class / --radical / --phonetic / --from / --liushu / --liushu-source / --gap / --meaning，或用 --group-by 取聚合');
       }
 
       const format = argOf(rest, '--format') || (rest.includes('--json') ? 'json' : 'table');

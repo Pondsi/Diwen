@@ -72,14 +72,9 @@ export function buildFindIndex(meaningMap, meaningScope) {
   return idx;
 }
 
-// 检索：返回 { total, page }。
-//
-// total 必须精确（调用方靠它翻页），但整页数据不必都物化——所以多条件查询时
-// 走着看着，只把落在 [offset, offset+limit) 窗口里的记录推入结果，其余只计数。
-// 这样 /find?meaning=1&scope=main&limit=500 不用先铺开 26,604 条再切 500。
-//
-// picks <= 1 时被选中的桶就是最终序列，直接切片，连过滤循环都不走。
-export function searchFindIndex(idx, filters, { offset = 0, limit = null } = {}) {
+// 选候选桶：取所有已给条件里最小的那条索引桶，并记下是哪条轴产生的它。
+// 任何一条被请求的索引值为空（该值不存在），候选就是空集——别再扫全表。
+function pickCandidate(idx, filters) {
   let cand = null;
   let candKey = null;
   let picks = 0;
@@ -102,45 +97,67 @@ export function searchFindIndex(idx, filters, { offset = 0, limit = null } = {})
   if (filters.meaning) consider('meaning', idx.meaning);
 
   if (cand === null) { cand = idx.all; candKey = null; }
+  return { cand, candKey, picks, scope };
+}
 
-  // 单约束（或无约束）：桶本身即结果。返回的数组是索引内部桶，调用方只读；
-  // 这里一律切片，保证外部拿到的永远是独立数组。
+// 剩余谓词：候选桶已经保证了产生它的那条轴，别在循环里再复核一遍——
+// 2 万多条记录上的重复字符串 Map 查表比一次比较贵得多。
+// 没有任何剩余谓词时返回 null（调用方可以直通，不必遍历）。
+function makeResidualFilter(idx, filters, candKey, scope) {
+  const need = {
+    scope: scope !== 'all' && candKey !== 'scope',
+    class: Boolean(filters.class) && candKey !== 'class',
+    radical: Boolean(filters.radical) && candKey !== 'radical',
+    phonetic: Boolean(filters.phonetic) && candKey !== 'phonetic',
+    compositionFrom: Boolean(filters.compositionFrom) && candKey !== 'compositionFrom',
+    liushu: Boolean(filters.liushu) && candKey !== 'liushu',
+    liushuSource: Boolean(filters.liushuSource) && candKey !== 'liushuSource',
+    gap: Boolean(filters.gap) && candKey !== 'gap',
+    meaning: Boolean(filters.meaning) && candKey !== 'meaning',
+  };
+  if (!Object.values(need).some(Boolean)) return null;
+
+  const scopeLabel = SCOPE_LABEL[scope];
+  return (rec) => {
+    if (need.scope && idx.meaningScope.get(rec.char) !== scopeLabel) return false;
+    if (need.class && rec.semanticClass?.class !== filters.class) return false;
+    if (need.radical && (rec.radicalZh || rec.semanticClass?.radical) !== filters.radical) return false;
+    if (need.phonetic && rec.phoneticCandidate?.char !== filters.phonetic) return false;
+    if (need.compositionFrom && rec.composition?.radical !== filters.compositionFrom) return false;
+    if (need.liushu && rec.liushuClass?.type !== filters.liushu) return false;
+    if (need.liushuSource && rec.liushuClass?.source !== filters.liushuSource) return false;
+    if (need.gap && !NO_MEANING_SOURCES.has(rec.source)) return false;
+    if (need.meaning && NO_MEANING_SOURCES.has(rec.source)) return false;
+    return true;
+  };
+}
+
+// 检索：返回 { total, page }。
+//
+// total 必须精确（调用方靠它翻页），但整页数据不必都物化——所以多条件查询时
+// 走着看着，只把落在 [offset, offset+limit) 窗口里的记录推入结果，其余只计数。
+// 这样 /find?meaning=1&scope=main&limit=500 不用先铺开 26,604 条再切 500。
+//
+// 没有剩余谓词时（单约束或无约束）被选中的桶就是最终序列，直接切片，连过滤循环都不走
+// （无约束时是全表桶，所以这里一律 slice，保证外部拿到的永远是独立数组）。
+export function searchFindIndex(idx, filters, { offset = 0, limit = null } = {}) {
+  const { cand, candKey, picks, scope } = pickCandidate(idx, filters);
+
   if (picks <= 1) {
     const page = limit === null
       ? (offset ? cand.slice(offset) : cand.slice())
       : cand.slice(offset, offset + limit);
     return { total: cand.length, page };
   }
-
   if (cand.length === 0) return { total: 0, page: [] };
 
-  // 候选桶已经保证了产生它的那条轴，别在循环里再复核一遍：
-  // 26,720 条 recording 上的重复字符串 Map 查表比一次比较贵得多。
-  const needScope = scope !== 'all' && candKey !== 'scope';
-  const needClass = Boolean(filters.class) && candKey !== 'class';
-  const needRadical = Boolean(filters.radical) && candKey !== 'radical';
-  const needPhonetic = Boolean(filters.phonetic) && candKey !== 'phonetic';
-  const needFrom = Boolean(filters.compositionFrom) && candKey !== 'compositionFrom';
-  const needLiushu = Boolean(filters.liushu) && candKey !== 'liushu';
-  const needLiushuSrc = Boolean(filters.liushuSource) && candKey !== 'liushuSource';
-  const needGap = Boolean(filters.gap) && candKey !== 'gap';
-  const needMeaning = Boolean(filters.meaning) && candKey !== 'meaning';
-
-  const scopeLabel = SCOPE_LABEL[scope];
+  const keep = makeResidualFilter(idx, filters, candKey, scope);
   const end = limit === null ? Infinity : offset + limit;
   const page = [];
   let total = 0;
   let i = -1;
   for (const rec of cand) {
-    if (needScope && idx.meaningScope.get(rec.char) !== scopeLabel) continue;
-    if (needClass && rec.semanticClass?.class !== filters.class) continue;
-    if (needRadical && (rec.radicalZh || rec.semanticClass?.radical) !== filters.radical) continue;
-    if (needPhonetic && rec.phoneticCandidate?.char !== filters.phonetic) continue;
-    if (needFrom && rec.composition?.radical !== filters.compositionFrom) continue;
-    if (needLiushu && rec.liushuClass?.type !== filters.liushu) continue;
-    if (needLiushuSrc && rec.liushuClass?.source !== filters.liushuSource) continue;
-    if (needGap && !NO_MEANING_SOURCES.has(rec.source)) continue;
-    if (needMeaning && NO_MEANING_SOURCES.has(rec.source)) continue;
+    if (keep && !keep(rec)) continue;
     i += 1;
     total += 1;
     if (i >= offset && i < end) page.push(rec);
@@ -165,4 +182,47 @@ export function indexStats(idx) {
     mainChars: idx.scopeMain.length,
     extChars: idx.scopeExt.length,
   };
+}
+
+// ── 按轴聚合 ────────────────────────────────────────────────
+// 支持的聚合轴。scope / gap 不是「六轴」之一，但对使用者是同一类问题
+// （这批命中按主表/扩展区怎么分？按有义/义阙怎么分？），所以一并算进来。
+export const GROUP_AXES = ['class', 'radical', 'phonetic', 'compositionFrom', 'liushu', 'liushuSource', 'scope', 'gap'];
+
+const GROUP_KEY = {
+  class: (idx, rec) => rec.semanticClass?.class,
+  radical: (idx, rec) => rec.radicalZh || rec.semanticClass?.radical,
+  phonetic: (idx, rec) => rec.phoneticCandidate?.char,
+  compositionFrom: (idx, rec) => rec.composition?.radical,
+  liushu: (idx, rec) => rec.liushuClass?.type,
+  liushuSource: (idx, rec) => rec.liushuClass?.source,
+  // 数据里记的是 extension，检索参数用 ext——对外统一成 ext
+  scope: (idx, rec) => { const s = idx.meaningScope.get(rec.char); return s === 'extension' ? 'ext' : s; },
+  gap: (idx, rec) => (NO_MEANING_SOURCES.has(rec.source) ? 'gap' : 'meaning'),
+};
+
+// 按轴聚合：返回 { total, axis, groups: [{ value, count }] }。
+// 排序：count 降序，同数按 value 升序；缺值（null）永远排在最后。
+export function groupFindIndex(idx, filters, axis) {
+  if (!GROUP_AXES.includes(axis)) throw new Error(`未支持的聚合轴: ${axis}`);
+  const { cand, candKey, picks, scope } = pickCandidate(idx, filters);
+  const keep = picks <= 1 ? null : makeResidualFilter(idx, filters, candKey, scope);
+
+  const counts = new Map();
+  let total = 0;
+  for (const rec of cand) {
+    if (keep && !keep(rec)) continue;
+    total += 1;
+    const key = GROUP_KEY[axis](idx, rec);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+
+  const groups = [...counts.entries()].map(([value, count]) => ({ value: value ?? null, count }));
+  groups.sort((a, b) => {
+    if (a.value === null && b.value !== null) return 1;
+    if (b.value === null && a.value !== null) return -1;
+    if (b.count !== a.count) return b.count - a.count;
+    return String(a.value) < String(b.value) ? -1 : 1;
+  });
+  return { total, axis, groups };
 }

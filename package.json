@@ -1,6 +1,6 @@
 {
   "name": "diwen",
-  "version": "8.14.0",
+  "version": "8.15.0",
   "private": true,
   "description": "迪文（Diwen）—— 分层可验证的形式化知识表示系统。本体=抽象结构规范；9格图像/JSON/GCF/发音=可替换表现形式。",
   "type": "module",
@@ -47,7 +47,8 @@
     "perf": "node scripts/perf-report.mjs",
     "benefits": "node scripts/qa/benefits-measure.mjs",
     "bench:find": "node scripts/bench-find.mjs --rounds 100 --out docs/bench-find.json",
-    "bench:pretty": "node scripts/bench-pretty.mjs --pairs 150 --out docs/bench-pretty.json"
+    "bench:pretty": "node scripts/bench-pretty.mjs --pairs 150 --out docs/bench-pretty.json",
+    "bench:index-persist": "node scripts/bench-index-persist.mjs --rounds 7 --out docs/bench-index-persist.json"
   },
   "engines": {
     "node": ">=18"

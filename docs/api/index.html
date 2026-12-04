@@ -132,7 +132,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 <li><a href="#ep-2"><code>GET /health</code></a> — 健康检查 + 数据版本</li>
 <li><a href="#ep-3"><code>GET /stats</code></a> — 覆盖率与统计口径</li>
 <li><a href="#ep-4"><code>GET /char/{汉字}</code></a> — 单字档案</li>
-<li><a href="#ep-5"><code>GET /find</code></a> — 按轴检索</li>
+<li><a href="#ep-5"><code>GET /find</code></a> — 按轴检索（含按轴聚合）</li>
 </ol>
 
 <h2>端点详情</h2>
@@ -330,8 +330,8 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
   </section>
 <section class="ep" id="ep-5">
     <h3><span class="method">GET</span><code class="path">/find</code></h3>
-    <p class="ep-summary">按轴检索</p>
-    <p>五轴筛选（义类 / 部首 / 声旁 / 构形形旁 / 六书），另加义阙与有释义两个开关。结果按笔画升序稳定排序，offset 是稳定排序后的游标位置，total 不随 limit 变化而改变。</p>
+    <p class="ep-summary">按轴检索（含按轴聚合）</p>
+    <p>六轴筛选（义类 / 部首 / 声旁 / 构形形旁 / 六书类型 / 六书来源），另加义阙与有释义两个开关。结果按笔画升序稳定排序，offset 是稳定排序后的游标位置，total 不随 limit 变化而改变。传 groupBy 则改为返回该轴的分组计数，不返回行——省掉「拉 500 条自己数」这一步。</p>
     <h4>参数</h4>
     <div class="tw"><table class="params">
     <thead><tr><th>参数</th><th>位置</th><th>类型</th><th>说明</th></tr></thead>
@@ -364,6 +364,12 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       <td class="muted">query</td>
       <td class="muted">枚举：形声 / 会意 / 象形 / 指事 / 转注 / 假借</td>
       <td>结构规则层六书类型</td>
+    </tr>
+<tr>
+      <td><code>liushuSource</code></td>
+      <td class="muted">query</td>
+      <td class="muted">string</td>
+      <td>六书判定的来源层（如 structural-rule-v3 / shuowen-marker），与 CLI 的 --liushu-source 同义</td>
     </tr>
 <tr>
       <td><code>gap</code></td>
@@ -506,7 +512,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     }
   ]
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
-    <ul class="notes"><li>至少给一个筛选条件，否则 400 并回 available 列表。</li><li>limit 上限 500；越界 offset 返回空页且 hasMore=false、nextOffset=null。</li><li>format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。</li></ul>
+    <ul class="notes"><li>至少给一个筛选条件，否则 400 并回 available 列表。</li><li>limit 上限 500；越界 offset 返回空页且 hasMore=false、nextOffset=null。</li><li>format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。</li><li>liushuSource 的取值以数据为准：当前是 structural-rule-v3（53,545 字，结构规则推断）与 shuowen-marker（1,455 字，说文直接标注），后者不该混进前者的准确率里宣传。</li><li>groupBy 与 format/limit/offset 互斥：给了 groupBy 就只回计数，忽略分页与导出格式。</li></ul>
   </section>
 
 <h2>义类（17 类，覆盖 214 部首）</h2>
@@ -633,27 +639,32 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <thead><tr><th>场景</th><th>QPS（极差）</th><th>P50 (ms)</th><th>P95 (ms)</th><th>P99 (ms)</th><th>平均响应字节</th><th>缓存命中</th><th>错误</th></tr></thead>
     <tbody><tr>
       <td><code>char-hot</code></td>
-      <td>13688<span class="muted">（11755.5–19069）</span></td><td>0.34</td><td>1.35</td><td>1.71</td>
-      <td>1418</td><td>27289/27376</td><td>0</td>
+      <td>21179.5<span class="muted">（20092–22144）</span></td><td>0.31</td><td>0.92</td><td>1.24</td>
+      <td>1157</td><td>42269/42355</td><td>0</td>
     </tr>
 <tr>
       <td><code>char-cold</code></td>
-      <td>9636<span class="muted">（8267–10751）</span></td><td>0.51</td><td>1.83</td><td>2.26</td>
-      <td>1421</td><td>9/19272</td><td>0</td>
+      <td>14328.8<span class="muted">（12239.5–15456）</span></td><td>0.43</td><td>1.4</td><td>1.75</td>
+      <td>1159</td><td>9/28672</td><td>0</td>
     </tr>
 <tr>
       <td><code>find-hot</code></td>
-      <td>1996.5<span class="muted">（1580.2–2286.1）</span></td><td>2.81</td><td>10.94</td><td>22.04</td>
-      <td>164186</td><td>4006/4011</td><td>0</td>
+      <td>3219.1<span class="muted">（1903.3–3380.8）</span></td><td>1.78</td><td>6.31</td><td>13.57</td>
+      <td>113541</td><td>6446/6451</td><td>0</td>
     </tr>
 <tr>
       <td><code>find-unique</code></td>
-      <td>6218<span class="muted">（5031–7087.5）</span></td><td>0.98</td><td>2.54</td><td>3.88</td>
-      <td>30077</td><td>12317/12436</td><td>0</td>
+      <td>10722<span class="muted">（9453.5–11864）</span></td><td>0.55</td><td>1.71</td><td>2.27</td>
+      <td>20654</td><td>21325/21444</td><td>0</td>
+    </tr>
+<tr>
+      <td><code>find-group</code></td>
+      <td>20344<span class="muted">（18620–20864.5）</span></td><td>0.32</td><td>1</td><td>1.33</td>
+      <td>472</td><td>40684/40688</td><td>0</td>
     </tr></tbody>
   </table></div>
   <p class="muted">并发 8，每场景 2000ms，5 轮取中位数，
-  冷启动 363.8ms（含读 51MB 释义表），倒排索引建表另计 46.5ms（首次 <code>/find</code>）。
+  冷启动 333ms（含读 51MB 释义表），倒排索引建表另计 44.5ms（首次 <code>/find</code>）。
   <code>char-hot</code> 全部命中缓存，<code>char-cold</code> 几乎全部未命中（最坏情况）。</p>
   <p class="muted">本机实测（win32 x64，Node v24.22.2），仅作数量级参考，不是 SLA 承诺。
   <b>别拿不同时刻的 QPS 直接比</b>：这台机器上同一份代码连跑 5 轮，char-hot 的 QPS 能在 11,755 与 19,069 之间跳，

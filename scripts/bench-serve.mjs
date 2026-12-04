@@ -143,6 +143,13 @@ try {
     '/find?meaning=1&scope=main&limit=500',
   ];
   const mixedClasses = ['自然·水火', '人体·形躯', '心理·情志', '动作·行为', '工具·器用', '社会·人群'];
+  // 聚合查询：groupBy 不出行、只出计数，走的是「桶就是答案」的快路径
+  const hotGroup = [
+    '/find?groupBy=class',
+    '/find?groupBy=liushu',
+    '/find?radical=' + encodeURIComponent('水') + '&groupBy=liushu',
+    '/find?gap=1&groupBy=class',
+  ];
 
   console.log(`并发 ${CONCURRENCY}，每场景 ${DURATION}ms，${REPEAT} 轮取中位数，字表 ${allChars.length} 字\n`);
 
@@ -152,6 +159,7 @@ try {
     ['char-cold', (w, n) => '/char/' + encodeURIComponent(allChars[(w * 5 + n * 997) % allChars.length])],
     ['find-hot', (_, n) => hotFind[n % hotFind.length]],
     ['find-unique', (w, n) => '/find?class=' + encodeURIComponent(mixedClasses[(w + n) % mixedClasses.length]) + '&limit=50&offset=' + ((w * 7 + n) % 40) * 50],
+    ['find-group', (_, n) => hotGroup[n % hotGroup.length]],
   ];
 
   const passes = [];

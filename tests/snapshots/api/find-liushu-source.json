@@ -1,0 +1,73 @@
+{
+ "id": "find-liushu-source",
+ "path": "/find?liushuSource=shuowen-marker&limit=2",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.0.0",
+ "bodySchemaVersion": "1.0.0",
+ "shape": {
+  "object": {
+   "chars": {
+    "array": {
+     "object": {
+      "char": "string",
+      "composition": "null",
+      "cp": "string",
+      "gap": "boolean",
+      "hanyuDazidianRef": "string",
+      "ids": {
+       "object": {
+        "components": {
+         "array": "empty"
+        },
+        "primary": "string",
+        "radicalInComponents": "boolean",
+        "structure": "null"
+       }
+      },
+      "kangxiRef": "string",
+      "liushu": {
+       "object": {
+        "confidence": "string",
+        "source": "string",
+        "type": "string"
+       }
+      },
+      "liushuFinal": {
+       "object": {
+        "from": "string",
+        "type": "string"
+       }
+      },
+      "meaning": "string",
+      "meaningSource": "string",
+      "phoneticCandidate": "null",
+      "pinyin": "string",
+      "radical": "string",
+      "semanticClass": {
+       "object": {
+        "class": "string",
+        "radical": "string",
+        "radicalMeaning": "string",
+        "radicalSource": "string"
+       }
+      },
+      "strokes": "number"
+     }
+    }
+   },
+   "filters": {
+    "object": {
+     "liushuSource": "string"
+    }
+   },
+   "hasMore": "boolean",
+   "limit": "number",
+   "nextOffset": "number",
+   "offset": "number",
+   "returned": "number",
+   "schemaVersion": "string",
+   "total": "number"
+  }
+ }
+}

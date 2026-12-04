@@ -7,7 +7,7 @@
 | 概念数 | 218,529（194 语义场） |
 | 语义审定覆盖 | verified **149,596** / 待定 67,353 ≈ **69.0%** |
 | abstract1 场占比 | 37.5%（两族一致写场 6,642 后） |
-| npm | `diwen@8.12.0` 在线，**8.14.0 已构建待发布**；6.16.0 起为**开放版**（数据 `dist/data.enc`，无需许可） |
+| npm | `diwen@8.15.0` / `diwen-mcp@8.15.0` / `diwen-dsh@8.15.1`（依赖核心 `^8.15.0`） |
 | 许可 | 署名即用：任何使用/修改/再分发/引用片段都须保留作者 **Pondsi** |
 | API 文档站 | <https://pondsi.github.io/Diwen/>（GitHub Pages，由 `.github/workflows/pages.yml` 发布 `docs/api`） |
 | 回归 | run-all 720/0 + SELFTEST OK、standalone 70/70、typecheck 0（本机未装 tsc 时跳过） |
@@ -42,14 +42,16 @@
 - 噪声 NL 的 P1/P2/P4/P5
 - 分发渠道：Gitee / 镜像站 / 插件市场
 
-## P3 工程（round250 更新）
+## P3 工程（round251 更新）
 
 - ✅ `find` 预建倒排索引：单轴查询 O(命中数)，端到端 P95 135ms → 2.54ms（round250）
 - ✅ 响应契约 `schemaVersion` + 形状快照（round250）
 - ✅ API 文档站上线 GitHub Pages（round250）
-- ⬜ `liushuSource` 暴露到 HTTP `/find`（CLI 已有，服务端未开）
-- ⬜ 索引持久化（需先做数据指纹校验，否则陈旧索引会静默出错）
-- ⬜ `/find` 按轴聚合视图（索引已分好桶，聚合几乎免费）
+- ✅ `liushuSource` 暴露到 HTTP `/find`（round251）
+- ✅ `/find` 按轴聚合 `groupBy` + CLI `--group-by`（round251，8 条轴）
+- ✅ 下游包对齐：`diwen-mcp` / `diwen-dsh` 依赖 `diwen ^8.15.0`（round251）
+- ❌ 索引持久化 —— round251 量测后否决：净省 18.1ms（冷启动 5.4%），首次多付 60.4ms 且引入缓存失效面。证据 `docs/bench-index-persist.json`，复测 `node scripts/bench-index-persist.mjs`
+- ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 ## 工程纪律（不变）
 

@@ -178,9 +178,45 @@ try {
     assert.ok(String(r.headers.get('content-type')).includes('utf-8'));
     ok();
   }
+
+  // 13) liushuSource：六书来源层可筛（说文直读 / 结构规则不得混着算）
+  {
+    const marker = await get('/find?liushuSource=shuowen-marker&limit=3');
+    assert.equal(marker.status, 200);
+    assert.equal(marker.body.total, 1455);
+    for (const c of marker.body.chars) assert.equal(c.liushu.source, 'shuowen-marker');
+    const rule = await get('/find?liushuSource=structural-rule-v3&limit=1');
+    assert.equal(rule.body.total, 53545);
+    ok();
+  }
+
+  // 14) groupBy：只出计数不出行，各组之和等于 total
+  {
+    const r = await get('/find?groupBy=' + encodeURIComponent('class'));
+    assert.equal(r.status, 200);
+    assert.equal(r.body.groupBy, 'class');
+    assert.equal(r.body.total, 55000);
+    assert.equal(r.body.chars, undefined, 'groupBy 模式不该返回行');
+    const sum = r.body.groups.reduce((a, g) => a + g.count, 0);
+    assert.equal(sum, 55000);
+    assert.ok(r.body.groups.length >= 17);
+    ok();
+  }
+
+  // 15) groupBy 支持带筛选 + 非法轴被拒并回可选轴
+  {
+    const r = await get('/find?radical=' + encodeURIComponent('水') + '&groupBy=liushu');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.total, 1639);
+    assert.deepEqual(r.body.groups.map(g => g.value).sort(), ['会意', '形声', '象形']);
+    const bad = await get('/find?groupBy=nope');
+    assert.equal(bad.status, 400);
+    assert.ok(Array.isArray(bad.body.available) && bad.body.available.length === 8);
+    ok();
+  }
 } finally {
   await new Promise(res => server.close(res));
 }
 
 console.log(`字义服务端点通过 ${passed} 项`);
-if (passed !== 15) { console.error(`期望 15 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 18) { console.error(`期望 18 项，实为 ${passed} 项`); process.exit(1); }

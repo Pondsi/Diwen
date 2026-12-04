@@ -60,6 +60,25 @@ if (!fs.existsSync(path.join(PKG, 'package.json'))) {
   }
 }
 
+// ── A2. 下游包：README 里让用户跑的文件，必须真的在 tarball 里 ──
+// 事故原型：diwen-dsh 的包内 README 写着 `node selftest.mjs`，但 files 字段没带
+// selftest.mjs，装完照着 README 做必失败（本轮 round251 抓到并修）。
+// 这里不维护文件白名单，而是从 README 的 `node X.mjs` 反查——README 改了就自动跟着查。
+{
+  const npmCli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
+  for (const name of ['diwen-mcp', 'diwen-dsh']) {
+    const dir = path.join(CWD, 'packages', name);
+    const r = spawnSync(process.execPath, [npmCli, 'pack', '--dry-run', '--json'], { cwd: dir, encoding: 'utf8' });
+    if (r.status !== 0) { fail(`${name}: npm pack --dry-run 失败 ` + (r.stderr || '').slice(0, 200)); continue; }
+    const files = new Set((JSON.parse(r.stdout)[0].files || []).map(f => f.path.replace(/\\/g, '/')));
+    const rdm = fs.readFileSync(path.join(dir, 'README.md'), 'utf8');
+    const referenced = [...new Set([...rdm.matchAll(/node\s+([\w.-]+\.mjs)/g)].map(m => m[1]))];
+    const missing = referenced.filter(f => !files.has(f));
+    if (missing.length) fail(`${name}: README 让用户跑 ${missing.join(', ')}，但发布包里没有`);
+    else ok();
+  }
+}
+
 // ── B. 隔离目录运行 ──
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'diwen-smoke-'));
 const stage = path.join(tmpRoot, 'diwen');
@@ -131,4 +150,4 @@ try {
 }
 
 console.log(`发布形态冒烟通过 ${passed} 项`);
-if (passed !== 9) { console.error(`期望 9 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 11) { console.error(`期望 11 项，实为 ${passed} 项`); process.exit(1); }

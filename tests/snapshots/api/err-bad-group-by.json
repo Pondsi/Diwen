@@ -1,0 +1,17 @@
+{
+ "id": "err-bad-group-by",
+ "path": "/find?groupBy=nope",
+ "status": 400,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.0.0",
+ "bodySchemaVersion": "1.0.0",
+ "shape": {
+  "object": {
+   "available": {
+    "array": "string"
+   },
+   "error": "string",
+   "schemaVersion": "string"
+  }
+ }
+}

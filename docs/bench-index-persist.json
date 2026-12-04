@@ -1,0 +1,18 @@
+{
+ "generatedAt": "2026-12-03T23:24:49.621Z",
+ "node": "v24.22.2",
+ "platform": "win32 x64",
+ "rounds": 7,
+ "records": 55000,
+ "buildMs": 39.7,
+ "fingerprintMs": 4.3,
+ "loadMs": 17.3,
+ "loadPlusFingerprintMs": 21.6,
+ "packMs": 54.9,
+ "serializeMs": 5.5,
+ "fileBytes": 1822802,
+ "firstRunExtraMs": 60.4,
+ "savedPerStartMs": 18.1,
+ "loadedMatchesMemory": true,
+ "note": "落盘路径的成本必须含指纹计算；只报读回时间会高估收益。savedPerStartMs 为负即表示落盘更慢。"
+}

@@ -7,7 +7,7 @@
 // 采样用固定种子的 PRNG，失败可复现。
 
 import assert from 'node:assert/strict';
-import { loadLangBase, findChars, findIndexFor, findIndexInfo } from '../src/grounding.mjs';
+import { loadLangBase, findChars, findIndexFor, findIndexInfo, groupChars, GROUP_AXES } from '../src/grounding.mjs';
 import { compareRecord } from '../src/find-index.mjs';
 
 let passed = 0;
@@ -242,5 +242,81 @@ const records = [...base.meaningMap.values()];
   ok();
 }
 
+// ── 10. 六书来源轴：liushuSource 这条筛选与参照实现一致 ────────
+// 它之前只有 CLI 有、HTTP 没开，索引里其实一直有这一轴；这里把它也钉进差分。
+{
+  const idx = findIndexFor();
+  assert.deepEqual([...idx.byLiushuSource.keys()].sort(), ['shuowen-marker', 'structural-rule-v3']);
+  for (const src of idx.byLiushuSource.keys()) {
+    const filters = { liushuSource: src };
+    const got = findChars(filters, 'zh');
+    const want = referenceFind(base, filters);
+    assert.equal(got.total, want.length, `liushuSource=${src} 命中数不符`);
+    assert.deepEqual(got.chars.map(r => r.char), want.map(r => r.char), `liushuSource=${src} 顺序不符`);
+  }
+  // 两条轨道不可相加宣传：说文直读 1,455 字，结构规则 53,545 字
+  assert.equal(idx.byLiushuSource.get('shuowen-marker').length, 1455);
+  assert.equal(idx.byLiushuSource.get('structural-rule-v3').length, 53545);
+  ok();
+}
+
+// ── 11. 按轴聚合：计数必须与逐条检索自洽 ─────────────────────
+{
+  // (a) 无筛选时，聚合结果必须等于索引桶本身的规模（走的是不遍历的快路径）
+  const idx = findIndexFor();
+  const byClass = groupChars({}, 'class');
+  assert.equal(byClass.total, 55000);
+  const sum = byClass.groups.reduce((a, g) => a + g.count, 0);
+  assert.equal(sum, 55000, '各组计数之和必须等于 total');
+  for (const g of byClass.groups) {
+    if (g.value === null) continue;
+    assert.equal(g.count, idx.byClass.get(g.value).length, `义类 ${g.value} 的聚合计数与桶规模不符`);
+  }
+  // 排序：count 降序；缺值排最后
+  for (let i = 1; i < byClass.groups.length; i += 1) {
+    assert.ok(byClass.groups[i - 1].count >= byClass.groups[i].count, '聚合结果必须按 count 降序');
+  }
+  assert.equal(byClass.groups[byClass.groups.length - 1].value, null, '缺值必须排在最后');
+  ok();
+}
+{
+  // (b) 带筛选时，每个分组的计数必须等于同条件逐条检索的 total
+  const cases = [
+    [{ radical: '水' }, 'liushu'],
+    [{ radical: '水' }, 'liushuSource'],
+    [{ class: '自然·水火' }, 'radical'],
+    [{ gap: true, scope: 'ext' }, 'class'],
+    [{ meaning: true, scope: 'main' }, 'liushu'],
+  ];
+  for (const [filters, axis] of cases) {
+    const g = groupChars(filters, axis);
+    const total = findChars(filters, 'zh').total;
+    assert.equal(g.total, total, `${JSON.stringify(filters)} 按 ${axis} 聚合的 total 与检索不符`);
+    const sum = g.groups.reduce((a, x) => a + x.count, 0);
+    assert.equal(sum, total, `${JSON.stringify(filters)} 按 ${axis} 聚合各组之和不等于 total`);
+    // 抽查前 3 组：用同条件 + 该组取值再检索一次，total 必须相等
+    for (const item of g.groups.slice(0, 3)) {
+      if (item.value === null) continue;
+      const one = findChars({ ...filters, [axis]: item.value }, 'zh');
+      assert.equal(one.total, item.count, `${JSON.stringify(filters)}+${axis}=${item.value} 计数不符`);
+    }
+  }
+  ok();
+}
+{
+  // (c) scope / gap 这两条聚合轴的取值域是闭集，且互斥互补
+  const scope = groupChars({}, 'scope');
+  assert.deepEqual(scope.groups.map(g => g.value).sort(), ['ext', 'main']);
+  assert.equal(scope.groups.find(g => g.value === 'main').count, 26720);
+  assert.equal(scope.groups.find(g => g.value === 'ext').count, 28280);
+  const gap = groupChars({}, 'gap');
+  assert.deepEqual(gap.groups.map(g => g.value).sort(), ['gap', 'meaning']);
+  assert.equal(gap.groups.find(g => g.value === 'gap').count, 11300);
+  // 非法轴要报错，不能静默返回空
+  assert.throws(() => groupChars({}, 'nope'), /未支持的聚合轴/);
+  assert.ok(GROUP_AXES.includes('liushuSource') && GROUP_AXES.length === 8);
+  ok();
+}
+
 console.log(`find 倒排索引通过 ${passed} 项`);
-if (passed !== 10) { console.error(`期望 10 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 14) { console.error(`期望 14 项，实为 ${passed} 项`); process.exit(1); }

@@ -10,7 +10,7 @@
 
 import http from 'node:http';
 import { createHash } from 'node:crypto';
-import { describeChar, findChars, langInfo, findIndexInfo } from './grounding.mjs';
+import { describeChar, findChars, langInfo, findIndexInfo, groupChars, GROUP_AXES } from './grounding.mjs';
 import { slimFindChar, serializeRows, FORMAT_MIME, EXPORT_FORMATS } from './find-view.mjs';
 import { SERVICE, SCHEMA_VERSION, helpText } from './api-spec.mjs';
 
@@ -242,17 +242,47 @@ export function createServer() {
 
     if (p === '/find') {
       const filters = {};
-      for (const k of ['class', 'radical', 'phonetic', 'from', 'liushu']) {
-        const v = q.get(k);
-        if (v) filters[k === 'from' ? 'compositionFrom' : k] = v;
+      // Query 参数名 → findChars 的筛选键。liushuSource 与 CLI 的 --liushu-source 同义，
+      // 索引里本来就有这一轴（六书来源层：说文直读 / 结构规则），只是之前没往 HTTP 开。
+      const PARAM_MAP = {
+        class: 'class', radical: 'radical', phonetic: 'phonetic',
+        from: 'compositionFrom', liushu: 'liushu', liushuSource: 'liushuSource',
+      };
+      for (const [param, key] of Object.entries(PARAM_MAP)) {
+        const v = q.get(param);
+        if (v) filters[key] = v;
       }
       const scope = q.get('scope');
       if (scope) filters.scope = scope;
       if (q.get('gap')) filters.gap = true;
       if (q.get('meaning')) filters.meaning = true;
 
+      // 聚合模式：只出计数，不出行。给了 groupBy 就不必再给筛选条件——
+      // 「全表按义类怎么分」本身就是最常用的那个问题。
+      const groupBy = q.get('groupBy');
+      if (groupBy) {
+        if (!GROUP_AXES.includes(groupBy)) {
+          return sendJson(res, 400, { error: `不支持的 groupBy: ${groupBy}`, available: GROUP_AXES }, pretty);
+        }
+        const key = 'findgroup:' + JSON.stringify({ filters, groupBy, pretty: pretty ? 1 : 0 });
+        return cached(req, res, key, () => {
+          const g = groupChars(filters, groupBy);
+          return {
+            status: 200,
+            type: JSON_TYPE,
+            body: jsonString({
+              schemaVersion: SCHEMA_VERSION,
+              groupBy,
+              total: g.total,
+              groups: g.groups,
+              filters,
+            }, pretty),
+          };
+        });
+      }
+
       if (!Object.keys(filters).length) {
-        return sendJson(res, 400, { error: '至少给一个筛选条件', available: ['class', 'radical', 'phonetic', 'from', 'liushu', 'gap', 'meaning', 'scope'] }, pretty);
+        return sendJson(res, 400, { error: '至少给一个筛选条件，或用 groupBy 取聚合', available: ['class', 'radical', 'phonetic', 'from', 'liushu', 'liushuSource', 'gap', 'meaning', 'scope', 'groupBy'] }, pretty);
       }
 
       const format = q.get('format') || 'json';

@@ -120,16 +120,18 @@ export const ENDPOINTS = [
   {
     method: 'GET',
     path: '/find',
-    summary: '按轴检索',
+    summary: '按轴检索（含按轴聚合）',
     description:
-      '五轴筛选（义类 / 部首 / 声旁 / 构形形旁 / 六书），另加义阙与有释义两个开关。' +
-      '结果按笔画升序稳定排序，offset 是稳定排序后的游标位置，total 不随 limit 变化而改变。',
+      '六轴筛选（义类 / 部首 / 声旁 / 构形形旁 / 六书类型 / 六书来源），另加义阙与有释义两个开关。' +
+      '结果按笔画升序稳定排序，offset 是稳定排序后的游标位置，total 不随 limit 变化而改变。' +
+      '传 groupBy 则改为返回该轴的分组计数，不返回行——省掉「拉 500 条自己数」这一步。',
     params: [
       { name: 'class', in: 'query', type: 'string', description: '义类（17 类之一，见下表）' },
       { name: 'radical', in: 'query', type: 'string', description: '康熙部首字' },
       { name: 'phonetic', in: 'query', type: 'string', description: '声旁候选字' },
       { name: 'from', in: 'query', type: 'string', description: '构形描述里的形旁字' },
       { name: 'liushu', in: 'query', type: 'enum', enum: ['形声', '会意', '象形', '指事', '转注', '假借'], description: '结构规则层六书类型' },
+      { name: 'liushuSource', in: 'query', type: 'string', description: '六书判定的来源层（如 structural-rule-v3 / shuowen-marker），与 CLI 的 --liushu-source 同义' },
       { name: 'gap', in: 'query', type: 'bool', description: '只取义阙字（康熙与韵书均只注音）' },
       { name: 'meaning', in: 'query', type: 'bool', description: '只取有释义的字' },
       { name: 'scope', in: 'query', type: 'enum', enum: ['main', 'ext', 'all'], description: '限定主表 / 扩展档，默认 all' },
@@ -150,6 +152,8 @@ export const ENDPOINTS = [
       '至少给一个筛选条件，否则 400 并回 available 列表。',
       'limit 上限 500；越界 offset 返回空页且 hasMore=false、nextOffset=null。',
       'format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。',
+      'liushuSource 的取值以数据为准：当前是 structural-rule-v3（53,545 字，结构规则推断）与 shuowen-marker（1,455 字，说文直接标注），后者不该混进前者的准确率里宣传。',
+      'groupBy 与 format/limit/offset 互斥：给了 groupBy 就只回计数，忽略分页与导出格式。',
     ],
   },
 ];
