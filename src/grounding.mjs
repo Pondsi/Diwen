@@ -2,7 +2,9 @@
 // 设计原则：每种语言用自身字级基接地；跨语言对齐是独立层，不参与语义接地
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildFindIndex, searchFindIndex, indexStats, groupFindIndex, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './find-index.mjs';
+// 不带字义的兜底来源。定义在 find-index.mjs（全仓库唯一一份），这里只导入使用：
+// 两处各抄一份的话，gap 分组与 /char 的 gap 标志迟早会分叉。
+import { buildFindIndex, searchFindIndex, indexStats, groupFindIndex, GROUP_AXES, SAMPLE_MAX, SORT_KEYS, isGapSource, encodeCursor, parseCursor } from './find-index.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 // 与 src/core/data-dir.js 同一约定：open-core 打包后由 env.cjs 把解密目录写进
@@ -177,10 +179,6 @@ export function lookupCharMeaning(ch, lang = 'zh') {
   return base.meaningMap.get(ch) || null;
 }
 
-// 不带字义的兜底来源：结构描述（部首/笔画/读音）与康熙仅注音（原文只有反切，义阙）。
-// 二者都只记录字形与读音，不能算「有字义」。
-const NO_MEANING_SOURCES = new Set(['tier2b-structural', 'kangxi-pron-only']);
-
 // 剥离释义里的来源标注与词性前缀。
 // 不剥会漏成假接地：我们的释义普遍带「（说文解字）」「康熙字典：」等出处，
 // 而「说」「文」「字」「典」等本身是内容原语，于是每条说文来源的释义都白拿两个原语命中。
@@ -205,7 +203,7 @@ export function classifyCharMeaningGrounding(ch, lang = 'zh') {
   const prims = [];
   for (const c of body) if (base.primSet.has(c)) prims.push(c);
   const uniq = [...new Set(prims)];
-  const hasReal = !NO_MEANING_SOURCES.has(rec.source);
+  const hasReal = !isGapSource(rec.source);
   let status;
   if (!hasReal) status = 'STRUCTURAL_ONLY';
   else if (uniq.length) status = 'MEANING_GROUNDED';
@@ -225,7 +223,7 @@ export function describeChar(ch, lang = 'zh') {
 
   const src = rec || {};
   const g = classifyCharMeaningGrounding(ch, lang);
-  const hasMeaning = rec && !NO_MEANING_SOURCES.has(src.source);
+  const hasMeaning = rec && !isGapSource(src.source);
   return {
     ok: true,
     char: ch,
@@ -290,19 +288,29 @@ export function findChars(filters = {}, lang = 'zh') {
   // 排序：默认 strokes（笔画升序、同笔画按字）。其它键要额外的全局有序数组，懒建并缓存。
   const sort = filters.sort || 'strokes';
   if (!SORT_KEYS.includes(sort)) throw new Error(`未支持的排序: ${sort}（可选 ${SORT_KEYS.join(' / ')}）`);
-  // 分页：offset 为稳定排序后的游标位置。总命中数固定在 total，
-  // 调用方据 total 与 offset 自行翻页，不会因 limit 变化而错位。
-  const offset = Math.max(0, Number(filters.offset) || 0);
+  // 分页：offset 是「第几行」，after 是「上一页最后一条的排序键」。两者互斥。
+  // 游标对数据变动更稳：新字入库不会让行号指错位置。
+  const offsetRaw = Math.max(0, Number(filters.offset) || 0);
+  const offset = filters.after ? 0 : offsetRaw;
   const limit = filters.limit ? Math.max(0, Number(filters.limit)) : null;
-  const { total, page } = searchFindIndex(idx, filters, { offset, limit, sort });
+  let afterRec = null;
+  if (filters.after) {
+    afterRec = parseCursor(sort, filters.after);
+    if (!afterRec) throw new Error(`无法解析游标（sort=${sort}）: ${String(filters.after).slice(0, 40)}`);
+  }
+  const { total, page, more } = searchFindIndex(idx, filters, { offset, limit, sort, afterRec });
+  // 游标模式下 nextOffset 没有意义（行号游标与排序键游标不能混用），
+  // 但 nextCursor 是确定的：它就是本页最后一条的排序键。
+  const lastRow = page[page.length - 1];
   return {
     total,
     offset,
     limit,
     sort,
     returned: page.length,
-    hasMore: offset + page.length < total,
-    nextOffset: offset + page.length < total ? offset + page.length : null,
+    hasMore: afterRec ? more : offset + page.length < total,
+    nextOffset: (afterRec || offset + page.length >= total) ? null : offset + page.length,
+    nextCursor: lastRow ? encodeCursor(sort, lastRow) : null,
     scope,
     filters,
     chars: page,
@@ -322,6 +330,7 @@ export function groupChars(filters = {}, axis, lang = 'zh') {
   delete filtersNoPaging.limit;
   delete filtersNoPaging.offset;
   delete filtersNoPaging.sample;
+  delete filtersNoPaging.after;
   const { total, groups } = groupFindIndex(idx, filtersNoPaging, axis, opts);
   return { total, groupBy: axis, sort, groups, filters: filtersNoPaging };
 }

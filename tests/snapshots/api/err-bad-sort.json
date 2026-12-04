@@ -3,8 +3,8 @@
  "path": "/find?sort=nope",
  "status": 400,
  "contentType": "application/json",
- "headerSchemaVersion": "1.2.0",
- "bodySchemaVersion": "1.2.0",
+ "headerSchemaVersion": "1.3.0",
+ "bodySchemaVersion": "1.3.0",
  "shape": {
   "object": {
    "available": {

@@ -155,6 +155,20 @@ export const RESPONSE_SCHEMA = {
           ]
         },
         {
+          "name": "fields",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "行投影：逗号分隔的行键（如 char,pinyin,meaning），只回这些键且按给定顺序；仅限 format=json"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "排序键游标：传上一页的 nextCursor，从该键之后继续；与 offset 互斥"
+        },
+        {
           "name": "limit",
           "in": "query",
           "type": "int",
@@ -214,17 +228,20 @@ export const RESPONSE_SCHEMA = {
         }
       ],
       "snapshots": [
+        "err-bad-fields",
         "err-bad-format",
         "err-bad-group-by",
         "err-bad-sort",
         "err-no-filter",
         "find-csv",
+        "find-cursor",
         "find-gap-ext",
         "find-group-by",
         "find-group-sample",
         "find-json",
         "find-liushu-source",
         "find-multi-value",
+        "find-projected",
         "find-sorted"
       ]
     }
@@ -1112,10 +1129,16 @@ export const RESPONSE_SCHEMA = {
       "description": "释义来源层（shuowen / kangxi / 集韻 …）"
     },
     {
+      "path": "nextCursor",
+      "type": "string",
+      "nullable": true,
+      "description": "排序键游标：传回 after 即可取下一页；没有下一页时为 null。形如 strokes|4|水，前缀锁定排序键"
+    },
+    {
       "path": "nextOffset",
       "type": "number",
       "nullable": true,
-      "description": "下一页游标；没有下一页时为 null"
+      "description": "行号游标：下一页的 offset；没有下一页、或正在用 after 游标时为 null"
     },
     {
       "path": "note",

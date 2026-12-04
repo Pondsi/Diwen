@@ -11,12 +11,30 @@
 
 // 与未建索引时逐字节一致的全序：笔画升序，同笔画按字符升序。
 // 不要改成 localeCompare：那会按不同机器/不同 Node 的 ICU 数据改变结果顺序。
+//
+// 必须返回 0 表示相等——旧写法 `a.char < b.char ? -1 : 1` 在相等时返回 1，
+// 排序时看不出来（同一字表里没有两条同笔画同字的记录），但游标比较会把
+// 「游标行自己」判成「严格在后」，导致翻页重复一页。游标依赖这个 0。
 export function compareRecord(a, b) {
-  return (a.strokes || 0) - (b.strokes || 0) || (a.char < b.char ? -1 : 1);
+  const d = (a.strokes || 0) - (b.strokes || 0);
+  if (d !== 0) return d;
+  if (a.char === b.char) return 0;
+  return a.char < b.char ? -1 : 1;
 }
 
-// 不带字义的兜底来源（必须与 grounding.mjs 的 NO_MEANING_SOURCES 一致）
-const NO_MEANING_SOURCES = new Set(['tier2b-structural', 'kangxi-pron-only']);
+// 不带字义的兜底来源：结构描述（部首/笔画/读音）与康熙仅注音（原文只有反切，义阙）。
+// 二者都只记录字形与读音，不能算「有字义」。
+//
+// 全仓库只有这一份定义（grounding 也从这里导入）——曾经 find-index 与 grounding 各抄一份，
+// `gap`、`meaning-first` 用的是另一份拷贝，一旦有人只改一处，检索结果与 /char 的 gap
+// 标志就会悄悄分叉。
+export const NO_MEANING_SOURCES = new Set(['tier2b-structural', 'kangxi-pron-only']);
+
+// 判据只暴露这一个函数：`meaning-first` 的分组、gap 分组、谓词三处都用它。
+// 将来 `gap` 的定义要变，改这一个地方。
+export function isGapSource(source) {
+  return NO_MEANING_SOURCES.has(source);
+}
 
 const EMPTY = Object.freeze([]);
 
@@ -182,8 +200,8 @@ const ORDER_COMPARATORS = {
   cp: (a, b) => (a.char.codePointAt(0) ?? 0) - (b.char.codePointAt(0) ?? 0),
   // 有释义的排前面，其余保持笔画序（「先看有义的字」是最常见的浏览诉求）
   'meaning-first': (a, b) => {
-    const am = NO_MEANING_SOURCES.has(a.source) ? 1 : 0;
-    const bm = NO_MEANING_SOURCES.has(b.source) ? 1 : 0;
+    const am = isGapSource(a.source) ? 1 : 0;
+    const bm = isGapSource(b.source) ? 1 : 0;
     return am - bm || compareRecord(a, b);
   },
 };
@@ -195,6 +213,60 @@ function orderArray(idx, sort) {
   const arr = idx.all.slice().sort(ORDER_COMPARATORS[sort]);
   idx.orders.set(sort, arr);
   return arr;
+}
+
+// ── 游标（after / nextCursor）────────────────────────────────
+// offset 是「第几行」：数据一变（新字入库、排序键改变）就会指错位置。
+// 游标记的是「上一页最后一条的排序键」，翻页时按键找位置，不受行数变动影响。
+//
+// 编码形如 `strokes|12|水`：sort 前缀让客户端换排序后能立刻发现游标不匹配，
+// 而不是静默翻到奇怪的位置。编码只依赖排序键本身，不含易变的行号。
+export function encodeCursor(sort, rec) {
+  const gap = isGapSource(rec.source) ? 1 : 0;
+  const strokes = rec.strokes || 0;
+  switch (sort) {
+    case 'char': return `char|${rec.char}`;
+    case 'cp': return `cp|${rec.char}`;
+    case 'meaning-first': return `meaning-first|${gap}|${strokes}|${rec.char}`;
+    case 'strokes':
+    default: return `strokes|${strokes}|${rec.char}`;
+  }
+}
+
+// 解析失败或 sort 不匹配返回 null，调用方据此回 400——宁可报错也别静默给空页。
+export function parseCursor(sort, cursor) {
+  if (typeof cursor !== 'string' || !cursor) return null;
+  const parts = cursor.split('|');
+  if (parts[0] !== sort) return null;
+  switch (sort) {
+    case 'char':
+    case 'cp':
+      return parts.length === 2 && parts[1] ? { char: parts[1] } : null;
+    case 'meaning-first': {
+      if (parts.length !== 4) return null;
+      const gap = Number(parts[1]);
+      const strokes = Number(parts[2]);
+      if ((gap !== 0 && gap !== 1) || !Number.isFinite(strokes) || !parts[3]) return null;
+      return { char: parts[3], strokes, source: gap ? 'tier2b-structural' : 'kangxi-real' };
+    }
+    case 'strokes':
+    default: {
+      if (parts.length !== 3) return null;
+      const strokes = Number(parts[1]);
+      if (!Number.isFinite(strokes) || !parts[2]) return null;
+      return { char: parts[2], strokes };
+    }
+  }
+}
+
+// 在有序序列里找到「严格在游标之后」的起始位置。
+// 比较走的就是该排序自己的比较器，所以游标在四种排序下语义一致。
+function startAfter(cand, sort, cursorRec) {
+  const cmp = sort === 'strokes' ? compareRecord : ORDER_COMPARATORS[sort];
+  for (let i = 0; i < cand.length; i += 1) {
+    if (cmp(cand[i], cursorRec) > 0) return i;
+  }
+  return cand.length;   // 游标在最后一页之后 → 空页
 }
 
 // 统一入口：给定筛选与排序，返回「按该排序排好的基础序列 + 还需不需要过滤」。
@@ -214,42 +286,58 @@ function candidates(idx, filters, sort) {
 }
 
 // 翻到第 offset 页：在有序序列上边走边筛，只把落在窗口里的记录推入结果，其余只计数。
-function windowed(cand, keep, { offset, limit }) {
+// 给了 after 就改成「从游标之后开始」：total 仍数全部命中（它不随游标变化），
+// 只有窗口起点被推后——所以客户端拿到的 total 永远是这个筛选条件的总数。
+function windowed(cand, keep, { offset, limit, afterRec, sort }) {
   const end = limit === null ? Infinity : offset + limit;
+  const cmp = afterRec ? (sort === 'strokes' ? compareRecord : ORDER_COMPARATORS[sort]) : null;
   const page = [];
   let total = 0;
   let i = -1;
+  let more = false;
   for (const rec of cand) {
     if (keep && !keep(rec)) continue;
-    i += 1;
     total += 1;
+    if (cmp && cmp(rec, afterRec) <= 0) continue;   // 游标之前的行只计数，不进窗口
+    i += 1;
     if (i >= offset && i < end) page.push(rec);
+    // 过了窗口只标 more、不退出：total 必须数完全部命中（契约：total 不随 limit 变化）。
+    // 早退省的那点时间，是拿「limit=1 时 total 变成 2」换来的，测试立刻就抓到了。
+    else if (i >= end) more = true;
   }
-  return { total, page };
+  return { total, page, more };
 }
 
-// 检索：返回 { total, page }。
+// 检索：返回 { total, page, more }。
 //
 // total 必须精确（调用方靠它翻页），但整页数据不必都物化——所以多条件查询时
 // 走着看着，只把落在 [offset, offset+limit) 窗口里的记录推入结果，其余只计数。
 //
 // 没有剩余谓词时（单约束或无约束、且是默认排序）被选中的桶就是最终序列，直接切片，
 // 连过滤循环都不走；无约束时是全表桶，所以这里一律 slice，保证外部拿到的永远是独立数组。
-export function searchFindIndex(idx, filters, { offset = 0, limit = null, sort = 'strokes' } = {}) {
+export function searchFindIndex(idx, filters, { offset = 0, limit = null, sort = 'strokes', afterRec = null } = {}) {
   const picked = candidates(idx, filters, sort);
   const { candKey, picks, scope } = picked;
   // 多值 OR 的并集桶丢掉「全局有序」这个性质：先把它排一次，再走后面的过滤与开窗。
   const cand = picked.needSort ? picked.cand.slice().sort(compareRecord) : picked.cand;
+  // 游标与排序键强相关：sort 是备用顺序时，游标也要在那条有序序列上找位置
+  const start = afterRec ? startAfter(cand, sort, afterRec) : null;
 
   if (picks <= 1 && candKey !== null) {
-    return { total: cand.length, page: limit === null
-      ? (offset ? cand.slice(offset) : cand.slice())
-      : cand.slice(offset, offset + limit) };
+    const base = start !== null ? start : offset;
+    const page = limit === null
+      ? (base ? cand.slice(base) : cand.slice())
+      : cand.slice(base, base + limit);
+    return {
+      total: cand.length,
+      page,
+      more: base + page.length < cand.length,
+    };
   }
-  if (cand.length === 0) return { total: 0, page: [] };
+  if (cand.length === 0) return { total: 0, page: [], more: false };
 
   const keep = makeResidualFilter(idx, filters, candKey, scope);
-  return windowed(cand, keep, { offset, limit });
+  return windowed(cand, keep, { offset: start !== null ? 0 : offset, limit, afterRec, sort });
 }
 
 // 索引规模自述，供 /health 与压测读取（别在文档里手写这些数字）

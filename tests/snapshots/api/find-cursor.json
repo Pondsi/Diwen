@@ -1,0 +1,77 @@
+{
+ "id": "find-cursor",
+ "path": "/find?radical=%E6%B0%B4&limit=2",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.3.0",
+ "bodySchemaVersion": "1.3.0",
+ "shape": {
+  "object": {
+   "chars": {
+    "array": {
+     "object": {
+      "char": "string",
+      "composition": "null",
+      "cp": "string",
+      "gap": "boolean",
+      "hanyuDazidianRef": "string",
+      "ids": {
+       "object": {
+        "components": {
+         "array": "string"
+        },
+        "primary": "string",
+        "radicalInComponents": "boolean",
+        "structure": "string"
+       }
+      },
+      "kangxiRef": "string",
+      "liushu": {
+       "object": {
+        "confidence": "string",
+        "measuredAccuracy": "number",
+        "reason": "string",
+        "source": "string",
+        "type": "string"
+       }
+      },
+      "liushuFinal": {
+       "object": {
+        "from": "string",
+        "type": "string"
+       }
+      },
+      "meaning": "null|string",
+      "meaningSource": "string",
+      "phoneticCandidate": "null",
+      "pinyin": "string",
+      "radical": "string",
+      "semanticClass": {
+       "object": {
+        "class": "string",
+        "radical": "string",
+        "radicalMeaning": "string",
+        "radicalSource": "string"
+       }
+      },
+      "strokes": "number"
+     }
+    }
+   },
+   "filters": {
+    "object": {
+     "radical": "string"
+    }
+   },
+   "hasMore": "boolean",
+   "limit": "number",
+   "nextCursor": "string",
+   "nextOffset": "number",
+   "offset": "number",
+   "returned": "number",
+   "schemaVersion": "string",
+   "sort": "string",
+   "total": "number"
+  }
+ }
+}

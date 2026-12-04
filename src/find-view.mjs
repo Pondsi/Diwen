@@ -47,6 +47,26 @@ export const FIND_COLUMNS = [
   { key: 'meaning', label: '释义', get: (r) => r.meaning ?? '' },
 ];
 
+// /find JSON 行的键（slimFindChar 的形状）。与 FIND_COLUMNS 不是一回事：
+// 列（FIND_COLUMNS）是给人看/导出的表头，可能取嵌套值（如 class ← semanticClass.class）；
+// 行键是 JSON 里真实的顶层字段名。投影只能按行键做，否则「我要 class」会拼错路径。
+export const FIND_ROW_KEYS = Object.freeze([
+  'char', 'cp', 'radical', 'strokes', 'pinyin', 'meaning', 'meaningSource', 'gap',
+  'semanticClass', 'ids', 'composition', 'liushu', 'liushuFinal',
+  'phoneticCandidate', 'kangxiRef', 'hanyuDazidianRef',
+]);
+
+// 行投影：按请求给的键挑字段，**保留请求里的顺序**。
+// 顺序是调用方显式要的，替他重排反而更难预测（「我要 meaning,char」就是想要那个顺序）。
+// 未知键由调用方先校验，这里只负责挑——投影出错要早失败，不能悄悄少一个键。
+export function projectRows(rows, keys) {
+  return rows.map((row) => {
+    const out = {};
+    for (const k of keys) out[k] = row[k];
+    return out;
+  });
+}
+
 export const EXPORT_FORMATS = ['table', 'tsv', 'csv', 'jsonl', 'json'];
 
 function csvCell(v) {

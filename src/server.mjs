@@ -11,7 +11,8 @@
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { describeChar, findChars, langInfo, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './grounding.mjs';
-import { slimFindChar, serializeRows, FORMAT_MIME, EXPORT_FORMATS } from './find-view.mjs';
+import { slimFindChar, serializeRows, FORMAT_MIME, EXPORT_FORMATS, FIND_ROW_KEYS, projectRows } from './find-view.mjs';
+import { parseCursor } from './find-index.mjs';
 import { SERVICE, SCHEMA_VERSION, helpText } from './api-spec.mjs';
 import { RESPONSE_SCHEMA } from './response-schema.mjs';
 
@@ -315,19 +316,50 @@ export function createServer() {
         return sendJson(res, 400, { error: `不支持的 format: ${format}`, available: ['json', 'tsv', 'csv', 'jsonl'] }, pretty);
       }
 
+      // 行投影：fields=char,pinyin 只返回要的键，省带宽（limit=500 的全字段响应 113KB）。
+      // 只允许与 format=json 一起用——导出列由共享列定义 FIND_COLUMNS 定死，
+      // 投影会把表头和数据列搞成两回事，而导出的列契约不能被一个可选参数打乱。
+      let fields = null;
+      const fieldsRaw = q.get('fields');
+      if (fieldsRaw) {
+        if (format !== 'json') {
+          return sendJson(res, 400, {
+            error: 'fields 只能与 format=json 一起用（导出列由共享列定义定死，不接受投影）',
+            available: FIND_ROW_KEYS,
+          }, pretty);
+        }
+        fields = [...new Set(fieldsRaw.split(',').map(s => s.trim()).filter(Boolean))];
+        const unknown = fields.filter(k => !FIND_ROW_KEYS.includes(k));
+        if (!fields.length || unknown.length) {
+          return sendJson(res, 400, {
+            error: unknown.length ? `未知的字段名: ${unknown.join(', ')}` : 'fields 不能为空',
+            available: FIND_ROW_KEYS,
+          }, pretty);
+        }
+      }
+
       // 导出格式：没显式给 limit 就导出全部命中（默认 50 条会静默截断文件）。
       const limitGiven = q.has('limit');
       const limit = format === 'json'
         ? Math.min(MAX_LIMIT, Math.max(0, Number(q.get('limit') || DEFAULT_LIMIT)))
         : (limitGiven ? Math.min(MAX_LIMIT, Math.max(0, Number(q.get('limit') || DEFAULT_LIMIT))) : null);
-      const offset = Math.max(0, Number(q.get('offset') || 0));
+      // offset 是行号游标，after 是排序键游标：两者互斥，混用会让「翻到第几页」失去意义
+      const after = q.get('after') || null;
+      if (after && q.has('offset')) {
+        return sendJson(res, 400, { error: 'after 与 offset 互斥（offset 是行号游标，after 是排序键游标）', available: ['after'] }, pretty);
+      }
+      if (after && !parseCursor(sort, after)) {
+        return sendJson(res, 400, { error: `无法解析游标（sort=${sort}）`, available: SORT_KEYS }, pretty);
+      }
+      const offset = after ? 0 : Math.max(0, Number(q.get('offset') || 0));
 
       // 规范化后的 key：limit 夹紧后同样的查询共享缓存，不受参数写法影响。
-      const key = 'find:' + JSON.stringify({ filters, limit, offset, format, sort, pretty: pretty ? 1 : 0 });
+      const key = 'find:' + JSON.stringify({ filters, limit, offset, after, fields, format, sort, pretty: pretty ? 1 : 0 });
 
       return cached(req, res, key, () => {
-        const r = findChars({ ...filters, limit, offset, sort });
-        const rows = r.chars.map(slimFindChar);
+        const r = findChars({ ...filters, limit, offset, after, sort });
+        let rows = r.chars.map(slimFindChar);
+        if (fields) rows = projectRows(rows, fields);
 
         if (format !== 'json') {
           const body = serializeRows(rows, format);
@@ -348,9 +380,11 @@ export function createServer() {
             offset: r.offset,
             limit: r.limit,
             sort,
+            ...(fields ? { fields } : {}),
             returned: r.returned,
             hasMore: r.hasMore,
             nextOffset: r.nextOffset,
+            nextCursor: r.nextCursor,
             filters,
             chars: rows,
           }, pretty),

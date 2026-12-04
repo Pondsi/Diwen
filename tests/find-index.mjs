@@ -7,12 +7,14 @@
 // 采样用固定种子的 PRNG，失败可复现。
 
 import assert from 'node:assert/strict';
-import { loadLangBase, findChars, findIndexFor, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from '../src/grounding.mjs';
-import { compareRecord } from '../src/find-index.mjs';
+import { loadLangBase, findChars, findIndexFor, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS, describeChar } from '../src/grounding.mjs';
+import { compareRecord, isGapSource } from '../src/find-index.mjs';
 
 let passed = 0;
 const ok = () => { passed += 1; };
 
+// 参照实现必须自带一份判据定义（不从实现导入）：差分测试的价值就在于「两边独立」，
+// 引用实现的 isGapSource 等于自己证明自己。实现侧的唯一定义在 src/find-index.mjs。
 const NO_MEANING_SOURCES = new Set(['tier2b-structural', 'kangxi-pron-only']);
 
 // ── 参照实现：即 round249 之前的全表扫描 + 排序 ────────────────
@@ -396,11 +398,10 @@ const records = [...base.meaningMap.values()];
 
   // meaning-first：有义的必须全在义阙之前
   const mf = findChars({ sort: 'meaning-first' }, 'zh').chars;
-  const NOS = new Set(['tier2b-structural', 'kangxi-pron-only']);
-  const firstGap = mf.findIndex(r => NOS.has(r.source));
+  const firstGap = mf.findIndex(r => isGapSource(r.source));
   assert.ok(firstGap > 0, '应当存在义阙段');
-  assert.ok(mf.slice(firstGap).every(r => NOS.has(r.source)), '义阙段之后不许再出现有义字');
-  assert.ok(mf.slice(0, firstGap).every(r => !NOS.has(r.source)));
+  assert.ok(mf.slice(firstGap).every(r => isGapSource(r.source)), '义阙段之后不许再出现有义字');
+  assert.ok(mf.slice(0, firstGap).every(r => !isGapSource(r.source)));
 
   // 非默认排序下分页不重叠且拼接正确
   const pA = findChars({ ...base, sort: 'cp', limit: 7, offset: 0 }, 'zh');
@@ -415,5 +416,76 @@ const records = [...base.meaningMap.values()];
   ok();
 }
 
+// ── 15. 判据只有一份定义：gap 聚合、meaning-first 排序、/char 的 gap 标志必须同源 ──
+// 这条防的是「两处各抄一份 NO_MEANING_SOURCES，只改一处」——那时检索说有义、
+// /char 说义阙，数据看起来还是自洽的，只是互相矛盾。
+{
+  const gapGroups = groupChars({}, 'gap');
+  const gapCount = gapGroups.groups.find(g => g.value === 'gap').count;
+  const meaningCount = gapGroups.groups.find(g => g.value === 'meaning').count;
+  assert.equal(gapCount, records.filter(r => isGapSource(r.source)).length, 'gap 分组必须等于判据函数的计数');
+  assert.equal(gapCount, findChars({ gap: true }, 'zh').total, 'gap 分组与 gap 筛选必须一致');
+  assert.equal(gapCount + meaningCount, 55000);
+
+  // meaning-first 的分段线必须与判据一致：有义段里不许混进义阙字
+  const ordered = findChars({ sort: 'meaning-first' }, 'zh').chars;
+  const firstGap = ordered.findIndex(r => isGapSource(r.source));
+  assert.equal(firstGap, meaningCount, 'meaning-first 的有义段长度必须等于「有义」分组计数');
+  assert.ok(ordered.slice(firstGap).every(r => isGapSource(r.source)));
+
+  // /char 的 gap 标志与判据同源：抽一批义字与一批义阙字对拍
+  const probe = [...ordered.slice(0, 20), ...ordered.slice(-20)];
+  for (const rec of probe) {
+    const d = describeChar(rec.char);
+    assert.equal(d.hasMeaning, !isGapSource(rec.source), `${rec.char} 的 gap 判定与判据函数不一致`);
+  }
+  ok();
+}
+
+// ── 16. 游标翻页：与 offset 翻页逐条一致，且四种排序都要成立 ──
+{
+  for (const sort of ['strokes', 'char', 'cp', 'meaning-first']) {
+    const q = { radical: '水', limit: 7, sort };
+    let cursor = null;
+    const seen = [];
+    let pages = 0;
+    do {
+      const r = findChars(cursor ? { ...q, after: cursor } : q, 'zh');
+      assert.equal(r.sort, sort, `${sort} 下 sort 回显必须保持`);
+      if (cursor) assert.equal(r.nextOffset, null, '游标模式下 nextOffset 必须为 null（两种游标不能混用）');
+      seen.push(...r.chars.map(c => c.char));
+      cursor = r.nextCursor;
+      pages += 1;
+      assert.ok(pages < 500, `${sort} 游标翻页不终止`);
+    } while (cursor);
+    const full = findChars({ ...q, limit: null }, 'zh').chars.map(c => c.char);
+    assert.deepEqual(seen, full, `${sort} 游标翻页必须与全量逐条一致`);
+    assert.equal(new Set(seen).size, seen.length, `${sort} 游标翻页不得重复`);
+    ok();
+  }
+}
+{
+  // compareRecord 必须对相等记录返回 0：游标拿它判断「严格在后」，
+  // 旧写法在相等时返回 1，会把游标行自己判成「在后」，导致翻页重复一页。
+  const rec = { char: '水', strokes: 4 };
+  assert.equal(compareRecord(rec, rec), 0, '同一记录比较必须为 0');
+  assert.ok(compareRecord({ char: '一', strokes: 1 }, { char: '水', strokes: 1 }) < 0, '同笔画小码位在前');
+  assert.ok(compareRecord({ char: '江', strokes: 6 }, rec) > 0, '笔画多的在后');
+
+  // 坏游标必须报错，不能静默回默认序
+  assert.throws(() => findChars({ radical: '水', after: 'nope|1|x' }, 'zh'), /无法解析游标/);
+  // 游标与排序键绑定：cp 排序的游标不能用在 strokes 排序上
+  const cpCur = findChars({ radical: '水', sort: 'cp', limit: 1 }, 'zh').nextCursor;
+  assert.ok(cpCur.startsWith('cp|'), '游标必须带排序前缀');
+  assert.throws(() => findChars({ radical: '水', after: cpCur }, 'zh'), /无法解析游标/);
+  // 翻到末尾之后：空页、nextCursor 为 null
+  const tail = findChars({ radical: '水', limit: 5, after: 'strokes|999|龘' }, 'zh');
+  assert.equal(tail.returned, 0);
+  assert.equal(tail.nextCursor, null);
+  assert.equal(tail.hasMore, false);
+  assert.ok(tail.total > 0, 'total 是筛选条件的总数，不随游标变化');
+  ok();
+}
+
 console.log(`find 倒排索引通过 ${passed} 项`);
-if (passed !== 17) { console.error(`期望 17 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 23) { console.error(`期望 23 项，实为 ${passed} 项`); process.exit(1); }

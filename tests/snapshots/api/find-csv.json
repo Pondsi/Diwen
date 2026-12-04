@@ -3,6 +3,6 @@
  "path": "/find?radical=%E6%B0%B4&format=csv&limit=2",
  "status": 200,
  "contentType": "text/csv",
- "headerSchemaVersion": "1.2.0",
+ "headerSchemaVersion": "1.3.0",
  "firstLine": "字,码位,部首,笔画,读音,义类,六书,六书来源,六书定论,构形,IDS,声旁,释义来源,释义"
 }

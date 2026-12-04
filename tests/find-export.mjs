@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FIND_COLUMNS } from '../src/find-view.mjs';
+import { FIND_COLUMNS, FIND_ROW_KEYS, slimFindChar, projectRows } from '../src/find-view.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CLI = path.join(HERE, '..', 'src', 'cli.js');
@@ -108,5 +108,24 @@ try {
   fs.rmSync(TMP, { recursive: true, force: true });
 }
 
+// 10) 行投影白名单必须与 slimFindChar 的真实键一一对应
+// 若有人给 slimFindChar 加字段却忘了更新 FIND_ROW_KEYS，投影会永远选不出那个新键
+// （用户请求它会得到「未知的字段名」）——这条断言就是那个漏的闸。
+{
+  const row = slimFindChar({
+    char: '水', cp: 'U+6C34', radicalZh: '水', strokes: 4, pinyin: 'shui3',
+    meaningZh: '义', source: 'kangxi',
+  });
+  assert.deepEqual([...FIND_ROW_KEYS].sort(), Object.keys(row).sort(),
+    'FIND_ROW_KEYS 必须与 slimFindChar 的真实键一一对应');
+
+  const proj = projectRows([row], ['meaning', 'char']);
+  assert.deepEqual(Object.keys(proj[0]), ['meaning', 'char'], '投影按请求顺序保留键');
+  assert.equal(proj[0].meaning, row.meaning, '投影后的值不得丢失');
+  assert.equal(proj[0].char, '水');
+  assert.ok(!('cp' in proj[0]), '未请求的键不得出现');
+  ok();
+}
+
 console.log(`find 导出格式通过 ${passed} 项`);
-if (passed !== 9) { console.error(`期望 9 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 10) { console.error(`期望 10 项，实为 ${passed} 项`); process.exit(1); }

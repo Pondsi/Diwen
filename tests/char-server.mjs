@@ -251,9 +251,52 @@ try {
     assert.deepEqual(bad.body.available, ['strokes', 'char', 'cp', 'meaning-first']);
     ok();
   }
+  // 19) fields= 行投影：只回要的键，顺序按请求
+  {
+    const r = await get('/find?radical=' + encodeURIComponent('水') + '&limit=3&fields=meaning,char,pinyin');
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.body.fields, ['meaning', 'char', 'pinyin'], 'fields 回显必须按请求顺序');
+    assert.equal(r.body.total, 1639, '投影不得改变 total');
+    for (const row of r.body.chars) {
+      assert.deepEqual(Object.keys(row), ['meaning', 'char', 'pinyin'], '每行只含请求的键，且顺序一致');
+    }
+    // 不投影时必须是全字段（防止投影悄悄变成默认行为）
+    const full = await get('/find?radical=' + encodeURIComponent('水') + '&limit=1');
+    assert.ok(Object.keys(full.body.chars[0]).length >= 16, '默认响应不该被投影');
+    ok();
+  }
+  {
+    const bad = await get('/find?radical=' + encodeURIComponent('水') + '&fields=nope');
+    assert.equal(bad.status, 400);
+    assert.ok(Array.isArray(bad.body.available) && bad.body.available.includes('char'), '应回可用键清单');
+    const both = await get('/find?radical=' + encodeURIComponent('水') + '&format=csv&fields=char');
+    assert.equal(both.status, 400, 'fields 与导出格式互斥');
+    ok();
+  }
+
+  // 20) after 游标翻页：与 offset 翻页一致，且两种游标互斥
+  {
+    const p1 = await get('/find?radical=' + encodeURIComponent('水') + '&limit=3');
+    assert.equal(p1.status, 200);
+    assert.ok(p1.body.nextCursor, '每页都该给 nextCursor');
+    const p2 = await get('/find?radical=' + encodeURIComponent('水') + '&limit=3&after=' + encodeURIComponent(p1.body.nextCursor));
+    assert.equal(p2.status, 200);
+    assert.equal(p2.body.total, p1.body.total, 'total 是筛选条件的总数，不随游标变化');
+    assert.equal(p2.body.nextOffset, null, '游标模式下 nextOffset 必须为 null');
+    assert.ok(p2.body.nextCursor, '还有下一页时应给游标');
+    const set = new Set(p1.body.chars.map(c => c.char));
+    assert.ok(p2.body.chars.every(c => !set.has(c.char)), '两页不得重叠');
+
+    const conflict = await get('/find?radical=' + encodeURIComponent('水') + '&after=' + encodeURIComponent(p1.body.nextCursor) + '&offset=3');
+    assert.equal(conflict.status, 400, 'after 与 offset 互斥');
+    const broken = await get('/find?radical=' + encodeURIComponent('水') + '&after=zzz');
+    assert.equal(broken.status, 400, '坏游标必须报错');
+    ok();
+  }
+
 } finally {
   await new Promise(res => server.close(res));
 }
 
 console.log(`字义服务端点通过 ${passed} 项`);
-if (passed !== 20) { console.error(`期望 20 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 23) { console.error(`期望 23 项，实为 ${passed} 项`); process.exit(1); }

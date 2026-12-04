@@ -25,7 +25,9 @@ export const SERVICE = {
 //
 // 1.0.0 → 1.1.0：/find 的 groupBy 响应新增 sample（每组例字个数）与每组可选的 sample 数组。
 // 1.1.0 → 1.2.0：/find 新增 sort 参数与响应里的 sort 回显；同轴参数支持逗号分隔多值（或）。
-export const SCHEMA_VERSION = '1.2.0';
+// 1.2.0 → 1.3.0：/find 新增 fields= 行投影、after= 排序键游标（与 offset 互斥），
+//                响应新增 nextCursor（游标模式下 nextOffset 为 null）。可选参数与可选字段 = 次版本。
+export const SCHEMA_VERSION = '1.3.0';
 
 export const SCHEMA_POLICY =
   '响应体恒带 schemaVersion（含错误响应）。新增字段递增次版本，删字段或改类型递增主版本；' +
@@ -181,7 +183,9 @@ export const RESPONSE_FIELDS = {
   limit: { type: 'number', nullable: true, desc: '本页条数上限；导出格式未给 limit 时为 null（表示全部）' },
   returned: { type: 'number', desc: '本页实际返回条数' },
   hasMore: { type: 'boolean', desc: '是否还有下一页' },
-  nextOffset: { type: 'number', nullable: true, desc: '下一页游标；没有下一页时为 null' },
+  nextOffset: { type: 'number', nullable: true, desc: '行号游标：下一页的 offset；没有下一页、或正在用 after 游标时为 null' },
+  nextCursor: { type: 'string', nullable: true, desc: '排序键游标：传回 after 即可取下一页；没有下一页时为 null。形如 strokes|4|水，前缀锁定排序键' },
+  fields: { type: 'array', mayBeAbsent: true, desc: '本次投影请求的行键（只在给了 fields 参数时出现，顺序即响应里的键顺序）' },
   filters: { type: 'object', desc: '服务端实际生效的筛选条件（规范化之后）' },
   // 轴的筛选回显：单值回字符串、多值回数组（同轴「或」）。这种「一个字段两种形态」
   // 不写成 type: 'string|array' —— 那会让客户端又得去 split('|')，正是这轮要消掉的东西。
@@ -350,6 +354,8 @@ export const ENDPOINTS = [
       { name: 'meaning', in: 'query', type: 'bool', description: '只取有释义的字' },
       { name: 'scope', in: 'query', type: 'enum', enum: ['main', 'ext', 'all'], description: '限定主表 / 扩展档，默认 all' },
       { name: 'sort', in: 'query', type: 'enum', enum: ['strokes', 'char', 'cp', 'meaning-first'], description: '排序键：笔画升序（默认）/ 字序 / 码位 / 有义优先' },
+      { name: 'fields', in: 'query', type: 'string', description: '行投影：逗号分隔的行键（如 char,pinyin,meaning），只回这些键且按给定顺序；仅限 format=json' },
+      { name: 'after', in: 'query', type: 'string', description: '排序键游标：传上一页的 nextCursor，从该键之后继续；与 offset 互斥' },
       { name: 'limit', in: 'query', type: 'int', description: '每页条数，默认 50，上限 500（超出被夹紧）' },
       { name: 'offset', in: 'query', type: 'int', description: '游标位置，配合 nextOffset 翻页' },
       { name: 'format', in: 'query', type: 'enum', enum: ['json', 'tsv', 'csv', 'jsonl'], description: '返回格式，非 json 时改为附件下载' },
@@ -375,6 +381,9 @@ export const ENDPOINTS = [
       '例字按与 /find 行相同的顺序取最先遇到的几个——两处不会给出不同的「前三个」。',
       '同一个轴可以给逗号分隔的多个值表示「或」（class=甲,乙）；跨轴仍是「且」。多值结果的顺序仍是全局排序（笔画升序），翻页游标照常可用。',
       'sort 换成非默认键时，每次查询要在该顺序的全局数组上过一遍谓词（实测约 0.6ms，O(55,000)）；备用顺序首次用到才建（7–14ms，之后 O(1) 取用）。默认的 strokes 走索引桶，不做额外排序（0.005ms 量级）。',
+      '分页有两种游标：offset（第几行）与 after（上一页最后一条的排序键）。after 对数据变动更稳——新字入库不会让行号指错位置；两者互斥，混用返回 400。游标模式下 nextOffset 为 null、改用 nextCursor。',
+      'fields 只回请求的键、按请求的顺序，且只对 format=json 生效；导出格式的列由共享列定义定死，传 fields 会 400。',
+      'groupBy 的 sort 只影响每组例字 sample 的取样顺序，**不影响分组排序**——分组恒按 count 降序（同数按 value 升序，缺值最后）。',
     ],
   },
 ];
