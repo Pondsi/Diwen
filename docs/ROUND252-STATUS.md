@@ -88,7 +88,20 @@ NPM_TOKEN=xxx node scripts/publish-npm.mjs --with-downstream
 - `/` 帮助文本含 `/schema`
 - `diwen-mcp` selftest `PASS 45/45`；`diwen-dsh` selftest `ALL PASS`
 
-## 六、回归
+## 六、Pages 部署的竞态：查清并修掉
+
+本轮推送后 Pages 又失败了一次，报 `No artifacts named "github-pages"` —— 但 artifact 明明是上传成功的（`GET /actions/runs/<id>/artifacts` 里就躺着 `github-pages`）。这不是权限、也不是配置，而是 **`upload-artifact` 收尾与 `deploy-pages` 查元数据之间的竞态**：元数据接口有短暂的不一致窗口，deploy 抢在前面就查不到。
+
+workflow 现在有两道防线：
+
+1. **部署前轮询 artifact 可见性**：用 `gh api` 反复查本 run 的 artifact 列表，最多等 60 秒，看见 `github-pages` 才往下走；
+2. **部署后校验站点**：对 `page_url` 最多 60 秒内轮询到 200，否则让 job 失败——部署成功不等于站点可用，CDN 有传播延迟。
+
+另外那条纪律再写一遍（`pages.yml` 文件头也写了）：**失败后不要点 "Re-run jobs"**。重跑会在同一个 run 里再传一份 artifact，而 `deploy-pages` 要求恰好一份，于是必报 `Multiple artifacts named "github-pages"`。要重试用 `workflow_dispatch` 新开一次 run，或者再推一次代码。
+
+修复后本轮重新触发一次：run #6 成功，线上 `https://pondsi.github.io/Diwen/` 与本地 `docs/api/index.html` **逐字符一致**（29,060 字符，含 `/schema` 与「147 个字段」）。
+
+## 七、回归
 
 | 套件 | 结果 |
 |---|---|
@@ -106,7 +119,7 @@ NPM_TOKEN=xxx node scripts/publish-npm.mjs --with-downstream
 
 数据文件一个都没动。
 
-## 七、仍然没做的（诚实清单）
+## 八、仍然没做的（诚实清单）
 
 | 项 | 原因 |
 |---|---|

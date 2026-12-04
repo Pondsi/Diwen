@@ -23,6 +23,7 @@
 | ② `/schema` | `src/api-spec.mjs` 的 `RESPONSE_FIELDS`（147 项）+ `scripts/gen-response-schema.mjs` → `src/response-schema.mjs` → `GET /schema` | `tests/api-schema.mjs` 7/7（含「每个观测字段都必须有说明」与反向验证） |
 | ③ 发版脚本 | `scripts/publish-npm.mjs`（`--with-downstream`、按 `versions` 轮询、版本范围前置校验） | 实测三包顺序发完并各自等到可查 |
 | ④ 分发渠道核对 | npmjs / npmmirror / gitee / GitHub / Pages 逐项核对 | 隔离目录装 8.16.0 实测，两个下游 selftest 全过 |
+| 顺带修 | .github/workflows/pages.yml：部署前轮询 artifact 可见（upload-artifact 与 deploy-pages 之间有竞态）+ 部署后校验站点 200 | run #5 失败→#6 成功，线上与本地 docs 逐字符一致 |
 
 **回归终态**：run-all **720/0**、standalone **71/71**、api-schema 7/7、find-index 15/15、char-server 19/19、api-snapshot 7/7（17 份）、publish-smoke 11/11、api-docs 7/7、serve-perf 15/15、find-export 9/9，诚实性闸门 OK，数据完整性 OK。数据文件未改动。
 
