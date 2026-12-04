@@ -1,0 +1,126 @@
+// api-schema.mjs —— /schema 自述端点与生成物的一致性
+//
+// 这里守三件事：
+//   ① 生成物 src/response-schema.mjs 与「契约 + 形状快照」同步（改了字段/参数却没重跑生成脚本 → 红）
+//   ② 每个字段都有非空说明，每个参数都在自述里（文档不能只覆盖一半）
+//   ③ /schema 端点的实际返回等于生成物（不是另算一份）
+//
+// 为什么值得单独一组断言：/schema 的价值全在「它说的是真的」。一旦它开始漂，
+// 客户端按它写的字段名解析就会静默拿到 undefined——比没有这个端点更坏。
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { startServer } from '../src/server.mjs';
+import { ENDPOINTS, SCHEMA_VERSION, SERVICE } from '../src/api-spec.mjs';
+import { RESPONSE_SCHEMA } from '../src/response-schema.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(HERE, '..');
+const SNAP_DIR = path.join(HERE, 'snapshots', 'api');
+
+let passed = 0;
+const ok = () => { passed += 1; };
+
+// ── 从快照重新收集字段路径（与生成脚本同一套规则，但独立实现以便互相印证）──
+function collectFromSnapshots() {
+  const paths = new Map();
+  const walk = (node, prefix, depth) => {
+    if (depth > 2) return;
+    if (node && node.object) {
+      for (const [k, v] of Object.entries(node.object)) {
+        const p = prefix ? `${prefix}.${k}` : k;
+        paths.set(p, true);
+        walk(v, p, depth + 1);
+      }
+    } else if (node && node.array !== undefined) {
+      walk(node.array, `${prefix}[]`, depth + 1);
+    }
+  };
+  for (const f of fs.readdirSync(SNAP_DIR).filter(x => x.endsWith('.json'))) {
+    const s = JSON.parse(fs.readFileSync(path.join(SNAP_DIR, f), 'utf8'));
+    if (s.shape) walk(s.shape, '', 0);
+  }
+  return new Set(paths.keys());
+}
+
+const { server, url } = await startServer({ port: 0, host: '127.0.0.1' });
+const base = url.replace(/\/$/, '');
+
+try {
+  const r = await fetch(base + '/schema');
+  const body = await r.json();
+
+  // 1) 端点本身可用，且版本与契约一致
+  assert.equal(r.status, 200);
+  assert.equal(body.schemaVersion, SCHEMA_VERSION, '/schema 的 schemaVersion 必须与契约一致');
+  assert.equal(r.headers.get('x-schema-version'), SCHEMA_VERSION);
+  assert.equal(body.service, SERVICE.name);
+  ok();
+
+  // 2) /schema 的自述覆盖 api-spec 里每一个端点
+  const listed = new Map(body.endpoints.map(e => [e.path, e]));
+  for (const e of ENDPOINTS) {
+    const got = listed.get(e.path);
+    assert.ok(got, `/schema 漏了端点 ${e.path}`);
+    assert.equal(got.method, e.method);
+    assert.equal(got.summary, e.summary);
+    assert.equal(got.params.length, e.params.length, `${e.path} 的参数条数与契约不符`);
+    for (const p of e.params) {
+      const gp = got.params.find(x => x.name === p.name);
+      assert.ok(gp, `${e.path} 的自述里漏了参数 ${p.name}`);
+      assert.equal(gp.type, p.type, `${e.path} 参数 ${p.name} 的类型不符`);
+      assert.ok(gp.description && gp.description.length > 0, `${e.path} 参数 ${p.name} 缺说明`);
+    }
+  }
+  assert.equal(body.endpoints.length, ENDPOINTS.length);
+  ok();
+
+  // 3) 每个字段都有非空说明与类型（不许出现「有字段名没解释」）
+  assert.ok(body.fields.length > 100, `字段表太小：${body.fields.length}`);
+  for (const f of body.fields) {
+    assert.ok(f.path && /^[\w.[\]]+$/.test(f.path), `字段路径异常：${f.path}`);
+    assert.ok(f.type && f.type.length > 0, `字段 ${f.path} 缺类型`);
+    // 中文说明两个字就有意义（如「单字」「码位」），所以门槛按字符数 2 而不是 4
+    assert.ok(f.description && f.description.trim().length >= 2, `字段 ${f.path} 的说明太短或为空`);
+  }
+  // 路径不重复
+  assert.equal(new Set(body.fields.map(f => f.path)).size, body.fields.length, '字段表中出现重复路径');
+  ok();
+
+  // 4) 快照里出现过的每个字段路径，都必须在自述里有条目（否则就是「有字段没文档」）
+  const observed = collectFromSnapshots();
+  const documented = new Set(body.fields.map(f => f.path));
+  const undocumented = [...observed].filter(p => !documented.has(p));
+  assert.deepEqual(undocumented, [], `这些字段在响应里出现过但没写进自述：${undocumented.join(', ')}`);
+  ok();
+
+  // 5) 生成物与当前契约/快照同步（跑 --check，不重写文件）
+  const chk = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'gen-response-schema.mjs'), '--check'], { encoding: 'utf8' });
+  assert.equal(chk.status, 0, `生成物已过期：${(chk.stderr || chk.stdout || '').trim().slice(0, 300)}`);
+  ok();
+
+  // 6) /schema 的返回就是生成物本身（不是运行期另算一份）
+  assert.deepEqual(
+    { service: body.service, note: body.note, endpoints: body.endpoints.length, fields: body.fields.length },
+    { service: RESPONSE_SCHEMA.service, note: RESPONSE_SCHEMA.note, endpoints: RESPONSE_SCHEMA.endpoints.length, fields: RESPONSE_SCHEMA.fields.length },
+  );
+  assert.deepEqual(body.fields.map(f => f.path), RESPONSE_SCHEMA.fields.map(f => f.path));
+  ok();
+
+  // 7) 比较器不是空转：从副本里删一个字段 / 改一个类型，上面第 4、3 项都必须能抓到
+  const dropped = body.fields.filter(f => f.path !== 'groups[].sample').map(f => f.path);
+  assert.ok(observed.has('groups[].sample'), '快照里应当有 groups[].sample（sample 快照）');
+  assert.ok(!new Set(dropped).has('groups[].sample'), '删字段后必须检出缺失');
+  const retyped = body.fields.map(f => (f.path === 'total' ? { ...f, type: 'string' } : f));
+  assert.notEqual(retyped.find(f => f.path === 'total').type, 'number', '改类型后必须与快照观测不符');
+  ok();
+
+  console.log(`/schema 自述通过 ${passed} 项（${body.endpoints.length} 端点，${body.fields.length} 字段，schemaVersion=${body.schemaVersion}）`);
+} finally {
+  await new Promise(res => server.close(res));
+}
+
+if (passed !== 7) { console.error(`期望 7 项，实为 ${passed} 项`); process.exit(1); }

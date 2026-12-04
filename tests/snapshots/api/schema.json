@@ -1,0 +1,35 @@
+{
+ "id": "schema",
+ "path": "/schema",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.1.0",
+ "bodySchemaVersion": "1.1.0",
+ "shape": {
+  "object": {
+   "endpoints": {
+    "array": {
+     "object": {
+      "method": "string",
+      "params": "mixed",
+      "path": "string",
+      "snapshots": "mixed",
+      "summary": "string"
+     }
+    }
+   },
+   "fields": {
+    "array": {
+     "object": {
+      "description": "string",
+      "path": "string",
+      "type": "string"
+     }
+    }
+   },
+   "note": "string",
+   "schemaVersion": "string",
+   "service": "string"
+  }
+ }
+}

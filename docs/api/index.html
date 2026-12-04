@@ -97,7 +97,7 @@
   默认 <code>http://127.0.0.1:7788</code>，只绑回环地址，不对外网暴露</p>
   <div class="badges">
     <span class="badge warn">semanticApproval = false</span>
-    <span class="badge">schemaVersion 1.0.0</span>
+    <span class="badge">schemaVersion 1.1.0</span>
     <span class="badge">26,720 字主表 + 28,280 字扩展档</span>
     <span class="badge">17 个义类 / 214 部首</span>
     <span class="badge">进程内 LRU + ETag</span>
@@ -130,9 +130,10 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 <ol class="toc">
 <li><a href="#ep-1"><code>GET /</code></a> — 接口说明（纯文本）</li>
 <li><a href="#ep-2"><code>GET /health</code></a> — 健康检查 + 数据版本</li>
-<li><a href="#ep-3"><code>GET /stats</code></a> — 覆盖率与统计口径</li>
-<li><a href="#ep-4"><code>GET /char/{汉字}</code></a> — 单字档案</li>
-<li><a href="#ep-5"><code>GET /find</code></a> — 按轴检索（含按轴聚合）</li>
+<li><a href="#ep-3"><code>GET /schema</code></a> — 机器可读的契约自述</li>
+<li><a href="#ep-4"><code>GET /stats</code></a> — 覆盖率与统计口径</li>
+<li><a href="#ep-5"><code>GET /char/{汉字}</code></a> — 单字档案</li>
+<li><a href="#ep-6"><code>GET /find</code></a> — 按轴检索（含按轴聚合）</li>
 </ol>
 
 <h2>端点详情</h2>
@@ -156,7 +157,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/health"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.0.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.1.0&quot;,
   &quot;ok&quot;: true,
   &quot;service&quot;: &quot;diwen-char-service&quot;,
   &quot;l0Chars&quot;: 55000,
@@ -179,6 +180,58 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <ul class="notes"><li>cache 是进程内 LRU 的实时计数，只统计 /char 与 /find 两个可缓存端点。</li><li>findIndex 是检索倒排索引的状态：首次 /find 之前是 { built: false }，建好后给出各轴分桶规模与建表耗时。</li></ul>
   </section>
 <section class="ep" id="ep-3">
+    <h3><span class="method">GET</span><code class="path">/schema</code></h3>
+    <p class="ep-summary">机器可读的契约自述</p>
+    <p>返回全部端点、每个端点的参数，以及响应里每个字段的类型与含义。客户端可以据此自校验，不必把文档抄进代码。字段类型手写声明，再由 15 份实测形状快照反向核对——缺说明或类型与实际响应不符，生成脚本会直接失败，所以这里的内容不会悄悄过期。</p>
+    <h4>参数</h4>
+    <p class="muted">无参数。</p>
+    <h4>调用示例</h4>
+    <pre class="code">curl -s "http://127.0.0.1:7788/schema"</pre>
+    <h4>响应示例</h4><pre class="code">{
+  &quot;schemaVersion&quot;: &quot;1.1.0&quot;,
+  &quot;service&quot;: &quot;diwen-char-service&quot;,
+  &quot;note&quot;: &quot;字段类型是手写声明，由 tests/api-snapshot.mjs 的形状快照反向核对；缺说明或类型不符会让生成脚本直接失败。&quot;,
+  &quot;endpoints&quot;: [
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;path&quot;: &quot;/&quot;,
+      &quot;summary&quot;: &quot;接口说明（纯文本）&quot;,
+      &quot;params&quot;: [],
+      &quot;snapshots&quot;: []
+    },
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;path&quot;: &quot;/health&quot;,
+      &quot;summary&quot;: &quot;健康检查 + 数据版本&quot;,
+      &quot;params&quot;: [],
+      &quot;snapshots&quot;: [
+        &quot;health&quot;
+      ]
+    },
+    &quot;…（共 6 条，完整内容见响应本身）&quot;
+  ],
+  &quot;fields&quot;: [
+    {
+      &quot;path&quot;: &quot;available&quot;,
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;description&quot;: &quot;该接口可接受的取值/参数清单，便于调用方自纠&quot;
+    },
+    {
+      &quot;path&quot;: &quot;cache&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;description&quot;: &quot;进程内 LRU 的实时计数&quot;
+    },
+    {
+      &quot;path&quot;: &quot;cache.bytes&quot;,
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;description&quot;: &quot;当前缓存占用字节&quot;
+    },
+    &quot;…（共 147 条，完整内容见响应本身）&quot;
+  ]
+}</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
+    <ul class="notes"><li>字段表由 scripts/gen-response-schema.mjs 生成到 src/response-schema.mjs，不要手改生成物。</li></ul>
+  </section>
+<section class="ep" id="ep-4">
     <h3><span class="method">GET</span><code class="path">/stats</code></h3>
     <p class="ep-summary">覆盖率与统计口径</p>
     <p>主表与扩展档分开报。主表收现代汉语实际用字（基本区+扩展A，26,720 字，释义覆盖 99.57%）；扩展档收扩B及以后的生僻字（28,280 字，释义覆盖 60.45%）。合成一个总覆盖率会被生僻字稀释，误导性。</p>
@@ -187,7 +240,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/stats"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.0.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.1.0&quot;,
   &quot;semanticApproval&quot;: false,
   &quot;main&quot;: {
     &quot;total&quot;: 26720,
@@ -249,7 +302,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
     
   </section>
-<section class="ep" id="ep-4">
+<section class="ep" id="ep-5">
     <h3><span class="method">GET</span><code class="path">/char/{汉字}</code></h3>
     <p class="ep-summary">单字档案</p>
     <p>一个字一条档案：字形档、释义、字义接地、语义锚点、IDS 构形、构形描述、六书、声旁候选、古籍页码。义阙字（gap=true）的 meaning 恒为 null，同时给出 gapNote 与康熙/汉语大字典页码，供自己去查原书。</p>
@@ -266,7 +319,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/char/%E6%B0%B4"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.0.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.1.0&quot;,
   &quot;char&quot;: &quot;水&quot;,
   &quot;cp&quot;: &quot;U+6C34&quot;,
   &quot;scope&quot;: &quot;main&quot;,
@@ -328,7 +381,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
     <ul class="notes"><li>义阙样例：/char/𠀓 → gap=true、meaning=null、refs.kangxi 非空。</li><li>不在 L0 字级基内的字符返回 404。</li></ul>
   </section>
-<section class="ep" id="ep-5">
+<section class="ep" id="ep-6">
     <h3><span class="method">GET</span><code class="path">/find</code></h3>
     <p class="ep-summary">按轴检索（含按轴聚合）</p>
     <p>六轴筛选（义类 / 部首 / 声旁 / 构形形旁 / 六书类型 / 六书来源），另加义阙与有释义两个开关。结果按笔画升序稳定排序，offset 是稳定排序后的游标位置，total 不随 limit 变化而改变。传 groupBy 则改为返回该轴的分组计数，不返回行——省掉「拉 500 条自己数」这一步。</p>
@@ -408,6 +461,18 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       <td>返回格式，非 json 时改为附件下载</td>
     </tr>
 <tr>
+      <td><code>groupBy</code></td>
+      <td class="muted">query</td>
+      <td class="muted">枚举：class / radical / phonetic / compositionFrom / liushu / liushuSource / scope / gap</td>
+      <td>改为按该轴聚合：只回分组计数，不回行</td>
+    </tr>
+<tr>
+      <td><code>sample</code></td>
+      <td class="muted">query</td>
+      <td class="muted">int</td>
+      <td>聚合时每组带几个例字，默认 0（不带），上限 10</td>
+    </tr>
+<tr>
       <td><code>pretty</code></td>
       <td class="muted">query</td>
       <td class="muted">bool</td>
@@ -417,7 +482,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%E7%81%AB&amp;gap=1&amp;scope=ext&amp;limit=5"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.0.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.1.0&quot;,
   &quot;total&quot;: 210,
   &quot;offset&quot;: 0,
   &quot;limit&quot;: 5,
@@ -509,10 +574,11 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       &quot;phoneticCandidate&quot;: null,
       &quot;kangxiRef&quot;: &quot;0603.011&quot;,
       &quot;hanyuDazidianRef&quot;: &quot;31546.010&quot;
-    }
+    },
+    &quot;…（共 5 条，完整内容见响应本身）&quot;
   ]
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
-    <ul class="notes"><li>至少给一个筛选条件，否则 400 并回 available 列表。</li><li>limit 上限 500；越界 offset 返回空页且 hasMore=false、nextOffset=null。</li><li>format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。</li><li>liushuSource 的取值以数据为准：当前是 structural-rule-v3（53,545 字，结构规则推断）与 shuowen-marker（1,455 字，说文直接标注），后者不该混进前者的准确率里宣传。</li><li>groupBy 与 format/limit/offset 互斥：给了 groupBy 就只回计数，忽略分页与导出格式。</li></ul>
+    <ul class="notes"><li>至少给一个筛选条件，否则 400 并回 available 列表。</li><li>limit 上限 500；越界 offset 返回空页且 hasMore=false、nextOffset=null。</li><li>format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。</li><li>liushuSource 的取值以数据为准：当前是 structural-rule-v3（53,545 字，结构规则推断）与 shuowen-marker（1,455 字，说文直接标注），后者不该混进前者的准确率里宣传。</li><li>groupBy 与 format/limit/offset 互斥：给了 groupBy 就只回计数，忽略分页与导出格式。</li><li>聚合响应的 sample 字段是「每组带几个例字」的请求值；sample=0 时每组对象里没有 sample 数组，省掉成千上万个空数组。</li><li>例字按与 /find 行相同的顺序取最先遇到的几个——两处不会给出不同的「前三个」。</li></ul>
   </section>
 
 <h2>义类（17 类，覆盖 214 部首）</h2>
@@ -626,13 +692,18 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 拿两次独立运行的平均值去比，会被噪声翻成相反结论（round249 就是这么两头都没结论的）。</p>
 
 <h2>响应契约版本</h2>
-<p>当前 <code>schemaVersion = 1.0.0</code>。每个 JSON 响应体的第一个字段就是它，
+<p>当前 <code>schemaVersion = 1.1.0</code>。每个 JSON 响应体的第一个字段就是它，
 所有响应（含 400/404）的响应头也带 <code>x-schema-version</code>——CSV/TSV 这类非 JSON 体里没地方写版本号，
 只能靠响应头。</p>
-<p>响应体恒带 schemaVersion（含错误响应）。新增字段递增修订号，删字段或改类型递增主版本；客户端应忽略未知字段，并在主版本不匹配时显式报错而不是猜。</p>
+<p>响应体恒带 schemaVersion（含错误响应）。新增字段递增次版本，删字段或改类型递增主版本；客户端应忽略未知字段，并在主版本不匹配时显式报错而不是猜。</p>
 <p class="muted">字段形状被 <code>tests/api-snapshot.mjs</code> 冻结在 <code>tests/snapshots/api/</code> 里：
 改了字段名、嵌套结构或叶子类型却不更新快照，回归就会失败。快照只记形状不记取值——释义原文和覆盖率每天都在动，
 把它们写进快照只会得到一堆无意义的 diff。</p>
+<p>要机器可读的版本就请求 <code>/schema</code>：它返回全部端点、每个参数，以及响应里每个字段的<strong>类型与含义</strong>
+（当前 147 个字段）。这份自述不是手写的第二份文档——它由
+<code>scripts/gen-response-schema.mjs</code> 从「契约 + 17 份实测快照」生成，
+<strong>缺说明或类型与实际响应不符都会让生成失败</strong>。字段类型必须手写（<code>composition</code> 在「水」上是 null、
+在「江」上是对象，从单次响应推断只会得到假类型），再由快照反向核对。</p>
 
 <h2>压测基线</h2>
 <div class="tw"><table class="bench">

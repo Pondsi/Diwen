@@ -203,7 +203,24 @@ try {
     ok();
   }
 
-  // 15) groupBy 支持带筛选 + 非法轴被拒并回可选轴
+  // 16) groupBy + sample：每组带例字，数目受上限约束
+  {
+    const r = await get('/find?radical=' + encodeURIComponent('水') + '&groupBy=liushu&sample=2');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.sample, 2);
+    for (const g of r.body.groups) {
+      assert.ok(Array.isArray(g.sample), '给了 sample 就每组都该有例字');
+      assert.ok(g.sample.length <= 2);
+      for (const ch of g.sample) assert.equal([...ch].length, 1, '例字必须是单字');
+    }
+    const capped = await get('/find?groupBy=class&sample=999');
+    assert.equal(capped.body.sample, 10, 'sample 上限是 10');
+    const plain = await get('/find?groupBy=class');
+    assert.equal(plain.body.sample, 0);
+    assert.ok(plain.body.groups.every(g => !('sample' in g)), '不给 sample 时每组不该有空数组');
+    ok();
+  }
+  // 17) groupBy 支持带筛选 + 非法轴被拒并回可选轴
   {
     const r = await get('/find?radical=' + encodeURIComponent('水') + '&groupBy=liushu');
     assert.equal(r.status, 200);
@@ -219,4 +236,4 @@ try {
 }
 
 console.log(`字义服务端点通过 ${passed} 项`);
-if (passed !== 18) { console.error(`期望 18 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 19) { console.error(`期望 19 项，实为 ${passed} 项`); process.exit(1); }

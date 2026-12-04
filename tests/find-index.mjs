@@ -7,7 +7,7 @@
 // 采样用固定种子的 PRNG，失败可复现。
 
 import assert from 'node:assert/strict';
-import { loadLangBase, findChars, findIndexFor, findIndexInfo, groupChars, GROUP_AXES } from '../src/grounding.mjs';
+import { loadLangBase, findChars, findIndexFor, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX } from '../src/grounding.mjs';
 import { compareRecord } from '../src/find-index.mjs';
 
 let passed = 0;
@@ -318,5 +318,26 @@ const records = [...base.meaningMap.values()];
   ok();
 }
 
+// ── 12. 聚合的每组例字：必须与行顺序一致，且受上限夹紧 ────────
+{
+  const g = groupChars({ radical: '水', sample: 3 }, 'liushu');
+  assert.equal(g.groups.length, 3);
+  for (const item of g.groups) {
+    assert.ok(Array.isArray(item.sample), '给了 sample 就每组都该有 sample 数组');
+    assert.ok(item.sample.length <= 3);
+    // 例字必须等于「同条件 + 该组取值」检索出来的前 N 个字
+    const expect = findChars({ radical: '水', liushu: item.value, limit: 3 }, 'zh').chars.map(r => r.char);
+    assert.deepEqual(item.sample, expect, `${item.value} 的例字与行顺序不一致`);
+  }
+  // 不给 sample 时不该出现 sample 键（省掉几千个空数组）
+  const plain = groupChars({ radical: '水' }, 'liushu');
+  assert.ok(plain.groups.every(x => !('sample' in x)));
+  // 上限夹紧：SAMPLE_MAX 之外不再加长
+  const capped = groupChars({ radical: '水', sample: 99 }, 'liushu');
+  assert.equal(Math.max(...capped.groups.map(x => x.sample.length)), SAMPLE_MAX);
+  assert.equal(SAMPLE_MAX, 10);
+  ok();
+}
+
 console.log(`find 倒排索引通过 ${passed} 项`);
-if (passed !== 14) { console.error(`期望 14 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 15) { console.error(`期望 15 项，实为 ${passed} 项`); process.exit(1); }

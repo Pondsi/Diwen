@@ -16,17 +16,184 @@ export const SERVICE = {
 
 // 响应契约版本。每个 JSON 响应体的第一个字段就是它，响应头另有 x-schema-version。
 //
-// 递增规则（只有破坏性变更才动）：
+// 递增规则（只有破坏性变更才动主版本）：
 //   +1 主版本：删字段 / 改字段类型 / 改字段语义（同名不同义）
-//   次版本：已有字段的取值范围或精度变化（客户端可能需要重新校验）
-//   修订号：新增可选字段、修文档错误（客户端应忽略未知字段）
+//   次版本：新增可选字段、新增可选参数（客户端忽略未知字段即可继续工作）
+//   修订号：修文档错误、修实现与契约不一致（响应形状不变）
 // 也就是说，只要客户端忽略未知字段并按主版本兜底，字段演进不会突然打断它们。
 // 冻结的字段形状由 tests/api-snapshot.mjs 把关，改了形状必须同步 tests/snapshots/。
-export const SCHEMA_VERSION = '1.0.0';
+//
+// 1.0.0 → 1.1.0：/find 的 groupBy 响应新增 sample（每组例字个数）与每组可选的 sample 数组。
+export const SCHEMA_VERSION = '1.1.0';
 
 export const SCHEMA_POLICY =
-  '响应体恒带 schemaVersion（含错误响应）。新增字段递增修订号，删字段或改类型递增主版本；' +
+  '响应体恒带 schemaVersion（含错误响应）。新增字段递增次版本，删字段或改类型递增主版本；' +
   '客户端应忽略未知字段，并在主版本不匹配时显式报错而不是猜。';
+
+// 响应字段自述（/schema 端点与文档共用）。
+//
+// 为什么手写而不是从响应里推断：字段的类型不能从一次响应里看出来——`composition`
+// 在「水」上是 null，在「江」上是对象；`meaning` 在有义字上是字符串、义阙字上是 null。
+// 从单次响应推断只会得到 `null` 这种假类型。所以类型手写，测试再用 15 份形状快照
+// 反过来核对「实际观测到的类型必须落在声明的联合类型里」。两边互相钉住。
+//
+// type 记法：`string` / `number` / `boolean` / `object` / `array`，`|` 表示可空或多种。
+// 键的查法：先精确路径，再「命名空间.字段」，最后只按字段名。命名空间是数据里真实存在的
+// 那一层（main / extension / cache / chars[] / groups[] …），不是随手造的别名。
+export const RESPONSE_FIELDS = {
+  // ── 通用 ──
+  schemaVersion: { type: 'string', desc: '响应契约版本。字段增删类型变化都体现在这里' },
+  error: { type: 'string', desc: '错误说明；只在 4xx 响应里出现' },
+  available: { type: 'array', desc: '该接口可接受的取值/参数清单，便于调用方自纠' },
+  see: { type: 'string', desc: '404 时给出的入口路径' },
+  note: { type: 'string', desc: '口径说明（覆盖率是古籍事实、语义锚点不等于释义等）' },
+
+  // ── /health ──
+  ok: { type: 'boolean', desc: '探活结果，恒为 true' },
+  service: { type: 'string', desc: '服务标识' },
+  l0Chars: { type: 'number', desc: '字级基规模（Unihan 收字）' },
+  charMeanings: { type: 'number', desc: '释义表规模（主表 + 扩展档）' },
+  semanticApproval: { type: 'boolean', desc: '恒为 false：机械共识不等于语义批准' },
+  cache: { type: 'object', desc: '进程内 LRU 的实时计数' },
+  findIndex: { type: 'object', desc: '检索倒排索引的状态（懒建，首次 /find 才建）' },
+  compositions: { type: 'object', desc: '构形描述的覆盖与置信分布' },
+  liushu: { type: 'object', desc: '六书判定的两轨对照' },
+  'liushu.resolvedFrom': { type: 'object', desc: '冲突消解时各轨道被采纳的次数' },
+  semanticAnchor: { type: 'object', desc: '语义锚点（释义 ∪ 部首义类）的覆盖统计' },
+  'cache.entries': { type: 'number', desc: '当前缓存条目数' },
+  'cache.bytes': { type: 'number', desc: '当前缓存占用字节' },
+  'cache.hits': { type: 'number', desc: '累计命中次数' },
+  'cache.misses': { type: 'number', desc: '累计回源次数' },
+  'cache.evictions': { type: 'number', desc: '累计淘汰次数' },
+  'cache.hitRate': { type: 'number', desc: '命中率（0–1）' },
+  'cache.maxEntries': { type: 'number', desc: '条目上限' },
+  'cache.maxBytes': { type: 'number', desc: '字节上限' },
+  'findIndex.built': { type: 'boolean', desc: '检索倒排索引是否已建（懒建：首次 /find 才建）' },
+  'findIndex.buildMs': { type: 'number', desc: '建表耗时；索引未建时不出现' },
+  'findIndex.records': { type: 'number', desc: '索引覆盖的记录数' },
+
+  // ── /stats ──
+  main: { type: 'object', desc: '主表口径（基本区 + 扩展A）' },
+  extension: { type: 'object', desc: '扩展档口径（扩B 及以后），与主表分开报，不合并' },
+  'main.total': { type: 'number', desc: '该范围内的字数' },
+  'extension.total': { type: 'number', desc: '该范围内的字数' },
+  'main.coverageByMeaning': { type: 'number', desc: '该范围内有释义的比例（0–1）' },
+  'extension.coverageByMeaning': { type: 'number', desc: '该范围内有释义的比例（0–1）' },
+  'semanticAnchor.anchorRate': { type: 'number', desc: '语义锚点覆盖率（释义 ∪ 部首义类）' },
+  'semanticAnchor.anchored': { type: 'number', desc: '有锚点的字数' },
+  'semanticAnchor.withClass': { type: 'number', desc: '有义类的字数' },
+  'semanticAnchor.noRadical': { type: 'number', desc: '既无释义也无部首义类的字数' },
+  'compositions.total': { type: 'number', desc: '参与构形描述统计的字数' },
+  'compositions.coverage': { type: 'number', desc: '构形描述覆盖率（0–1）' },
+  'compositions.high': { type: 'number', desc: '高置信构形描述条数' },
+  'compositions.medium': { type: 'number', desc: '中置信构形描述条数' },
+  'compositions.noCandidate': { type: 'number', desc: '无候选构件的字数' },
+  'compositions.skippedLowConfidence': { type: 'number', desc: '因低置信被跳过的字数' },
+  'compositions.skippedPhoneticIsRadical': { type: 'number', desc: '声旁即部首而被跳过的字数' },
+  'liushu.agreed': { type: 'number', desc: '两轨一致的六书判定数' },
+  'liushu.conflicts': { type: 'number', desc: '两轨冲突数（冲突时以 liushuFinal 为准）' },
+  'liushu.resolvedFrom': { type: 'object', desc: '冲突消解时各轨道被采纳的次数' },
+
+  // ── /char ──
+  char: { type: 'string', desc: '该字的字符本身' },
+  cp: { type: 'string', desc: '码位，形如 U+6C34' },
+  scope: { type: 'string', desc: '该字来自主表 (main) 还是扩展档 (ext / extension)' },
+  form: { type: 'object', desc: '字形档：部首、笔画、读音、六书' },
+  'form.radical': { type: 'string', desc: '康熙部首' },
+  'form.strokes': { type: 'number', desc: '笔画数' },
+  'form.pinyin': { type: 'string', desc: '拼音（带声调数字）' },
+  'form.liushu_v6': { type: 'string', desc: '六书（v6 口径，历史字段，保留兼容）' },
+  meaning: { type: 'string|null', desc: '释义原文；义阙字恒为 null，绝不回退成猜测' },
+  meaningSource: { type: 'string', desc: '释义来源层（shuowen / kangxi / 集韻 …）' },
+  gap: { type: 'boolean', desc: '是否义阙（古籍只记读音未给训释）' },
+  gapNote: { type: 'string|null', desc: '义阙时给的可查证说明' },
+  grounding: { type: 'string', desc: '字义接地状态（MEANING_GROUNDED / MEANING_UNGROUNDED / STRUCTURAL_ONLY）' },
+  primitives: { type: 'array', desc: '释义中触及的 NSM 原语' },
+  semanticClass: { type: 'object|null', desc: '语义锚点：由部首推出的义类（不是释义）' },
+  'semanticClass.class': { type: 'string', desc: '义类名（17 类之一）' },
+  'semanticClass.radical': { type: 'string', desc: '推出该义类的部首' },
+  'semanticClass.radicalMeaning': { type: 'string', desc: '部首义的原文' },
+  'semanticClass.radicalSource': { type: 'string', desc: '部首义的出处' },
+  ids: { type: 'object|null', desc: 'IDS 构形分解（客观字形事实）' },
+  'ids.primary': { type: 'string', desc: 'IDS 主分解式' },
+  'ids.structure': { type: 'string', desc: '结构描述' },
+  'ids.components': { type: 'array', desc: '构件字符列表' },
+  'ids.radicalInComponents': { type: 'boolean', desc: '部首是否出现在构件里（义类证据）' },
+  composition: { type: 'object|null', desc: '构形描述（从 X，Y声），带实测准确率' },
+  liushuClass: { type: 'object|null', desc: '六书判定（结构规则层），带来源与实测准确率' },
+  'liushuClass.type': { type: 'string', desc: '形声 / 会意 / 象形 / 指事 / 转注 / 假借' },
+  'liushuClass.source': { type: 'string', desc: '判定来源层（structural-rule-v3 / shuowen-marker）' },
+  'liushuClass.confidence': { type: 'string', desc: '置信档（high / medium / low）' },
+  'liushuClass.measuredAccuracy': { type: 'number', desc: '该来源层的实测准确率' },
+  'liushuClass.reason': { type: 'string', desc: '判定理由' },
+  phoneticCandidate: { type: 'object|null', desc: '声旁候选，带方法与实测精确率' },
+  refs: { type: 'object', desc: '古籍页码引用，义阙字也照样给，供自己去查原书' },
+  'refs.kangxi': { type: 'string', desc: '康熙字典卷次·部首' },
+  'refs.kangxiPath': { type: 'string|null', desc: '康熙字典条目路径' },
+  'refs.hanyuDazidian': { type: 'string', desc: '汉语大字典页码' },
+  reliability: { type: 'object', desc: '三张推断档各自的实测准确率——都不是释义' },
+  'reliability.semanticClassAccuracy': { type: 'number', desc: '义类一致率' },
+  'reliability.compositionAccuracy': { type: 'number|null', desc: '构形描述准确率' },
+  'reliability.liushuAccuracy': { type: 'number|null', desc: '六书准确率' },
+  'reliability.note': { type: 'string', desc: '口径提醒：三者都不是释义，不可当结论' },
+
+  // ── /find 行 ──
+  chars: { type: 'array', desc: '命中的字档案（slim 视图，列定义与 CLI 导出共用）' },
+  'chars[].char': { type: 'string', desc: '单字' },
+  'chars[].cp': { type: 'string', desc: '码位' },
+  'chars[].radical': { type: 'string|null', desc: '部首' },
+  'chars[].strokes': { type: 'number|null', desc: '笔画数（排序键）' },
+  'chars[].pinyin': { type: 'string|null', desc: '拼音' },
+  'chars[].meaning': { type: 'string|null', desc: '释义；义阙字恒为 null' },
+  'chars[].meaningSource': { type: 'string', desc: '释义来源层' },
+  'chars[].gap': { type: 'boolean', desc: '是否义阙' },
+  'chars[].semanticClass': { type: 'object|null', desc: '语义锚点（部首义类）' },
+  'chars[].ids': { type: 'object|null', desc: 'IDS 构形分解' },
+  'chars[].composition': { type: 'object|null', desc: '构形描述' },
+  'chars[].liushu': { type: 'object|null', desc: '六书判定（结构规则层）' },
+  'chars[].liushuFinal': { type: 'object|null', desc: '六书定论（两轨冲突消解后）' },
+  'chars[].phoneticCandidate': { type: 'object|null', desc: '声旁候选' },
+  'chars[].kangxiRef': { type: 'string|null', desc: '康熙字典卷次·部首' },
+  'chars[].hanyuDazidianRef': { type: 'string|null', desc: '汉语大字典页码' },
+
+  // ── /find 分页与聚合 ──
+  total: { type: 'number', desc: '命中总数（不随 limit 变化）' },
+  offset: { type: 'number', desc: '本页起始游标' },
+  limit: { type: 'number|null', desc: '本页条数上限；导出格式未给 limit 时为 null（表示全部）' },
+  returned: { type: 'number', desc: '本页实际返回条数' },
+  hasMore: { type: 'boolean', desc: '是否还有下一页' },
+  nextOffset: { type: 'number|null', desc: '下一页游标；没有下一页时为 null' },
+  filters: { type: 'object', desc: '服务端实际生效的筛选条件（规范化之后）' },
+  'filters.class': { type: 'string', desc: '按义类筛选' },
+  'filters.radical': { type: 'string', desc: '按部首筛选' },
+  'filters.liushuSource': { type: 'string', desc: '按六书来源层筛选' },
+  'filters.scope': { type: 'string', desc: '限定主表或扩展档' },
+  'filters.gap': { type: 'boolean', desc: '只看义阙字' },
+  groupBy: { type: 'string', desc: '本次聚合用的轴；只在聚合响应里出现' },
+  sample: { type: 'number|null', desc: '每组例字个数；0 表示不带例字' },
+  groups: { type: 'array', desc: '聚合结果：每组一条 { value, count, sample? }' },
+  'groups[].value': { type: 'string|null', desc: '该组的取值；字段缺失的字归入 null 组，永远排在最后' },
+  'groups[].count': { type: 'number', desc: '该组命中数' },
+  'groups[].sample': { type: 'array', desc: '该组例字（只在 sample>0 时出现）' },
+
+  // ── /schema 自述结构（schema 描述 schema，到这里就闭包了）──
+  endpoints: { type: 'array', desc: '端点清单' },
+  'endpoints[].method': { type: 'string', desc: 'HTTP 方法' },
+  'endpoints[].path': { type: 'string', desc: '路径模板，{汉字} 表示占位' },
+  'endpoints[].summary': { type: 'string', desc: '一句话说明' },
+  'endpoints[].params': { type: 'array', desc: '该端点的参数清单' },
+  'endpoints[].snapshots': { type: 'array', desc: '覆盖该端点的形状快照 id' },
+  'params[].name': { type: 'string', desc: '参数名' },
+  'params[].in': { type: 'string', desc: '参数位置：path / query' },
+  'params[].type': { type: 'string', desc: '参数类型：string / int / bool / enum' },
+  'params[].required': { type: 'boolean', desc: '是否必填' },
+  'params[].description': { type: 'string', desc: '参数说明' },
+  'params[].enum': { type: 'array', desc: '枚举取值（仅 type=enum 时出现）' },
+  fields: { type: 'array', desc: '响应字段表：每个字段的路径、类型与含义' },
+  'fields[].path': { type: 'string', desc: '字段路径，嵌套用点号，数组用 []' },
+  'fields[].type': { type: 'string', desc: '声明类型，| 表示可空或多种' },
+  'fields[].description': { type: 'string', desc: '字段含义' },
+};
 
 // type: 'string' | 'int' | 'bool' | 'enum'
 export const ENDPOINTS = [
@@ -60,6 +227,26 @@ export const ENDPOINTS = [
       'cache 是进程内 LRU 的实时计数，只统计 /char 与 /find 两个可缓存端点。',
       'findIndex 是检索倒排索引的状态：首次 /find 之前是 { built: false }，建好后给出各轴分桶规模与建表耗时。',
     ],
+  },
+  {
+    method: 'GET',
+    path: '/schema',
+    summary: '机器可读的契约自述',
+    description:
+      '返回全部端点、每个端点的参数，以及响应里每个字段的类型与含义。' +
+      '客户端可以据此自校验，不必把文档抄进代码。字段类型手写声明，再由 15 份实测形状快照反向核对——' +
+      '缺说明或类型与实际响应不符，生成脚本会直接失败，所以这里的内容不会悄悄过期。',
+    params: [],
+    responseType: 'application/json',
+    response: {
+      schemaVersion: SCHEMA_VERSION,
+      service: 'diwen-char-service',
+      note: '（生成说明）',
+      endpoints: [{ method: 'GET', path: '/health', summary: '健康检查 + 数据版本', params: [], snapshots: ['health'] }],
+      fields: [{ path: 'schemaVersion', type: 'string', description: '响应契约版本' }],
+    },
+    example: '/schema',
+    notes: ['字段表由 scripts/gen-response-schema.mjs 生成到 src/response-schema.mjs，不要手改生成物。'],
   },
   {
     method: 'GET',
@@ -138,6 +325,8 @@ export const ENDPOINTS = [
       { name: 'limit', in: 'query', type: 'int', description: '每页条数，默认 50，上限 500（超出被夹紧）' },
       { name: 'offset', in: 'query', type: 'int', description: '游标位置，配合 nextOffset 翻页' },
       { name: 'format', in: 'query', type: 'enum', enum: ['json', 'tsv', 'csv', 'jsonl'], description: '返回格式，非 json 时改为附件下载' },
+      { name: 'groupBy', in: 'query', type: 'enum', enum: ['class', 'radical', 'phonetic', 'compositionFrom', 'liushu', 'liushuSource', 'scope', 'gap'], description: '改为按该轴聚合：只回分组计数，不回行' },
+      { name: 'sample', in: 'query', type: 'int', description: '聚合时每组带几个例字，默认 0（不带），上限 10' },
       { name: 'pretty', in: 'query', type: 'bool', description: 'JSON 缩进输出。默认 0（紧凑）；传 1 得两空格缩进版，便于人读' },
     ],
     responseType: 'application/json',
@@ -154,6 +343,8 @@ export const ENDPOINTS = [
       'format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。',
       'liushuSource 的取值以数据为准：当前是 structural-rule-v3（53,545 字，结构规则推断）与 shuowen-marker（1,455 字，说文直接标注），后者不该混进前者的准确率里宣传。',
       'groupBy 与 format/limit/offset 互斥：给了 groupBy 就只回计数，忽略分页与导出格式。',
+      '聚合响应的 sample 字段是「每组带几个例字」的请求值；sample=0 时每组对象里没有 sample 数组，省掉成千上万个空数组。',
+      '例字按与 /find 行相同的顺序取最先遇到的几个——两处不会给出不同的「前三个」。',
     ],
   },
 ];

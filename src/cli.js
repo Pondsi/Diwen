@@ -18,7 +18,7 @@ import { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSn
 import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 import { evaluateMapping, formatMappingReport } from './mapping/index.js';
 import { mapChinese, describeConcept, fillContractToDoc } from './mapping/pipeline.js';
-import { describeChar, findChars, groupChars, GROUP_AXES } from './grounding.mjs';
+import { describeChar, findChars, groupChars, GROUP_AXES, SAMPLE_MAX } from './grounding.mjs';
 import { slimFindChar, serializeRows, EXPORT_FORMATS } from './find-view.mjs';
 import { mapChineseNoise } from './mapping/noise-gate.js';
 import { auditSchemaKeywords } from './gcd/index.js';
@@ -658,14 +658,18 @@ export async function run(argv = process.argv.slice(2)) {
         if (!GROUP_AXES.includes(groupBy)) {
           throw new Error(`未支持的聚合轴: ${groupBy}（可选 ${GROUP_AXES.join(' / ')}）`);
         }
-        const g = groupChars(filters, groupBy);
+        // --sample N：每组带几个例字。例字顺序与 find 的行顺序一致。
+        const sampleArg = argOf(rest, '--sample');
+        const sample = sampleArg ? Math.max(0, Math.min(SAMPLE_MAX, Math.floor(Number(sampleArg) || 0))) : 0;
+        const g = groupChars({ ...filters, sample }, groupBy);
         const outFile = argOf(rest, '--out');
         const asJson = rest.includes('--json') || argOf(rest, '--format') === 'json';
         const payload = asJson
-          ? JSON.stringify({ groupBy, total: g.total, groups: g.groups, filters }, null, 1) + '\n'
+          ? JSON.stringify({ groupBy, total: g.total, sample, groups: g.groups, filters: g.filters }, null, 1) + '\n'
           : [`按 ${groupBy} 聚合，命中 ${g.total} 字，${g.groups.length} 组`,
-            `${groupBy}\t命中数\t占比`]
-            .concat(g.groups.map(x => `${x.value ?? '(无)'}\t${x.count}\t${(x.count / (g.total || 1) * 100).toFixed(2)}%`))
+            [`${groupBy}`, '命中数', '占比'].concat(sample ? ['例字'] : []).join('\t')]
+            .concat(g.groups.map(x => [`${x.value ?? '(无)'}`, x.count, `${(x.count / (g.total || 1) * 100).toFixed(2)}%`]
+              .concat(sample ? [(x.sample || []).join('')] : []).join('\t')))
             .join('\n') + '\n';
         if (outFile) {
           mkdirSync(dirname(resolvePath(outFile)), { recursive: true });

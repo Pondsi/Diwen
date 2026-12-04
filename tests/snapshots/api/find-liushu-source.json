@@ -3,8 +3,8 @@
  "path": "/find?liushuSource=shuowen-marker&limit=2",
  "status": 200,
  "contentType": "application/json",
- "headerSchemaVersion": "1.0.0",
- "bodySchemaVersion": "1.0.0",
+ "headerSchemaVersion": "1.1.0",
+ "bodySchemaVersion": "1.1.0",
  "shape": {
   "object": {
    "chars": {

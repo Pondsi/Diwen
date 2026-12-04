@@ -1,0 +1,952 @@
+// response-schema.mjs —— 由 scripts/gen-response-schema.mjs 生成，请勿手改。
+// 重新生成：node scripts/gen-response-schema.mjs
+// 字段说明的唯一来源是 src/api-spec.mjs 的 RESPONSE_FIELDS；类型由 15 份形状快照反向核对。
+export const RESPONSE_SCHEMA = {
+  "service": "diwen-char-service",
+  "note": "字段类型是手写声明，由 tests/api-snapshot.mjs 的形状快照反向核对；缺说明或类型不符会让生成脚本直接失败。",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/",
+      "summary": "接口说明（纯文本）",
+      "params": [],
+      "snapshots": []
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "summary": "健康检查 + 数据版本",
+      "params": [],
+      "snapshots": [
+        "health"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/schema",
+      "summary": "机器可读的契约自述",
+      "params": [],
+      "snapshots": [
+        "schema"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/stats",
+      "summary": "覆盖率与统计口径",
+      "params": [],
+      "snapshots": [
+        "stats"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/char/{汉字}",
+      "summary": "单字档案",
+      "params": [
+        {
+          "name": "汉字",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "单个汉字，多字返回 400。"
+        }
+      ],
+      "snapshots": [
+        "char-gap",
+        "char-normal",
+        "err-multi-char",
+        "err-not-in-base"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/find",
+      "summary": "按轴检索（含按轴聚合）",
+      "params": [
+        {
+          "name": "class",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "义类（17 类之一，见下表）"
+        },
+        {
+          "name": "radical",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "康熙部首字"
+        },
+        {
+          "name": "phonetic",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "声旁候选字"
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "构形描述里的形旁字"
+        },
+        {
+          "name": "liushu",
+          "in": "query",
+          "type": "enum",
+          "required": false,
+          "description": "结构规则层六书类型",
+          "enum": [
+            "形声",
+            "会意",
+            "象形",
+            "指事",
+            "转注",
+            "假借"
+          ]
+        },
+        {
+          "name": "liushuSource",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "六书判定的来源层（如 structural-rule-v3 / shuowen-marker），与 CLI 的 --liushu-source 同义"
+        },
+        {
+          "name": "gap",
+          "in": "query",
+          "type": "bool",
+          "required": false,
+          "description": "只取义阙字（康熙与韵书均只注音）"
+        },
+        {
+          "name": "meaning",
+          "in": "query",
+          "type": "bool",
+          "required": false,
+          "description": "只取有释义的字"
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "type": "enum",
+          "required": false,
+          "description": "限定主表 / 扩展档，默认 all",
+          "enum": [
+            "main",
+            "ext",
+            "all"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "int",
+          "required": false,
+          "description": "每页条数，默认 50，上限 500（超出被夹紧）"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "int",
+          "required": false,
+          "description": "游标位置，配合 nextOffset 翻页"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "enum",
+          "required": false,
+          "description": "返回格式，非 json 时改为附件下载",
+          "enum": [
+            "json",
+            "tsv",
+            "csv",
+            "jsonl"
+          ]
+        },
+        {
+          "name": "groupBy",
+          "in": "query",
+          "type": "enum",
+          "required": false,
+          "description": "改为按该轴聚合：只回分组计数，不回行",
+          "enum": [
+            "class",
+            "radical",
+            "phonetic",
+            "compositionFrom",
+            "liushu",
+            "liushuSource",
+            "scope",
+            "gap"
+          ]
+        },
+        {
+          "name": "sample",
+          "in": "query",
+          "type": "int",
+          "required": false,
+          "description": "聚合时每组带几个例字，默认 0（不带），上限 10"
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "bool",
+          "required": false,
+          "description": "JSON 缩进输出。默认 0（紧凑）；传 1 得两空格缩进版，便于人读"
+        }
+      ],
+      "snapshots": [
+        "err-bad-format",
+        "err-bad-group-by",
+        "err-no-filter",
+        "find-csv",
+        "find-gap-ext",
+        "find-group-by",
+        "find-group-sample",
+        "find-json",
+        "find-liushu-source"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "path": "available",
+      "type": "array",
+      "description": "该接口可接受的取值/参数清单，便于调用方自纠"
+    },
+    {
+      "path": "cache",
+      "type": "object",
+      "description": "进程内 LRU 的实时计数"
+    },
+    {
+      "path": "cache.bytes",
+      "type": "number",
+      "description": "当前缓存占用字节"
+    },
+    {
+      "path": "cache.entries",
+      "type": "number",
+      "description": "当前缓存条目数"
+    },
+    {
+      "path": "cache.evictions",
+      "type": "number",
+      "description": "累计淘汰次数"
+    },
+    {
+      "path": "cache.hitRate",
+      "type": "number",
+      "description": "命中率（0–1）"
+    },
+    {
+      "path": "cache.hits",
+      "type": "number",
+      "description": "累计命中次数"
+    },
+    {
+      "path": "cache.maxBytes",
+      "type": "number",
+      "description": "字节上限"
+    },
+    {
+      "path": "cache.maxEntries",
+      "type": "number",
+      "description": "条目上限"
+    },
+    {
+      "path": "cache.misses",
+      "type": "number",
+      "description": "累计回源次数"
+    },
+    {
+      "path": "char",
+      "type": "string",
+      "description": "该字的字符本身"
+    },
+    {
+      "path": "charMeanings",
+      "type": "number",
+      "description": "释义表规模（主表 + 扩展档）"
+    },
+    {
+      "path": "chars",
+      "type": "array",
+      "description": "命中的字档案（slim 视图，列定义与 CLI 导出共用）"
+    },
+    {
+      "path": "chars[].char",
+      "type": "string",
+      "description": "单字"
+    },
+    {
+      "path": "chars[].composition",
+      "type": "object|null",
+      "description": "构形描述"
+    },
+    {
+      "path": "chars[].cp",
+      "type": "string",
+      "description": "码位"
+    },
+    {
+      "path": "chars[].gap",
+      "type": "boolean",
+      "description": "是否义阙"
+    },
+    {
+      "path": "chars[].hanyuDazidianRef",
+      "type": "string|null",
+      "description": "汉语大字典页码"
+    },
+    {
+      "path": "chars[].ids",
+      "type": "object|null",
+      "description": "IDS 构形分解"
+    },
+    {
+      "path": "chars[].kangxiRef",
+      "type": "string|null",
+      "description": "康熙字典卷次·部首"
+    },
+    {
+      "path": "chars[].liushu",
+      "type": "object|null",
+      "description": "六书判定（结构规则层）"
+    },
+    {
+      "path": "chars[].liushuFinal",
+      "type": "object|null",
+      "description": "六书定论（两轨冲突消解后）"
+    },
+    {
+      "path": "chars[].meaning",
+      "type": "string|null",
+      "description": "释义；义阙字恒为 null"
+    },
+    {
+      "path": "chars[].meaningSource",
+      "type": "string",
+      "description": "释义来源层"
+    },
+    {
+      "path": "chars[].phoneticCandidate",
+      "type": "object|null",
+      "description": "声旁候选"
+    },
+    {
+      "path": "chars[].pinyin",
+      "type": "string|null",
+      "description": "拼音"
+    },
+    {
+      "path": "chars[].radical",
+      "type": "string|null",
+      "description": "部首"
+    },
+    {
+      "path": "chars[].semanticClass",
+      "type": "object|null",
+      "description": "语义锚点（部首义类）"
+    },
+    {
+      "path": "chars[].strokes",
+      "type": "number|null",
+      "description": "笔画数（排序键）"
+    },
+    {
+      "path": "composition",
+      "type": "object|null",
+      "description": "构形描述（从 X，Y声），带实测准确率"
+    },
+    {
+      "path": "cp",
+      "type": "string",
+      "description": "码位，形如 U+6C34"
+    },
+    {
+      "path": "endpoints",
+      "type": "array",
+      "description": "端点清单"
+    },
+    {
+      "path": "endpoints[].method",
+      "type": "string",
+      "description": "HTTP 方法"
+    },
+    {
+      "path": "endpoints[].params",
+      "type": "array",
+      "description": "该端点的参数清单"
+    },
+    {
+      "path": "endpoints[].path",
+      "type": "string",
+      "description": "路径模板，{汉字} 表示占位"
+    },
+    {
+      "path": "endpoints[].snapshots",
+      "type": "array",
+      "description": "覆盖该端点的形状快照 id"
+    },
+    {
+      "path": "endpoints[].summary",
+      "type": "string",
+      "description": "一句话说明"
+    },
+    {
+      "path": "error",
+      "type": "string",
+      "description": "错误说明；只在 4xx 响应里出现"
+    },
+    {
+      "path": "extension",
+      "type": "object",
+      "description": "扩展档口径（扩B 及以后），与主表分开报，不合并"
+    },
+    {
+      "path": "extension.compositions",
+      "type": "object",
+      "description": "构形描述的覆盖与置信分布"
+    },
+    {
+      "path": "extension.compositions.coverage",
+      "type": "number",
+      "description": "构形描述覆盖率（0–1）"
+    },
+    {
+      "path": "extension.compositions.high",
+      "type": "number",
+      "description": "高置信构形描述条数"
+    },
+    {
+      "path": "extension.compositions.medium",
+      "type": "number",
+      "description": "中置信构形描述条数"
+    },
+    {
+      "path": "extension.compositions.noCandidate",
+      "type": "number",
+      "description": "无候选构件的字数"
+    },
+    {
+      "path": "extension.compositions.skippedLowConfidence",
+      "type": "number",
+      "description": "因低置信被跳过的字数"
+    },
+    {
+      "path": "extension.compositions.skippedPhoneticIsRadical",
+      "type": "number",
+      "description": "声旁即部首而被跳过的字数"
+    },
+    {
+      "path": "extension.compositions.total",
+      "type": "number",
+      "description": "参与构形描述统计的字数"
+    },
+    {
+      "path": "extension.coverageByMeaning",
+      "type": "number",
+      "description": "该范围内有释义的比例（0–1）"
+    },
+    {
+      "path": "extension.liushu",
+      "type": "object",
+      "description": "六书判定的两轨对照"
+    },
+    {
+      "path": "extension.liushu.agreed",
+      "type": "number",
+      "description": "两轨一致的六书判定数"
+    },
+    {
+      "path": "extension.liushu.conflicts",
+      "type": "number",
+      "description": "两轨冲突数（冲突时以 liushuFinal 为准）"
+    },
+    {
+      "path": "extension.liushu.resolvedFrom",
+      "type": "object",
+      "description": "冲突消解时各轨道被采纳的次数"
+    },
+    {
+      "path": "extension.semanticAnchor",
+      "type": "object",
+      "description": "语义锚点（释义 ∪ 部首义类）的覆盖统计"
+    },
+    {
+      "path": "extension.semanticAnchor.anchorRate",
+      "type": "number",
+      "description": "语义锚点覆盖率（释义 ∪ 部首义类）"
+    },
+    {
+      "path": "extension.semanticAnchor.anchored",
+      "type": "number",
+      "description": "有锚点的字数"
+    },
+    {
+      "path": "extension.semanticAnchor.noRadical",
+      "type": "number",
+      "description": "既无释义也无部首义类的字数"
+    },
+    {
+      "path": "extension.semanticAnchor.withClass",
+      "type": "number",
+      "description": "有义类的字数"
+    },
+    {
+      "path": "extension.total",
+      "type": "number",
+      "description": "该范围内的字数"
+    },
+    {
+      "path": "fields",
+      "type": "array",
+      "description": "响应字段表：每个字段的路径、类型与含义"
+    },
+    {
+      "path": "fields[].description",
+      "type": "string",
+      "description": "字段含义"
+    },
+    {
+      "path": "fields[].path",
+      "type": "string",
+      "description": "字段路径，嵌套用点号，数组用 []"
+    },
+    {
+      "path": "fields[].type",
+      "type": "string",
+      "description": "声明类型，| 表示可空或多种"
+    },
+    {
+      "path": "filters",
+      "type": "object",
+      "description": "服务端实际生效的筛选条件（规范化之后）"
+    },
+    {
+      "path": "filters.class",
+      "type": "string",
+      "description": "按义类筛选"
+    },
+    {
+      "path": "filters.gap",
+      "type": "boolean",
+      "description": "只看义阙字"
+    },
+    {
+      "path": "filters.liushuSource",
+      "type": "string",
+      "description": "按六书来源层筛选"
+    },
+    {
+      "path": "filters.radical",
+      "type": "string",
+      "description": "按部首筛选"
+    },
+    {
+      "path": "filters.scope",
+      "type": "string",
+      "description": "限定主表或扩展档"
+    },
+    {
+      "path": "findIndex",
+      "type": "object",
+      "description": "检索倒排索引的状态（懒建，首次 /find 才建）"
+    },
+    {
+      "path": "findIndex.built",
+      "type": "boolean",
+      "description": "检索倒排索引是否已建（懒建：首次 /find 才建）"
+    },
+    {
+      "path": "form",
+      "type": "object",
+      "description": "字形档：部首、笔画、读音、六书"
+    },
+    {
+      "path": "form.liushu_v6",
+      "type": "string",
+      "description": "六书（v6 口径，历史字段，保留兼容）"
+    },
+    {
+      "path": "form.pinyin",
+      "type": "string",
+      "description": "拼音（带声调数字）"
+    },
+    {
+      "path": "form.radical",
+      "type": "string",
+      "description": "康熙部首"
+    },
+    {
+      "path": "form.strokes",
+      "type": "number",
+      "description": "笔画数"
+    },
+    {
+      "path": "gap",
+      "type": "boolean",
+      "description": "是否义阙（古籍只记读音未给训释）"
+    },
+    {
+      "path": "gapNote",
+      "type": "string|null",
+      "description": "义阙时给的可查证说明"
+    },
+    {
+      "path": "grounding",
+      "type": "string",
+      "description": "字义接地状态（MEANING_GROUNDED / MEANING_UNGROUNDED / STRUCTURAL_ONLY）"
+    },
+    {
+      "path": "groupBy",
+      "type": "string",
+      "description": "本次聚合用的轴；只在聚合响应里出现"
+    },
+    {
+      "path": "groups",
+      "type": "array",
+      "description": "聚合结果：每组一条 { value, count, sample? }"
+    },
+    {
+      "path": "groups[].count",
+      "type": "number",
+      "description": "该组命中数"
+    },
+    {
+      "path": "groups[].sample",
+      "type": "array",
+      "description": "该组例字（只在 sample>0 时出现）"
+    },
+    {
+      "path": "groups[].value",
+      "type": "string|null",
+      "description": "该组的取值；字段缺失的字归入 null 组，永远排在最后"
+    },
+    {
+      "path": "hasMore",
+      "type": "boolean",
+      "description": "是否还有下一页"
+    },
+    {
+      "path": "ids",
+      "type": "object|null",
+      "description": "IDS 构形分解（客观字形事实）"
+    },
+    {
+      "path": "ids.components",
+      "type": "array",
+      "description": "构件字符列表"
+    },
+    {
+      "path": "ids.primary",
+      "type": "string",
+      "description": "IDS 主分解式"
+    },
+    {
+      "path": "ids.radicalInComponents",
+      "type": "boolean",
+      "description": "部首是否出现在构件里（义类证据）"
+    },
+    {
+      "path": "ids.structure",
+      "type": "string",
+      "description": "结构描述"
+    },
+    {
+      "path": "l0Chars",
+      "type": "number",
+      "description": "字级基规模（Unihan 收字）"
+    },
+    {
+      "path": "limit",
+      "type": "number|null",
+      "description": "本页条数上限；导出格式未给 limit 时为 null（表示全部）"
+    },
+    {
+      "path": "liushuClass",
+      "type": "object|null",
+      "description": "六书判定（结构规则层），带来源与实测准确率"
+    },
+    {
+      "path": "liushuClass.confidence",
+      "type": "string",
+      "description": "置信档（high / medium / low）"
+    },
+    {
+      "path": "liushuClass.measuredAccuracy",
+      "type": "number",
+      "description": "该来源层的实测准确率"
+    },
+    {
+      "path": "liushuClass.reason",
+      "type": "string",
+      "description": "判定理由"
+    },
+    {
+      "path": "liushuClass.source",
+      "type": "string",
+      "description": "判定来源层（structural-rule-v3 / shuowen-marker）"
+    },
+    {
+      "path": "liushuClass.type",
+      "type": "string",
+      "description": "形声 / 会意 / 象形 / 指事 / 转注 / 假借"
+    },
+    {
+      "path": "main",
+      "type": "object",
+      "description": "主表口径（基本区 + 扩展A）"
+    },
+    {
+      "path": "main.compositions",
+      "type": "object",
+      "description": "构形描述的覆盖与置信分布"
+    },
+    {
+      "path": "main.compositions.coverage",
+      "type": "number",
+      "description": "构形描述覆盖率（0–1）"
+    },
+    {
+      "path": "main.compositions.high",
+      "type": "number",
+      "description": "高置信构形描述条数"
+    },
+    {
+      "path": "main.compositions.medium",
+      "type": "number",
+      "description": "中置信构形描述条数"
+    },
+    {
+      "path": "main.compositions.noCandidate",
+      "type": "number",
+      "description": "无候选构件的字数"
+    },
+    {
+      "path": "main.compositions.skippedLowConfidence",
+      "type": "number",
+      "description": "因低置信被跳过的字数"
+    },
+    {
+      "path": "main.compositions.skippedPhoneticIsRadical",
+      "type": "number",
+      "description": "声旁即部首而被跳过的字数"
+    },
+    {
+      "path": "main.compositions.total",
+      "type": "number",
+      "description": "参与构形描述统计的字数"
+    },
+    {
+      "path": "main.coverageByMeaning",
+      "type": "number",
+      "description": "该范围内有释义的比例（0–1）"
+    },
+    {
+      "path": "main.liushu",
+      "type": "object",
+      "description": "六书判定的两轨对照"
+    },
+    {
+      "path": "main.liushu.agreed",
+      "type": "number",
+      "description": "两轨一致的六书判定数"
+    },
+    {
+      "path": "main.liushu.conflicts",
+      "type": "number",
+      "description": "两轨冲突数（冲突时以 liushuFinal 为准）"
+    },
+    {
+      "path": "main.liushu.resolvedFrom",
+      "type": "object",
+      "description": "冲突消解时各轨道被采纳的次数"
+    },
+    {
+      "path": "main.semanticAnchor",
+      "type": "object",
+      "description": "语义锚点（释义 ∪ 部首义类）的覆盖统计"
+    },
+    {
+      "path": "main.semanticAnchor.anchorRate",
+      "type": "number",
+      "description": "语义锚点覆盖率（释义 ∪ 部首义类）"
+    },
+    {
+      "path": "main.semanticAnchor.anchored",
+      "type": "number",
+      "description": "有锚点的字数"
+    },
+    {
+      "path": "main.semanticAnchor.noRadical",
+      "type": "number",
+      "description": "既无释义也无部首义类的字数"
+    },
+    {
+      "path": "main.semanticAnchor.withClass",
+      "type": "number",
+      "description": "有义类的字数"
+    },
+    {
+      "path": "main.total",
+      "type": "number",
+      "description": "该范围内的字数"
+    },
+    {
+      "path": "meaning",
+      "type": "string|null",
+      "description": "释义原文；义阙字恒为 null，绝不回退成猜测"
+    },
+    {
+      "path": "meaningSource",
+      "type": "string",
+      "description": "释义来源层（shuowen / kangxi / 集韻 …）"
+    },
+    {
+      "path": "nextOffset",
+      "type": "number|null",
+      "description": "下一页游标；没有下一页时为 null"
+    },
+    {
+      "path": "note",
+      "type": "string",
+      "description": "口径说明（覆盖率是古籍事实、语义锚点不等于释义等）"
+    },
+    {
+      "path": "offset",
+      "type": "number",
+      "description": "本页起始游标"
+    },
+    {
+      "path": "ok",
+      "type": "boolean",
+      "description": "探活结果，恒为 true"
+    },
+    {
+      "path": "phoneticCandidate",
+      "type": "object|null",
+      "description": "声旁候选，带方法与实测精确率"
+    },
+    {
+      "path": "primitives",
+      "type": "array",
+      "description": "释义中触及的 NSM 原语"
+    },
+    {
+      "path": "refs",
+      "type": "object",
+      "description": "古籍页码引用，义阙字也照样给，供自己去查原书"
+    },
+    {
+      "path": "refs.hanyuDazidian",
+      "type": "string",
+      "description": "汉语大字典页码"
+    },
+    {
+      "path": "refs.kangxi",
+      "type": "string",
+      "description": "康熙字典卷次·部首"
+    },
+    {
+      "path": "refs.kangxiPath",
+      "type": "string|null",
+      "description": "康熙字典条目路径"
+    },
+    {
+      "path": "reliability",
+      "type": "object",
+      "description": "三张推断档各自的实测准确率——都不是释义"
+    },
+    {
+      "path": "reliability.compositionAccuracy",
+      "type": "number|null",
+      "description": "构形描述准确率"
+    },
+    {
+      "path": "reliability.liushuAccuracy",
+      "type": "number|null",
+      "description": "六书准确率"
+    },
+    {
+      "path": "reliability.note",
+      "type": "string",
+      "description": "口径提醒：三者都不是释义，不可当结论"
+    },
+    {
+      "path": "reliability.semanticClassAccuracy",
+      "type": "number",
+      "description": "义类一致率"
+    },
+    {
+      "path": "returned",
+      "type": "number",
+      "description": "本页实际返回条数"
+    },
+    {
+      "path": "sample",
+      "type": "number|null",
+      "description": "每组例字个数；0 表示不带例字"
+    },
+    {
+      "path": "schemaVersion",
+      "type": "string",
+      "description": "响应契约版本。字段增删类型变化都体现在这里"
+    },
+    {
+      "path": "scope",
+      "type": "string",
+      "description": "该字来自主表 (main) 还是扩展档 (ext / extension)"
+    },
+    {
+      "path": "see",
+      "type": "string",
+      "description": "404 时给出的入口路径"
+    },
+    {
+      "path": "semanticApproval",
+      "type": "boolean",
+      "description": "恒为 false：机械共识不等于语义批准"
+    },
+    {
+      "path": "semanticClass",
+      "type": "object|null",
+      "description": "语义锚点：由部首推出的义类（不是释义）"
+    },
+    {
+      "path": "semanticClass.class",
+      "type": "string",
+      "description": "义类名（17 类之一）"
+    },
+    {
+      "path": "semanticClass.radical",
+      "type": "string",
+      "description": "推出该义类的部首"
+    },
+    {
+      "path": "semanticClass.radicalMeaning",
+      "type": "string",
+      "description": "部首义的原文"
+    },
+    {
+      "path": "semanticClass.radicalSource",
+      "type": "string",
+      "description": "部首义的出处"
+    },
+    {
+      "path": "service",
+      "type": "string",
+      "description": "服务标识"
+    },
+    {
+      "path": "total",
+      "type": "number",
+      "description": "命中总数（不随 limit 变化）"
+    }
+  ]
+};

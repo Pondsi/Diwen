@@ -3,8 +3,8 @@
  "path": "/stats",
  "status": 200,
  "contentType": "application/json",
- "headerSchemaVersion": "1.0.0",
- "bodySchemaVersion": "1.0.0",
+ "headerSchemaVersion": "1.1.0",
+ "bodySchemaVersion": "1.1.0",
  "shape": {
   "object": {
    "extension": {

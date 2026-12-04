@@ -10,9 +10,10 @@
 
 import http from 'node:http';
 import { createHash } from 'node:crypto';
-import { describeChar, findChars, langInfo, findIndexInfo, groupChars, GROUP_AXES } from './grounding.mjs';
+import { describeChar, findChars, langInfo, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX } from './grounding.mjs';
 import { slimFindChar, serializeRows, FORMAT_MIME, EXPORT_FORMATS } from './find-view.mjs';
 import { SERVICE, SCHEMA_VERSION, helpText } from './api-spec.mjs';
+import { RESPONSE_SCHEMA } from './response-schema.mjs';
 
 const MAX_LIMIT = 500;
 const DEFAULT_LIMIT = 50;
@@ -186,6 +187,16 @@ export function createServer() {
       }, pretty);
     }
 
+    if (p === '/schema') {
+      // 机器可读的契约自述：端点、参数、每个响应字段的类型与含义。
+      // 它不是手写的——scripts/gen-response-schema.mjs 从「契约 + 15 份实测快照」生成，
+      // 缺说明或类型不符都会让生成失败，所以这里原样吐出来即可。
+      return cached(req, res, `schema:${pretty ? 1 : 0}`, () => ({
+        status: 200,
+        type: JSON_TYPE,
+        body: jsonString({ schemaVersion: SCHEMA_VERSION, ...RESPONSE_SCHEMA }, pretty),
+      }));    }
+
     if (p === '/stats') {
       const li = langInfo('zh');
       const m = li.meaningStats, e = li.extMeaningStats;
@@ -264,9 +275,11 @@ export function createServer() {
         if (!GROUP_AXES.includes(groupBy)) {
           return sendJson(res, 400, { error: `不支持的 groupBy: ${groupBy}`, available: GROUP_AXES }, pretty);
         }
-        const key = 'findgroup:' + JSON.stringify({ filters, groupBy, pretty: pretty ? 1 : 0 });
+        // 每组带几个例字：0 = 不带（默认）。夹紧到 SAMPLE_MAX，别让它变成变相取行。
+        const sample = Math.max(0, Math.min(SAMPLE_MAX, Math.floor(Number(q.get('sample') || 0) || 0)));
+        const key = 'findgroup:' + JSON.stringify({ filters, groupBy, sample, pretty: pretty ? 1 : 0 });
         return cached(req, res, key, () => {
-          const g = groupChars(filters, groupBy);
+          const g = groupChars({ ...filters, sample }, groupBy);
           return {
             status: 200,
             type: JSON_TYPE,
@@ -274,6 +287,7 @@ export function createServer() {
               schemaVersion: SCHEMA_VERSION,
               groupBy,
               total: g.total,
+              sample,
               groups: g.groups,
               filters,
             }, pretty),

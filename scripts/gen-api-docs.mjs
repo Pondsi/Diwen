@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SERVICE, ENDPOINTS, SCHEMA_VERSION, SCHEMA_POLICY } from '../src/api-spec.mjs';
+import { RESPONSE_SCHEMA } from '../src/response-schema.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -76,10 +77,26 @@ if (!OFFLINE) {
   }
 }
 
-// 抓回来的响应截断长数组，示例只留两行
+// 抓回来的响应截断长数组，示例只留两三条。
+// /schema 的字段表有 147 条、端点数 6 条，整份贴进文档会把页面撑到两倍大，
+// 也让读者看不到重点——示例只要看得出形状即可，完整字段表让调用方去请求 /schema。
+const TRUNCATE_FIELDS = [
+  ['chars', 2], ['fields', 3], ['endpoints', 2], ['groups', 3], ['groups[].sample', 3],
+];
 function truncate(obj) {
   const out = JSON.parse(JSON.stringify(obj));
-  if (Array.isArray(out.chars)) out.chars = out.chars.slice(0, 2);
+  for (const [key, n] of TRUNCATE_FIELDS) {
+    if (Array.isArray(out[key]) && out[key].length > n) {
+      const total = out[key].length;
+      out[key] = out[key].slice(0, n);
+      out[key].push(`…（共 ${total} 条，完整内容见响应本身）`);
+    }
+  }
+  if (Array.isArray(out.endpoints)) {
+    for (const e of out.endpoints) {
+      if (Array.isArray(e.params) && e.params.length > 3) e.params = e.params.slice(0, 3);
+    }
+  }
   return out;
 }
 
@@ -333,6 +350,11 @@ ${classTable()}
 <p class="muted">字段形状被 <code>tests/api-snapshot.mjs</code> 冻结在 <code>tests/snapshots/api/</code> 里：
 改了字段名、嵌套结构或叶子类型却不更新快照，回归就会失败。快照只记形状不记取值——释义原文和覆盖率每天都在动，
 把它们写进快照只会得到一堆无意义的 diff。</p>
+<p>要机器可读的版本就请求 <code>/schema</code>：它返回全部端点、每个参数，以及响应里每个字段的<strong>类型与含义</strong>
+（当前 ${String(RESPONSE_SCHEMA.fields.length)} 个字段）。这份自述不是手写的第二份文档——它由
+<code>scripts/gen-response-schema.mjs</code> 从「契约 + 17 份实测快照」生成，
+<strong>缺说明或类型与实际响应不符都会让生成失败</strong>。字段类型必须手写（<code>composition</code> 在「水」上是 null、
+在「江」上是对象，从单次响应推断只会得到假类型），再由快照反向核对。</p>
 
 <h2>压测基线</h2>
 ${benchTable()}

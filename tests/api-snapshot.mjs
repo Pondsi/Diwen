@@ -95,6 +95,7 @@ function assertShapeOnly(node, where = '$') {
 // 覆盖四类：正常档 / 义阙档 / 检索 / 错误；错误响应也必须带 schemaVersion。
 const CASES = [
   { id: 'health', path: '/health' },
+  { id: 'schema', path: '/schema' },
   { id: 'stats', path: '/stats' },
   { id: 'char-normal', path: '/char/' + encodeURIComponent('水') },
   { id: 'char-gap', path: '/char/' + encodeURIComponent('𠀓') },
@@ -102,6 +103,7 @@ const CASES = [
   { id: 'find-gap-ext', path: '/find?class=' + encodeURIComponent('自然·水火') + '&gap=1&scope=ext&limit=2' },
   { id: 'find-liushu-source', path: '/find?liushuSource=shuowen-marker&limit=2' },
   { id: 'find-group-by', path: '/find?radical=' + encodeURIComponent('水') + '&groupBy=liushu' },
+  { id: 'find-group-sample', path: '/find?radical=' + encodeURIComponent('水') + '&groupBy=liushu&sample=2' },
   { id: 'err-bad-group-by', path: '/find?groupBy=nope' },
   { id: 'find-csv', path: '/find?radical=' + encodeURIComponent('水') + '&format=csv&limit=2' },
   { id: 'err-multi-char', path: '/char/' + encodeURIComponent('两个') },

@@ -2,7 +2,7 @@
 // 设计原则：每种语言用自身字级基接地；跨语言对齐是独立层，不参与语义接地
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildFindIndex, searchFindIndex, indexStats, groupFindIndex, GROUP_AXES } from './find-index.mjs';
+import { buildFindIndex, searchFindIndex, indexStats, groupFindIndex, GROUP_AXES, SAMPLE_MAX } from './find-index.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 // 与 src/core/data-dir.js 同一约定：open-core 打包后由 env.cjs 把解密目录写进
@@ -308,16 +308,19 @@ export function findChars(filters = {}, lang = 'zh') {
 // ── 检索结果的按轴聚合 ───────────────────────────────────────
 // 与 findChars 共用同一套筛选语义与同一个索引，只是不取行、只出计数。
 // 支持的轴见 GROUP_AXES；轴名与 find 的筛选参数名一致，省得再记一套。
+// sample 给每组带最多 N 个例字（0 = 不带）。
 export function groupChars(filters = {}, axis, lang = 'zh') {
   const idx = findIndexFor(lang);
+  const opts = { sample: filters.sample ?? 0 };
   const filtersNoPaging = { ...filters };
   delete filtersNoPaging.limit;
   delete filtersNoPaging.offset;
-  const { total, groups } = groupFindIndex(idx, filtersNoPaging, axis);
-  return { total, groupBy: axis, groups, filters };
+  delete filtersNoPaging.sample;
+  const { total, groups } = groupFindIndex(idx, filtersNoPaging, axis, opts);
+  return { total, groupBy: axis, groups, filters: filtersNoPaging };
 }
 
-export { GROUP_AXES };
+export { GROUP_AXES, SAMPLE_MAX };
 
 // ── 语言基信息 ────────────────────────────────────────────────
 export function langInfo(lang = 'zh') {

@@ -1,0 +1,32 @@
+{
+ "id": "find-group-sample",
+ "path": "/find?radical=%E6%B0%B4&groupBy=liushu&sample=2",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.1.0",
+ "bodySchemaVersion": "1.1.0",
+ "shape": {
+  "object": {
+   "filters": {
+    "object": {
+     "radical": "string"
+    }
+   },
+   "groupBy": "string",
+   "groups": {
+    "array": {
+     "object": {
+      "count": "number",
+      "sample": {
+       "array": "string"
+      },
+      "value": "string"
+     }
+    }
+   },
+   "sample": "number",
+   "schemaVersion": "string",
+   "total": "number"
+  }
+ }
+}

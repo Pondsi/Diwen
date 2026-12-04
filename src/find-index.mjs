@@ -189,6 +189,9 @@ export function indexStats(idx) {
 // （这批命中按主表/扩展区怎么分？按有义/义阙怎么分？），所以一并算进来。
 export const GROUP_AXES = ['class', 'radical', 'phonetic', 'compositionFrom', 'liushu', 'liushuSource', 'scope', 'gap'];
 
+// 每组样例的上限：够看清「这一组是什么」就行，再多就变成变相取行了
+export const SAMPLE_MAX = 10;
+
 const GROUP_KEY = {
   class: (idx, rec) => rec.semanticClass?.class,
   radical: (idx, rec) => rec.radicalZh || rec.semanticClass?.radical,
@@ -201,23 +204,38 @@ const GROUP_KEY = {
   gap: (idx, rec) => (NO_MEANING_SOURCES.has(rec.source) ? 'gap' : 'meaning'),
 };
 
-// 按轴聚合：返回 { total, axis, groups: [{ value, count }] }。
+// 按轴聚合：返回 { total, axis, groups: [{ value, count, sample? }] }。
 // 排序：count 降序，同数按 value 升序；缺值（null）永远排在最后。
-export function groupFindIndex(idx, filters, axis) {
+//
+// sample 给每组带上最多 N 个例字（默认不带）。为什么要它：只有 18 个数字没法
+// 判断「这一组是不是我要的」，而为了看例子去拉 500 条行又太笨。例字按全局顺序取
+// 最先遇到的 N 个——与 /find 的行顺序一致，不会两处给出不同的「前三个」。
+export function groupFindIndex(idx, filters, axis, { sample = 0 } = {}) {
   if (!GROUP_AXES.includes(axis)) throw new Error(`未支持的聚合轴: ${axis}`);
+  const want = Math.max(0, Math.min(SAMPLE_MAX, Math.floor(Number(sample) || 0)));
   const { cand, candKey, picks, scope } = pickCandidate(idx, filters);
   const keep = picks <= 1 ? null : makeResidualFilter(idx, filters, candKey, scope);
 
   const counts = new Map();
+  const samples = want ? new Map() : null;
   let total = 0;
   for (const rec of cand) {
     if (keep && !keep(rec)) continue;
     total += 1;
     const key = GROUP_KEY[axis](idx, rec);
     counts.set(key, (counts.get(key) ?? 0) + 1);
+    if (samples) {
+      const list = samples.get(key);
+      if (list) { if (list.length < want) list.push(rec.char); }
+      else samples.set(key, [rec.char]);
+    }
   }
 
-  const groups = [...counts.entries()].map(([value, count]) => ({ value: value ?? null, count }));
+  const groups = [...counts.entries()].map(([value, count]) => {
+    const g = { value: value ?? null, count };
+    if (samples) g.sample = samples.get(value) ?? [];
+    return g;
+  });
   groups.sort((a, b) => {
     if (a.value === null && b.value !== null) return 1;
     if (b.value === null && a.value !== null) return -1;
