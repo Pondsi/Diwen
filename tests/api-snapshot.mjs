@@ -43,20 +43,41 @@ function shapeOf(v) {
   return typeof v;
 }
 
-// 同一数组内元素形状不一致时合并；合并结果里出现 mixed 就是「这个数组元素形状不固定」，
-// 那本身就是一种契约缺陷，值得在快照里显式记录，而不是被第一次取样悄悄掩盖。
+// 同一数组内元素形状不一致时合并。三种情况：
+//   全是字符串 → 类型联合（'null|string'）
+//   全是对象   → 键的并集，缺的键标成 absent
+//   字符串+对象/数组混着 → 合并对象/数组，并把字符串类型记在 alt 里
+//     （这种情况以前直接塌成 'mixed'，walker 就不再下钻，对象的子字段全丢——
+//       字段表少了 composition.confidence 这类子字段就是这么来的）
+//   其余（对象+数组等）→ mixed，那才是真的形状不固定
 function merge(shapes) {
   if (!shapes.length) return 'empty';
   const uniq = [];
   for (const s of shapes) if (!uniq.some(u => JSON.stringify(u) === JSON.stringify(s))) uniq.push(s);
   if (uniq.length === 1) return uniq[0];
-  if (uniq.every(s => typeof s === 'string')) {
-    const prims = [...new Set(uniq)].sort();
-    return prims.join('|');
-  }
+  const strs = uniq.filter(s => typeof s === 'string');
   const objs = uniq.filter(s => typeof s === 'object' && s.object);
+  const arrs = uniq.filter(s => typeof s === 'object' && s.array !== undefined);
+
+  if (strs.length === uniq.length) return [...new Set(strs)].sort().join('|');
+
+  // 字符串 + 对象/数组：保住对象结构（子字段要能被看到），字符串类型另记
+  const alt = strs.length ? [...new Set(strs)].sort() : null;
+  if (objs.length + strs.length === uniq.length && objs.length) {
+    const keys = new Set();
+    for (const o of objs) for (const k of Object.keys(o.object)) keys.add(k);
+    const fields = {};
+    for (const k of [...keys].sort()) {
+      const sub = objs.map(o => o.object[k]).filter(s => s !== undefined);
+      fields[k] = sub.length === objs.length ? merge(sub) : merge([...sub, 'absent']);
+    }
+    return alt ? { object: fields, alt } : { object: fields };
+  }
+  if (arrs.length + strs.length === uniq.length && arrs.length) {
+    const merged = merge(arrs.map(a => a.array));
+    return alt ? { array: merged, alt } : { array: merged };
+  }
   if (objs.length === uniq.length) {
-    // 对象数组合并：键的并集，缺的键标成 absent-*
     const keys = new Set();
     for (const o of objs) for (const k of Object.keys(o.object)) keys.add(k);
     const fields = {};
@@ -101,8 +122,14 @@ const CASES = [
   { id: 'schema', path: '/schema' },
   { id: 'stats', path: '/stats' },
   { id: 'char-normal', path: '/char/' + encodeURIComponent('水') },
+  // 「个」字段最全：composition / phoneticCandidate / liushuFinal / semanticClass 都非空。
+  // 只采「水」这类字会让 composition.confidence、phoneticCandidate.method 这些子字段
+  // 永远不进快照——字段表就少一大块，枚举也没法标。
+  { id: 'char-full', path: '/char/' + encodeURIComponent('个') },
   { id: 'char-gap', path: '/char/' + encodeURIComponent('𠀓') },
   { id: 'find-json', path: '/find?radical=' + encodeURIComponent('水') + '&limit=2' },
+  // 同上：含 composition / phoneticCandidate 非空行的 find 响应，好冻结行级子字段
+  { id: 'find-row-full', path: '/find?radical=' + encodeURIComponent('丨') + '&limit=6' },
   { id: 'find-gap-ext', path: '/find?class=' + encodeURIComponent('自然·水火') + '&gap=1&scope=ext&limit=2' },
   { id: 'find-liushu-source', path: '/find?liushuSource=shuowen-marker&limit=2' },
   { id: 'find-multi-value', path: '/find?class=' + encodeURIComponent('自然·水火,植物') + '&limit=2' },

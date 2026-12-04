@@ -1,0 +1,91 @@
+{
+ "id": "char-full",
+ "path": "/char/%E4%B8%AA",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.4.0",
+ "bodySchemaVersion": "1.4.0",
+ "shape": {
+  "object": {
+   "char": "string",
+   "composition": {
+    "object": {
+     "confidence": "string",
+     "measuredAccuracy": "number",
+     "phonetic": "string",
+     "radical": "string",
+     "text": "string"
+    }
+   },
+   "cp": "string",
+   "form": {
+    "object": {
+     "liushu_v6": "string",
+     "pinyin": "string",
+     "radical": "string",
+     "strokes": "number"
+    }
+   },
+   "gap": "boolean",
+   "gapNote": "null",
+   "grounding": "string",
+   "ids": {
+    "object": {
+     "components": {
+      "array": "string"
+     },
+     "primary": "string",
+     "radicalInComponents": "boolean",
+     "structure": "string"
+    }
+   },
+   "liushuClass": {
+    "object": {
+     "confidence": "string",
+     "measuredAccuracy": "number",
+     "reason": "string",
+     "source": "string",
+     "type": "string"
+    }
+   },
+   "meaning": "string",
+   "meaningSource": "string",
+   "phoneticCandidate": {
+    "object": {
+     "char": "string",
+     "confidence": "string",
+     "measuredPrecision": "number",
+     "method": "string"
+    }
+   },
+   "primitives": {
+    "array": "string"
+   },
+   "refs": {
+    "object": {
+     "hanyuDazidian": "string",
+     "kangxi": "string",
+     "kangxiPath": "null"
+    }
+   },
+   "reliability": {
+    "object": {
+     "compositionAccuracy": "number",
+     "liushuAccuracy": "number",
+     "note": "string",
+     "semanticClassAccuracy": "number"
+    }
+   },
+   "schemaVersion": "string",
+   "scope": "string",
+   "semanticClass": {
+    "object": {
+     "class": "string",
+     "radical": "string",
+     "radicalMeaning": "string",
+     "radicalSource": "string"
+    }
+   }
+  }
+ }
+}

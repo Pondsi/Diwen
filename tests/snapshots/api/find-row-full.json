@@ -1,0 +1,98 @@
+{
+ "id": "find-row-full",
+ "path": "/find?radical=%E4%B8%A8&limit=6",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.4.0",
+ "bodySchemaVersion": "1.4.0",
+ "shape": {
+  "object": {
+   "chars": {
+    "array": {
+     "object": {
+      "char": "string",
+      "composition": {
+       "object": {
+        "confidence": "string",
+        "measuredAccuracy": "number",
+        "phonetic": "string",
+        "radical": "string",
+        "text": "string"
+       },
+       "alt": [
+        "null"
+       ]
+      },
+      "cp": "string",
+      "gap": "boolean",
+      "hanyuDazidianRef": "null|string",
+      "ids": {
+       "object": {
+        "components": {
+         "array": "empty|string"
+        },
+        "primary": "string",
+        "radicalInComponents": "boolean",
+        "structure": "null|string"
+       }
+      },
+      "kangxiRef": "string",
+      "liushu": {
+       "object": {
+        "confidence": "string",
+        "measuredAccuracy": "number",
+        "reason": "string",
+        "source": "string",
+        "type": "string"
+       }
+      },
+      "liushuFinal": {
+       "object": {
+        "from": "string",
+        "type": "string"
+       }
+      },
+      "meaning": "null|string",
+      "meaningSource": "string",
+      "phoneticCandidate": {
+       "object": {
+        "char": "string",
+        "confidence": "string",
+        "measuredPrecision": "number",
+        "method": "string"
+       },
+       "alt": [
+        "null"
+       ]
+      },
+      "pinyin": "null|string",
+      "radical": "string",
+      "semanticClass": {
+       "object": {
+        "class": "string",
+        "radical": "string",
+        "radicalMeaning": "string",
+        "radicalSource": "string"
+       }
+      },
+      "strokes": "number"
+     }
+    }
+   },
+   "filters": {
+    "object": {
+     "radical": "string"
+    }
+   },
+   "hasMore": "boolean",
+   "limit": "number",
+   "nextCursor": "string",
+   "nextOffset": "number",
+   "offset": "number",
+   "returned": "number",
+   "schemaVersion": "string",
+   "sort": "string",
+   "total": "number"
+  }
+ }
+}

@@ -12,7 +12,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -123,6 +123,23 @@ for (const t of targets) {
     const okWait = await waitForVersion(pkg.name, pkg.version);
     if (!okWait) process.exit(1);
   }
+}
+
+// 发完 npm 包就同步 dsh 仓：它的 package.json / README 来自 packages/diwen-dsh，
+// 发版不同步就等于「npm 是新版、GitHub 仓是旧版」。以前这是手动步骤，忘过。
+// --no-dsh-sync 可跳过（比如只想重发 npm 不动 git）。
+const NO_SYNC = argv.includes('--no-dsh-sync');
+if (WITH_DOWNSTREAM && !NO_SYNC) {
+  console.log('\n== 同步 dsh 插件专属仓 ==');
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'sync-dsh-repo.mjs'), ...(DRY ? ['--dry-run'] : [])], {
+    cwd: ROOT, stdio: 'inherit',
+  });
+  if (r.status !== 0) {
+    console.error('dsh 仓同步失败——npm 包已发，但 GitHub 仓还是旧内容');
+    process.exit(r.status ?? 1);
+  }
+} else if (WITH_DOWNSTREAM) {
+  console.log('\n（--no-dsh-sync：跳过 dsh 仓同步，记得自己跑 scripts/sync-dsh-repo.mjs）');
 }
 
 console.log(`\n${DRY ? '（dry-run，未真正发布）' : '全部发布完成'}`);

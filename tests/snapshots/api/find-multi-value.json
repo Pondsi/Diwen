@@ -17,7 +17,9 @@
       "hanyuDazidianRef": "string",
       "ids": {
        "object": {
-        "components": "mixed",
+        "components": {
+         "array": "empty|string"
+        },
         "primary": "string",
         "radicalInComponents": "boolean",
         "structure": "null|string"

@@ -54,6 +54,7 @@ export const RESPONSE_SCHEMA = {
         }
       ],
       "snapshots": [
+        "char-full",
         "char-gap",
         "char-normal",
         "err-multi-char",
@@ -242,6 +243,7 @@ export const RESPONSE_SCHEMA = {
         "find-liushu-source",
         "find-multi-value",
         "find-projected",
+        "find-row-full",
         "find-sorted"
       ]
     }
@@ -322,6 +324,36 @@ export const RESPONSE_SCHEMA = {
       "type": "object",
       "nullable": true,
       "description": "构形描述"
+    },
+    {
+      "path": "chars[].composition.confidence",
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "描述的置信档"
+    },
+    {
+      "path": "chars[].composition.measuredAccuracy",
+      "type": "number",
+      "description": "该置信档的实测准确率"
+    },
+    {
+      "path": "chars[].composition.phonetic",
+      "type": "string",
+      "description": "描述里用到的声旁字"
+    },
+    {
+      "path": "chars[].composition.radical",
+      "type": "string",
+      "description": "描述里用到的形旁字"
+    },
+    {
+      "path": "chars[].composition.text",
+      "type": "string",
+      "description": "构形描述正文，如「从丨，人声」"
     },
     {
       "path": "chars[].cp",
@@ -429,7 +461,12 @@ export const RESPONSE_SCHEMA = {
     {
       "path": "chars[].liushuFinal.from",
       "type": "string",
-      "description": "定论采纳自哪条轨道"
+      "enum": [
+        "structural",
+        "composition",
+        "shuowen"
+      ],
+      "description": "定论采纳自哪条轨道：结构规则 / 构形描述 / 说文直读"
     },
     {
       "path": "chars[].liushuFinal.type",
@@ -460,6 +497,36 @@ export const RESPONSE_SCHEMA = {
       "type": "object",
       "nullable": true,
       "description": "声旁候选"
+    },
+    {
+      "path": "chars[].phoneticCandidate.char",
+      "type": "string",
+      "description": "声旁候选字"
+    },
+    {
+      "path": "chars[].phoneticCandidate.confidence",
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "置信档"
+    },
+    {
+      "path": "chars[].phoneticCandidate.measuredPrecision",
+      "type": "number",
+      "description": "该方法的实测精确率"
+    },
+    {
+      "path": "chars[].phoneticCandidate.method",
+      "type": "string",
+      "enum": [
+        "phonetic-series",
+        "pinyin-identical",
+        "series+pinyin"
+      ],
+      "description": "推断方法：声旁系列 / 同音 / 两者结合"
     },
     {
       "path": "chars[].pinyin",
@@ -510,6 +577,36 @@ export const RESPONSE_SCHEMA = {
       "type": "object",
       "nullable": true,
       "description": "构形描述（从 X，Y声），带实测准确率"
+    },
+    {
+      "path": "composition.confidence",
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "描述的置信档"
+    },
+    {
+      "path": "composition.measuredAccuracy",
+      "type": "number",
+      "description": "该置信档的实测准确率"
+    },
+    {
+      "path": "composition.phonetic",
+      "type": "string",
+      "description": "描述里用到的声旁字"
+    },
+    {
+      "path": "composition.radical",
+      "type": "string",
+      "description": "描述里用到的形旁字"
+    },
+    {
+      "path": "composition.text",
+      "type": "string",
+      "description": "构形描述正文，如「从丨，人声」"
     },
     {
       "path": "cp",
@@ -1160,6 +1257,36 @@ export const RESPONSE_SCHEMA = {
       "type": "object",
       "nullable": true,
       "description": "声旁候选，带方法与实测精确率"
+    },
+    {
+      "path": "phoneticCandidate.char",
+      "type": "string",
+      "description": "声旁候选字"
+    },
+    {
+      "path": "phoneticCandidate.confidence",
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "置信档"
+    },
+    {
+      "path": "phoneticCandidate.measuredPrecision",
+      "type": "number",
+      "description": "该方法的实测精确率"
+    },
+    {
+      "path": "phoneticCandidate.method",
+      "type": "string",
+      "enum": [
+        "phonetic-series",
+        "pinyin-identical",
+        "series+pinyin"
+      ],
+      "description": "推断方法：声旁系列 / 同音 / 两者结合"
     },
     {
       "path": "primitives",

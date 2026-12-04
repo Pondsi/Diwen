@@ -11,9 +11,30 @@
     "array": {
      "object": {
       "method": "string",
-      "params": "mixed",
+      "params": {
+       "array": {
+        "object": {
+         "description": "string",
+         "enum": {
+          "array": "string",
+          "alt": [
+           "absent"
+          ]
+         },
+         "in": "string",
+         "name": "string",
+         "required": "boolean",
+         "type": "string"
+        },
+        "alt": [
+         "empty"
+        ]
+       }
+      },
       "path": "string",
-      "snapshots": "mixed",
+      "snapshots": {
+       "array": "empty|string"
+      },
       "summary": "string"
      }
     }
@@ -22,7 +43,12 @@
     "array": {
      "object": {
       "description": "string",
-      "enum": "mixed",
+      "enum": {
+       "array": "string",
+       "alt": [
+        "absent"
+       ]
+      },
       "mayBeAbsent": "absent|boolean",
       "mayBeArray": "absent|boolean",
       "nullable": "absent|boolean",

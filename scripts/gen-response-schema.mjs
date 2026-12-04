@@ -41,6 +41,8 @@ function walk(node, prefix, depth) {
         ? v                                    // 叶子：'string' / 'number' / 'null' / 'null|string'
         : (v.array !== undefined ? 'array' : 'object');
       for (const part of String(t).split('|')) record(p, part.trim());
+      // alt：「有的元素是对象、有的是 null」合并出来的可空标记（见 api-snapshot 的 merge）
+      if (typeof v === 'object' && v.alt) for (const a of v.alt) record(p, a);
       walk(v, p, depth + 1);
     }
   } else if (node && node.array !== undefined) {

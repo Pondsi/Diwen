@@ -7,7 +7,7 @@
 | 概念数 | 218,529（194 语义场） |
 | 语义审定覆盖 | verified **149,596** / 待定 67,353 ≈ **69.0%** |
 | abstract1 场占比 | 37.5%（两族一致写场 6,642 后） |
-| npm | `diwen@8.21.0` / `diwen-mcp@8.21.0` / `diwen-dsh@8.21.0`（下游依赖核心 `^8.21.0`；契约 schemaVersion 1.4.0） |
+| npm | `diwen@8.22.0` / `diwen-mcp@8.22.0` / `diwen-dsh@8.22.0`（下游依赖核心 `^8.22.0`；契约 schemaVersion 1.4.0） |
 | 许可 | 署名即用：任何使用/修改/再分发/引用片段都须保留作者 **Pondsi** |
 | API 文档站 | <https://pondsi.github.io/Diwen/>（GitHub Pages，由 `.github/workflows/pages.yml` 发布 `docs/api`） |
 | 回归 | run-all 720/0 + SELFTEST OK、standalone 72/72、typecheck 0（本机未装 tsc 时跳过） |
@@ -27,7 +27,8 @@
   （会被拒：非快进；若真要破坏需 force，别做）。
 
 dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克隆目录` 直接可用。
-历史里仍保留旧的 Diwen 内容（未 force-push）；要连历史一起清掉是单独的、不可逆的决定。
+历史已于 round258 清理为单根提交（`--fresh-history`），旧的 Diwen 全量内容在该仓不再可达
+（主仓与 Gitee 仍保留全部内容与历史）。
 
 ## P1 数据质量（进行中）
 
@@ -43,15 +44,17 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - 现状：句源 96 对；盲标 42 句（36 判对 / 2 判错 / 4 弃权）；新 gold 上机械基线 0.2778（36 句，CI 宽）。
 - 下一步：扩到 792 个多义面义项对，用同词兄弟义项做干扰，收紧 CI 至 ±3pp。
 
-## P2（已设计未实现）
+## P2（已设计未实现 —— 三项均**不实施**，依据见下）
 
-- 25 语言独立映射（框架就绪，主人令暂停）
-- 概念链接 overlay（T2 链接，政策已定）
-- S1–S6 优美渲染（设计存档）
-- 噪声 NL 的 P1/P2/P4/P5
-- 分发渠道：Gitee / 镜像站 / 插件市场
+> round258 核实：这几项不是「没做」，是各有明确依据不做。写清楚以免反复翻出来。
 
-## P3 工程（round257 更新）
+- **25 语言独立映射**：主人令暂停（用户本轮再次确认排除）
+- **概念链接 overlay（T2 链接）**：政策已定，但「不立即执行任何跨语言合并——当前仅中文活跃，公理⑤前置未满足」；被 25 语言排除锁死，前提不成立
+- **S1–S6 优美渲染**：**2026-11-21 主人令存档备用**，「暂不进行句级优美渲染改造；不作为当前路线图承诺」
+- **噪声 NL 的 P1/P2/P4/P5**：设计文档自带「为什么暂缓：五个实际原因」；需 pycorrector/MacBERT4CSC、Erlangshen、SummaC 等外部模型权重，「实施按需立项」（P0 符号门与 L1/L2/L3 已实现）
+- 分发渠道：Gitee ✅ / npmmirror 镜像 ✅ / 插件市场 = `diwen-dsh` 经 npm（真机验证需 dsh CLI，本机未装）
+
+## P3 工程（round258 更新）
 
 - ✅ `find` 预建倒排索引：单轴查询 O(命中数)，端到端 P95 135ms → 2.54ms（round250）
 - ✅ 响应契约 `schemaVersion` + 形状快照（round250，1.1.0 起含聚合例字）
@@ -74,6 +77,9 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ dsh-diwen 真分仓：`scripts/sync-dsh-repo.mjs` 组装插件专属树（round257）
 - ✅ 发版前自动查 README 硬编码版本号（`publish-smoke` A3，round257）
 - ✅ 游标稳定性测试升级到真数据（55,000 条真记录，round257）
+- ✅ sync 并入发版流程：`publish-npm --with-downstream` 自动同步 dsh 仓（round258）
+- ✅ `/schema` 枚举补全到 21 个 + 修「混合形状丢子字段」缺陷（round258，字段 185→204）
+- ✅ dsh 仓历史清理为单根提交（round258，`--fresh-history`）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 ## 工程纪律（不变）

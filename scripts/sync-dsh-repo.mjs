@@ -1,6 +1,6 @@
 // sync-dsh-repo.mjs —— 把 dsh-diwen 组装成「插件专属仓」并推送
 //
-//   node scripts/sync-dsh-repo.mjs [--dry-run]
+//   node scripts/sync-dsh-repo.mjs [--dry-run] [--fresh-history]
 //
 // 为什么需要它：dsh-diwen 是 **dsh 插件专用仓**，不是主仓的镜像。此前它与主仓同 commit，
 // 插件用户 clone 下来看到的是整个 Diwen（含 55,000 字的数据文档、构建脚本、测试），
@@ -26,6 +26,10 @@ import { spawnSync } from 'node:child_process';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DRY = process.argv.includes('--dry-run');
+// --fresh-history：用一个无父提交（根提交）替代旧历史并 force-push。
+// 用途：把历史里残留的旧 Diwen 全量内容清掉。**不可逆**——已 clone 的人无法 pull，
+// 且旧历史在 GitHub 上不再可达（主仓 origin/gitee 仍保留全部内容）。
+const FRESH = process.argv.includes('--fresh-history');
 
 const git = (args, cwd = ROOT) => {
   const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
@@ -162,17 +166,29 @@ try {
     console.log('（--dry-run，不提交不推送）');
     for (const l of changed.slice(0, 20)) console.log('   ' + l);
     if (changed.length > 20) console.log(`   … 共 ${changed.length} 项`);
+    if (FRESH) console.log('（--fresh-history：正式运行时会建根提交并 force-push，历史被替换）');
   } else {
-    git(['commit', '-m',
-      'dsh-diwen 只保留 dsh 插件：插件包文件 + 插件文档站（docs/），不再包含 Diwen 主仓内容\n\n' +
+    const msg =
+      'dsh-diwen：dsh 插件专属仓（插件包文件 + 插件文档站 docs/）\n\n' +
       '由主仓 scripts/sync-dsh-repo.mjs 组装推送。仓库根就是 npm 包 diwen-dsh 的内容，\n' +
-      'dsh plugin add ./克隆目录 可直接用；Pages 发布 docs/（插件安装与强制层开关）。\n' +
-      '保留历史不做 force；要连历史一起清掉需另行决定。'], work);
-    const head = git(['rev-parse', 'HEAD'], work).trim();
-    console.log(`⑤ 提交 ${head.slice(0, 7)}`);
-    git(['push', 'dsh', 'HEAD:main'], work);
-    git(['push', 'dsh', 'HEAD:delivery'], work);
-    console.log('⑥ 已推送到 dsh 的 main / delivery');
+      'dsh plugin add ./克隆目录 可直接用；Pages 发布 docs/（插件安装与强制层开关）。';
+    let head;
+    if (FRESH) {
+      // 根提交（无父）：历史从这里开始，旧的 Diwen 全量历史不再可达
+      const tree = git(['write-tree'], work).trim();
+      head = git(['commit-tree', tree, '-m', msg], work).trim();
+      console.log(`⑤ 根提交 ${head.slice(0, 7)}（无父，历史从此开始）`);
+      git(['push', '--force', 'dsh', `${head}:main`], work);
+      git(['push', '--force', 'dsh', `${head}:delivery`], work);
+      console.log('⑥ 已 force-push 到 dsh 的 main / delivery（旧历史不再可达）');
+    } else {
+      git(['commit', '-m', msg], work);
+      head = git(['rev-parse', 'HEAD'], work).trim();
+      console.log(`⑤ 提交 ${head.slice(0, 7)}`);
+      git(['push', 'dsh', 'HEAD:main'], work);
+      git(['push', 'dsh', 'HEAD:delivery'], work);
+      console.log('⑥ 已推送到 dsh 的 main / delivery');
+    }
   }
 } finally {
   git(['worktree', 'remove', '--force', work]);
