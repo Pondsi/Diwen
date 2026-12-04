@@ -52,8 +52,8 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - **25 语言独立映射**：主人令暂停（用户本轮再次确认排除）
 - **概念链接 overlay（T2 链接）**：政策已定，但「不立即执行任何跨语言合并——当前仅中文活跃，公理⑤前置未满足」；被 25 语言排除锁死，前提不成立
 - **S1–S6 优美渲染**：**2026-11-21 主人令存档备用**，「暂不进行句级优美渲染改造；不作为当前路线图承诺」
-- **噪声 NL 的 P1/P2/P4/P5**：设计文档自带「为什么暂缓：五个实际原因」；需 pycorrector/MacBERT4CSC、Erlangshen、SummaC 等外部模型权重，「实施按需立项」（P0 符号门与 L1/L2/L3 已实现）
-- 分发渠道：Gitee ✅ / npmmirror 镜像 ✅ / 插件市场 = `diwen-dsh` 经 npm（真机验证需 dsh CLI，本机未装）
+- **噪声 NL 的 P1/P2/P4/P5**：~~暂缓~~ → **round262 立项落地**（评审者授权本地模型后五项条件具备）：P1 CSC 集成层 / P2 误用 NLI 层 / P4 篇章矛盾层 / P5 自进化账本已实现为可插拔层（`src/mapping/noise-layers.js`，默认全关 opt-in，模型权重不进包）；校准实测见 NOISY-INPUT-HANDLING.md §9.5（P1 召回 3/8 零错纠、P2 召回 3/6 误报 1/6、P4 检出 8/8 零误报）。P3 GEC 调序仍未立项
+- 分发渠道：Gitee ✅ / npmmirror 镜像 ✅ / 插件市场 = `diwen-dsh` 经 npm（**真机验证 ✅ round262**：F:\DeepSeek Harness 的 dsh CLI 实建 profile 装 8.25.0，selftest 15 项 ALL PASS）
 
 ## P3 工程（round259 更新）
 
@@ -89,6 +89,8 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ 性能基线复测 docs/bench-serve-2026-12.json（round260；绝对值跨会话不可比）
 - ✅ exportColumns 行键↔导出列对照表进 API 文档站（round261）
 - ✅ P1 语义审定尾批 55 义三族盲审清零 + 概念合并候选清单 docs/SENSE-MERGE-CANDIDATES.md（round261，数据侧）
+- ✅ 噪声 NL P1/P2/P4/P5 可插拔层（noise-layers.js，默认关）+ 校准实测 + P5 离线聚合器（round262）
+- ✅ 合并候选 C 级第二族复筛（gemma3:12b：双族确认 223 对 / 否决 115 对）+ dsh 真机验证 ALL PASS（round262）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 **工程侧可执行计划已收口**（round261 数据侧也收口：P1 队列清零、P1.2 ±3pp 早已达成、合并候选清单已出）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND261.md 第五节。

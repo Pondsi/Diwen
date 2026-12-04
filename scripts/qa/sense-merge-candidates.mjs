@@ -131,13 +131,29 @@ async function scan() {
 function doc() {
   const mech = fs.existsSync(MECH) ? JSON.parse(fs.readFileSync(MECH, 'utf8')) : { hits: [], pairs: 0, polysemySurfaces: 0 };
   const mimo = fs.existsSync(MIMO) ? JSON.parse(fs.readFileSync(MIMO, 'utf8')) : { hits: [], processed: [] };
+  const verFiles = fs.existsSync(TMP) ? fs.readdirSync(TMP).filter((f) => f.startsWith('merge-candidates-verify-')) : [];
+  const verdicts = {};
+  let verifyFamily = '';
+  for (const f of verFiles) {
+    const v = JSON.parse(fs.readFileSync(path.join(TMP, f), 'utf8'));
+    Object.assign(verdicts, v.verdicts || {});
+    verifyFamily = v.model || verifyFamily;
+  }
   const processed = (mimo.processed || []).length;
   const mechKeys = new Set(mech.hits.map((h) => [h.a, h.b].sort().join('|')));
   const mimoOnly = (mimo.hits || []).filter((h) => !mechKeys.has([h.a, h.b].sort().join('|')));
+  const keyOf = (h) => [h.a, h.b].sort().join('|');
+  const tierOf = (h) => {
+    const v = verdicts[keyOf(h)];
+    if (v === true) return 'A/B+双族确认';
+    if (v === false) return 'B 语义近重复（第二族否决）';
+    return 'B 语义近重复（单族筛查）';
+  };
   const allRows = [
-    ...mech.hits.map((h) => ({ ...h, tier: 'A 定义全等' })),
-    ...mimoOnly.map((h) => ({ ...h, tier: 'B 语义近重复（单族筛查）' })),
+    ...mech.hits.map((h) => ({ ...h, tier: verdicts[keyOf(h)] === true ? 'A 定义全等（双族确认）' : 'A 定义全等' })),
+    ...mimoOnly.map((h) => ({ ...h, tier: tierOf(h) })),
   ];
+  const confirmedCount = allRows.filter((r) => r.tier.includes('双族确认')).length;
   const rowsMd = allRows.map((r, i) => `| ${i + 1} | ${r.tier} | ${r.surface} | \`${r.a}\` / \`${r.b}\` | ${(r.defA || '').replace(/\|/g, '\\|')} / ${(r.defB || '').replace(/\|/g, '\\|')} |`).join('\n');
   const md = `# 迪文中文义项合并候选清单（P1-4）
 
@@ -151,8 +167,9 @@ function doc() {
 - **两级筛选**：
   1. **A 级 机械预筛**（零模型）：归一化定义全等，或字面二元组 Jaccard ≥ 0.6。命中 **${mech.hits.length}** 对。
   2. **B 级 语义筛查**（mimo-v2.6-flash 单族盲筛，批内给全兄弟定义问「有无近重复义」）：覆盖 **${processed}/${mech.polysemySurfaces || 0}** 个多义面，命中 **${(mimo.hits || []).length}** 对（含与 A 级重合）。
+  3. **C 级 第二族复筛**${verifyFamily ? `（${verifyFamily}）` : '（未跑）'}：对候选逐对复判，**双族确认 ${confirmedCount} 对**（表中标「双族确认」者为高置信层；单族命中仍是候选，不是共识）。
 - **典型近重复**（判断标准示例）：「论述并证明」vs「用论据表明为真」（换词同义）；「面部」vs「面貌」。**不算**：粗细粒度差（「东西的表面」vs「体面」）。
-- **已知局限**：B 级是**单族**筛查（可能过度敏感，如把「无所不能」与「用途极广」并列判重）；单族命中只是候选，**不是共识**。双族交叉（如 gemma3:12b 复筛取交集）与人工抽核是下一步，不是本清单的一部分。
+- **已知局限**：B 级是**单族**筛查（可能过度敏感，如把「无所不能」与「用途极广」并列判重）；C 级第二族复筛把双族确认的挑成高置信层，其余保持候选。**双族确认仍不是合并裁定**——按 CONCEPT-MERGE-DECISION 还需主人批准才会动手。
 
 ## 二、候选表（共 ${allRows.length} 对）
 
@@ -165,6 +182,7 @@ ${rowsMd}
 \`\`\`
 node scripts/qa/sense-merge-candidates.mjs prefilter   # A 级机械预筛
 node scripts/qa/sense-merge-candidates.mjs scan        # B 级 mimo 筛查（断点续跑）
+node scripts/qa/sense-merge-candidates.mjs verify      # C 级第二族复筛（默认 gemma3:12b）
 node scripts/qa/sense-merge-candidates.mjs doc         # 重新生成本文件
 \`\`\`
 
@@ -176,5 +194,69 @@ node scripts/qa/sense-merge-candidates.mjs doc         # 重新生成本文件
 
 if (CMD === 'prefilter') prefilter();
 else if (CMD === 'scan') await scan();
+else if (CMD === 'verify') await verify();
 else if (CMD === 'doc') doc();
-else { console.error('usage: prefilter | scan [--conc=N] | doc'); process.exit(1); }
+else { console.error('usage: prefilter | scan [--conc=N] | verify [--conc=N] | doc'); process.exit(1); }
+
+// ── verify：第二族（默认 gemma3:12b）逐对复筛候选，提纯交集 ──
+// 对 A/B 级命中的每一对问「是否近重复义」，只有两族都判重的进高置信层。
+async function verify() {
+  const CONC = parseInt(arg('conc', '2'), 10);
+  const MODEL = arg('model', 'gemma3:12b');
+  const FAMILY = arg('family', 'gemma3');
+  const mech = fs.existsSync(MECH) ? JSON.parse(fs.readFileSync(MECH, 'utf8')) : { hits: [] };
+  const mimo = fs.existsSync(MIMO) ? JSON.parse(fs.readFileSync(MIMO, 'utf8')) : { hits: [] };
+  const byKey = new Map();
+  for (const h of mech.hits) byKey.set([h.a, h.b].sort().join('|'), { ...h, tier: 'A' });
+  for (const h of (mimo.hits || [])) {
+    const k = [h.a, h.b].sort().join('|');
+    if (!byKey.has(k)) byKey.set(k, { ...h, tier: 'B' });
+  }
+  const pairs = [...byKey.entries()].map(([k, v]) => ({ key: k, ...v }));
+  const VOUT = path.join(TMP, 'merge-candidates-verify-' + FAMILY + '.json');
+  const prev = fs.existsSync(VOUT) ? JSON.parse(fs.readFileSync(VOUT, 'utf8')) : {};
+  const verdicts = prev.verdicts || {};
+  const todo = pairs.filter((p) => !(p.key in verdicts));
+  console.log(`第二族复筛 ${todo.length}/${pairs.length} 对（${MODEL}）`);
+  const buildPrompt = (batch) => [
+    '你是中文义项近重复判定器。对每一对定义判断是否「近重复义」（换词表述同一义）；相关义、粗细粒度差异、引申义都不是。',
+    '严格输出 JSON：{"results":[{"i":1,"dup":true|false}]}',
+    '',
+    ...batch.map((p, i) => `[${i + 1}] 对：${p.a} / ${p.b}\n  定义A：${p.defA}\n  定义B：${p.defB}`),
+  ].join('\n');
+  const parse = (text, chunk) => {
+    const t = String(text || ''); let p = null;
+    try { p = JSON.parse(t); } catch { const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a >= 0 && b > a) try { p = JSON.parse(t.slice(a, b + 1)); } catch { } }
+    if (!p || !Array.isArray(p.results)) return null;
+    const out = {};
+    for (const r of p.results) {
+      const n = Number(String(r.i).replace(/[^0-9]/g, ''));
+      const idx = n >= 1 && n <= chunk.length ? n - 1 : -1;
+      if (idx >= 0) out[chunk[idx].key] = r.dup === true;
+    }
+    return Object.keys(out).length ? out : null;
+  };
+  let i = 0, fail = 0;
+  while (i < todo.length) {
+    const batch = todo.slice(i, i + 8); i += batch.length;
+    let got = null;
+    for (let a = 0; a < 3 && !got; a++) {
+      try {
+        const r = await fetch('http://localhost:11434/api/chat', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: MODEL, stream: false, think: false, format: 'json', options: { temperature: 0.1, num_predict: 1200 }, messages: [{ role: 'user', content: buildPrompt(batch) }] }),
+          signal: AbortSignal.timeout(180000),
+        });
+        const j = await r.json();
+        got = parse((j.message && j.message.content) || '', batch);
+      } catch { await new Promise((res) => setTimeout(res, 1200)); }
+    }
+    if (got) Object.assign(verdicts, got); else fail++;
+    fs.writeFileSync(VOUT, JSON.stringify({ semanticApproval: false, role: '第二族复筛（非裁定）', family: FAMILY, model: MODEL, verdicts }, null, 1) + '\n');
+    if (i % 80 < 8) console.log('  progress', Object.keys(verdicts).length, 'chunkFail', fail);
+  }
+  const confirmed = pairs.filter((p) => verdicts[p.key] === true);
+  const rejected = pairs.filter((p) => verdicts[p.key] === false);
+  console.log(`DONE 复筛：双族确认 ${confirmed.length} / 单族存疑 ${rejected.length}（未判 ${pairs.length - confirmed.length - rejected.length}）`);
+  fs.writeFileSync(VOUT, JSON.stringify({ semanticApproval: false, role: '第二族复筛（非裁定）', family: FAMILY, model: MODEL, verdicts, confirmed: confirmed.map((p) => p.key), rejected: rejected.map((p) => p.key) }, null, 1) + '\n');
+}

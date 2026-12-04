@@ -9,7 +9,8 @@ import { resolveProvider, openAICompatibleTransport } from './model-adapter.js';
 
 // ── L4 符号矛盾门（P0，零模型，sound by construction：仅标已知矛盾，零假阳性）──
 // 显式反义/矛盾对（lemma_zh 键）：BFO Quality 反义 + NSM 否定对。 curated 保证 soundness（命题4.1）。
-const CONTRADICTION_PAIRS = [
+// round262 起导出：P4 篇章矛盾层（noise-layers.js）复用同一张 curated 对表，保证两层 soundness 同源。
+export const CONTRADICTION_PAIRS = [
   ['干', '湿'], ['干燥', '潮湿'], ['单身', '已婚'], ['结婚', '离婚'],
   ['存在', '不存在'], ['有', '无'], ['真', '假'], ['真实', '虚假'],
   ['生', '死'], ['活', '死'], ['开', '关'], ['打开', '关闭'],
@@ -74,7 +75,8 @@ export async function correctHypothesis(text, surfaces, opts = {}) {
   } catch (e) { /* 模型不可用→无纠正假设，保原文（公理④） */ }
   return { original: text, suggestions };
 }
-function editDistance(a, b) {
+// round262 起导出：P1 CSC 集成层（noise-layers.js）复用同一最小编辑判据（命题3.1 误纠上界同源）。
+export function editDistance(a, b) {
   const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 3;
   const dp = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
   for (let j = 0; j <= n; j++) dp[0][j] = j;

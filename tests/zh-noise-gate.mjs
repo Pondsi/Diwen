@@ -2,7 +2,11 @@
 // 验证：P0 符号矛盾门 soundness（零假阳性，命题4.1）；L1 纠正假设置信门控+最小编辑（命题3.1）保原文；
 //   L3 误用门定义接地（命题5.1）；mapChineseNoise 单调可加（命题1.1 公理④原文保持+公理①渲染不污染）。
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { symbolicContradiction, correctHypothesis, misuseCheck, mapChineseNoise } from '../src/mapping/noise-gate.js';
+import { cscEnsemble, misuseCheckNLI, discourseContradiction, splitSentences, recordNoiseEvent, runNoiseLayers } from '../src/mapping/noise-layers.js';
 import { loadLexicon } from '../src/lexicon/index.js';
 import { loadCandidates } from '../src/mapping/pipeline.js';
 const lex = loadLexicon();
@@ -77,4 +81,70 @@ const W = (surface, lemma_zh, extra = {}) => ({ surface, root: { id: 1, lemma_zh
   assert.ok(r.contract.status);
   ok();
 }
-console.log(JSON.stringify({ passed, total: passed, role: '迪文噪声门（P0符号soundness+L1纠正门控+L3误用+编排保原文）', semanticApproval: false }));
+// 8) P1 cscEnsemble：双模型一致→假设；不一致→不出（一致门控）
+//    表面用词库外形近错字「按歩就班」（日文歩），纠正目标「按部就班」在词库。
+{
+  const mk = (corrected, conf) => ({ label: 'mock-' + corrected + conf, call: async () => JSON.stringify({ results: [{ surface: '按歩就班', corrected, confidence: conf, type: '错别字' }] }) });
+  const agree = await cscEnsemble('他按歩就班地工作', ['按歩就班'], { lex, models: [mk('按部就班', 0.9), mk('按部就班', 0.9)] });
+  assert.equal(agree.original, '他按歩就班地工作', 'P1 原文保留（公理④）');
+  assert.equal(agree.suggestions.length, 1, '双模型一致须出 1 条假设');
+  assert.equal(agree.suggestions[0].agreement, '2/2');
+  const split = await cscEnsemble('他按歩就班地工作', ['按歩就班'], { lex, models: [mk('按部就班', 0.9), mk('按歩就班', 0.9)] });
+  assert.equal(split.suggestions.length, 0, '模型分歧不得出假设（保守）');
+  const solo = await cscEnsemble('他按歩就班地工作', ['按歩就班'], { lex, models: [mk('按部就班', 0.9)], agreementNeed: 2 });
+  assert.equal(solo.suggestions.length, 0, '单票不得过一致门');
+  ok();
+}
+// 9) P1 门控：低置信 / 大编辑 / 词库外纠正词 → 拒（保原文）
+{
+  const mk = (corrected, conf) => ({ label: 'm', call: async () => JSON.stringify({ results: [{ surface: '按歩就班', corrected, confidence: conf }] }) });
+  const low = await cscEnsemble('x', ['按歩就班'], { lex, models: [mk('按部就班', 0.5), mk('按部就班', 0.5)] });
+  assert.equal(low.suggestions.length, 0, '低置信须拒（命题2.1 高阈值保 FPR）');
+  const far = await cscEnsemble('x', ['按歩就班'], { lex, models: [mk('完全不同的词组', 0.95), mk('完全不同的词组', 0.95)] });
+  assert.equal(far.suggestions.length, 0, '大编辑距离须拒（命题3.1）');
+  ok();
+}
+// 10) P2 misuseCheckNLI：双模型一致→MISUSE；一票反对→不标（默认全体一致，宁漏不假）
+{
+  const words = [{ surface: '首当其冲', root: { id: 1, lemma_zh: '首当其冲', nsm: [], bfo_type: 'Quality' } }];
+  const cand = { entries: [{ surface: '首当其冲', senses: [{ sense_key: 'first_affected', concept: 1, definitionZh: '首先受到冲击。' }] }] };
+  const mk = (misuse) => ({ label: 'n' + misuse, call: async () => JSON.stringify({ results: [{ surface: '首当其冲', misuse, reason: '定义与语境矛盾' }] }) });
+  const both = await misuseCheckNLI('他首当其冲夺冠了', words, cand, { models: [mk(true), mk(true)] });
+  assert.equal(both.length, 1, '双模型一致须标 MISUSE');
+  assert.equal(both[0].agreement, '2/2');
+  const dissent = await misuseCheckNLI('他首当其冲夺冠了', words, cand, { models: [mk(true), mk(false)] });
+  assert.equal(dissent.length, 0, '一票反对不得标（低 FPR 保真，命题5.1）');
+  ok();
+}
+// 11) P4 discourseContradiction 符号 pass：同句反义对共现→flag；干净文本→零
+{
+  const f = await discourseContradiction('这个东西既干燥又潮湿。', {});
+  assert.ok(f.some((x) => x.type === 'CONTRADICTION' && x.a === '干燥' && x.b === '潮湿'), '句内反义对须标（sound）');
+  const clean = await discourseContradiction('他打开了门，然后走进房间。', {});
+  assert.equal(clean.length, 0, '干净句须零 flag（零假阳性）');
+  ok();
+}
+// 12) P4 模型 pass：句对 NLI 全体一致→DISCOURSE_CONTRADICTION；分歧→不标
+{
+  const text = '他是单身。他去年已经结婚了。';
+  const mk = (c) => ({ label: 'p' + c, call: async () => JSON.stringify({ contradiction: c, reason: '两句不能同真' }) });
+  const flags = await discourseContradiction(text, { models: [mk(true), mk(true)] });
+  assert.ok(flags.some((x) => x.type === 'DISCOURSE_CONTRADICTION'), '句对矛盾须标');
+  const split = await discourseContradiction(text, { models: [mk(true), mk(false)] });
+  assert.ok(!split.some((x) => x.type === 'DISCOURSE_CONTRADICTION'), '分歧不得标句对矛盾');
+  ok();
+}
+// 13) P5 账本只记不记原文 + runNoiseLayers 编排保原文（公理④）
+{
+  const ev = recordNoiseEvent({ text: '这是原文不得落盘', flagCounts: { MISUSE: 1 }, suggestions: 0, modelUsed: ['mock'] });
+  assert.equal(ev.semanticApproval, false, '账本 semanticApproval 恒 false');
+  assert.equal(typeof ev.textHash, 'string', '只留哈希不留原文');
+  assert.ok(!('text' in ev) && !JSON.stringify(ev).includes('不得落盘'), '原文不得进账本（隐私）');
+  const r = await runNoiseLayers('他打开了门', { model: 'off', models: [], lex, candidates, record: false });
+  assert.equal(r.noise.original, '他打开了门', 'runNoiseLayers 原文保留（公理④）');
+  assert.equal(r.semanticApproval, false);
+  assert.equal(r.layers.p0, 'on');
+  assert.equal(r.layers.p1, 'off', '无模型时 P1 默认关');
+  ok();
+}
+console.log(JSON.stringify({ passed, total: passed, role: '迪文噪声门（P0符号soundness+L1纠正门控+L3误用+P1/P2/P4/P5层+编排保原文）', semanticApproval: false }));
