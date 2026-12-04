@@ -190,7 +190,7 @@ export function createServer() {
 
     if (p === '/schema') {
       // 机器可读的契约自述：端点、参数、每个响应字段的类型与含义。
-      // 它不是手写的——scripts/gen-response-schema.mjs 从「契约 + 15 份实测快照」生成，
+      // 它不是手写的——scripts/gen-response-schema.mjs 从「契约 + 实测形状快照」生成，
       // 缺说明或类型不符都会让生成失败，所以这里原样吐出来即可。
       return cached(req, res, `schema:${pretty ? 1 : 0}`, () => ({
         status: 200,

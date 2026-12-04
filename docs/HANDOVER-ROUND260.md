@@ -58,3 +58,4 @@
 1. **`from` 与 `get` 会静默漂移**：`FIND_COLUMNS` 的取值路径（from）与取值函数（get）是两份表达同一件事的代码。没有测试逼它们对齐时，`/schema` 教客户端换算出来的列值可能是错的。已加第 15 项：满值行 + 稀疏行上逐列核对，并留了「改错 from 必须对不上」的反向见证。
 2. **动态键会撞叶子名查找**：`rowToColumns` 若写成 `{ char: [...], gap: [] }` 的对象，生成器的路径查找会把 `exportColumns.rowToColumns.char` 错落到 RESPONSE_FIELDS 的 `char`（叶子回退）上，类型直接对不上。改成 `[{ rowKey, columns }]` 数组后路径可枚举、无歧义。
 3. **混合行尾的文档别用盲目字符串替换**：ROADMAP 里 CRLF 与 LF 混用，Edit 工具匹配不上；换脚本替换时必须「锚点命中次数=1 + 替换后关键后文仍在」双检，否则一次失手就是删掉半份文档（round 早期已经吃过一次亏）。
+4. **PowerShell 会吃掉双引号里的 `${...}`**：用 `node -e "…'$SNAP_COUNT'…"` 改文案时，PS 先把 `${SNAP_COUNT}` 展开成空串再交给 node——文件里留下「契约 +  份实测快照」这种残句。含 `$` 的替换一律走 `.mjs` 文件或 Edit 工具，别走 `node -e`。

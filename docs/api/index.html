@@ -193,7 +193,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 <section class="ep" id="ep-3">
     <h3><span class="method">GET</span><code class="path">/schema</code></h3>
     <p class="ep-summary">机器可读的契约自述</p>
-    <p>返回全部端点、每个端点的参数，以及响应里每个字段的类型与含义。字段表带 usedIn（哪些端点实测出现过该字段），exportColumns 给出 fields= 行键与 columns= 导出列的换算表。客户端可以据此自校验，不必把文档抄进代码。字段类型手写声明，再由 15 份实测形状快照反向核对——缺说明或类型与实际响应不符，生成脚本会直接失败，所以这里的内容不会悄悄过期。</p>
+    <p>返回全部端点、每个端点的参数，以及响应里每个字段的类型与含义。字段表带 usedIn（哪些端点实测出现过该字段），exportColumns 给出 fields= 行键与 columns= 导出列的换算表。客户端可以据此自校验，不必把文档抄进代码。字段类型手写声明，再由实测形状快照反向核对（tests/snapshots/api/）——缺说明或类型与实际响应不符，生成脚本会直接失败，所以这里的内容不会悄悄过期。</p>
     <h4>参数</h4>
     <p class="muted">无参数。</p>
     <h4>调用示例</h4>
@@ -919,7 +919,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 把它们写进快照只会得到一堆无意义的 diff。</p>
 <p>要机器可读的版本就请求 <code>/schema</code>：它返回全部端点、每个参数，以及响应里每个字段的<strong>类型与含义</strong>
 （当前 215 个字段）。这份自述不是手写的第二份文档——它由
-<code>scripts/gen-response-schema.mjs</code> 从「契约 + 17 份实测快照」生成，
+<code>scripts/gen-response-schema.mjs</code> 从「契约 + 26 份实测快照」生成，
 <strong>缺说明或类型与实际响应不符都会让生成失败</strong>。字段类型必须手写（<code>composition</code> 在「水」上是 null、
 在「江」上是对象，从单次响应推断只会得到假类型），再由快照反向核对。</p>
 

@@ -21,6 +21,8 @@ const argOf = (flag, dflt) => {
   return i >= 0 ? argv[i + 1] : dflt;
 };
 const OUT = path.resolve(ROOT, argOf('--out', path.join('docs', 'api', 'index.html')));
+// 实测形状快照份数是活数字，写死在文案里必过期——每次生成时数一遍
+const SNAP_COUNT = fs.readdirSync(path.join(ROOT, 'tests', 'snapshots', 'api')).filter((f) => f.endsWith('.json')).length;
 
 const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -295,7 +297,7 @@ ${classTable()}
 把它们写进快照只会得到一堆无意义的 diff。</p>
 <p>要机器可读的版本就请求 <code>/schema</code>：它返回全部端点、每个参数，以及响应里每个字段的<strong>类型与含义</strong>
 （当前 ${String(RESPONSE_SCHEMA.fields.length)} 个字段）。这份自述不是手写的第二份文档——它由
-<code>scripts/gen-response-schema.mjs</code> 从「契约 + 17 份实测快照」生成，
+<code>scripts/gen-response-schema.mjs</code> 从「契约 + ${SNAP_COUNT} 份实测快照」生成，
 <strong>缺说明或类型与实际响应不符都会让生成失败</strong>。字段类型必须手写（<code>composition</code> 在「水」上是 null、
 在「江」上是对象，从单次响应推断只会得到假类型），再由快照反向核对。</p>
 
