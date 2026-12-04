@@ -2,7 +2,7 @@
 // 设计原则：每种语言用自身字级基接地；跨语言对齐是独立层，不参与语义接地
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildFindIndex, searchFindIndex, indexStats, groupFindIndex, GROUP_AXES, SAMPLE_MAX } from './find-index.mjs';
+import { buildFindIndex, searchFindIndex, indexStats, groupFindIndex, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './find-index.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 // 与 src/core/data-dir.js 同一约定：open-core 打包后由 env.cjs 把解密目录写进
@@ -287,15 +287,19 @@ export function findIndexInfo(lang = 'zh') {
 export function findChars(filters = {}, lang = 'zh') {
   const idx = findIndexFor(lang);
   const scope = filters.scope || 'all';
+  // 排序：默认 strokes（笔画升序、同笔画按字）。其它键要额外的全局有序数组，懒建并缓存。
+  const sort = filters.sort || 'strokes';
+  if (!SORT_KEYS.includes(sort)) throw new Error(`未支持的排序: ${sort}（可选 ${SORT_KEYS.join(' / ')}）`);
   // 分页：offset 为稳定排序后的游标位置。总命中数固定在 total，
   // 调用方据 total 与 offset 自行翻页，不会因 limit 变化而错位。
   const offset = Math.max(0, Number(filters.offset) || 0);
   const limit = filters.limit ? Math.max(0, Number(filters.limit)) : null;
-  const { total, page } = searchFindIndex(idx, filters, { offset, limit });
+  const { total, page } = searchFindIndex(idx, filters, { offset, limit, sort });
   return {
     total,
     offset,
     limit,
+    sort,
     returned: page.length,
     hasMore: offset + page.length < total,
     nextOffset: offset + page.length < total ? offset + page.length : null,
@@ -311,16 +315,18 @@ export function findChars(filters = {}, lang = 'zh') {
 // sample 给每组带最多 N 个例字（0 = 不带）。
 export function groupChars(filters = {}, axis, lang = 'zh') {
   const idx = findIndexFor(lang);
-  const opts = { sample: filters.sample ?? 0 };
+  const sort = filters.sort || 'strokes';
+  if (!SORT_KEYS.includes(sort)) throw new Error(`未支持的排序: ${sort}（可选 ${SORT_KEYS.join(' / ')}）`);
+  const opts = { sample: filters.sample ?? 0, sort };
   const filtersNoPaging = { ...filters };
   delete filtersNoPaging.limit;
   delete filtersNoPaging.offset;
   delete filtersNoPaging.sample;
   const { total, groups } = groupFindIndex(idx, filtersNoPaging, axis, opts);
-  return { total, groupBy: axis, groups, filters: filtersNoPaging };
+  return { total, groupBy: axis, sort, groups, filters: filtersNoPaging };
 }
 
-export { GROUP_AXES, SAMPLE_MAX };
+export { GROUP_AXES, SAMPLE_MAX, SORT_KEYS };
 
 // ── 语言基信息 ────────────────────────────────────────────────
 export function langInfo(lang = 'zh') {

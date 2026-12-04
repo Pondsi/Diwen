@@ -1,0 +1,46 @@
+{
+ "id": "health-index-built",
+ "path": "/health",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.2.0",
+ "bodySchemaVersion": "1.2.0",
+ "shape": {
+  "object": {
+   "cache": {
+    "object": {
+     "bytes": "number",
+     "entries": "number",
+     "evictions": "number",
+     "hitRate": "number",
+     "hits": "number",
+     "maxBytes": "number",
+     "maxEntries": "number",
+     "misses": "number"
+    }
+   },
+   "charMeanings": "number",
+   "findIndex": {
+    "object": {
+     "buildMs": "number",
+     "built": "boolean",
+     "classKeys": "number",
+     "compositionKeys": "number",
+     "extChars": "number",
+     "gapChars": "number",
+     "liushuKeys": "number",
+     "mainChars": "number",
+     "meaningChars": "number",
+     "phoneticKeys": "number",
+     "radicalKeys": "number",
+     "records": "number"
+    }
+   },
+   "l0Chars": "number",
+   "ok": "boolean",
+   "schemaVersion": "string",
+   "semanticApproval": "boolean",
+   "service": "string"
+  }
+ }
+}

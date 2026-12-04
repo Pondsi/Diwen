@@ -3,8 +3,8 @@
  "path": "/find?radical=%E6%B0%B4&groupBy=liushu&sample=2",
  "status": 200,
  "contentType": "application/json",
- "headerSchemaVersion": "1.1.0",
- "bodySchemaVersion": "1.1.0",
+ "headerSchemaVersion": "1.2.0",
+ "bodySchemaVersion": "1.2.0",
  "shape": {
   "object": {
    "filters": {
@@ -26,6 +26,7 @@
    },
    "sample": "number",
    "schemaVersion": "string",
+   "sort": "string",
    "total": "number"
   }
  }

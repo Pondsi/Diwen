@@ -24,13 +24,16 @@ const OUT = path.join(ROOT, 'src', 'response-schema.mjs');
 const CHECK = process.argv.includes('--check');
 
 // ── 1. 从快照里收集字段路径与观测类型 ────────────────────────
+// 深度 3 是刻意的：/schema 的 params[] 在第二层（endpoints[].params），
+// 它的 in/type/required 在第三层。只到 2 就会把整张参数表漏掉。
+const SCHEMA_DEPTH = 3;
 const observed = new Map();   // path -> Set(type)
 function record(p, type) {
   if (!observed.has(p)) observed.set(p, new Set());
   observed.get(p).add(type);
 }
 function walk(node, prefix, depth) {
-  if (depth > 2) return;
+  if (depth > SCHEMA_DEPTH) return;
   if (node && node.object) {
     for (const [k, v] of Object.entries(node.object)) {
       const p = prefix ? `${prefix}.${k}` : k;
@@ -74,19 +77,38 @@ function lookup(p) {
 
 const missing = [];
 const typed = [];
+const nullUndeclared = [];
+const absentUndeclared = [];
 // 'empty' / 'mixed' 不是类型，是「数组为空」与「数组元素形状不一致」的合并结果。
 // 拿它们去比对声明类型没有意义（/schema 的 endpoints[].params 就是空数组与非空数组混在一起）。
+// 'absent' 也不是类型：它表示同一数组里有的元素有这个键、有的没有——那正是 mayBeAbsent 要声明的。
 const NOT_TYPES = new Set(['empty', 'mixed']);
 for (const [p, types] of [...observed.entries()].sort()) {
   const hit = lookup(p);
   if (!hit) { missing.push(p); continue; }
-  const declared = new Set(String(hit.entry.type).split('|').map(s => s.trim()));
+  const entry = hit.entry;
+  const declared = new Set(String(entry.type).split('|').map(s => s.trim()));
   for (const t of types) {
-    // 快照里出现过的类型必须被声明覆盖（null 也要显式声明，别偷偷允许）
     if (NOT_TYPES.has(t)) continue;
-    if (!declared.has(t)) typed.push(`${p}: 实测 ${t}，声明 ${hit.entry.type}（来自 ${hit.key}）`);
+    // null 不再是类型的一部分，而是一个独立的声明位：出现在响应里就必须 nullable: true
+    if (t === 'null') {
+      if (!entry.nullable) nullUndeclared.push(`${p}（声明 type=${entry.type} 但没有 nullable: true）`);
+      continue;
+    }
+    // 「这个键可能整个不出现」同理，必须 mayBeAbsent: true
+    if (t === 'absent') {
+      if (!entry.mayBeAbsent) absentUndeclared.push(`${p}（数组元素里有的带这个键、有的不带，但没有 mayBeAbsent: true）`);
+      continue;
+    }
+    // 「单值是字符串、多值是数组」这类两种形态，用 mayBeArray 声明，而不是把 array 写进 type
+    if (t === 'array' && entry.mayBeArray && declared.has('string')) continue;
+    if (!declared.has(t)) typed.push(`${p}: 实测 ${t}，声明 ${entry.type}（来自 ${hit.key}）`);
   }
-  observed.set(p, { types: [...types].sort(), entry: hit.entry, key: hit.key });
+  // 注意这里只做单向检查：观测到 null ⇒ 必须声明 nullable。
+  // 不做反过来的「声明了 nullable 却没观测到 null」——那在原理上是错的：
+  // chars[].radical 对很多字确实是 null，只是当前快照里的字恰好都有部首。
+  // 缺失观测不能证伪「可能为 null」，而多声明可空只会让客户端更保守，不会误导。
+  observed.set(p, { types: [...types].sort(), entry, key: hit.key });
 }
 
 if (missing.length) {
@@ -97,6 +119,16 @@ if (missing.length) {
 if (typed.length) {
   console.error(`有 ${typed.length} 处类型声明与实际响应不符：`);
   for (const t of typed) console.error('  ' + t);
+  process.exit(1);
+}
+if (nullUndeclared.length) {
+  console.error(`有 ${nullUndeclared.length} 个字段实际可能为 null，但没声明 nullable: true：`);
+  for (const t of nullUndeclared) console.error('  ' + t);
+  process.exit(1);
+}
+if (absentUndeclared.length) {
+  console.error(`有 ${absentUndeclared.length} 个字段实际可能整个缺失，但没声明 mayBeAbsent: true：`);
+  for (const t of absentUndeclared) console.error('  ' + t);
   process.exit(1);
 }
 
@@ -132,7 +164,18 @@ const endpoints = ENDPOINTS.map((e) => ({
 // 所以字段表带着「来自哪些快照」的来源，读的人知道该按哪个上下文理解）
 const fields = [...observed.entries()]
   .filter(([, v]) => v && typeof v === 'object')
-  .map(([p, v]) => ({ path: p, type: v.entry.type, description: v.entry.desc }))
+  .map(([p, v]) => ({
+    path: p,
+    type: v.entry.type,
+    // null 不再混在 type 里，客户端不用去 split('|') 才知道能不能为 null
+    ...(v.entry.nullable ? { nullable: true } : {}),
+    // 该键在某些响应里可能整个不出现（与「出现但为 null」是两件事）
+    ...(v.entry.mayBeAbsent ? { mayBeAbsent: true } : {}),
+    // 单值是字符串、多值（同轴「或」）时是数组
+    ...(v.entry.mayBeArray ? { mayBeArray: true } : {}),
+    ...(v.entry.enum ? { enum: v.entry.enum } : {}),
+    description: v.entry.desc,
+  }))
   .sort((a, b) => (a.path < b.path ? -1 : 1));
 
 const doc = {

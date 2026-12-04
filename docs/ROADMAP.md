@@ -7,7 +7,7 @@
 | 概念数 | 218,529（194 语义场） |
 | 语义审定覆盖 | verified **149,596** / 待定 67,353 ≈ **69.0%** |
 | abstract1 场占比 | 37.5%（两族一致写场 6,642 后） |
-| npm | `diwen@8.16.0` / `diwen-mcp@8.16.0` / `diwen-dsh@8.16.0`（下游依赖核心 `^8.16.0`，npmmirror 同步一致） |
+| npm | `diwen@8.17.0` / `diwen-mcp@8.17.0` / `diwen-dsh@8.17.0`（下游依赖核心 `^8.17.0`；契约 schemaVersion 1.2.0） |
 | 许可 | 署名即用：任何使用/修改/再分发/引用片段都须保留作者 **Pondsi** |
 | API 文档站 | <https://pondsi.github.io/Diwen/>（GitHub Pages，由 `.github/workflows/pages.yml` 发布 `docs/api`） |
 | 回归 | run-all 720/0 + SELFTEST OK、standalone 71/71、typecheck 0（本机未装 tsc 时跳过） |
@@ -42,7 +42,7 @@
 - 噪声 NL 的 P1/P2/P4/P5
 - 分发渠道：Gitee / 镜像站 / 插件市场
 
-## P3 工程（round252 更新）
+## P3 工程（round253 更新）
 
 - ✅ `find` 预建倒排索引：单轴查询 O(命中数)，端到端 P95 135ms → 2.54ms（round250）
 - ✅ 响应契约 `schemaVersion` + 形状快照（round250，1.1.0 起含聚合例字）
@@ -52,11 +52,12 @@
 - ✅ 聚合每组例字 `sample=N`（round252，HTTP + CLI）
 - ✅ `/schema` 机器可读契约自述（round252，6 端点 / 147 字段，由契约 + 快照生成并防漂移）
 - ✅ 发版顺序脚本化 `scripts/publish-npm.mjs --with-downstream`（round252）
-- ✅ 下游包对齐：`diwen-mcp` / `diwen-dsh` 依赖 `diwen ^8.16.0`（round251 起，round252 随版更新）
+- ✅ 下游包对齐：`diwen-mcp` / `diwen-dsh` 依赖 `diwen ^8.17.0`（round251 起，随版更新）
 - ❌ 索引持久化 —— round251 量测后否决：净省 18.1ms（冷启动 5.4%），首次多付 60.4ms 且引入缓存失效面。证据 `docs/bench-index-persist.json`
-- ⬜ `/schema` 标出字段级枚举与可空性（round252 第五节建议 1、2）
-- ⬜ 同轴多值 OR（`class=甲,乙`）与 `sort` 参数（先定语义再做）
-- ⬜ Pages 部署加健康检查（workflow 末尾 `curl -f` 站点）
+- ✅ `/schema` 字段级枚举 + 可空 / 可缺 / 可数组声明位（round253，185 字段 / 14 枚举）
+- ✅ 同轴多值 OR（`class=甲,乙`）与 `sort` 参数（round253：strokes / char / cp / meaning-first）
+- ✅ Pages 部署加健康检查（round252b：artifact 可见性轮询 + 部署后 200 校验）
+- ⬜ `/find` 的 `fields=` 投影与游标翻页（round253 第五节建议 1、2）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 ## 工程纪律（不变）

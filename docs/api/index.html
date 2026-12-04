@@ -97,7 +97,7 @@
   默认 <code>http://127.0.0.1:7788</code>，只绑回环地址，不对外网暴露</p>
   <div class="badges">
     <span class="badge warn">semanticApproval = false</span>
-    <span class="badge">schemaVersion 1.1.0</span>
+    <span class="badge">schemaVersion 1.2.0</span>
     <span class="badge">26,720 字主表 + 28,280 字扩展档</span>
     <span class="badge">17 个义类 / 214 部首</span>
     <span class="badge">进程内 LRU + ETag</span>
@@ -157,7 +157,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/health"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.1.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.2.0&quot;,
   &quot;ok&quot;: true,
   &quot;service&quot;: &quot;diwen-char-service&quot;,
   &quot;l0Chars&quot;: 55000,
@@ -188,7 +188,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/schema"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.1.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.2.0&quot;,
   &quot;service&quot;: &quot;diwen-char-service&quot;,
   &quot;note&quot;: &quot;字段类型是手写声明，由 tests/api-snapshot.mjs 的形状快照反向核对；缺说明或类型不符会让生成脚本直接失败。&quot;,
   &quot;endpoints&quot;: [
@@ -205,6 +205,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       &quot;summary&quot;: &quot;健康检查 + 数据版本&quot;,
       &quot;params&quot;: [],
       &quot;snapshots&quot;: [
+        &quot;health-index-built&quot;,
         &quot;health&quot;
       ]
     },
@@ -226,7 +227,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       &quot;type&quot;: &quot;number&quot;,
       &quot;description&quot;: &quot;当前缓存占用字节&quot;
     },
-    &quot;…（共 147 条，完整内容见响应本身）&quot;
+    &quot;…（共 185 条，完整内容见响应本身）&quot;
   ]
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
     <ul class="notes"><li>字段表由 scripts/gen-response-schema.mjs 生成到 src/response-schema.mjs，不要手改生成物。</li></ul>
@@ -240,7 +241,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/stats"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.1.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.2.0&quot;,
   &quot;semanticApproval&quot;: false,
   &quot;main&quot;: {
     &quot;total&quot;: 26720,
@@ -319,7 +320,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/char/%E6%B0%B4"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.1.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.2.0&quot;,
   &quot;char&quot;: &quot;水&quot;,
   &quot;cp&quot;: &quot;U+6C34&quot;,
   &quot;scope&quot;: &quot;main&quot;,
@@ -392,31 +393,31 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       <td><code>class</code></td>
       <td class="muted">query</td>
       <td class="muted">string</td>
-      <td>义类（17 类之一，见下表）</td>
+      <td>义类；逗号分隔多个即「或」（如 自然·水火,植物）</td>
     </tr>
 <tr>
       <td><code>radical</code></td>
       <td class="muted">query</td>
       <td class="muted">string</td>
-      <td>康熙部首字</td>
+      <td>康熙部首字；逗号分隔多个即「或」</td>
     </tr>
 <tr>
       <td><code>phonetic</code></td>
       <td class="muted">query</td>
       <td class="muted">string</td>
-      <td>声旁候选字</td>
+      <td>声旁候选字；逗号分隔多个即「或」</td>
     </tr>
 <tr>
       <td><code>from</code></td>
       <td class="muted">query</td>
       <td class="muted">string</td>
-      <td>构形描述里的形旁字</td>
+      <td>构形描述里的形旁字；逗号分隔多个即「或」</td>
     </tr>
 <tr>
       <td><code>liushu</code></td>
       <td class="muted">query</td>
       <td class="muted">枚举：形声 / 会意 / 象形 / 指事 / 转注 / 假借</td>
-      <td>结构规则层六书类型</td>
+      <td>六书类型；逗号分隔多个即「或」</td>
     </tr>
 <tr>
       <td><code>liushuSource</code></td>
@@ -441,6 +442,12 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       <td class="muted">query</td>
       <td class="muted">枚举：main / ext / all</td>
       <td>限定主表 / 扩展档，默认 all</td>
+    </tr>
+<tr>
+      <td><code>sort</code></td>
+      <td class="muted">query</td>
+      <td class="muted">枚举：strokes / char / cp / meaning-first</td>
+      <td>排序键：笔画升序（默认）/ 字序 / 码位 / 有义优先</td>
     </tr>
 <tr>
       <td><code>limit</code></td>
@@ -482,10 +489,11 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%E7%81%AB&amp;gap=1&amp;scope=ext&amp;limit=5"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.1.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.2.0&quot;,
   &quot;total&quot;: 210,
   &quot;offset&quot;: 0,
   &quot;limit&quot;: 5,
+  &quot;sort&quot;: &quot;strokes&quot;,
   &quot;returned&quot;: 5,
   &quot;hasMore&quot;: true,
   &quot;nextOffset&quot;: 5,
@@ -578,7 +586,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     &quot;…（共 5 条，完整内容见响应本身）&quot;
   ]
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
-    <ul class="notes"><li>至少给一个筛选条件，否则 400 并回 available 列表。</li><li>limit 上限 500；越界 offset 返回空页且 hasMore=false、nextOffset=null。</li><li>format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。</li><li>liushuSource 的取值以数据为准：当前是 structural-rule-v3（53,545 字，结构规则推断）与 shuowen-marker（1,455 字，说文直接标注），后者不该混进前者的准确率里宣传。</li><li>groupBy 与 format/limit/offset 互斥：给了 groupBy 就只回计数，忽略分页与导出格式。</li><li>聚合响应的 sample 字段是「每组带几个例字」的请求值；sample=0 时每组对象里没有 sample 数组，省掉成千上万个空数组。</li><li>例字按与 /find 行相同的顺序取最先遇到的几个——两处不会给出不同的「前三个」。</li></ul>
+    <ul class="notes"><li>至少给一个筛选条件，否则 400 并回 available 列表。</li><li>limit 上限 500；越界 offset 返回空页且 hasMore=false、nextOffset=null。</li><li>format=csv/tsv/jsonl 时返回附件（text/csv、text/tab-separated-values、application/x-ndjson），列定义与 CLI 的 diwen find --format 完全一致。</li><li>liushuSource 的取值以数据为准：当前是 structural-rule-v3（53,545 字，结构规则推断）与 shuowen-marker（1,455 字，说文直接标注），后者不该混进前者的准确率里宣传。</li><li>groupBy 与 format/limit/offset 互斥：给了 groupBy 就只回计数，忽略分页与导出格式。</li><li>聚合响应的 sample 字段是「每组带几个例字」的请求值；sample=0 时每组对象里没有 sample 数组，省掉成千上万个空数组。</li><li>例字按与 /find 行相同的顺序取最先遇到的几个——两处不会给出不同的「前三个」。</li><li>同一个轴可以给逗号分隔的多个值表示「或」（class=甲,乙）；跨轴仍是「且」。多值结果的顺序仍是全局排序（笔画升序），翻页游标照常可用。</li><li>sort 换成非默认键时，每次查询要在该顺序的全局数组上过一遍谓词（实测约 0.6ms，O(55,000)）；备用顺序首次用到才建（7–14ms，之后 O(1) 取用）。默认的 strokes 走索引桶，不做额外排序（0.005ms 量级）。</li></ul>
   </section>
 
 <h2>义类（17 类，覆盖 214 部首）</h2>
@@ -692,7 +700,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 拿两次独立运行的平均值去比，会被噪声翻成相反结论（round249 就是这么两头都没结论的）。</p>
 
 <h2>响应契约版本</h2>
-<p>当前 <code>schemaVersion = 1.1.0</code>。每个 JSON 响应体的第一个字段就是它，
+<p>当前 <code>schemaVersion = 1.2.0</code>。每个 JSON 响应体的第一个字段就是它，
 所有响应（含 400/404）的响应头也带 <code>x-schema-version</code>——CSV/TSV 这类非 JSON 体里没地方写版本号，
 只能靠响应头。</p>
 <p>响应体恒带 schemaVersion（含错误响应）。新增字段递增次版本，删字段或改类型递增主版本；客户端应忽略未知字段，并在主版本不匹配时显式报错而不是猜。</p>
@@ -700,7 +708,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 改了字段名、嵌套结构或叶子类型却不更新快照，回归就会失败。快照只记形状不记取值——释义原文和覆盖率每天都在动，
 把它们写进快照只会得到一堆无意义的 diff。</p>
 <p>要机器可读的版本就请求 <code>/schema</code>：它返回全部端点、每个参数，以及响应里每个字段的<strong>类型与含义</strong>
-（当前 147 个字段）。这份自述不是手写的第二份文档——它由
+（当前 185 个字段）。这份自述不是手写的第二份文档——它由
 <code>scripts/gen-response-schema.mjs</code> 从「契约 + 17 份实测快照」生成，
 <strong>缺说明或类型与实际响应不符都会让生成失败</strong>。字段类型必须手写（<code>composition</code> 在「水」上是 null、
 在「江」上是对象，从单次响应推断只会得到假类型），再由快照反向核对。</p>
@@ -710,32 +718,42 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <thead><tr><th>场景</th><th>QPS（极差）</th><th>P50 (ms)</th><th>P95 (ms)</th><th>P99 (ms)</th><th>平均响应字节</th><th>缓存命中</th><th>错误</th></tr></thead>
     <tbody><tr>
       <td><code>char-hot</code></td>
-      <td>21179.5<span class="muted">（20092–22144）</span></td><td>0.31</td><td>0.92</td><td>1.24</td>
-      <td>1157</td><td>42269/42355</td><td>0</td>
+      <td>22088<span class="muted">（17354–22409）</span></td><td>0.31</td><td>0.72</td><td>1.26</td>
+      <td>1157</td><td>44086/44172</td><td>0</td>
     </tr>
 <tr>
       <td><code>char-cold</code></td>
-      <td>14328.8<span class="muted">（12239.5–15456）</span></td><td>0.43</td><td>1.4</td><td>1.75</td>
-      <td>1159</td><td>9/28672</td><td>0</td>
+      <td>14296<span class="muted">（9587–14534.5）</span></td><td>0.44</td><td>1.39</td><td>1.79</td>
+      <td>1159</td><td>9/28592</td><td>0</td>
     </tr>
 <tr>
       <td><code>find-hot</code></td>
-      <td>3219.1<span class="muted">（1903.3–3380.8）</span></td><td>1.78</td><td>6.31</td><td>13.57</td>
-      <td>113541</td><td>6446/6451</td><td>0</td>
+      <td>2512.5<span class="muted">（2471.3–3046.2）</span></td><td>2.33</td><td>7.92</td><td>17.19</td>
+      <td>113532</td><td>5030/5035</td><td>0</td>
     </tr>
 <tr>
       <td><code>find-unique</code></td>
-      <td>10722<span class="muted">（9453.5–11864）</span></td><td>0.55</td><td>1.71</td><td>2.27</td>
-      <td>20654</td><td>21325/21444</td><td>0</td>
+      <td>9853.5<span class="muted">（8976.5–11116）</span></td><td>0.58</td><td>1.77</td><td>2.41</td>
+      <td>20671</td><td>19588/19707</td><td>0</td>
     </tr>
 <tr>
       <td><code>find-group</code></td>
-      <td>20344<span class="muted">（18620–20864.5）</span></td><td>0.32</td><td>1</td><td>1.33</td>
-      <td>472</td><td>40684/40688</td><td>0</td>
+      <td>19819<span class="muted">（14389–21285.5）</span></td><td>0.31</td><td>1.04</td><td>1.4</td>
+      <td>501</td><td>39634/39638</td><td>0</td>
+    </tr>
+<tr>
+      <td><code>find-sorted</code></td>
+      <td>8615.7<span class="muted">（7669–8900）</span></td><td>0.74</td><td>1.98</td><td>2.7</td>
+      <td>40814</td><td>17237/17240</td><td>0</td>
+    </tr>
+<tr>
+      <td><code>find-multi</code></td>
+      <td>8280<span class="muted">（7980–8896.8）</span></td><td>0.72</td><td>2.06</td><td>2.7</td>
+      <td>39947</td><td>16558/16560</td><td>0</td>
     </tr></tbody>
   </table></div>
-  <p class="muted">并发 8，每场景 2000ms，5 轮取中位数，
-  冷启动 333ms（含读 51MB 释义表），倒排索引建表另计 44.5ms（首次 <code>/find</code>）。
+  <p class="muted">并发 8，每场景 2000ms，3 轮取中位数，
+  冷启动 334.8ms（含读 51MB 释义表），倒排索引建表另计 40.5ms（首次 <code>/find</code>）。
   <code>char-hot</code> 全部命中缓存，<code>char-cold</code> 几乎全部未命中（最坏情况）。</p>
   <p class="muted">本机实测（win32 x64，Node v24.22.2），仅作数量级参考，不是 SLA 承诺。
   <b>别拿不同时刻的 QPS 直接比</b>：这台机器上同一份代码连跑 5 轮，char-hot 的 QPS 能在 11,755 与 19,069 之间跳，

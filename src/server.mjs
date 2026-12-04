@@ -10,7 +10,7 @@
 
 import http from 'node:http';
 import { createHash } from 'node:crypto';
-import { describeChar, findChars, langInfo, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX } from './grounding.mjs';
+import { describeChar, findChars, langInfo, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './grounding.mjs';
 import { slimFindChar, serializeRows, FORMAT_MIME, EXPORT_FORMATS } from './find-view.mjs';
 import { SERVICE, SCHEMA_VERSION, helpText } from './api-spec.mjs';
 import { RESPONSE_SCHEMA } from './response-schema.mjs';
@@ -255,18 +255,28 @@ export function createServer() {
       const filters = {};
       // Query 参数名 → findChars 的筛选键。liushuSource 与 CLI 的 --liushu-source 同义，
       // 索引里本来就有这一轴（六书来源层：说文直读 / 结构规则），只是之前没往 HTTP 开。
+      // 同一个轴给逗号分隔的多个值是「或」（class=甲,乙），跨轴仍是「且」。
       const PARAM_MAP = {
         class: 'class', radical: 'radical', phonetic: 'phonetic',
         from: 'compositionFrom', liushu: 'liushu', liushuSource: 'liushuSource',
       };
       for (const [param, key] of Object.entries(PARAM_MAP)) {
-        const v = q.get(param);
-        if (v) filters[key] = v;
+        const raw = q.get(param);
+        if (!raw) continue;
+        const list = raw.split(',').map(s => s.trim()).filter(Boolean);
+        // 单值仍回字符串（响应里的 filters 回显保持原样），多值回数组
+        filters[key] = list.length > 1 ? list : (list[0] ?? raw);
       }
       const scope = q.get('scope');
       if (scope) filters.scope = scope;
       if (q.get('gap')) filters.gap = true;
       if (q.get('meaning')) filters.meaning = true;
+      // 排序：默认 strides… 默认 strokes（笔画升序、同笔画按字）；其它键要额外的有序数组
+      const sort = q.get('sort') || 'strokes';
+      if (!SORT_KEYS.includes(sort)) {
+        return sendJson(res, 400, { error: `不支持的 sort: ${sort}`, available: SORT_KEYS }, pretty);
+      }
+      if (sort !== 'strokes') filters.sort = sort;
 
       // 聚合模式：只出计数，不出行。给了 groupBy 就不必再给筛选条件——
       // 「全表按义类怎么分」本身就是最常用的那个问题。
@@ -277,7 +287,7 @@ export function createServer() {
         }
         // 每组带几个例字：0 = 不带（默认）。夹紧到 SAMPLE_MAX，别让它变成变相取行。
         const sample = Math.max(0, Math.min(SAMPLE_MAX, Math.floor(Number(q.get('sample') || 0) || 0)));
-        const key = 'findgroup:' + JSON.stringify({ filters, groupBy, sample, pretty: pretty ? 1 : 0 });
+        const key = 'findgroup:' + JSON.stringify({ filters, groupBy, sample, sort, pretty: pretty ? 1 : 0 });
         return cached(req, res, key, () => {
           const g = groupChars({ ...filters, sample }, groupBy);
           return {
@@ -288,6 +298,7 @@ export function createServer() {
               groupBy,
               total: g.total,
               sample,
+              sort,
               groups: g.groups,
               filters,
             }, pretty),
@@ -312,10 +323,10 @@ export function createServer() {
       const offset = Math.max(0, Number(q.get('offset') || 0));
 
       // 规范化后的 key：limit 夹紧后同样的查询共享缓存，不受参数写法影响。
-      const key = 'find:' + JSON.stringify({ filters, limit, offset, format, pretty: pretty ? 1 : 0 });
+      const key = 'find:' + JSON.stringify({ filters, limit, offset, format, sort, pretty: pretty ? 1 : 0 });
 
       return cached(req, res, key, () => {
-        const r = findChars({ ...filters, limit, offset });
+        const r = findChars({ ...filters, limit, offset, sort });
         const rows = r.chars.map(slimFindChar);
 
         if (format !== 'json') {
@@ -336,6 +347,7 @@ export function createServer() {
             total: r.total,
             offset: r.offset,
             limit: r.limit,
+            sort,
             returned: r.returned,
             hasMore: r.hasMore,
             nextOffset: r.nextOffset,

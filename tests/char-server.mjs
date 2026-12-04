@@ -231,9 +231,29 @@ try {
     assert.ok(Array.isArray(bad.body.available) && bad.body.available.length === 8);
     ok();
   }
+  // 18) 同轴多值「或」+ sort 参数
+  {
+    const single = await get('/find?class=' + encodeURIComponent('自然·水火'));
+    const multi = await get('/find?class=' + encodeURIComponent('自然·水火,植物'));
+    const plant = await get('/find?class=' + encodeURIComponent('植物'));
+    assert.equal(multi.status, 200);
+    assert.equal(multi.body.total, single.body.total + plant.body.total, '互斥义类多值应等于两者之和');
+    assert.deepEqual(multi.body.filters.class, ['自然·水火', '植物'], 'filters 回显应为数组');
+    assert.equal(multi.body.sort, 'strokes');
+
+    const cp = await get('/find?radical=' + encodeURIComponent('水') + '&limit=3&sort=cp');
+    assert.equal(cp.status, 200);
+    assert.equal(cp.body.sort, 'cp');
+    assert.notDeepEqual(cp.body.chars.map(c => c.char), (await get('/find?radical=' + encodeURIComponent('水') + '&limit=3')).body.chars.map(c => c.char));
+
+    const bad = await get('/find?sort=nope');
+    assert.equal(bad.status, 400);
+    assert.deepEqual(bad.body.available, ['strokes', 'char', 'cp', 'meaning-first']);
+    ok();
+  }
 } finally {
   await new Promise(res => server.close(res));
 }
 
 console.log(`字义服务端点通过 ${passed} 项`);
-if (passed !== 19) { console.error(`期望 19 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 20) { console.error(`期望 20 项，实为 ${passed} 项`); process.exit(1); }

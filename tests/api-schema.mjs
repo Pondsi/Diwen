@@ -25,10 +25,11 @@ let passed = 0;
 const ok = () => { passed += 1; };
 
 // ── 从快照重新收集字段路径（与生成脚本同一套规则，但独立实现以便互相印证）──
+const SCHEMA_DEPTH = 3;   // 与 scripts/gen-response-schema.mjs 保持一致，见那边的注释
 function collectFromSnapshots() {
   const paths = new Map();
   const walk = (node, prefix, depth) => {
-    if (depth > 2) return;
+    if (depth > SCHEMA_DEPTH) return;
     if (node && node.object) {
       for (const [k, v] of Object.entries(node.object)) {
         const p = prefix ? `${prefix}.${k}` : k;
@@ -118,9 +119,73 @@ try {
   assert.notEqual(retyped.find(f => f.path === 'total').type, 'number', '改类型后必须与快照观测不符');
   ok();
 
-  console.log(`/schema 自述通过 ${passed} 项（${body.endpoints.length} 端点，${body.fields.length} 字段，schemaVersion=${body.schemaVersion}）`);
+  // 8) 枚举字段的真实取值必须落在声明的 enum 里
+  //    快照只冻结形状、不记取值，所以枚举得靠实跑采样来核对——这是唯一能验证 enum 的办法。
+  {
+    const byPath = new Map(body.fields.map(f => [f.path, f]));
+    const SCOPE_PREFIX = /^(main|extension)\./;
+    function fieldFor(p) {
+      if (byPath.has(p)) return byPath.get(p);
+      const stripped = p.replace(SCOPE_PREFIX, '');
+      if (byPath.has(stripped)) return byPath.get(stripped);
+      const parts = stripped.split('.');
+      if (parts.length > 1) {
+        const q = `${parts[parts.length - 2]}.${parts[parts.length - 1]}`;
+        if (byPath.has(q)) return byPath.get(q);
+      }
+      return byPath.get(parts[parts.length - 1].replace(/\[\]$/, ''));
+    }
+    const bad = [];
+    let checked = 0;
+    const visit = (value, prefix) => {
+      if (Array.isArray(value)) { for (const v of value) visit(v, `${prefix}[]`); return; }
+      if (value && typeof value === 'object') {
+        for (const [k, v] of Object.entries(value)) visit(v, prefix ? `${prefix}.${k}` : k);
+        return;
+      }
+      const f = fieldFor(prefix);
+      if (f?.enum && value !== null) {
+        checked += 1;
+        if (!f.enum.includes(value)) bad.push(`${prefix}=${JSON.stringify(value)} 不在 ${JSON.stringify(f.enum)}`);
+      }
+    };
+    const samples = [
+      '/schema',
+      '/health',
+      '/char/' + encodeURIComponent('水'),
+      '/char/' + encodeURIComponent('江'),
+      '/char/' + encodeURIComponent('𠀓'),
+      '/find?radical=' + encodeURIComponent('水') + '&limit=5',
+      '/find?radical=' + encodeURIComponent('水') + '&groupBy=liushu&sample=2',
+      '/find?liushuSource=shuowen-marker&limit=3',
+      '/find?scope=main&groupBy=scope',
+      '/find?scope=ext&radical=' + encodeURIComponent('水') + '&limit=3',
+    ];
+    for (const p of samples) visit(await (await fetch(base + p)).json(), '');
+    assert.deepEqual(bad, [], `枚举取值越界：${bad.slice(0, 5).join('; ')}`);
+    assert.ok(checked >= 40, `枚举采样点太少（${checked}），这条断言等于没查`);
+    ok();
+  }
+
+  // 9) 类型里不再混 null / array：可空、可缺、可数组各有独立布尔位，客户端不用 split('|')
+  for (const f of body.fields) {
+    assert.ok(!String(f.type).includes('|'), `字段 ${f.path} 的 type 仍含 '|'：${f.type}`);
+    for (const flag of ['nullable', 'mayBeAbsent', 'mayBeArray']) {
+      if (flag in f) assert.equal(typeof f[flag], 'boolean', `${f.path}.${flag} 必须是布尔`);
+    }
+    if (f.enum) assert.ok(Array.isArray(f.enum) && f.enum.length > 0, `${f.path}.enum 不能是空数组`);
+  }
+  const enumCount = body.fields.filter(f => f.enum).length;
+  assert.ok(enumCount >= 6, `带枚举的字段太少：${enumCount}`);
+  // 同轴多值的回显字段必须标出来，否则客户端拿到数组会当成契约违规
+  const classField = body.fields.find(f => f.path === 'filters.class');
+  assert.equal(classField.mayBeArray, true, 'filters.class 必须声明 mayBeArray');
+  ok();
+
+  console.log(`/schema 自述通过 ${passed} 项（${body.endpoints.length} 端点，${body.fields.length} 字段，` +
+    `${enumCount} 个枚举，${body.fields.filter(f => f.nullable).length} 个可空，schemaVersion=${body.schemaVersion}）`);
 } finally {
   await new Promise(res => server.close(res));
 }
 
-if (passed !== 7) { console.error(`期望 7 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 9) { console.error(`期望 9 项，实为 ${passed} 项`); process.exit(1); }

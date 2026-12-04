@@ -72,46 +72,82 @@ export function buildFindIndex(meaningMap, meaningScope) {
   return idx;
 }
 
+// 检索参数一律归一成数组：单值 → 长度 1 的数组。
+// 同一个轴给多个值就是「或」（class=甲,乙），跨轴仍是「且」——这条边界刻意不做成
+// 通用布尔表达式，否则分页与排序语义会立刻变得说不清。
+function toList(v) {
+  if (v === undefined || v === null || v === '') return null;
+  const raw = Array.isArray(v) ? v : [v];
+  const out = [];
+  for (const x of raw) {
+    const s = String(x);
+    if (s !== '' && !out.includes(s)) out.push(s);
+  }
+  return out.length ? out : null;
+}
+
 // 选候选桶：取所有已给条件里最小的那条索引桶，并记下是哪条轴产生的它。
 // 任何一条被请求的索引值为空（该值不存在），候选就是空集——别再扫全表。
+// 同轴多值时取这些桶的并集；并集不是全局有序的，needSort 记下来让调用方补一次排序。
 function pickCandidate(idx, filters) {
   let cand = null;
   let candKey = null;
   let picks = 0;
-  const consider = (key, list) => {
+  let needSort = false;
+
+  const consider = (key, list, sorted) => {
     const l = list === undefined ? EMPTY : list;
     picks += 1;
-    if (cand === null || l.length < cand.length) { cand = l; candKey = key; }
+    if (cand === null || l.length < cand.length) { cand = l; candKey = key; needSort = !sorted; }
+  };
+  // 单值走桶；多值走并集（每条轴上的记录只属于一个桶，所以并集不会有重复）
+  const considerAxis = (key, values, map) => {
+    if (!values) return;
+    if (values.length === 1) { consider(key, map.get(values[0]), true); return; }
+    const union = [];
+    for (const v of values) {
+      const bucket = map.get(v);
+      if (bucket) for (const rec of bucket) union.push(rec);
+    }
+    consider(key, union, false);
   };
 
-  if (filters.class) consider('class', idx.byClass.get(filters.class));
-  if (filters.radical) consider('radical', idx.byRadical.get(filters.radical));
-  if (filters.phonetic) consider('phonetic', idx.byPhonetic.get(filters.phonetic));
-  if (filters.compositionFrom) consider('compositionFrom', idx.byCompositionFrom.get(filters.compositionFrom));
-  if (filters.liushu) consider('liushu', idx.byLiushu.get(filters.liushu));
-  if (filters.liushuSource) consider('liushuSource', idx.byLiushuSource.get(filters.liushuSource));
+  considerAxis('class', toList(filters.class), idx.byClass);
+  considerAxis('radical', toList(filters.radical), idx.byRadical);
+  considerAxis('phonetic', toList(filters.phonetic), idx.byPhonetic);
+  considerAxis('compositionFrom', toList(filters.compositionFrom), idx.byCompositionFrom);
+  considerAxis('liushu', toList(filters.liushu), idx.byLiushu);
+  considerAxis('liushuSource', toList(filters.liushuSource), idx.byLiushuSource);
   const scope = filters.scope || 'all';
-  if (scope === 'main') consider('scope', idx.scopeMain);
-  else if (scope === 'ext') consider('scope', idx.scopeExt);
-  if (filters.gap) consider('gap', idx.gap);
-  if (filters.meaning) consider('meaning', idx.meaning);
+  if (scope === 'main') consider('scope', idx.scopeMain, true);
+  else if (scope === 'ext') consider('scope', idx.scopeExt, true);
+  if (filters.gap) consider('gap', idx.gap, true);
+  if (filters.meaning) consider('meaning', idx.meaning, true);
 
-  if (cand === null) { cand = idx.all; candKey = null; }
-  return { cand, candKey, picks, scope };
+  if (cand === null) { cand = idx.all; candKey = null; needSort = false; }
+  return { cand, candKey, picks, scope, needSort };
 }
 
 // 剩余谓词：候选桶已经保证了产生它的那条轴，别在循环里再复核一遍——
 // 2 万多条记录上的重复字符串 Map 查表比一次比较贵得多。
 // 没有任何剩余谓词时返回 null（调用方可以直通，不必遍历）。
 function makeResidualFilter(idx, filters, candKey, scope) {
+  const vals = {
+    class: toList(filters.class),
+    radical: toList(filters.radical),
+    phonetic: toList(filters.phonetic),
+    compositionFrom: toList(filters.compositionFrom),
+    liushu: toList(filters.liushu),
+    liushuSource: toList(filters.liushuSource),
+  };
   const need = {
     scope: scope !== 'all' && candKey !== 'scope',
-    class: Boolean(filters.class) && candKey !== 'class',
-    radical: Boolean(filters.radical) && candKey !== 'radical',
-    phonetic: Boolean(filters.phonetic) && candKey !== 'phonetic',
-    compositionFrom: Boolean(filters.compositionFrom) && candKey !== 'compositionFrom',
-    liushu: Boolean(filters.liushu) && candKey !== 'liushu',
-    liushuSource: Boolean(filters.liushuSource) && candKey !== 'liushuSource',
+    class: Boolean(vals.class) && candKey !== 'class',
+    radical: Boolean(vals.radical) && candKey !== 'radical',
+    phonetic: Boolean(vals.phonetic) && candKey !== 'phonetic',
+    compositionFrom: Boolean(vals.compositionFrom) && candKey !== 'compositionFrom',
+    liushu: Boolean(vals.liushu) && candKey !== 'liushu',
+    liushuSource: Boolean(vals.liushuSource) && candKey !== 'liushuSource',
     gap: Boolean(filters.gap) && candKey !== 'gap',
     meaning: Boolean(filters.meaning) && candKey !== 'meaning',
   };
@@ -120,38 +156,65 @@ function makeResidualFilter(idx, filters, candKey, scope) {
   const scopeLabel = SCOPE_LABEL[scope];
   return (rec) => {
     if (need.scope && idx.meaningScope.get(rec.char) !== scopeLabel) return false;
-    if (need.class && rec.semanticClass?.class !== filters.class) return false;
-    if (need.radical && (rec.radicalZh || rec.semanticClass?.radical) !== filters.radical) return false;
-    if (need.phonetic && rec.phoneticCandidate?.char !== filters.phonetic) return false;
-    if (need.compositionFrom && rec.composition?.radical !== filters.compositionFrom) return false;
-    if (need.liushu && rec.liushuClass?.type !== filters.liushu) return false;
-    if (need.liushuSource && rec.liushuClass?.source !== filters.liushuSource) return false;
+    if (need.class && !vals.class.includes(rec.semanticClass?.class)) return false;
+    if (need.radical && !vals.radical.includes(rec.radicalZh || rec.semanticClass?.radical)) return false;
+    if (need.phonetic && !vals.phonetic.includes(rec.phoneticCandidate?.char)) return false;
+    if (need.compositionFrom && !vals.compositionFrom.includes(rec.composition?.radical)) return false;
+    if (need.liushu && !vals.liushu.includes(rec.liushuClass?.type)) return false;
+    if (need.liushuSource && !vals.liushuSource.includes(rec.liushuClass?.source)) return false;
     if (need.gap && !NO_MEANING_SOURCES.has(rec.source)) return false;
     if (need.meaning && NO_MEANING_SOURCES.has(rec.source)) return false;
     return true;
   };
 }
 
-// 检索：返回 { total, page }。
-//
-// total 必须精确（调用方靠它翻页），但整页数据不必都物化——所以多条件查询时
-// 走着看着，只把落在 [offset, offset+limit) 窗口里的记录推入结果，其余只计数。
-// 这样 /find?meaning=1&scope=main&limit=500 不用先铺开 26,604 条再切 500。
-//
-// 没有剩余谓词时（单约束或无约束）被选中的桶就是最终序列，直接切片，连过滤循环都不走
-// （无约束时是全表桶，所以这里一律 slice，保证外部拿到的永远是独立数组）。
-export function searchFindIndex(idx, filters, { offset = 0, limit = null } = {}) {
-  const { cand, candKey, picks, scope } = pickCandidate(idx, filters);
+// ── 备用排序 ────────────────────────────────────────────────
+// 默认（strokes）不需要额外数组：索引的 all 就是这个顺序，桶也按它排。
+// 其它排序要一条独立的全局有序数组，懒建（第一次用到才排，约 40ms），之后 O(1) 取用。
+// 有筛选时不能走桶（桶是笔画序的），必须在有序数组上过一遍谓词：O(55,000) ≈ 2–4ms，
+// 换来的是「排序、游标、翻页」三者语义一致——先切开再排序会让游标指到错误的位置。
+export const SORT_KEYS = ['strokes', 'char', 'cp', 'meaning-first'];
 
-  if (picks <= 1) {
-    const page = limit === null
-      ? (offset ? cand.slice(offset) : cand.slice())
-      : cand.slice(offset, offset + limit);
-    return { total: cand.length, page };
+const cmpStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+const ORDER_COMPARATORS = {
+  char: (a, b) => cmpStr(a.char, b.char),
+  cp: (a, b) => (a.char.codePointAt(0) ?? 0) - (b.char.codePointAt(0) ?? 0),
+  // 有释义的排前面，其余保持笔画序（「先看有义的字」是最常见的浏览诉求）
+  'meaning-first': (a, b) => {
+    const am = NO_MEANING_SOURCES.has(a.source) ? 1 : 0;
+    const bm = NO_MEANING_SOURCES.has(b.source) ? 1 : 0;
+    return am - bm || compareRecord(a, b);
+  },
+};
+
+function orderArray(idx, sort) {
+  if (!idx.orders) idx.orders = new Map([['strokes', idx.all]]);
+  const cached = idx.orders.get(sort);
+  if (cached) return cached;
+  const arr = idx.all.slice().sort(ORDER_COMPARATORS[sort]);
+  idx.orders.set(sort, arr);
+  return arr;
+}
+
+// 统一入口：给定筛选与排序，返回「按该排序排好的基础序列 + 还需不需要过滤」。
+function candidates(idx, filters, sort) {
+  const key = sort && sort !== 'strokes' ? sort : 'strokes';
+  if (key !== 'strokes') {
+    if (!ORDER_COMPARATORS[key]) throw new Error(`未支持的排序: ${key}`);
+    const base = orderArray(idx, key);
+    const constraints = ['class', 'radical', 'phonetic', 'compositionFrom', 'liushu', 'liushuSource']
+      .filter((k) => toList(filters[k])).length
+      + ((filters.scope && filters.scope !== 'all') ? 1 : 0)
+      + (filters.gap ? 1 : 0) + (filters.meaning ? 1 : 0);
+    // candKey 传 null：桶不是这个顺序的，所有谓词都得在扫描时过一遍
+    return { cand: base, candKey: null, picks: constraints, scope: filters.scope || 'all', needSort: false };
   }
-  if (cand.length === 0) return { total: 0, page: [] };
+  return pickCandidate(idx, filters);
+}
 
-  const keep = makeResidualFilter(idx, filters, candKey, scope);
+// 翻到第 offset 页：在有序序列上边走边筛，只把落在窗口里的记录推入结果，其余只计数。
+function windowed(cand, keep, { offset, limit }) {
   const end = limit === null ? Infinity : offset + limit;
   const page = [];
   let total = 0;
@@ -163,6 +226,30 @@ export function searchFindIndex(idx, filters, { offset = 0, limit = null } = {})
     if (i >= offset && i < end) page.push(rec);
   }
   return { total, page };
+}
+
+// 检索：返回 { total, page }。
+//
+// total 必须精确（调用方靠它翻页），但整页数据不必都物化——所以多条件查询时
+// 走着看着，只把落在 [offset, offset+limit) 窗口里的记录推入结果，其余只计数。
+//
+// 没有剩余谓词时（单约束或无约束、且是默认排序）被选中的桶就是最终序列，直接切片，
+// 连过滤循环都不走；无约束时是全表桶，所以这里一律 slice，保证外部拿到的永远是独立数组。
+export function searchFindIndex(idx, filters, { offset = 0, limit = null, sort = 'strokes' } = {}) {
+  const picked = candidates(idx, filters, sort);
+  const { candKey, picks, scope } = picked;
+  // 多值 OR 的并集桶丢掉「全局有序」这个性质：先把它排一次，再走后面的过滤与开窗。
+  const cand = picked.needSort ? picked.cand.slice().sort(compareRecord) : picked.cand;
+
+  if (picks <= 1 && candKey !== null) {
+    return { total: cand.length, page: limit === null
+      ? (offset ? cand.slice(offset) : cand.slice())
+      : cand.slice(offset, offset + limit) };
+  }
+  if (cand.length === 0) return { total: 0, page: [] };
+
+  const keep = makeResidualFilter(idx, filters, candKey, scope);
+  return windowed(cand, keep, { offset, limit });
 }
 
 // 索引规模自述，供 /health 与压测读取（别在文档里手写这些数字）
@@ -210,11 +297,14 @@ const GROUP_KEY = {
 // sample 给每组带上最多 N 个例字（默认不带）。为什么要它：只有 18 个数字没法
 // 判断「这一组是不是我要的」，而为了看例子去拉 500 条行又太笨。例字按全局顺序取
 // 最先遇到的 N 个——与 /find 的行顺序一致，不会两处给出不同的「前三个」。
-export function groupFindIndex(idx, filters, axis, { sample = 0 } = {}) {
+export function groupFindIndex(idx, filters, axis, { sample = 0, sort = 'strokes' } = {}) {
   if (!GROUP_AXES.includes(axis)) throw new Error(`未支持的聚合轴: ${axis}`);
   const want = Math.max(0, Math.min(SAMPLE_MAX, Math.floor(Number(sample) || 0)));
-  const { cand, candKey, picks, scope } = pickCandidate(idx, filters);
-  const keep = picks <= 1 ? null : makeResidualFilter(idx, filters, candKey, scope);
+  const picked = candidates(idx, filters, sort);
+  const { candKey, picks, scope } = picked;
+  // 例字要按「与 /find 行相同」的顺序取，所以多值 OR 时必须先把并集排好序
+  const cand = picked.needSort ? picked.cand.slice().sort(compareRecord) : picked.cand;
+  const keep = picks <= 1 && candKey !== null ? null : makeResidualFilter(idx, filters, candKey, scope);
 
   const counts = new Map();
   const samples = want ? new Map() : null;

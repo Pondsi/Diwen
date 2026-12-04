@@ -7,7 +7,7 @@
 // 采样用固定种子的 PRNG，失败可复现。
 
 import assert from 'node:assert/strict';
-import { loadLangBase, findChars, findIndexFor, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX } from '../src/grounding.mjs';
+import { loadLangBase, findChars, findIndexFor, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from '../src/grounding.mjs';
 import { compareRecord } from '../src/find-index.mjs';
 
 let passed = 0;
@@ -339,5 +339,81 @@ const records = [...base.meaningMap.values()];
   ok();
 }
 
+// ── 13. 同轴多值「或」：等价于逐值检索的并集，且顺序仍是全局笔画序 ──
+{
+  const a = findChars({ class: '自然·水火' }, 'zh');
+  const b = findChars({ class: '植物' }, 'zh');
+  const both = findChars({ class: ['自然·水火', '植物'] }, 'zh');
+  assert.equal(both.total, a.total + b.total, '互斥义类的多值命中数应等于两者之和');
+
+  // 顺序必须与「并集后按 compareRecord 重排」逐条一致
+  const manual = [...a.chars, ...b.chars].sort(compareRecord);
+  assert.deepEqual(both.chars.map(r => r.char), manual.map(r => r.char), '多值结果的顺序必须是全局排序');
+
+  // 跨轴仍是「且」
+  const and = findChars({ class: ['自然·水火', '植物'], radical: '水' }, 'zh');
+  assert.ok(and.total <= both.total);
+  for (const r of and.chars) {
+    assert.ok(['自然·水火', '植物'].includes(r.semanticClass?.class), '跨轴条件必须同时成立');
+    assert.equal(r.radicalZh || r.semanticClass?.radical, '水');
+  }
+
+  // 分页在「或」下也不能错位
+  const p1 = findChars({ class: ['自然·水火', '植物'], limit: 20, offset: 0 }, 'zh');
+  const p2 = findChars({ class: ['自然·水火', '植物'], limit: 20, offset: 20 }, 'zh');
+  assert.equal(p1.total, p2.total);
+  const seen = new Set(p1.chars.map(r => r.char));
+  assert.ok(p2.chars.every(r => !seen.has(r.char)), '两页不得重叠');
+  assert.deepEqual(
+    [...p1.chars, ...p2.chars].map(r => r.char),
+    both.chars.slice(0, 40).map(r => r.char),
+    '逐页拼接必须等于整段结果',
+  );
+
+  // 单值写成数组、以及重复值都要等价
+  assert.equal(findChars({ class: ['植物'] }, 'zh').total, b.total);
+  assert.equal(findChars({ class: ['植物', '植物'] }, 'zh').total, b.total, '重复取值必须去重');
+  ok();
+}
+
+// ── 14. 排序键：每条都要真的生效，且翻页与排序自洽 ────────────
+{
+  const base = { radical: '水' };
+  const strokes = findChars({ ...base, limit: 5, sort: 'strokes' }, 'zh');
+  const byChar = findChars({ ...base, limit: 5, sort: 'char' }, 'zh');
+  const byCp = findChars({ ...base, limit: 5, sort: 'cp' }, 'zh');
+  const byMeaning = findChars({ ...base, limit: 5, sort: 'meaning-first' }, 'zh');
+  assert.equal(strokes.sort, 'strokes');
+  assert.equal(byCp.sort, 'cp');
+  assert.notDeepEqual(byChar.chars.map(r => r.char), strokes.chars.map(r => r.char), 'char 排序应给出不同顺序');
+  assert.notDeepEqual(byCp.chars.map(r => r.char), strokes.chars.map(r => r.char), 'cp 排序应给出不同顺序');
+
+  // 全序校验：抓全量比对关键字单调
+  const allByCp = findChars({ ...base, sort: 'cp' }, 'zh').chars.map(r => r.char.codePointAt(0));
+  assert.ok(allByCp.every((v, i) => i === 0 || allByCp[i - 1] <= v), 'cp 序必须单调不减');
+  const allByChar = findChars({ ...base, sort: 'char' }, 'zh').chars.map(r => r.char);
+  assert.ok(allByChar.every((v, i) => i === 0 || allByChar[i - 1] <= v), 'char 序必须单调不减');
+
+  // meaning-first：有义的必须全在义阙之前
+  const mf = findChars({ sort: 'meaning-first' }, 'zh').chars;
+  const NOS = new Set(['tier2b-structural', 'kangxi-pron-only']);
+  const firstGap = mf.findIndex(r => NOS.has(r.source));
+  assert.ok(firstGap > 0, '应当存在义阙段');
+  assert.ok(mf.slice(firstGap).every(r => NOS.has(r.source)), '义阙段之后不许再出现有义字');
+  assert.ok(mf.slice(0, firstGap).every(r => !NOS.has(r.source)));
+
+  // 非默认排序下分页不重叠且拼接正确
+  const pA = findChars({ ...base, sort: 'cp', limit: 7, offset: 0 }, 'zh');
+  const pB = findChars({ ...base, sort: 'cp', limit: 7, offset: 7 }, 'zh');
+  const setA = new Set(pA.chars.map(r => r.char));
+  assert.ok(pB.chars.every(r => !setA.has(r.char)));
+  assert.deepEqual([...pA.chars, ...pB.chars].map(r => r.char), findChars({ ...base, sort: 'cp', limit: 14 }, 'zh').chars.map(r => r.char));
+
+  // 非法排序必须报错而不是静默回默认序
+  assert.throws(() => findChars({ sort: 'nope' }, 'zh'), /未支持的排序/);
+  assert.ok(SORT_KEYS.length === 4);
+  ok();
+}
+
 console.log(`find 倒排索引通过 ${passed} 项`);
-if (passed !== 15) { console.error(`期望 15 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 17) { console.error(`期望 17 项，实为 ${passed} 项`); process.exit(1); }

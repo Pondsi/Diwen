@@ -1,0 +1,17 @@
+{
+ "id": "err-bad-sort",
+ "path": "/find?sort=nope",
+ "status": 400,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.2.0",
+ "bodySchemaVersion": "1.2.0",
+ "shape": {
+  "object": {
+   "available": {
+    "array": "string"
+   },
+   "error": "string",
+   "schemaVersion": "string"
+  }
+ }
+}

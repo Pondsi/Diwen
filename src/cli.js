@@ -18,7 +18,7 @@ import { listJsonFiles, runBatch, formatBatchTable, docDiff, snapshotDir, diffSn
 import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 import { evaluateMapping, formatMappingReport } from './mapping/index.js';
 import { mapChinese, describeConcept, fillContractToDoc } from './mapping/pipeline.js';
-import { describeChar, findChars, groupChars, GROUP_AXES, SAMPLE_MAX } from './grounding.mjs';
+import { describeChar, findChars, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './grounding.mjs';
 import { slimFindChar, serializeRows, EXPORT_FORMATS } from './find-view.mjs';
 import { mapChineseNoise } from './mapping/noise-gate.js';
 import { auditSchemaKeywords } from './gcd/index.js';
@@ -646,10 +646,19 @@ export async function run(argv = process.argv.slice(2)) {
       };
       for (const [flag, key] of Object.entries(F)) {
         const v = argOf(rest, flag);
-        if (v) filters[key] = v;
+        if (!v) continue;
+        // --class 甲,乙 → 同轴多值「或」；单值仍是字符串
+        const list = v.split(',').map(s => s.trim()).filter(Boolean);
+        filters[key] = list.length > 1 ? list : (list[0] ?? v);
       }
       if (rest.includes('--gap')) filters.gap = true;
       if (rest.includes('--meaning')) filters.meaning = true;
+      // 排序：默认笔画升序；--sort char|cp|meaning-first 换一种
+      const sort = argOf(rest, '--sort');
+      if (sort) {
+        if (!SORT_KEYS.includes(sort)) throw new Error(`未支持的排序: ${sort}（可选 ${SORT_KEYS.join(' / ')}）`);
+        if (sort !== 'strokes') filters.sort = sort;
+      }
 
       // 聚合模式：--group-by <轴>，与 HTTP 的 groupBy 同一套轴名（见 GROUP_AXES）。
       // 给了它就不必再给筛选条件：全表按某个轴怎么分，本身就是常用问题。

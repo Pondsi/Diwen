@@ -95,6 +95,9 @@ function assertShapeOnly(node, where = '$') {
 // 覆盖四类：正常档 / 义阙档 / 检索 / 错误；错误响应也必须带 schemaVersion。
 const CASES = [
   { id: 'health', path: '/health' },
+  // 索引是懒建的：先打一次 /find 再取 /health，才能冻结 findIndex 建好之后的样子
+  // （buildMs / records 只在建好后出现，只拍「未建」那一面等于漏了半个字段表）
+  { id: 'health-index-built', path: '/health', before: '/find?radical=' + encodeURIComponent('水') + '&limit=1' },
   { id: 'schema', path: '/schema' },
   { id: 'stats', path: '/stats' },
   { id: 'char-normal', path: '/char/' + encodeURIComponent('水') },
@@ -102,6 +105,9 @@ const CASES = [
   { id: 'find-json', path: '/find?radical=' + encodeURIComponent('水') + '&limit=2' },
   { id: 'find-gap-ext', path: '/find?class=' + encodeURIComponent('自然·水火') + '&gap=1&scope=ext&limit=2' },
   { id: 'find-liushu-source', path: '/find?liushuSource=shuowen-marker&limit=2' },
+  { id: 'find-multi-value', path: '/find?class=' + encodeURIComponent('自然·水火,植物') + '&limit=2' },
+  { id: 'find-sorted', path: '/find?radical=' + encodeURIComponent('水') + '&limit=2&sort=cp' },
+  { id: 'err-bad-sort', path: '/find?sort=nope' },
   { id: 'find-group-by', path: '/find?radical=' + encodeURIComponent('水') + '&groupBy=liushu' },
   { id: 'find-group-sample', path: '/find?radical=' + encodeURIComponent('水') + '&groupBy=liushu&sample=2' },
   { id: 'err-bad-group-by', path: '/find?groupBy=nope' },
@@ -119,6 +125,8 @@ const base = url.replace(/\/$/, '');
 try {
   const observed = new Map();
   for (const c of CASES) {
+    // before：先打一发前置请求，用于冻结「懒建索引之后」这类状态（见 CASES 里 health-index-built）
+    if (c.before) await fetch(base + c.before);
     const r = await fetch(base + c.path);
     const raw = await r.text();
     const contentType = String(r.headers.get('content-type') || '');

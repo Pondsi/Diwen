@@ -150,6 +150,17 @@ try {
     '/find?radical=' + encodeURIComponent('水') + '&groupBy=liushu',
     '/find?gap=1&groupBy=class',
   ];
+  // 非默认排序：每次都要在备用有序数组上扫一遍全表（O(55,000)），是这条路径的固定成本
+  const hotSorted = [
+    '/find?radical=' + encodeURIComponent('水') + '&limit=50&sort=cp',
+    '/find?class=' + encodeURIComponent('自然·水火') + '&limit=50&sort=char',
+    '/find?meaning=1&limit=50&sort=meaning-first',
+  ];
+  // 同轴多值「或」
+  const hotMulti = [
+    '/find?class=' + encodeURIComponent('自然·水火,植物') + '&limit=50',
+    '/find?liushu=' + encodeURIComponent('形声,会意') + '&limit=50',
+  ];
 
   console.log(`并发 ${CONCURRENCY}，每场景 ${DURATION}ms，${REPEAT} 轮取中位数，字表 ${allChars.length} 字\n`);
 
@@ -160,6 +171,8 @@ try {
     ['find-hot', (_, n) => hotFind[n % hotFind.length]],
     ['find-unique', (w, n) => '/find?class=' + encodeURIComponent(mixedClasses[(w + n) % mixedClasses.length]) + '&limit=50&offset=' + ((w * 7 + n) % 40) * 50],
     ['find-group', (_, n) => hotGroup[n % hotGroup.length]],
+    ['find-sorted', (_, n) => hotSorted[n % hotSorted.length]],
+    ['find-multi', (_, n) => hotMulti[n % hotMulti.length]],
   ];
 
   const passes = [];
