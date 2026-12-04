@@ -367,7 +367,11 @@ export function createServer() {
             status: 200,
             type: FORMAT_MIME[format],
             body,
-            headers: { 'content-disposition': `attachment; filename="diwen-find.${format}"` },
+            headers: {
+              'content-disposition': `attachment; filename="diwen-find.${format}"`,
+              // CSV/TSV 的体里没有地方放游标，走响应头——否则翻导出页要先发一次 json
+              ...(r.nextCursor ? { 'x-next-cursor': r.nextCursor } : {}),
+            },
           };
         }
 

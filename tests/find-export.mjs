@@ -127,5 +127,67 @@ try {
   ok();
 }
 
+// 11) CLI --fields：与 HTTP 同一套白名单与同一条限制
+{
+  const p = run(['--radical', '水', '--limit', '2', '--fields', 'meaning,char', '--format', 'json']);
+  assert.equal(p.code, 0, p.err.slice(0, 200));
+  const body = JSON.parse(p.out);
+  assert.deepEqual(body.fields, ['meaning', 'char'], '回显必须按请求顺序');
+  for (const row of body.chars) assert.deepEqual(Object.keys(row), ['meaning', 'char'], '每行只含请求的键');
+  assert.equal(body.total, 1639, '投影不得改变 total');
+
+  // 与 table 冲突：导出列定死，不接受投影
+  const conflict = run(['--radical', '水', '--fields', 'char']);
+  assert.notEqual(conflict.code, 0);
+  assert.ok(conflict.err.includes('只能与 --format json 一起用'), conflict.err.slice(0, 120));
+
+  // 未知字段：报错并回可用键清单
+  const unknown = run(['--radical', '水', '--fields', 'nope', '--format', 'json']);
+  assert.notEqual(unknown.code, 0);
+  assert.ok(unknown.err.includes('未知的字段名'));
+  assert.ok(unknown.err.includes('char'), '错误信息里应回可用键');
+  ok();
+}
+
+// 12) CLI --after：与 --offset 互斥，且翻页结果与 offset 逐条一致
+{
+  const conflict = run(['--radical', '水', '--after', 'strokes|4|水', '--offset', '3']);
+  assert.notEqual(conflict.code, 0);
+  assert.ok(conflict.err.includes('互斥'), conflict.err.slice(0, 120));
+
+  // 用游标翻完全部，与 offset 翻完全部逐条比对（limit=7 走满 236 页）
+  const page = (args) => {
+    const r = run(['--radical', '水', '--limit', '7', ...args, '--format', 'json']);
+    assert.equal(r.code, 0, r.err.slice(0, 200));
+    return JSON.parse(r.out);
+  };
+  let cur = null;
+  const seen = [];
+  let pages = 0;
+  do {
+    const p = page(cur ? ['--after', cur] : []);
+    assert.equal(p.sort, 'strokes');
+    if (cur) assert.equal(p.nextOffset, null, '游标模式下 nextOffset 必须为 null');
+    seen.push(...p.chars.map(c => c.char));
+    cur = p.nextCursor;
+    pages += 1;
+    assert.ok(pages < 400, '游标翻页不终止');
+  } while (cur);
+
+  let off = [];
+  let offset = 0;
+  for (;;) {
+    const p = page(['--offset', String(offset)]);
+    off.push(...p.chars.map(c => c.char));
+    if (!p.hasMore) break;
+    offset = p.nextOffset;
+    assert.ok(off.length < 5000, 'offset 翻页不终止');
+  }
+  assert.deepEqual(seen, off, '游标翻页必须与 offset 翻页逐条一致');
+  assert.equal(new Set(seen).size, seen.length, '游标翻页不得重复');
+  assert.equal(seen.length, 1639);
+  ok();
+}
+
 console.log(`find 导出格式通过 ${passed} 项`);
-if (passed !== 10) { console.error(`期望 10 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 12) { console.error(`期望 12 项，实为 ${passed} 项`); process.exit(1); }

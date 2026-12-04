@@ -19,7 +19,7 @@ import { KnowledgeBase, evaluateSpec, formatGuardReport } from './kb/index.js';
 import { evaluateMapping, formatMappingReport } from './mapping/index.js';
 import { mapChinese, describeConcept, fillContractToDoc } from './mapping/pipeline.js';
 import { describeChar, findChars, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './grounding.mjs';
-import { slimFindChar, serializeRows, EXPORT_FORMATS } from './find-view.mjs';
+import { slimFindChar, serializeRows, EXPORT_FORMATS, FIND_ROW_KEYS, projectRows } from './find-view.mjs';
 import { mapChineseNoise } from './mapping/noise-gate.js';
 import { auditSchemaKeywords } from './gcd/index.js';
 import { runPerfSuite, formatPerfReport } from './bench/perf.js';
@@ -698,8 +698,31 @@ export async function run(argv = process.argv.slice(2)) {
       if (!EXPORT_FORMATS.includes(format)) {
         throw new Error(`未支持的格式: ${format}（可选 ${EXPORT_FORMATS.join(' / ')}）`);
       }
+
+      // 行投影：--fields char,pinyin。与 HTTP 同一套白名单与同一条限制——
+      // 只对 json 生效，导出列由 FIND_COLUMNS 定死，投影会把表头和数据列搞成两回事。
+      let fields = null;
+      const fieldsArg = argOf(rest, '--fields');
+      if (fieldsArg) {
+        if (format !== 'json') {
+          throw new Error('fields 只能与 --format json 一起用（导出列由共享列定义定死，不接受投影）');
+        }
+        fields = [...new Set(fieldsArg.split(',').map(s => s.trim()).filter(Boolean))];
+        const unknown = fields.filter(k => !FIND_ROW_KEYS.includes(k));
+        if (!fields.length || unknown.length) {
+          throw new Error(unknown.length
+            ? `未知的字段名: ${unknown.join(', ')}（可选 ${FIND_ROW_KEYS.join(' / ')}）`
+            : 'fields 不能为空');
+        }
+      }
+
       const out = argOf(rest, '--out');
       const off = argOf(rest, '--offset');
+      const afterArg = argOf(rest, '--after');
+      // offset 是行号游标，after 是排序键游标：混用会让「翻到第几页」失去意义
+      if (afterArg && off) {
+        throw new Error('after 与 --offset 互斥（offset 是行号游标，after 是排序键游标）');
+      }
       const offset = off ? Number(off) : 0;
       const lim = argOf(rest, '--limit');
       // 导出格式没显式给 --limit 就导出全部命中：默认 50 条会静默截断文件。
@@ -707,14 +730,21 @@ export async function run(argv = process.argv.slice(2)) {
         ? (lim ? Number(lim) : 50)
         : (lim ? Number(lim) : null);
 
-      const r = findChars({ ...filters, limit, offset });
-      const rows = r.chars.map(slimFindChar);
+      const r = findChars({ ...filters, limit, offset, after: afterArg });
+      let rows = r.chars.map(slimFindChar);
+      if (fields) rows = projectRows(rows, fields);
 
       if (format !== 'table') {
         // Excel 在 Windows 上按 GBK 解无 BOM 的 UTF-8 CSV，中文会成乱码；csv 默认带 BOM，--no-bom 可关。
         const bom = format === 'csv' && !rest.includes('--no-bom');
         const payload = format === 'json'
-          ? JSON.stringify({ total: r.total, offset: r.offset, returned: r.returned, hasMore: r.hasMore, nextOffset: r.nextOffset, filters: r.filters, chars: rows }, null, 1) + '\n'
+          ? JSON.stringify({
+            total: r.total, offset: r.offset, limit: r.limit, sort: r.sort,
+            ...(fields ? { fields } : {}),
+            returned: r.returned, hasMore: r.hasMore,
+            nextOffset: r.nextOffset, nextCursor: r.nextCursor,
+            filters: r.filters, chars: rows,
+          }, null, 1) + '\n'
           : serializeRows(rows, format, { bom });
         if (out) {
           const dir = dirname(resolvePath(out));
@@ -725,11 +755,16 @@ export async function run(argv = process.argv.slice(2)) {
         } else {
           process.stdout.write(payload);
         }
-        if (r.hasMore) process.stderr.write(`注意：只导出了本页 ${r.returned} 字，共命中 ${r.total}；用 --offset ${r.nextOffset} 取下一页。\n`);
+        // 有下一页时给下一步提示。游标模式下 nextOffset 是 null，不能再打印 --offset null。
+        if (r.hasMore) {
+          process.stderr.write(r.nextCursor
+            ? `注意：只导出了本页 ${r.returned} 字，共命中 ${r.total}；用 --after ${r.nextCursor} 取下一页。\n`
+            : `注意：只导出了本页 ${r.returned} 字，共命中 ${r.total}；用 --offset ${r.nextOffset} 取下一页。\n`);
+        }
         return 0;
       }
 
-      console.log(`命中 ${r.total} 字，本页 ${r.returned} 条（offset ${r.offset}）`);
+      console.log(`命中 ${r.total} 字，本页 ${r.returned} 条（${afterArg ? 'after ' + afterArg : 'offset ' + r.offset}）`);
       console.log('字\t码位\t部首\t画\t读音\t义类\t六书\t构形\t释义');
       for (const c of rows) {
         console.log([
@@ -738,7 +773,11 @@ export async function run(argv = process.argv.slice(2)) {
           c.gap ? '（义阙）' : String(c.meaning || '').replace(/\t/g, ' ').slice(0, 28),
         ].join('\t'));
       }
-      if (r.hasMore) console.log(`… 还有 ${r.total - r.offset - r.returned} 字，用 --offset ${r.nextOffset} 翻页`);
+      if (r.hasMore) {
+        console.log(r.nextCursor
+          ? `… 还有 ${r.total - r.offset - r.returned} 字，用 --after ${r.nextCursor} 翻页`
+          : `… 还有 ${r.total - r.offset - r.returned} 字，用 --offset ${r.nextOffset} 翻页`);
+      }
       return 0;
     }
 

@@ -1132,7 +1132,7 @@ export const RESPONSE_SCHEMA = {
       "path": "nextCursor",
       "type": "string",
       "nullable": true,
-      "description": "排序键游标：传回 after 即可取下一页；没有下一页时为 null。形如 strokes|4|水，前缀锁定排序键"
+      "description": "排序键游标：传回 after 即可取下一页；没有下一页时为 null。形如 strokes|4|U+6C34（字形段是码位，保证能放进响应头），前缀锁定排序键"
     },
     {
       "path": "nextOffset",

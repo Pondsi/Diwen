@@ -8,7 +8,7 @@
 
 import assert from 'node:assert/strict';
 import { loadLangBase, findChars, findIndexFor, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS, describeChar } from '../src/grounding.mjs';
-import { compareRecord, isGapSource } from '../src/find-index.mjs';
+import { compareRecord, isGapSource, buildFindIndex, searchFindIndex, encodeCursor, parseCursor } from '../src/find-index.mjs';
 
 let passed = 0;
 const ok = () => { passed += 1; };
@@ -487,5 +487,91 @@ const records = [...base.meaningMap.values()];
   ok();
 }
 
+// ── 17. 游标稳定性：数据变更后翻页仍正确（合成索引，不动真数据）──
+// 真实场景：客户端拿走 page1 的游标；服务端重启（索引重建）且数据变了（新字入库、
+// 某字笔画修正）；客户端拿旧游标来取 page2。游标记的是排序键，行号会错位，键不会。
+// 这里用合成记录造一个可控数据集，避免去改真实数据（改了还得还原，失败就脏了）。
+{
+  const mkRec = (char, strokes, source = 'kangxi') => ({
+    char, cp: 'U+' + char.codePointAt(0).toString(16).toUpperCase(),
+    strokes, source, radicalZh: '水',
+  });
+  const mkIdx = (list) => {
+    const map = new Map(list.map(r => [r.char, r]));
+    const scope = new Map(list.map(r => [r.char, 'main']));
+    return { idx: buildFindIndex(map, scope), list };
+  };
+  // 用 cursor 从头翻完；返回 char 序列与「翻页起点之前」的分界
+  const walk = (idx, { limit = 3, sort = 'strokes', afterRec = null } = {}) => {
+    const seen = [];
+    let after = afterRec;
+    let pages = 0;
+    for (;;) {
+      const { page, more } = searchFindIndex(idx, {}, { limit, sort, afterRec: after });
+      if (!page.length) break;
+      seen.push(...page.map(r => r.char));
+      after = parseCursor(sort, encodeCursor(sort, page[page.length - 1]));
+      pages += 1;
+      assert.ok(pages < 100, '合成数据翻页不终止');
+      if (!more) break;
+    }
+    return seen;
+  };
+
+  // A：12 条，笔画 1..6 各两条
+  const base = [
+    mkRec('一', 1), mkRec('乙', 1),
+    mkRec('人', 2), mkRec('入', 2),
+    mkRec('大', 3), mkRec('天', 3),
+    mkRec('水', 4), mkRec('火', 4),
+    mkRec('木', 5), mkRec('本', 5),
+    mkRec('林', 6), mkRec('森', 6),
+  ];
+  const A = mkIdx(base);
+  const fullA = walk(A.idx, { limit: 4 });
+  assert.equal(fullA.length, 12, 'A 应有 12 条');
+  assert.deepEqual(fullA, base.map(r => r.char), 'A 的游标序必须等于排序序');
+
+  // 从 A 的第 5 条（下标 4）之后取游标——那条是「大」
+  const midRec = base[4];   // 大, strokes=3
+  const cursor = parseCursor('strokes', encodeCursor('strokes', midRec));
+  assert.ok(cursor, '游标必须可解析');
+  assert.equal(cursor.char, '大', '游标必须指向「大」');
+
+  // B：数据变了——
+  //   ① 新字「川」入库，笔画 1（插到队首，后面所有行号 +1）
+  //   ② 「一」的笔画被修正为 6（挪到队尾）
+  // 刻意只增不删：若同时删掉游标之前的某条，行号位移会一进一出正好抵消，
+  // offset 与游标反而重合，这条对照断言就测不出东西了。
+  const mutated = base
+    .map(r => (r.char === '一' ? mkRec('一', 6) : r))
+    .concat([mkRec('川', 1)]);
+  const B = mkIdx(mutated);
+  const fullB = walk(B.idx, { limit: 4 });
+  assert.equal(fullB.length, 13, 'B 应有 13 条（新增「川」）');
+  assert.notDeepEqual(fullB, fullA, 'B 的顺序应与 A 不同（数据确实变了）');
+
+  // 用 A 的旧游标在 B 上翻页：必须是「B 中严格在该键之后」的那些，且不重复
+  const afterOld = walk(B.idx, { limit: 3, afterRec: cursor });
+  const fullBCursor = fullB.filter((c) => {
+    const rec = mutated.find(r => r.char === c);
+    return compareRecord(rec, midRec) > 0;
+  });
+  assert.deepEqual(afterOld, fullBCursor,
+    '旧游标在新数据上必须给出「该键之后」的全部记录，顺序为新数据的顺序');
+  assert.ok(!afterOld.includes('大'), '游标行本身不得再出现');
+  assert.equal(new Set(afterOld).size, afterOld.length, '不得重复');
+
+  // 对照：同样场景下 offset 会错位——从第 4 条（行号 4）取 3 条，
+  // 在 B 里因为「一」挪走、「乙」剔除、「川」插入，行号对应的字已经不是原来那批。
+  const offsetPage = searchFindIndex(B.idx, {}, { offset: 4, limit: 3 }).page.map(r => r.char);
+  assert.notDeepEqual(offsetPage, afterOld.slice(0, 3),
+    '数据变更后 offset 与游标必然分叉——这正是要用游标的理由');
+
+  // 比较器在合成数据上也要返回 0（同笔画同字）
+  assert.equal(compareRecord(midRec, midRec), 0);
+  ok();
+}
+
 console.log(`find 倒排索引通过 ${passed} 项`);
-if (passed !== 23) { console.error(`期望 23 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 24) { console.error(`期望 24 项，实为 ${passed} 项`); process.exit(1); }

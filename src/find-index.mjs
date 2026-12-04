@@ -219,17 +219,32 @@ function orderArray(idx, sort) {
 // offset 是「第几行」：数据一变（新字入库、排序键改变）就会指错位置。
 // 游标记的是「上一页最后一条的排序键」，翻页时按键找位置，不受行数变动影响。
 //
-// 编码形如 `strokes|12|水`：sort 前缀让客户端换排序后能立刻发现游标不匹配，
-// 而不是静默翻到奇怪的位置。编码只依赖排序键本身，不含易变的行号。
+// 编码形如 `strokes|4|U+6C34`：sort 前缀让客户端换排序后能立刻发现游标不匹配，
+// 而不是静默翻到奇怪的位置。字形段用 U+XXXX 而不是原字——游标要塞进 HTTP 响应头
+// （x-next-cursor），而响应头只允许 ASCII，含中文 Node 会直接抛 ERR_INVALID_CHAR
+// 把整个响应打死。解析端同时接受旧的原字形形式，8.18.0 发出的游标仍可继续用。
+function encodeChar(ch) {
+  return 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+}
+function decodeChar(s) {
+  if (s.startsWith('U+')) {
+    const cp = parseInt(s.slice(2), 16);
+    if (!Number.isFinite(cp) || cp < 0 || cp > 0x10FFFF) return null;
+    try { return String.fromCodePoint(cp); } catch { return null; }
+  }
+  return s;   // 旧形式：原字形
+}
+
 export function encodeCursor(sort, rec) {
   const gap = isGapSource(rec.source) ? 1 : 0;
   const strokes = rec.strokes || 0;
+  const ch = encodeChar(rec.char);
   switch (sort) {
-    case 'char': return `char|${rec.char}`;
-    case 'cp': return `cp|${rec.char}`;
-    case 'meaning-first': return `meaning-first|${gap}|${strokes}|${rec.char}`;
+    case 'char': return `char|${ch}`;
+    case 'cp': return `cp|${ch}`;
+    case 'meaning-first': return `meaning-first|${gap}|${strokes}|${ch}`;
     case 'strokes':
-    default: return `strokes|${strokes}|${rec.char}`;
+    default: return `strokes|${strokes}|${ch}`;
   }
 }
 
@@ -240,21 +255,26 @@ export function parseCursor(sort, cursor) {
   if (parts[0] !== sort) return null;
   switch (sort) {
     case 'char':
-    case 'cp':
-      return parts.length === 2 && parts[1] ? { char: parts[1] } : null;
+    case 'cp': {
+      if (parts.length !== 2) return null;
+      const ch = decodeChar(parts[1]);
+      return ch ? { char: ch } : null;
+    }
     case 'meaning-first': {
       if (parts.length !== 4) return null;
       const gap = Number(parts[1]);
       const strokes = Number(parts[2]);
-      if ((gap !== 0 && gap !== 1) || !Number.isFinite(strokes) || !parts[3]) return null;
-      return { char: parts[3], strokes, source: gap ? 'tier2b-structural' : 'kangxi-real' };
+      const ch = decodeChar(parts[3]);
+      if ((gap !== 0 && gap !== 1) || !Number.isFinite(strokes) || !ch) return null;
+      return { char: ch, strokes, source: gap ? 'tier2b-structural' : 'kangxi-real' };
     }
     case 'strokes':
     default: {
       if (parts.length !== 3) return null;
       const strokes = Number(parts[1]);
-      if (!Number.isFinite(strokes) || !parts[2]) return null;
-      return { char: parts[2], strokes };
+      const ch = decodeChar(parts[2]);
+      if (!Number.isFinite(strokes) || !ch) return null;
+      return { char: ch, strokes };
     }
   }
 }

@@ -294,9 +294,32 @@ try {
     ok();
   }
 
+  // 21) 游标与导出格式可以组合：游标走响应头 x-next-cursor，每页都带表头
+  {
+    const p1 = await get('/find?radical=' + encodeURIComponent('水') + '&limit=3&format=tsv');
+    assert.equal(p1.status, 200);
+    const lines1 = p1.body.replace(/\n$/, '').split('\n');
+    assert.equal(lines1.length, 4, '第一页 = 表头 + 3 行');
+    const cursor = p1.headers.get('x-next-cursor');
+    assert.ok(cursor, '导出响应必须通过响应头给出游标（体里没有地方放）');
+    assert.ok(cursor.startsWith('strokes|'), '游标必须带排序前缀');
+
+    const p2 = await get('/find?radical=' + encodeURIComponent('水') + '&limit=3&format=tsv&after=' + encodeURIComponent(cursor));
+    assert.equal(p2.status, 200);
+    const lines2 = p2.body.replace(/\n$/, '').split('\n');
+    assert.equal(lines2.length, 4, '第二页同样 = 表头 + 3 行（导出格式每页都带表头）');
+    assert.equal(lines2[0], lines1[0], '两页表头必须一致');
+    const rows1 = lines1.slice(1).map(l => l.split('\t')[0]);
+    const rows2 = lines2.slice(1).map(l => l.split('\t')[0]);
+    const set = new Set(rows1);
+    assert.ok(rows2.every(c => !set.has(c)), '两页数据行不得重叠');
+    assert.ok(p2.headers.get('x-next-cursor'), '还有下一页时响应头应继续给游标');
+    ok();
+  }
+
 } finally {
   await new Promise(res => server.close(res));
 }
 
 console.log(`字义服务端点通过 ${passed} 项`);
-if (passed !== 23) { console.error(`期望 23 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 24) { console.error(`期望 24 项，实为 ${passed} 项`); process.exit(1); }

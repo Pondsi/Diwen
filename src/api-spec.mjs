@@ -27,7 +27,10 @@ export const SERVICE = {
 // 1.1.0 → 1.2.0：/find 新增 sort 参数与响应里的 sort 回显；同轴参数支持逗号分隔多值（或）。
 // 1.2.0 → 1.3.0：/find 新增 fields= 行投影、after= 排序键游标（与 offset 互斥），
 //                响应新增 nextCursor（游标模式下 nextOffset 为 null）。可选参数与可选字段 = 次版本。
-export const SCHEMA_VERSION = '1.3.0';
+// 1.3.0 → 1.4.0：nextCursor 的字形段从原字改为 U+XXXX 码位（纯 ASCII）——游标要塞进
+//                x-next-cursor 响应头，而响应头含中文会直接抛 ERR_INVALID_CHAR。
+//                解析端同时接受旧的原字形形式，8.18.0 发出的游标仍可继续用。
+export const SCHEMA_VERSION = '1.4.0';
 
 export const SCHEMA_POLICY =
   '响应体恒带 schemaVersion（含错误响应）。新增字段递增次版本，删字段或改类型递增主版本；' +
@@ -184,7 +187,7 @@ export const RESPONSE_FIELDS = {
   returned: { type: 'number', desc: '本页实际返回条数' },
   hasMore: { type: 'boolean', desc: '是否还有下一页' },
   nextOffset: { type: 'number', nullable: true, desc: '行号游标：下一页的 offset；没有下一页、或正在用 after 游标时为 null' },
-  nextCursor: { type: 'string', nullable: true, desc: '排序键游标：传回 after 即可取下一页；没有下一页时为 null。形如 strokes|4|水，前缀锁定排序键' },
+  nextCursor: { type: 'string', nullable: true, desc: '排序键游标：传回 after 即可取下一页；没有下一页时为 null。形如 strokes|4|U+6C34（字形段是码位，保证能放进响应头），前缀锁定排序键' },
   fields: { type: 'array', mayBeAbsent: true, desc: '本次投影请求的行键（只在给了 fields 参数时出现，顺序即响应里的键顺序）' },
   filters: { type: 'object', desc: '服务端实际生效的筛选条件（规范化之后）' },
   // 轴的筛选回显：单值回字符串、多值回数组（同轴「或」）。这种「一个字段两种形态」
@@ -382,6 +385,7 @@ export const ENDPOINTS = [
       '同一个轴可以给逗号分隔的多个值表示「或」（class=甲,乙）；跨轴仍是「且」。多值结果的顺序仍是全局排序（笔画升序），翻页游标照常可用。',
       'sort 换成非默认键时，每次查询要在该顺序的全局数组上过一遍谓词（实测约 0.6ms，O(55,000)）；备用顺序首次用到才建（7–14ms，之后 O(1) 取用）。默认的 strokes 走索引桶，不做额外排序（0.005ms 量级）。',
       '分页有两种游标：offset（第几行）与 after（上一页最后一条的排序键）。after 对数据变动更稳——新字入库不会让行号指错位置；两者互斥，混用返回 400。游标模式下 nextOffset 为 null、改用 nextCursor。',
+      'after 可以与导出格式（tsv/csv/jsonl）一起用。导出响应的体里没有地方放游标，所以游标走响应头 x-next-cursor（json 响应里体和头都有）。跨页拼接时客户端要去掉第 2 页起的表头——每一页都带表头。',
       'fields 只回请求的键、按请求的顺序，且只对 format=json 生效；导出格式的列由共享列定义定死，传 fields 会 400。',
       'groupBy 的 sort 只影响每组例字 sample 的取样顺序，**不影响分组排序**——分组恒按 count 降序（同数按 value 升序，缺值最后）。',
     ],

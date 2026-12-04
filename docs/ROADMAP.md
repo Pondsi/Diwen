@@ -7,7 +7,7 @@
 | 概念数 | 218,529（194 语义场） |
 | 语义审定覆盖 | verified **149,596** / 待定 67,353 ≈ **69.0%** |
 | abstract1 场占比 | 37.5%（两族一致写场 6,642 后） |
-| npm | `diwen@8.18.0` / `diwen-mcp@8.18.0` / `diwen-dsh@8.18.0`（下游依赖核心 `^8.18.0`；契约 schemaVersion 1.3.0） |
+| npm | `diwen@8.19.0` / `diwen-mcp@8.19.0` / `diwen-dsh@8.19.0`（下游依赖核心 `^8.19.0`；契约 schemaVersion 1.4.0） |
 | 许可 | 署名即用：任何使用/修改/再分发/引用片段都须保留作者 **Pondsi** |
 | API 文档站 | <https://pondsi.github.io/Diwen/>（GitHub Pages，由 `.github/workflows/pages.yml` 发布 `docs/api`） |
 | 回归 | run-all 720/0 + SELFTEST OK、standalone 71/71、typecheck 0（本机未装 tsc 时跳过） |
@@ -42,7 +42,7 @@
 - 噪声 NL 的 P1/P2/P4/P5
 - 分发渠道：Gitee / 镜像站 / 插件市场
 
-## P3 工程（round254 更新）
+## P3 工程（round255 更新）
 
 - ✅ `find` 预建倒排索引：单轴查询 O(命中数)，端到端 P95 135ms → 2.54ms（round250）
 - ✅ 响应契约 `schemaVersion` + 形状快照（round250，1.1.0 起含聚合例字）
@@ -59,7 +59,9 @@
 - ✅ Pages 部署加健康检查（round252b：artifact 可见性轮询 + 部署后 200 校验）
 - ✅ `/find` 的 `fields=` 投影与 `after`/`nextCursor` 游标翻页（round254）
 - ✅ 义阙判据全仓库单定义 `isGapSource`（round254）
-- ⬜ CLI 的 `--fields` / `--after`（round254 第五节建议 1）
+- ✅ CLI 的 `--fields` / `--after` 与 HTTP 对齐（round255）
+- ✅ 游标稳定性测试（合成索引，数据变更后旧游标仍正确，round255）
+- ✅ 导出响应 `x-next-cursor` 游标头（游标字形段改 U+XXXX 纯 ASCII，round255）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 ## 工程纪律（不变）
