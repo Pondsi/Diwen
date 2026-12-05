@@ -184,7 +184,13 @@ ${(() => {
     if (!fs.existsSync(ledgerPath)) return '_（尚无合并/去重执行记录）_';
     const L = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
     const rows = (L.merged || []).map((m, i) => `| ${i + 1} | ${m.surface} | 保留 \`${m.keep}\` ｜去重 \`${m.drop}\` | 概念 ${m.concept} |`).join('\n');
-    return `round263 已对 **${(L.merged || []).length}** 对**同概念重复义项**执行无损去重（keep 保留、drop 入台账可回滚；备份 ${L.backup}）：\n\n| # | 词 | 操作 | 概念 |\n|---|---|---|---|\n${rows}\n\n跨概念近重复按 CONCEPT-MERGE-DECISION 仍未合并（见候选表，其中同概念的已按上表去重）。`;
+    return `round263 已对 **${(L.merged || []).length}** 对**同概念重复义项**执行无损去重（keep 保留、drop 入台账可回滚；备份 ${L.backup}）：\n\n| # | 词 | 操作 | 概念 |\n|---|---|---|---|\n${rows}\n\n跨概念近重复需走 M1-M4 证明后才可合并（round264 起执行，见下）。
+${(() => {
+    const cm = path.join(ROOT, 'data', 'zh-concept-merged.json');
+    if (!fs.existsSync(cm)) return '';
+    const C = JSON.parse(fs.readFileSync(cm, 'utf8'));
+    return `\n**round264 跨概念合并（M1-M4 逐对证明后）**：${(C.merged || []).length} 对过线合并（drop 留 \`mergedInto\` 桩、词形表不动、义项引用重映射；台账 data/zh-concept-merged.json 可回滚）。证明器：\`node scripts/qa/concept-merge-m1m4.mjs prove|apply|report\`。`;
+  })()}`;
   })()}
 
 ## 四、再生成方式

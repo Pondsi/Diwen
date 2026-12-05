@@ -1,0 +1,797 @@
+{
+ "merged": [
+  {
+   "surface": "入侵",
+   "keepId": 5254,
+   "dropId": 10582,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "入侵#invade / 入侵#invasion"
+  },
+  {
+   "surface": "供奉",
+   "keepId": 46705,
+   "dropId": 5578,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "供奉#enshrine / 供奉#offering_worship"
+  },
+  {
+   "surface": "俗称",
+   "keepId": 5607,
+   "dropId": 5770,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "俗称#common_name / 俗称#be_commonly_called"
+  },
+  {
+   "surface": "具体",
+   "keepId": 4396,
+   "dropId": 3517,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "具体#concrete / 具体#specific"
+  },
+  {
+   "surface": "吉祥",
+   "keepId": 6242,
+   "dropId": 7308,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "吉祥#auspicious / 吉祥#lucky"
+  },
+  {
+   "surface": "师哥",
+   "keepId": 3728,
+   "dropId": 4004,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": [
+     {
+      "ref": "师哥#senior_apprentice",
+      "partner": "师兄#senior_apprentice",
+      "sim": 0.92
+     },
+     {
+      "ref": "self:师哥",
+      "partner": "师兄#senior_apprentice",
+      "sim": 0.92
+     },
+     {
+      "ref": "师兄#senior_apprentice",
+      "partner": "师哥#senior_apprentice",
+      "sim": 0.92
+     }
+    ]
+   },
+   "trigger": "师哥#senior_apprentice / 师哥#senior_fellow_apprentice"
+  },
+  {
+   "surface": "地面",
+   "keepId": 4374,
+   "dropId": 5749,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "地面#land_area / 地面#earth_surface"
+  },
+  {
+   "surface": "夺取",
+   "keepId": 4608,
+   "dropId": 5170,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "夺取#seize / 夺取#strive_for"
+  },
+  {
+   "surface": "奇特",
+   "keepId": 5802,
+   "dropId": 8654,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "奇特#peculiar / 奇特#strange"
+  },
+  {
+   "surface": "尖利",
+   "keepId": 14223,
+   "dropId": 78841,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "尖利#shrill_sound / 尖利#sharp_acute"
+  },
+  {
+   "surface": "往来",
+   "keepId": 3795,
+   "dropId": 3854,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "往来#intercourse / 往来#interact"
+  },
+  {
+   "surface": "循规蹈矩",
+   "keepId": 19332,
+   "dropId": 19331,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "循规蹈矩#follow_rules / 循规蹈矩#hidebound"
+  },
+  {
+   "surface": "方正",
+   "keepId": 8251,
+   "dropId": 21649,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "方正#square_shape / 方正#upright"
+  },
+  {
+   "surface": "操身行世",
+   "keepId": 23765,
+   "dropId": 102488,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "操身行世#conduct_self_in_world / 操身行世#cao_shen_xing_shi"
+  },
+  {
+   "surface": "语文",
+   "keepId": 6631,
+   "dropId": 89421,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "语文#language_literature / 语文#chinese_language_arts_course"
+  },
+  {
+   "surface": "识别",
+   "keepId": 5742,
+   "dropId": 9697,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "识别#recognize / 识别#distinguish_discern"
+  },
+  {
+   "surface": "脚本",
+   "keepId": 5694,
+   "dropId": 6336,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "脚本#script / 脚本#stage_screen_script"
+  },
+  {
+   "surface": "落地",
+   "keepId": 6152,
+   "dropId": 8580,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "落地#land / 落地#touch_down"
+  },
+  {
+   "surface": "学院",
+   "keepId": 3320,
+   "dropId": 3472,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "学院#standalone_specialized_college / 学院#college"
+  },
+  {
+   "surface": "悬灯结彩",
+   "keepId": 22149,
+   "dropId": 91781,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "悬灯结彩#festive_decoration / 悬灯结彩#hang_lanterns_decorate"
+  },
+  {
+   "surface": "热点",
+   "keepId": 5475,
+   "dropId": 41495,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "热点#hotspot / 热点#popular_site"
+  },
+  {
+   "surface": "一天",
+   "keepId": 6592,
+   "dropId": 6591,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "一天#one_day_duration / 一天#whole_day"
+  },
+  {
+   "surface": "出身",
+   "keepId": 4937,
+   "dropId": 27178,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "出身#origin / 出身#originate_from"
+  },
+  {
+   "surface": "阵容",
+   "keepId": 6283,
+   "dropId": 82114,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "阵容#lineup / 阵容#personnel_lineup"
+  },
+  {
+   "surface": "团结",
+   "keepId": 3554,
+   "dropId": 4628,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "团结#unity / 团结#unite"
+  },
+  {
+   "surface": "好看",
+   "keepId": 5339,
+   "dropId": 5737,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "好看#good_looking / 好看#pretty"
+  },
+  {
+   "surface": "把柄",
+   "keepId": 96454,
+   "dropId": 215960,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": [
+     {
+      "ref": "把手#handle",
+      "partner": "把柄#handle_of_leverage",
+      "sim": 0.5
+     },
+     {
+      "ref": "把子#handle",
+      "partner": "把柄#handle_of_leverage",
+      "sim": 0.67
+     },
+     {
+      "ref": "把柄#handle",
+      "partner": "把柄#handle_of_leverage",
+      "sim": 0.55
+     },
+     {
+      "ref": "把柄#handle_of_leverage",
+      "partner": "把子#handle",
+      "sim": 0.67
+     }
+    ]
+   },
+   "trigger": "把柄#handle / 把柄#handle_of_leverage"
+  },
+  {
+   "surface": "看到",
+   "keepId": 3498,
+   "dropId": 6305,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "看到#see / 看到#notice"
+  },
+  {
+   "surface": "结构",
+   "keepId": 3495,
+   "dropId": 3355,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "结构#gouzao / 结构#structure"
+  },
+  {
+   "surface": "运营商",
+   "keepId": 6074,
+   "dropId": 84253,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "运营商#operator / 运营商#business_operator"
+  },
+  {
+   "surface": "高层",
+   "keepId": 5492,
+   "dropId": 5854,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": [
+     {
+      "ref": "高层#high_level",
+      "partner": "高层#senior_leadership",
+      "sim": 0.54
+     },
+     {
+      "ref": "高层#senior_leadership",
+      "partner": "高层#high_level",
+      "sim": 0.54
+     }
+    ]
+   },
+   "trigger": "高层#high_level / 高层#senior_leadership"
+  },
+  {
+   "surface": "见到",
+   "keepId": 3457,
+   "dropId": 4302,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": [
+     {
+      "ref": "见到#meet",
+      "partner": "看见#see",
+      "sim": 0.5
+     },
+     {
+      "ref": "看见#see",
+      "partner": "见到#meet",
+      "sim": 0.5
+     }
+    ]
+   },
+   "trigger": "见到#meet / 见到#see"
+  },
+  {
+   "surface": "马尾",
+   "keepId": 21634,
+   "dropId": 21635,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "马尾#horse_tail / 马尾#ponytail"
+  },
+  {
+   "surface": "服役",
+   "keepId": 4089,
+   "dropId": 19388,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "服役#serve / 服役#military_service"
+  },
+  {
+   "surface": "才薄智浅",
+   "keepId": 23656,
+   "dropId": 23657,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "才薄智浅#shallow_wisdom / 才薄智浅#thin_talent"
+  },
+  {
+   "surface": "提起",
+   "keepId": 27243,
+   "dropId": 101037,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "提起#mention / 提起#bring_to_mind"
+  },
+  {
+   "surface": "上级",
+   "keepId": 4789,
+   "dropId": 5687,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "上级#superior / 上级#superior_person"
+  },
+  {
+   "surface": "首领",
+   "keepId": 33231,
+   "dropId": 207983,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "首领#group_leader / 首领#leader"
+  },
+  {
+   "surface": "日月",
+   "keepId": 5327,
+   "dropId": 6695,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": [
+     {
+      "ref": "日月#sun_moon",
+      "partner": "日月#time_days_months",
+      "sim": 0.58
+     },
+     {
+      "ref": "self:日月",
+      "partner": "日月#time_days_months",
+      "sim": 0.58
+     },
+     {
+      "ref": "日月#time_days_months",
+      "partner": "日月#sun_moon",
+      "sim": 0.58
+     }
+    ]
+   },
+   "trigger": "日月#sun_moon / 日月#time_days_months"
+  },
+  {
+   "surface": "眼光",
+   "keepId": 5269,
+   "dropId": 15080,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": [
+     {
+      "ref": "眼光#discernment",
+      "partner": "眼光#vision",
+      "sim": 0.5
+     },
+     {
+      "ref": "眼光#vision",
+      "partner": "眼光#discernment",
+      "sim": 0.5
+     },
+     {
+      "ref": "self:眼光",
+      "partner": "眼光#discernment",
+      "sim": 0.5
+     }
+    ]
+   },
+   "trigger": "眼光#discernment / 眼光#vision"
+  },
+  {
+   "surface": "青春",
+   "keepId": 5803,
+   "dropId": 64163,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": [
+     {
+      "ref": "青春#youth",
+      "partner": "青春#springtime",
+      "sim": 1
+     },
+     {
+      "ref": "青春#springtime",
+      "partner": "青春#youth",
+      "sim": 1
+     },
+     {
+      "ref": "self:春天",
+      "partner": "青春#youth",
+      "sim": 1
+     }
+    ]
+   },
+   "trigger": "青春#youth / 青春#springtime"
+  },
+  {
+   "surface": "一刻",
+   "keepId": 26256,
+   "dropId": 26488,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": [
+     {
+      "ref": "一刻#quarter_hour",
+      "partner": "片刻#short_time",
+      "sim": 0.57
+     },
+     {
+      "ref": "片刻#short_time",
+      "partner": "一刻#quarter_hour",
+      "sim": 0.57
+     }
+    ]
+   },
+   "trigger": "一刻#quarter_hour / 一刻#moment"
+  },
+  {
+   "surface": "一脚",
+   "keepId": 27643,
+   "dropId": 63411,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "一脚#one_kick / 一脚#foot_step"
+  },
+  {
+   "surface": "老汉",
+   "keepId": 6470,
+   "dropId": 6860,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "老汉#old_man / 老汉#old_man_self_ref"
+  },
+  {
+   "surface": "出手",
+   "keepId": 3977,
+   "dropId": 4823,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": [
+     {
+      "ref": "出手#act",
+      "partner": "出手#take_action",
+      "sim": 0.75
+     },
+     {
+      "ref": "出手#take_action",
+      "partner": "出手#act",
+      "sim": 0.75
+     }
+    ]
+   },
+   "trigger": "出手#act / 出手#take_action"
+  },
+  {
+   "surface": "增添",
+   "keepId": 3645,
+   "dropId": 3982,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "增添#add / 增添#increase"
+  },
+  {
+   "surface": "前途",
+   "keepId": 3758,
+   "dropId": 4292,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "前途#future / 前途#prospect"
+  }
+ ],
+ "format": "diwen-concept-merge/1",
+ "semanticApproval": false,
+ "role": "跨概念合并台账（M1-M4 过线对；drop 留 mergedInto 桩，可回滚）",
+ "policy": "M1 基数双射 + M2 同场同BFO + M3 无emic + M4 构式兼容；gold 冻结引用不破；id 不压实（桩保连续）",
+ "ts": "2026-12-05T01:30:43.365Z",
+ "backup": "tmp\\mimo-p1-work\\backup\\concept-merge-2026-12-05T01-30-37-333Z"
+}

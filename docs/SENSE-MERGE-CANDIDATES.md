@@ -374,7 +374,9 @@ round263 已对 **10** 对**同概念重复义项**执行无损去重（keep 保
 | 9 | 丧斧 | 保留 `lose_mentor_or_friend` ｜去重 `loss_of_teacher_or_friend` | 概念 32177 |
 | 10 | 高考 | 保留 `college_entrance_examination` ｜去重 `gaokao` | 概念 4698 |
 
-跨概念近重复按 CONCEPT-MERGE-DECISION 仍未合并（见候选表，其中同概念的已按上表去重）。
+跨概念近重复需走 M1-M4 证明后才可合并（round264 起执行，见下）。
+
+**round264 跨概念合并（M1-M4 逐对证明后）**：47 对过线合并（drop 留 `mergedInto` 桩、词形表不动、义项引用重映射；台账 data/zh-concept-merged.json 可回滚）。证明器：`node scripts/qa/concept-merge-m1m4.mjs prove|apply|report`。
 
 ## 四、再生成方式
 

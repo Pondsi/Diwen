@@ -36,7 +36,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 1. **语义审定**：✅ **可升级队列清零**。round261 尾批 55 义用 gemma3:12b + qwen3:8b + mimo-v2.6-flash 三族盲审（评审者授权全 ollama 模型 + MiMo 族），52 一致 + 2 超多数 + 1 补票升级，0 拦截。verified 现 **215,122 义 / 213,900 面**。规则不变：v5/v6（2/3 非同族超多数；修复后重投；提出修正者不得自批；semanticApproval=false）。
 2. **修复队列**：✅ 清零（round221 mimo 复审收尾 + round261 共识重算 repairedWaiting=0）。
 3. **剔除台账**：`data/zh-sense-candidates-rejected.json` 214 义（生造词/污染词），保留可回滚。
-4. **概念合并候选**：✅ 清单已出 **`docs/SENSE-MERGE-CANDIDATES.md`**（A 全等 + B 单族筛查 + C 级 gemma3 双族复筛 223 确认/115 否决）。**round263 执行**：10 对**同概念**重复义项无损去重（keep/drop 台账 `data/zh-sense-merged.json`，可回滚）；213 对**跨概念**近重复按 CONCEPT-MERGE-DECISION 仍不合并（概念级归 M1-M4 政策另行裁定）。
+4. **概念合并候选**：✅ 全链路完成（round263–264）。清单 A/B/C 三级筛选 → 10 对同概念义项去重（round263）→ **round264 主人裁定「逐对 M1-M4 证明后合并」**：213 对跨概念逐对证明（M1 语义互覆盖双族判定 + M2 同场同BFO + M3 无emic + M4 构式兼容 + gold/锁定引用安全闸），**47 对过线合并**（drop 留 mergedInto 桩、**词形表不动**（守缺陷 #111 防复发不变式）、义项引用重映射、台账 `data/zh-concept-merged.json` 可回滚），166 对未过线留档证明记录（多数为真实概念差异：处所/过程、宽/窄义，政策「大部分不可合并」应验）。
 
 ## P1.2 gold 重建（✅ ±3pp 已达成，round181 权威复算）
 
@@ -92,6 +92,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ 噪声 NL P1/P2/P4/P5 可插拔层（noise-layers.js，默认关）+ 校准实测 + P5 离线聚合器（round262）
 - ✅ 合并候选 C 级第二族复筛（gemma3:12b：双族确认 223 对 / 否决 115 对）+ dsh 真机验证 ALL PASS（round262）
 - ✅ 同概念重复义项去重 10 对（可逆台账）+ verifiedBy 形态统一（193,135 条字符串→对象）+ P1 三族 A/B（召回 8/8）（round263）
+- ✅ 跨概念合并 M1-M4 逐对证明：47 对过线合并（桩式、词形不动）+ 166 对证明留档（round264）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 **工程侧可执行计划已收口**（round261 数据侧也收口：P1 队列清零、P1.2 ±3pp 早已达成、合并候选清单已出）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND261.md 第五节。

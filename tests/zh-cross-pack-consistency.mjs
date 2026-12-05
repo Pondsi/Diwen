@@ -43,6 +43,8 @@ for (const [word, lang, id] of locked) {
 }
 
 // 3) 两个包都必须覆盖全部概念
+// round264 注：概念合并采用「词形不动、桩经 mergedInto 解引用」口径（防缺陷 #111 词形改指），
+// 因此原始覆盖不变式原样成立，不需要存活集改写。
 const roots = JSON.parse(fs.readFileSync(new URL('../data/roots.json', import.meta.url), 'utf8'));
 const allIds = new Set(roots.map((r) => r.id));
 assert.equal(new Set(Object.values(zh)).size, allIds.size, 'zh 覆盖不全');
