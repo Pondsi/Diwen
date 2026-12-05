@@ -62,7 +62,8 @@ const TOOLS = [
     name: 'diwen_describe',
     description:
       '迪文概念 ID → 中文唯一释义（公理①）。返回 {ok, id, coord, lemma_zh, field, bfo_type, nsm, pinyin, ' +
-      'definitions, slots, semanticApproval}；semanticApproval 恒 false。ID 不存在时 ok:false 且 isError:true。',
+      'definitions, slots, semanticApproval}；semanticApproval 恒 false。ID 不存在时 ok:false 且 isError:true。' +
+      '概念合并桩（mergedInto）自动解引用到存活概念，此时返回 resolvedFrom=所问的桩 id。',
     inputSchema: {
       type: 'object',
       properties: {

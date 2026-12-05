@@ -294,12 +294,19 @@ export function describeConcept(id, opts = {}) {
   const lex = opts.lex || loadLexicon();
   const candidates = opts.candidates || loadCandidates();
   const idx = rootIndex(lex);
-  const root = idx.byId.get(id);
+  let root = idx.byId.get(id);
   if (!root) return { ok: false, error: '概念不存在:' + id, semanticApproval: false };
+  // round266：合并桩解引用——问的是桩（mergedInto），描述落到存活概念，
+  // 并如实带 resolvedFrom（你问的原始 id）；getId 语义不受影响（桩仍可查原始记录）。
+  let resolvedFrom = null;
+  if (root.mergedInto != null && typeof lex.resolveConcept === 'function') {
+    const target = lex.resolveConcept(id);
+    if (target && target.id !== id) { resolvedFrom = id; root = target; }
+  }
   const definitions = [];
   for (const e of candidates.entries || []) {
     for (const s of e.senses || []) {
-      if (s.concept === id) {
+      if (s.concept === root.id) {
         definitions.push({ surface: e.surface, sense_key: s.sense_key, pinyin: s.pinyin || null, definitionZh: s.definitionZh || null, example: s.example || null, source: s.source || null });
       }
     }
@@ -309,7 +316,8 @@ export function describeConcept(id, opts = {}) {
     s4: 'INF', s5: 'LG', s6: p.role === 'C' ? 'PRED' : 'ARG', s7: 'N',
   }));
   return {
-    ok: true, id, s3a: root.s3a, s3b: root.s3b, coord: (root.s3a != null && root.s3b != null) ? root.s3a + ':' + root.s3b : null,
+    ok: true, id: root.id, s3a: root.s3a, s3b: root.s3b, coord: (root.s3a != null && root.s3b != null) ? root.s3a + ':' + root.s3b : null,
+    ...(resolvedFrom != null ? { resolvedFrom } : {}),
     lemma_zh: root.lemma_zh, field: root.field, bfo_type: root.bfo_type, nsm: root.nsm,
     pinyin: root.pinyin || null, definitions, slots, semanticApproval: false,
   };

@@ -3,6 +3,7 @@
 //   自一致性投票从 id-token 解码脆弱性恢复（防复发守卫）；模型不可用/非法→确定性保底；迪文→中文唯一释义；可渲染。
 // 机械规范通过 ≠ 语义批准；semanticApproval=false。
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { mapChinese, describeConcept, fillContractToDoc, loadCandidates } from '../src/mapping/pipeline.js';
 import { loadLexicon } from '../src/lexicon/index.js';
 import { rootIndex, validateFillContract } from '../src/mapping/fill-contract.js';
@@ -127,6 +128,21 @@ const invalidMock = async (prompt) => { const { id } = parseCase(prompt); return
   assert.equal(d2.lemma_zh, '脸');
   assert(d2.definitions.some((x) => x.sense_key === 'face'));
   assert.equal(describeConcept(999999).ok, false);
+}
+
+// I2. 合并桩解引用（round266）：问桩 → 落到存活概念并带 resolvedFrom；问存活概念无 resolvedFrom
+{
+  const ledgerPath = new URL('../data/zh-concept-merged.json', import.meta.url);
+  if (fs.existsSync(ledgerPath)) {
+    const m = JSON.parse(fs.readFileSync(ledgerPath, 'utf8')).merged[0];
+    const stub = describeConcept(m.dropId);
+    assert.equal(stub.ok, true, '问桩不得报概念不存在');
+    assert.equal(stub.id, m.keepId, '桩描述须落到 keep');
+    assert.equal(stub.resolvedFrom, m.dropId, 'resolvedFrom 须回所问桩 id');
+    const live = describeConcept(m.keepId);
+    assert.equal(live.resolvedFrom, undefined, '存活概念不得带 resolvedFrom');
+    assert.equal(live.lemma_zh, stub.lemma_zh, '桩与 keep 描述同义');
+  }
 }
 
 // J. 契约可渲染（fillContractToDoc → SVG → 多词往返）

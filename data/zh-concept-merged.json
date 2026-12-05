@@ -227,6 +227,20 @@
    "trigger": "识别#recognize / 识别#distinguish_discern"
   },
   {
+   "surface": "脚本",
+   "keepId": 5694,
+   "dropId": 6336,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "脚本#script / 脚本#stage_screen_script"
+  },
+  {
    "surface": "落地",
    "keepId": 6152,
    "dropId": 8580,
@@ -295,6 +309,20 @@
     "matched": []
    },
    "trigger": "一天#one_day_duration / 一天#whole_day"
+  },
+  {
+   "surface": "出身",
+   "keepId": 4937,
+   "dropId": 27178,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "出身#origin / 出身#originate_from"
   },
   {
    "surface": "阵容",
@@ -400,6 +428,20 @@
     "matched": []
    },
    "trigger": "结构#gouzao / 结构#structure"
+  },
+  {
+   "surface": "运营商",
+   "keepId": 6074,
+   "dropId": 84253,
+   "tier": "B",
+   "proof": {
+    "M1": true,
+    "M2": true,
+    "M3": true,
+    "M4": true,
+    "matched": []
+   },
+   "trigger": "运营商#operator / 运营商#business_operator"
   },
   {
    "surface": "高层",
@@ -736,6 +778,6 @@
  "semanticApproval": false,
  "role": "跨概念合并台账（M1-M4 过线对；drop 留 mergedInto 桩，可回滚）",
  "policy": "M1 基数双射 + M2 同场同BFO + M3 无emic + M4 构式兼容；gold 冻结引用不破；id 不压实（桩保连续）",
- "ts": "2026-12-05T02:55:23.798Z",
- "backup": "tmp\\mimo-p1-work\\backup\\concept-merge-2026-12-05T02-55-18-161Z"
+ "ts": "2026-12-05T03:49:25.971Z",
+ "backup": "tmp\\mimo-p1-work\\backup\\concept-merge-2026-12-05T03-49-19-744Z"
 }

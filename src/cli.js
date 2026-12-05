@@ -453,6 +453,7 @@ export async function run(argv = process.argv.slice(2)) {
       const d = describeConcept(id);
       if (!d.ok) { console.log(d.error); return 1; }
       console.log(`迪文概念 ${d.id}（${d.coord}）→ 中文：${d.lemma_zh}`);
+      if (d.resolvedFrom != null) console.log(`（合并桩 ${d.resolvedFrom} 已并入本概念；原始 id 可查但语义收敛于此）`);
       console.log(`语义场: ${d.field}  本体: ${d.bfo_type}  NSM: ${(d.nsm || []).join(',')}${d.pinyin ? '  读音:' + d.pinyin : ''}`);
       if (d.definitions.length) {
         console.log('词典释义:');
