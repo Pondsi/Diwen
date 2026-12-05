@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { symbolicContradiction, correctHypothesis, misuseCheck, mapChineseNoise } from '../src/mapping/noise-gate.js';
-import { cscEnsemble, misuseCheckNLI, discourseContradiction, splitSentences, recordNoiseEvent, runNoiseLayers } from '../src/mapping/noise-layers.js';
+import { cscEnsemble, misuseCheckNLI, discourseContradiction, splitSentences, recordNoiseEvent, runNoiseLayers, inConfusionSet } from '../src/mapping/noise-layers.js';
 import { loadLexicon } from '../src/lexicon/index.js';
 import { loadCandidates } from '../src/mapping/pipeline.js';
 const lex = loadLexicon();
@@ -148,4 +148,19 @@ const W = (surface, lemma_zh, extra = {}) => ({ surface, root: { id: 1, lemma_zh
   assert.equal(r.layers.p1, 'off', '无模型时 P1 默认关');
   ok();
 }
-console.log(JSON.stringify({ passed, total: passed, role: '迪文噪声门（P0符号soundness+L1纠正门控+L3误用+P1/P2/P4/P5层+编排保原文）', semanticApproval: false }));
+
+// 14) S3 混淆集门（round269）：孪生判据 + strictConfusion 只放行混淆孪生改写
+{
+  assert.equal(inConfusionSet('已经', '己经'), true, '己/已是混淆孪生');
+  assert.equal(inConfusionSet('按歩就班', '按部就班'), false, '歩/部不是孪生（多字符改写不在混淆集）');
+  assert.equal(inConfusionSet('在见', '再见'), true, '在/再 是孪生');
+  assert.equal(inConfusionSet('一样', '一样'), false, '相同串不算改写');
+  assert.equal(inConfusionSet('abc', 'abd'), false, '非中文孪生对须拒');
+  const mk = (corrected, conf) => ({ label: 'm', call: async () => JSON.stringify({ results: [{ surface: '己经', corrected, confidence: conf }] }) });
+  const strict = await cscEnsemble('他己经走了', ['己经'], { lex, models: [mk('已经', 0.95), mk('已经', 0.95)], strictConfusion: true });
+  assert.equal(strict.suggestions.length, 1, '孪生改写须过 strictConfusion 门');
+  const blocked = await cscEnsemble('他己经走了', ['己经'], { lex, models: [mk('按部就班', 0.95), mk('按部就班', 0.95)], strictConfusion: true });
+  assert.equal(blocked.suggestions.length, 0, '非孪生改写须被 strictConfusion 拦下');
+  ok();
+}
+console.log(JSON.stringify({ passed, total: passed, role: '迪文噪声门（P0符号soundness+L1纠正门控+L3误用+P1/P2/P4/P5层+S3混淆集门+编排保原文）', semanticApproval: false }));

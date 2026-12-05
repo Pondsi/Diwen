@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { startServer } from '../src/server.mjs';
+import { SCHEMA_VERSION } from '../src/api-spec.mjs';
 
 let passed = 0;
 const ok = () => { passed += 1; };
@@ -337,9 +338,20 @@ try {
     ok();
   }
 
+  // 26) round269 S4 加固：超长 URL → 414；响应带 nosniff（OWASP 基线头）
+  {
+    const long = base + '/' + 'a'.repeat(9000);
+    const r414 = await fetch(long);
+    assert.equal(r414.status, 414, '超长 URL 须 414');
+    const r = await fetch(base + '/health');
+    assert.equal(r.headers.get('x-content-type-options'), 'nosniff', '响应须带 nosniff');
+    assert.equal(r.headers.get('x-schema-version'), SCHEMA_VERSION, '版本头保持');
+    ok();
+  }
+
 } finally {
   await new Promise(res => server.close(res));
 }
 
 console.log(`字义服务端点通过 ${passed} 项`);
-if (passed !== 25) { console.error(`期望 25 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 26) { console.error(`期望 26 项，实为 ${passed} 项`); process.exit(1); }

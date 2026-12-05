@@ -85,6 +85,8 @@ function sendBuf(res, { status = 200, buf, type, etag, cacheState = null, extraH
     'content-type': type,
     // no-cache = 允许存但每次回源校验；配合 ETag 可拿 304，省掉重复传输。
     'cache-control': status === 200 ? 'no-cache' : 'no-store',
+    // round269 S4：禁 MIME 嗅探（OWASP 安全响应头基线）
+    'x-content-type-options': 'nosniff',
     etag,
     // 响应契约版本也走响应头：CSV/TSV 这类非 JSON 响应体里没地方写它。
     'x-schema-version': SCHEMA_VERSION,
@@ -152,6 +154,10 @@ const JSON_TYPE = 'application/json; charset=utf-8';
 
 export function createServer() {
   return http.createServer((req, res) => {
+    // round269 S4：URL 长度上限（8KB）——超长 URL 直接 414，不进解析（OWASP 请求尺寸约束）
+    if ((req.url || '').length > 8192) {
+      return sendJson(res, 414, { error: 'url too long' }, true);
+    }
     let url;
     try { url = new URL(req.url, 'http://localhost'); }
     catch { return sendJson(res, 400, { error: 'bad url' }, true); }
@@ -435,6 +441,10 @@ export function resetCache() {
 
 export function startServer({ port = 7788, host = '127.0.0.1' } = {}) {
   const srv = createServer();
+  // round269 S4 加固（OWASP 对齐）：慢速攻击面收敛——头超时 10s / 请求总超时 30s / keep-alive 5s。
+  srv.headersTimeout = 10000;
+  srv.requestTimeout = 30000;
+  srv.keepAliveTimeout = 5000;
   return new Promise((resolve, reject) => {
     srv.once('error', reject);
     srv.listen(port, host, () => {

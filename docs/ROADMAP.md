@@ -97,6 +97,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ 4 对分歧五裁判终裁（3 重合并 / 1 维持回滚 → 终态 **46 对**）+ resolveConcept 暴露 MCP/CLI（describeConcept 解引用）+ P5 影子闭环演练（round266）
 - ✅ 扩展区释义「缺证据」复核（round267）：Unihan kDefinition 只覆盖义阙字 72/11,300（0.6%），英文注不能当辞书释义——阻塞成立并留档；P5 账本来源标签（test/shadow/prod 分组，阈值判定只认 shadow/prod）
 - ✅ /stats dataQuality 披露（kDefinition 覆盖对外可查，SCHEMA_VERSION 1.4.0→1.5.0 加法字段）+ 167 对未合并概念的 typed link 表（data/zh-concept-links.json，双族同判定型 35 / 分歧保留双票 132）（round268）
+- ✅ 全面体检 + 联网调研 5 方案数学论证择优（round269）：S1 WMV 裁判校准加权（lfm3 p̂=0.898 / mimo p̂=0.880，零权回退）+ S2 Fellegi-Sunter 合并证据分（defMid −2.92 反证，uncertain 132 按 W 排序）+ S3 CSC 混淆集门 strictConfusion（41 对孪生，改写空间坍缩到 ≤4）+ S4 HTTP 加固（414/nosniff/三超时）；S5 启动懒加载不做留档（摊销 327/N ms 风险>收益）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 **工程侧可执行计划已收口**（round261 数据侧也收口：P1 队列清零、P1.2 ±3pp 早已达成、合并候选清单已出）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND261.md 第五节。
