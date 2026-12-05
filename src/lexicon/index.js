@@ -74,6 +74,15 @@ export function buildIndex(roots) {
     byField,
     getPair: (s3a, s3b) => byPair.get(`${s3a}:${s3b}`) ?? null,
     getId: (id) => byId.get(id) ?? null,
+    // round264 概念合并桩解引用：跟 mergedInto 链到存活概念（16 步上限防环）。
+    // getId 保持原始 id 稳定（桩可查），语义收敛用 resolveConcept。
+    resolveConcept: (id) => {
+      let cur = byId.get(id) ?? null;
+      for (let i = 0; cur && cur.mergedInto != null && i < 16; i += 1) {
+        cur = byId.get(cur.mergedInto) ?? null;
+      }
+      return cur && cur.mergedInto == null ? cur : null;
+    },
     fields: () => [...byField.keys()],
   };
 }

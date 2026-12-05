@@ -376,7 +376,7 @@ round263 已对 **10** 对**同概念重复义项**执行无损去重（keep 保
 
 跨概念近重复需走 M1-M4 证明后才可合并（round264 起执行，见下）。
 
-**round264 跨概念合并（M1-M4 逐对证明后）**：47 对过线合并（drop 留 `mergedInto` 桩、词形表不动、义项引用重映射；台账 data/zh-concept-merged.json 可回滚）。证明器：`node scripts/qa/concept-merge-m1m4.mjs prove|apply|report`。
+**round264 跨概念合并（M1-M4 逐对证明后）**：43 对过线合并（drop 留 `mergedInto` 桩、词形表不动、义项引用重映射；台账 data/zh-concept-merged.json 可回滚）。证明器：`node scripts/qa/concept-merge-m1m4.mjs prove|apply|report`。
 
 ## 四、再生成方式
 
