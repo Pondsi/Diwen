@@ -136,8 +136,9 @@ const W = (surface, lemma_zh, extra = {}) => ({ surface, root: { id: 1, lemma_zh
 }
 // 13) P5 账本只记不记原文 + runNoiseLayers 编排保原文（公理④）
 {
-  const ev = recordNoiseEvent({ text: '这是原文不得落盘', flagCounts: { MISUSE: 1 }, suggestions: 0, modelUsed: ['mock'] });
+  const ev = recordNoiseEvent({ text: '这是原文不得落盘', flagCounts: { MISUSE: 1 }, suggestions: 0, modelUsed: ['mock'], source: 'test' });
   assert.equal(ev.semanticApproval, false, '账本 semanticApproval 恒 false');
+  assert.equal(ev.source, 'test', '账本须带来源标签（round267：聚合按来源分组，夹具不混统计）');
   assert.equal(typeof ev.textHash, 'string', '只留哈希不留原文');
   assert.ok(!('text' in ev) && !JSON.stringify(ev).includes('不得落盘'), '原文不得进账本（隐私）');
   const r = await runNoiseLayers('他打开了门', { model: 'off', models: [], lex, candidates, record: false });

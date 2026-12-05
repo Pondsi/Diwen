@@ -20,31 +20,37 @@ if (!fs.existsSync(LEDGER)) {
 }
 const events = fs.readFileSync(LEDGER, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 const flagTotals = {};
+const bySource = {};
 let suggestions = 0;
 for (const e of events) {
-  for (const [k, v] of Object.entries(e.flagCounts || {})) flagTotals[k] = (flagTotals[k] || 0) + v;
+  const src = e.source || 'unknown';
+  if (!bySource[src]) bySource[src] = { events: 0, flagTotals: {} };
+  bySource[src].events += 1;
+  for (const [k, v] of Object.entries(e.flagCounts || {})) {
+    flagTotals[k] = (flagTotals[k] || 0) + v;
+    bySource[src].flagTotals[k] = (bySource[src].flagTotals[k] || 0) + v;
+  }
   suggestions += e.suggestions || 0;
 }
-const n = events.length;
+// 阈值建议只看 shadow/prod 来源（test 夹具与打标前的 unknown 不参与判定）
+const gateEvents = events.filter((e) => e.source === 'shadow' || e.source === 'prod');
+const n = gateEvents.length;
 const report = {
   semanticApproval: false,
-  role: 'P5 自进化离线聚合（只产建议不自动应用）',
-  events: n,
+  role: 'P5 自进化离线聚合（只产建议不自动应用；按来源分组，阈值判定只用 shadow/prod）',
+  events: events.length,
+  bySource,
   flagTotals,
   suggestionsAccepted: suggestions,
-  // 建议规则（启发式，人工批准才生效）：
-  //  · CORRECTED 占比 > 20% → 提示收紧 P1 一致门/置信阈值（疑似过度纠正）
-  //  · MISUSE 占比 > 30% → 提示收紧 P2 全体一致门（疑似过宽）
-  //  · 零 flag 事件占比 > 90% → 提示层可能失效（传输/解析失败检查）
   suggestionsList: [],
 };
-const corrected = flagTotals.CORRECTED || 0;
-const misuse = flagTotals.MISUSE || 0;
-const zeroFlag = events.filter((e) => Object.keys(e.flagCounts || {}).length === 0).length;
+const corrected = gateEvents.reduce((a, e) => a + ((e.flagCounts || {}).CORRECTED || 0), 0);
+const misuse = gateEvents.reduce((a, e) => a + ((e.flagCounts || {}).MISUSE || 0), 0);
+const zeroFlag = gateEvents.filter((e) => Object.keys(e.flagCounts || {}).length === 0).length;
 if (n > 0 && corrected / n > 0.2) report.suggestionsList.push('CORRECTED 事件占比 ' + Math.round((corrected / n) * 100) + '% > 20%：建议收紧 P1 agreementNeed 或 threshold（须人工批准后改 src/mapping/noise-layers.js）');
 if (n > 0 && misuse / n > 0.3) report.suggestionsList.push('MISUSE 事件占比 ' + Math.round((misuse / n) * 100) + '% > 30%：建议检查 P2 判据（须人工批准）');
 if (n > 0 && zeroFlag / n > 0.9) report.suggestionsList.push('零 flag 事件占比 ' + Math.round((zeroFlag / n) * 100) + '% > 90%：检查模型传输/JSON 解析是否静默失败');
-if (!report.suggestionsList.length) report.suggestionsList.push('无阈值调整建议（当前分布健康）');
+if (!report.suggestionsList.length) report.suggestionsList.push('无阈值调整建议（shadow/prod 分布健康）');
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(report, null, 1) + '\n');

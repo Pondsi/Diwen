@@ -61,6 +61,7 @@ for (const c of corpus) {
     lex,
     models: ['gemma3:12b', 'qwen3:8b', mimoModel],
     record: true,
+    eventSource: 'shadow',
     model: 'off', baseModel: 'off',
     misuseNLI: c.kind === 'clean', // 影子演练：误用门只在干净句上测 FPR，控制时长
   });
