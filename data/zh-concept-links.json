@@ -2,14 +2,13 @@
  "format": "diwen-concept-links/1",
  "semanticApproval": false,
  "role": "未合并跨概念对的类型化链接（CONCEPT-MERGE-DECISION §3：部分重叠类型化链接、不共享 ID；非合并裁定）",
- "policy": "双族（mimo-v2.6-flash + qwen3:8b）同判才定型；分歧对经五裁判终裁：tier1 同类 ≥3 票定型，tier2 唯一众数+F-S 符号同轴定型；其余 uncertain（二元校准权重只作敏感度披露，不破关系类平局）。链接只标注关系，不改任何 ID/词形/义项",
- "ts": "2026-12-05T12:25:29.546Z",
+ "policy": "双族同判定型；分歧对五裁判终裁（majority3 / plurality+FS）；余对 mimo-synthesis 精读裁定（定义为准、票面为证、F-S 为参）。链接只标注关系，不改任何 ID/词形/义项",
+ "ts": "2026-12-05T14:26:41.307Z",
  "counts": {
-  "distinct": 53,
-  "overlap": 18,
-  "narrower-a": 26,
-  "uncertain": 69,
-  "narrower-b": 1
+  "distinct": 50,
+  "overlap": 55,
+  "narrower-b": 34,
+  "narrower-a": 28
  },
  "links": [
   {
@@ -50,7 +49,7 @@
    "surface": "假定",
    "a": 4094,
    "b": 2290,
-   "relation": "narrower-a",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "distinct",
     "qwen3:8b": "narrower-a",
@@ -60,20 +59,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": -6.308,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "假定 含行为义（姑且认定，Process）与前提义；假说 为命题（Object）。共享「暂定命题」核但互不包含：假说 是待验证解释、假定 是论证前提 → 交叉。F-S 的 BFO 不一致是对的。"
    }
   },
   {
    "surface": "光明",
    "a": 5493,
    "b": 14145,
-   "relation": "distinct",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -83,20 +79,17 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": 3.478,
-    "unweighted": "distinct",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "定义近重复核：共享「明亮/喻正义有希望」核心，但 亮光 独有「暗处显现的光线」义、光明 独有「明亮状态」义 → 交叉。F-S defHigh=1 判近是对的，票面 3:2 distinct 低估了共享核心。"
    }
   },
   {
    "surface": "全力",
    "a": 5635,
    "b": 3587,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -106,20 +99,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "全力 = {全部力量（名词）, 用尽全力去做}；努力 = 用尽力量去做（全力 的动词义）→ B⊂A。"
    }
   },
   {
    "surface": "共同",
    "a": 3510,
    "b": 3445,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -129,13 +119,10 @@
    },
    "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": 1.471,
-    "unweighted": "distinct",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "共同 = {结合/共同参与, 属于大家的}；共同的 = 共同拥有使用承担（即共同 第二义的专指）→ B⊂A。"
    }
   },
   {
@@ -209,7 +196,7 @@
    "surface": "大胆",
    "a": 3890,
    "b": 406,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -219,13 +206,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "大胆（敢于冒险果断）与 勇敢（不怕危险困难）扩展大量交叉但各有侧重 → 交叉。"
    }
   },
   {
@@ -255,7 +239,7 @@
    "surface": "大片",
    "a": 4270,
    "b": 38494,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "distinct",
     "qwen3:8b": "narrower-a",
@@ -264,13 +248,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -6.308,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "大片=面积广的（性质 Quality），大片区域=辽阔的区域（区域实体）——扩展不相交（性质≠实体）但相关 → distinct。"
    }
   },
   {
@@ -300,7 +281,7 @@
    "surface": "大会",
    "a": 3519,
    "b": 311,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -310,13 +291,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.308,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "大会（规模盛大的会议）与 会议（为讨论重要事项召开的大型正式集会）定义近同义 → 交叉。"
    }
   },
   {
@@ -334,7 +312,7 @@
    "surface": "工夫",
    "a": 6156,
    "b": 3319,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -344,13 +322,10 @@
    },
    "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -1.782,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "工夫 = {时间, 本领造诣}；时间 = 时间总称。时间义交叉，造诣义出外 → 交叉。"
    }
   },
   {
@@ -379,7 +354,7 @@
    "surface": "尖利",
    "a": 14223,
    "b": 78841,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -389,20 +364,17 @@
    },
    "notMerged": "round265 独立复核否决（mimo-v2.6-flash 显式判 keep 未覆盖 drop 义涵；有损即回滚）",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": 1.471,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "共享「声音尖锐刺耳」核；刺耳 独有「难听/使人不舒服」贬义、尖利 独有「锋利锐利」义且声音义带「清脆」——语用色彩冲突互不包含 → 交叉。与 round265 有损回滚裁定一致。"
    }
   },
   {
    "surface": "失足",
    "a": 18726,
    "b": 9812,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -411,13 +383,10 @@
    },
    "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "失足 = {脚踩空滑倒, 喻犯大错/堕落}；堕落 = 思想行为变坏（失足 比喻义）→ B⊂A。"
    }
   },
   {
@@ -435,7 +404,7 @@
    "surface": "寿命",
    "a": 5651,
    "b": 50466,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -445,13 +414,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -1.782,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "寿命 = {生存年限, 物品使用期限}；使用寿命 = 器物失效前时长（寿命 第二义）→ B⊂A。"
    }
   },
   {
@@ -558,7 +524,7 @@
    "surface": "开设",
    "a": 6217,
    "b": 7283,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -567,20 +533,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -6.435,
-    "unweighted": "narrower-b",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "开设（设立机构/抽象设置/参数设定）与 开办（建立并运转机构事业）交叉于设立机构义，各有外延 → 交叉。"
    }
   },
   {
    "surface": "弥补",
    "a": 6524,
    "b": 24677,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -590,20 +553,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "弥补（补足欠缺/挽回损失）与 补足（补足不足使完整）共享补足核；弥补 独有挽回损失义 → 交叉。"
    }
   },
   {
    "surface": "心窝",
    "a": 19823,
    "b": 88898,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -612,13 +572,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -5.162,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "心口 = {胸骨下端凹陷（心口窝）, 心脏部位/胸口}；心窝 = 胸口正中凹陷处（心口 第一义）→ B⊂A。"
    }
   },
   {
@@ -648,7 +605,7 @@
    "surface": "攻克",
    "a": 6357,
    "b": 83490,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -658,20 +615,17 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -1.909,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "攻克 = {解决难题, 攻下据点}；攻下 = 武力攻下（攻克 第二义）→ B⊂A。"
    }
   },
   {
    "surface": "早熟",
    "a": 18430,
    "b": 18431,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "distinct",
@@ -681,20 +635,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -1.782,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "早熟 = {生理早熟, 心理早熟, 喻才能早露}；早慧 = 心智成熟早（早熟 心理义）→ B⊂A。"
    }
   },
   {
    "surface": "支柱",
    "a": 3712,
    "b": 5767,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -703,13 +654,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -9.688,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "支柱 = {支撑柱子, 喻中坚力量}；骨干 = 起主要支撑作用的人或事物（支柱 比喻义）→ B⊂A。"
    }
   },
   {
@@ -749,13 +697,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": -3.055,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "维持：机关（办理事务的部门/机构）是 机构（行使管理服务职能的组织）的类型 → A⊂B。"
    }
   },
   {
@@ -818,7 +763,7 @@
    "surface": "状元",
    "a": 5907,
    "b": 1662,
-   "relation": "narrower-a",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -828,20 +773,18 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": -9.688,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "按字面定义 B（冠军）释义「科举殿试一甲第一名」= A 的第一义 → B⊂A，方向纠正。⚠ 数据缺陷：冠军 释义疑似失真（描述的是状元，冠军 通常指竞赛第一名），建议修 B 定义后复核。",
+    "defFlag": "B 侧定义疑似失真"
    }
   },
   {
    "surface": "王牌",
    "a": 21395,
    "b": 21396,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "distinct",
@@ -851,20 +794,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -5.162,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "王牌 = {牌戏最大牌, 喻最强者}；杀手锏 = 喻最有力人物/手段（王牌 比喻义）→ B⊂A。"
    }
   },
   {
    "surface": "私信",
    "a": 5868,
    "b": 69292,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -874,20 +814,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.308,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "私信=私人信件/消息（产品 GDC），发私信=发送私人信息（行为 Process）→ 扩展不相交但同源 → distinct。"
    }
   },
   {
    "surface": "立体",
    "a": 6542,
    "b": 49609,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -896,13 +833,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -1.782,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "立体（名）= 三维体/多层次事物；几何体 = 三维空间形体（立体 的数学子类）→ B⊂A。票面 2:2 方向分裂。"
    }
   },
   {
@@ -943,7 +877,7 @@
    "surface": "负责",
    "a": 3497,
    "b": 3374,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "overlap",
@@ -953,20 +887,17 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": 1.471,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "负责 = {担负责任, 认真尽责}；尽责 = 认真可靠尽到责任（负责 第二义）→ B⊂A。"
    }
   },
   {
    "surface": "采购",
    "a": 3604,
    "b": 27300,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -975,13 +906,10 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": 1.471,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "采购 = 单位/家庭/个人选购物资（广义）；采购活动 = 职务性购买活动（狭义）→ B⊂A。票面 2:2 方向分裂，按定义含关系定。"
    }
   },
   {
@@ -999,7 +927,7 @@
    "surface": "释放",
    "a": 5189,
    "b": 6664,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "distinct",
@@ -1009,13 +937,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "放出 定义②含「放出被拘禁者」+定义①含能量物质放出 = 释放 全部两义；放出 另有发出声光信号义 → A⊂B。"
    }
   },
   {
@@ -1056,7 +981,7 @@
    "surface": "事务",
    "a": 4438,
    "b": 3588,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "overlap",
@@ -1065,20 +990,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -3.055,
-    "unweighted": "narrower-b",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "业务（经营事项/专业工作）与 事务（要做的事）交叉：业务 的「专业工作」义可超出事务范畴，事务 的非业务事项又出外 → 交叉。"
    }
   },
   {
    "surface": "亲人",
    "a": 5982,
    "b": 68184,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "distinct",
@@ -1088,20 +1010,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -5.162,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "亲人 = {直系亲属/配偶, 关系亲密的人}；贴心人 = 关系亲密感情深厚的人（亲人 第二义）→ B⊂A。"
    }
   },
   {
    "surface": "交往",
    "a": 3795,
    "b": 17784,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -1111,13 +1030,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "交往 = 人际来往（广）；谈恋爱 = 建立恋爱关系（交往 的恋爱子类；B 定义②是上位释语）→ B⊂A。"
    }
   },
   {
@@ -1147,7 +1063,7 @@
    "surface": "主张",
    "a": 4359,
    "b": 4449,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "narrower-a",
@@ -1156,13 +1072,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "观点 = 对事物的固定看法（广）；主张 = 对如何行动的见解（行动类看法）→ A⊂B。"
    }
   },
   {
@@ -1180,7 +1093,7 @@
    "surface": "劳动力",
    "a": 4717,
    "b": 23712,
-   "relation": "narrower-a",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -1190,13 +1103,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": -6.308,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "劳动力 = {劳动能力, 有劳动能力的人}；劳动能力 = 单一能力义 → B⊂A，方向纠正（票面 3:2 narrower-a 弄反了包含方向）。"
    }
   },
   {
@@ -1214,7 +1124,7 @@
    "surface": "功力",
    "a": 6350,
    "b": 4098,
-   "relation": "distinct",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -1224,13 +1134,10 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": 1.471,
-    "unweighted": "distinct",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "本领 定义③「积累的功夫与能力」即 功力 的核心义 → 交叉：本领 更宽（一般习得能力），功力 独有「功效」义。"
    }
   },
   {
@@ -1282,7 +1189,7 @@
    "surface": "定义",
    "a": 3622,
    "b": 11910,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "overlap",
@@ -1291,13 +1198,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -1.782,
-    "unweighted": "tie",
-    "weightedSensitivity": "overlap"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "定义=说明（产品，GDC），界定=划定范围（行为，Process）——扩展不相交但同源相关 → distinct（相关非包含）。"
    }
   },
   {
@@ -1346,13 +1250,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 4,
-    "W": -1.782,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "维持：房地产（房屋及占用土地）⊂ 不动产（土地及其上建筑物等不可移动财产）→ A⊂B。"
    }
   },
   {
@@ -1416,7 +1317,7 @@
    "surface": "欢喜",
    "a": 2320,
    "b": 2328,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -1425,20 +1326,17 @@
    },
    "notMerged": "M1/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": 1.471,
-    "unweighted": "distinct",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "愉快 = {心情高兴快乐, 对人或事喜爱}；喜爱 = 对人事物有好感（愉快 第二义）→ B⊂A。"
    }
   },
   {
    "surface": "健全",
    "a": 3576,
    "b": 1086,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "narrower-a",
@@ -1448,20 +1346,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "完善 = {身体强健, 事物完备, 使完备}；健康 = {身体强壮无病, 事物完善无缺陷}（完善 前两义）→ B⊂A。"
    }
   },
   {
    "surface": "侵犯",
    "a": 4258,
    "b": 4019,
-   "relation": "distinct",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -1471,13 +1366,10 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": 1.471,
-    "unweighted": "distinct",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "侵犯 定义首词即「侵入而损害」，共享侵入核；但 侵犯 独有无侵入的损害义（侵权），侵入 独有无损害的进入义（思想侵入）→ 交叉。"
    }
   },
   {
@@ -1495,7 +1387,7 @@
    "surface": "创作",
    "a": 4356,
    "b": 3528,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -1504,13 +1396,10 @@
    },
    "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": 0.225,
-    "unweighted": "narrower-b",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "创作 = {创作行为, 创作出的作品}；作品 = 成品（创作 第二义）→ B⊂A。gold 冻结只挡合并，不挡定型。"
    }
   },
   {
@@ -1540,7 +1429,7 @@
    "surface": "专利",
    "a": 5615,
    "b": 20140,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "qwen3:8b": "narrower-a",
     "mimo-v2.6-flash": "narrower-b",
@@ -1550,20 +1439,17 @@
    },
    "notMerged": "M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -1.048,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "两定义同指「依法享有的独占权利」，扩展完全交叉（近义）。类型表缺「等价」类，取 overlap 如实记录。"
    }
   },
   {
    "surface": "上马",
    "a": 5731,
    "b": 3635,
-   "relation": "narrower-a",
+   "relation": "overlap",
    "votes": {
     "qwen3:8b": "narrower-a",
     "mimo-v2.6-flash": "overlap",
@@ -1573,20 +1459,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "上马 含「骑上马」字面义（启动 无）与「工程开始实施」喻义（⊂ 启动）→ 含义外成分，不能记 A⊂B，应交叉。"
    }
   },
   {
    "surface": "古怪",
    "a": 4192,
    "b": 2024,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -1595,13 +1478,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -3.055,
-    "unweighted": "overlap",
-    "weightedSensitivity": "overlap"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "古怪（反常使人诧异、带乖僻义）与 奇怪（诧异/不寻常）扩展大量交叉各有侧重 → 交叉。"
    }
   },
   {
@@ -1619,7 +1499,7 @@
    "surface": "天文",
    "a": 6073,
    "b": 9104,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -1629,13 +1509,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "天文 = {天体现象, 天文学}；天文学 = 研究天体的科学（天文 第二义）→ B⊂A。"
    }
   },
   {
@@ -1665,7 +1542,7 @@
    "surface": "构成",
    "a": 3411,
    "b": 3478,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -1675,20 +1552,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "构成（若干部分组成整体）与 组成（部分组合成整体）定义近同义 → 交叉。"
    }
   },
   {
    "surface": "清洁",
    "a": 5780,
    "b": 9859,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -1697,20 +1571,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -6.308,
-    "unweighted": "narrower-b",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "清洁 = {干净性质, 使干净}；打扫 = 清扫使之整洁（清洁 的使役义子类）→ B⊂A。"
    }
   },
   {
    "surface": "温柔",
    "a": 5943,
    "b": 2004,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -1720,13 +1591,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "温柔（温和柔顺，性情/声音柔和）与 温和（不严厉不粗暴）扩展大量交叉各有侧重 → 交叉。"
    }
   },
   {
@@ -1744,7 +1612,7 @@
    "surface": "理智",
    "a": 5768,
    "b": 5316,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "distinct",
@@ -1753,13 +1621,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "冷静（沉着不感情用事）与 理性（判断推理/合乎常理不感情用事）共享「不感情用事」核，各有情绪稳定/推理能力侧重 → 交叉。"
    }
   },
   {
@@ -1789,7 +1654,7 @@
    "surface": "流入",
    "a": 5402,
    "b": 1540,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "qwen3:8b": "narrower-a",
     "mimo-v2.6-flash": "overlap",
@@ -1798,20 +1663,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -6.435,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "流入（液体/人员资金流入）是 进入（一般进入）的流动子类 → A⊂B。"
    }
   },
   {
    "surface": "代表",
    "a": 3468,
    "b": 13083,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "qwen3:8b": "narrower-a",
     "mimo-v2.6-flash": "overlap",
@@ -1821,13 +1683,10 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -1.909,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "代表（代替发表意见/担任工作）与 代为（代替办事/发言/行使职权）扩展高度交叉近义 → overlap。"
    }
   },
   {
@@ -1868,7 +1727,7 @@
    "surface": "呈现",
    "a": 3663,
    "b": 5148,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -1878,13 +1737,10 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -1.909,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "呈现=自然显露（不及物），展示=有意摆出供观看（及物），「展现出来」类用例双收 → 交叉。"
    }
   },
   {
@@ -1947,7 +1803,7 @@
    "surface": "姿态",
    "a": 6040,
    "b": 7186,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -1957,13 +1813,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "姿态 = {姿势样态, 态度}；姿势 = 身体呈现的样态（姿态 第一义）→ B⊂A。"
    }
   },
   {
@@ -1981,7 +1834,7 @@
    "surface": "水火",
    "a": 18661,
    "b": 18662,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "distinct",
@@ -1990,20 +1843,17 @@
    },
    "notMerged": "M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": 0.225,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "灾患 = {水火灾祸, 喻对立不容}；水火 = 喻对立不容（灾患 的比喻义）→ A⊂B。"
    }
   },
   {
    "surface": "真正",
    "a": 3521,
    "b": 2031,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -2013,13 +1863,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "真正（名实相符+的确义）与 真实（不虚假/名实相符）共享名实核；真正 独有「的确」语气副词义 → 交叉。"
    }
   },
   {
@@ -2105,7 +1952,7 @@
    "surface": "达成",
    "a": 3597,
    "b": 11166,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-b",
@@ -2115,20 +1962,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "达成（取得结果，含非商谈达成目标）与 商定（商谈后形成一致）强调侧重不同扩展交叉：商定协议≈达成协议，达成目标∉商定 → 交叉。"
    }
   },
   {
    "surface": "言语",
    "a": 5085,
    "b": 9663,
-   "relation": "distinct",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "distinct",
@@ -2138,20 +1982,17 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": 1.471,
-    "unweighted": "distinct",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "话语 定义②「人口中说出的内容」即 言语 全部义；话语 另有学术「话语实践」义 ⊃ 言语 → A⊂B。"
    }
   },
   {
    "surface": "视察",
    "a": 7240,
    "b": 3997,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -2160,13 +2001,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "察看 定义③「多指上级对下级工作检查察看」= 视察 全部义；察看 另有一般细看义 → B⊂A。方向票面 2:2 分裂。"
    }
   },
   {
@@ -2194,13 +2032,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "维持：降压（降血压）是 减压（降气压/电压/血压/心理负担）的单一义项 → A⊂B。"
    }
   },
   {
@@ -2216,13 +2051,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 4,
-    "W": -3.055,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "维持：鱼肚（鱼鳔干制食品）是 鱼鳔（囊状器官）的加工形态 → A 为 B 的语境特化（A⊂B 宽义）。"
    }
   },
   {
@@ -2238,13 +2070,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 4,
-    "W": -6.435,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "维持：输出（系统向外传送）= 发出 定义③；发出 另有发生/发布/辐射义 → A⊂B。"
    }
   },
   {
@@ -2262,7 +2091,7 @@
    "surface": "行为",
    "a": 3538,
    "b": 5877,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "distinct",
@@ -2272,13 +2101,10 @@
    },
    "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.308,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "行为 = 一切受思想支配的活动（广）；举措 = 为解决问题采取的正式举动（行为 的目的性子类）→ B⊂A。gold 冻结只挡合并。"
    }
   },
   {
@@ -2319,7 +2145,7 @@
    "surface": "臃肿",
    "a": 20906,
    "b": 20907,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -2328,20 +2154,17 @@
    },
    "notMerged": "M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -1.048,
-    "unweighted": "narrower-b",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "臃肿 = {肥胖转动不灵, 喻机构庞大}；冗赘 = 喻机构庞大（臃肿 第二义）→ B⊂A。"
    }
   },
   {
    "surface": "豁达大度",
    "a": 16030,
    "b": 178193,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -2350,20 +2173,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": 0.225,
-    "unweighted": "distinct",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "豁达 = 心胸开阔性格开朗能容人（广）；豁达大度 = 心胸阔气量大能容人（复合专指）→ B⊂A。"
    }
   },
   {
    "surface": "驻地",
    "a": 4015,
    "b": 17168,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -2372,20 +2192,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "驻地 = 部队或机关驻扎处（广）；营区 = 军队驻扎训练生活场所（军队专指）→ B⊂A。方向票面 2:2 分裂。"
    }
   },
   {
    "surface": "武功",
    "a": 3583,
    "b": 7165,
-   "relation": "narrower-a",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "narrower-a",
@@ -2395,13 +2212,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": -9.688,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "武功=武术方面的功夫本领（造诣/能力），武术=拳术器械攻防技艺（门类）——造诣不是门类的子类，票面 4:2 narrower-a 误读包含。共享习练语境且常互换 → 交叉。"
    }
   },
   {
@@ -2430,7 +2244,7 @@
    "surface": "灵台",
    "a": 4047,
    "b": 130267,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -2439,13 +2253,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -6.435,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "overlap"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "灵台 定义「即心灵」与 心灵 扩展近全交叉（古语别名）；类型表缺「等价」类，取 overlap。"
    }
   },
   {
@@ -2509,7 +2320,7 @@
    "surface": "当中",
    "a": 2369,
    "b": 34801,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "distinct",
@@ -2518,20 +2329,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "两定义同指中央/中心位置，扩展近全交叉；类型表缺「等价」类，取 overlap。"
    }
   },
   {
    "surface": "半晌",
    "a": 33290,
    "b": 33291,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "overlap",
@@ -2541,20 +2349,17 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": 3.478,
-    "unweighted": "tie",
-    "weightedSensitivity": "overlap"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "半日 口语「较长一段时间」义与 老半天（相当长时间）扩展交叉；半日 另有「半天」精确时长义 → 交叉。"
    }
   },
   {
    "surface": "不顾",
    "a": 14624,
    "b": 30729,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -2563,13 +2368,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -3.055,
-    "unweighted": "overlap",
-    "weightedSensitivity": "overlap"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "无视（故意不理会/不考虑）与 不顾（置之不理）扩展高度交叉近义 → 交叉。"
    }
   },
   {
@@ -2587,7 +2389,7 @@
    "surface": "待遇",
    "a": 3812,
    "b": 7684,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "distinct",
@@ -2597,20 +2399,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -9.688,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "待遇（对待人的情形/条件，含报酬福利义）与 薪酬（工资津贴奖金；定义②含对待义是上位释语）在报酬条件扩展交叉 → 交叉。"
    }
   },
   {
    "surface": "不堪",
    "a": 30052,
    "b": 69941,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -2619,13 +2418,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "不堪 = {不能承受, 程度极深}；难忍 = 不能承受（不堪 第一义）→ B⊂A。"
    }
   },
   {
@@ -2655,7 +2451,7 @@
    "surface": "买卖",
    "a": 2232,
    "b": 33292,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -2665,13 +2461,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "交易（买卖活动）与 买卖（购销行为过程）定义几乎同义 → 交叉。"
    }
   },
   {
@@ -2767,7 +2560,7 @@
    "surface": "操揉磨治",
    "a": 23764,
    "b": 102477,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -2776,13 +2569,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -3.055,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "操揉磨治 的工艺反复锤炼义⊂加工整治 的精细加工，但操揉磨治 另有治学锤炼义出外 → 交叉。"
    }
   },
   {
@@ -2812,7 +2602,7 @@
    "surface": "击败",
    "a": 3929,
    "b": 3968,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -2822,13 +2612,10 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -1.909,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "克服 定义④含「战胜对手」= 打败 核心义；但 打败 独有「使计划受挫」、克服 独有「战胜困难缺点」→ 交叉。"
    }
   },
   {
@@ -2845,13 +2632,10 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": 1.471,
-    "unweighted": "distinct",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "维持 distinct：好像（认识情态副词「似乎」）与 类似（相似性谓词）词类与语义核不同；类似 定义②的「好像」是释义用语不是义项重合。F-S 被释义词带偏。"
    }
   },
   {
@@ -2867,20 +2651,17 @@
    },
    "notMerged": "M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 4,
-    "W": -1.048,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "维持：未来 定义「不远的将来…也指今天的下一天」⊃ 明天（今天的下一天）→ A⊂B。F-S 被 sameField=0 拖负，定义次特征 defHigh=1 本已提示。"
    }
   },
   {
    "surface": "出气",
    "a": 18392,
    "b": 18393,
-   "relation": "distinct",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -2890,13 +2671,10 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": 1.471,
-    "unweighted": "distinct",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "泄愤 唯一义即 出气 定义②（发泄怨气）；出气 另有「呼气」义 → B⊂A，方向与直觉相反但定义清楚。"
    }
   },
   {
@@ -2914,7 +2692,7 @@
    "surface": "判断",
    "a": 7923,
    "b": 9900,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -2924,13 +2702,10 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -6.435,
-    "unweighted": "tie",
-    "weightedSensitivity": "overlap"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "断定（据证据作出确定结论）与 判定（分辨后裁决认定）近义交叉，各有确定性/裁决过程侧重 → 交叉。"
    }
   },
   {
@@ -2971,7 +2746,7 @@
    "surface": "理想",
    "a": 4622,
    "b": 2235,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -2980,20 +2755,17 @@
    },
    "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -6.308,
-    "unweighted": "narrower-a",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "理想（对未来的想象/希望）与 渴望（殷切希望及其本身）在「心中想望之事」扩展交叉，各自独有想象义/情态义 → 交叉。"
    }
   },
   {
    "surface": "陷入",
    "a": 5351,
    "b": 27218,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "distinct",
@@ -3003,20 +2775,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "陷入（落在不利境地）与 陷于（进入困境/危机/情绪难脱）近义交叉，陷于 独有情绪义 → 交叉。"
    }
   },
   {
    "surface": "青春",
    "a": 5803,
    "b": 66099,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -3026,20 +2795,17 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": 1.471,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "青春 = {青年时期, 春天, 兴旺时期}；青年时期 = 单一义 → B⊂A。票面 2:2 方向分裂。"
    }
   },
   {
    "surface": "青春",
    "a": 66099,
    "b": 64163,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "distinct",
@@ -3048,13 +2814,10 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": 1.471,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-a"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "春天 = {春季, 喻年轻时期/青年时代}；青年时期 = 春天 的比喻义 → A⊂B。"
    }
   },
   {
@@ -3095,7 +2858,7 @@
    "surface": "纷纷",
    "a": 17517,
    "b": 155848,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
     "qwen3:8b": "distinct",
@@ -3105,13 +2868,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -9.688,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "纷杂（言论下落物多而杂乱）是 纷纷（多而杂乱/接连不断）的杂乱义子类；纷纷 另有接续义 → A⊂B。"
    }
   },
   {
@@ -3151,7 +2911,7 @@
    "surface": "改装",
    "a": 13056,
    "b": 5879,
-   "relation": "distinct",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -3161,13 +2921,10 @@
    },
    "notMerged": "M1(模型判定) 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "majority3",
-    "method": "≥3 票同向",
-    "valid": 5,
-    "W": 1.471,
-    "unweighted": "distinct",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "改型 定义②（改结构配置外观功能）与 改装（改装置装束）共享设备改装核；改型 独有型号规格义、改装 独有装束义 → 交叉。"
    }
   },
   {
@@ -3208,7 +2965,7 @@
    "surface": "翻身",
    "a": 6025,
    "b": 2198,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -3218,20 +2975,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "narrower-b"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "翻身 = {转动身体, 喻解放}；翻转 = 身体翻转（翻身 第一义）→ B⊂A。方向票面 2:2 分裂。"
    }
   },
   {
    "surface": "翻身",
    "a": 11620,
    "b": 4499,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "distinct",
@@ -3240,20 +2994,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 4,
-    "W": -3.055,
-    "unweighted": "overlap",
-    "weightedSensitivity": "overlap"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "逆转（双向形势转变）与 解放（摆脱压迫由坏变好）共享「由坏转好」核；逆转 独有由好转坏义 → 交叉。"
    }
   },
   {
    "surface": "肝胆",
    "a": 18455,
    "b": 18456,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "distinct",
@@ -3263,20 +3014,17 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -5.162,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "肝胆 = {肝胆器官, 喻真诚勇气}；赤诚 = 喻真诚心意（肝胆 比喻义）→ B⊂A。"
    }
   },
   {
    "surface": "结集",
    "a": 11681,
    "b": 156497,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -3286,20 +3034,17 @@
    },
    "notMerged": "M1/M2 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -3.055,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "汇编（把文章资料编成集子）与 结集（聚集整理成文集）定义近同义 → 交叉。"
    }
   },
   {
    "surface": "大败",
    "a": 6443,
    "b": 10698,
-   "relation": "uncertain",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "overlap",
     "qwen3:8b": "narrower-a",
@@ -3309,13 +3054,10 @@
    },
    "notMerged": "M1/M3 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -1.909,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "大败 = {彻底打败, 惨败（反向）}；击溃 = 打击使溃散。共享「彻底打败」核，大败 独有受挫义、击溃 独有溃散义 → 交叉。"
    }
   },
   {
@@ -3367,7 +3109,7 @@
    "surface": "正中",
    "a": 3690,
    "b": 33287,
-   "relation": "uncertain",
+   "relation": "narrower-b",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -3377,13 +3119,10 @@
    },
    "notMerged": "M1/M2/M4 未过",
    "adjudicated": {
-    "panel": "5-judge",
-    "tier": "none",
-    "method": "still-uncertain",
-    "valid": 5,
-    "W": -1.782,
-    "unweighted": "tie",
-    "weightedSensitivity": "distinct"
+    "panel": "mimo-synthesis",
+    "tier": "mimo-synthesis",
+    "method": "精读合成（定义为准+票面为证+F-S 为参）",
+    "rationale": "正中 = {正当中, 恰好击中}；正中间 = 正当中（正中 第一义）→ B⊂A。"
    }
   }
  ]
