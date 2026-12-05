@@ -36,7 +36,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 1. **语义审定**：✅ **可升级队列清零**。round261 尾批 55 义用 gemma3:12b + qwen3:8b + mimo-v2.6-flash 三族盲审（评审者授权全 ollama 模型 + MiMo 族），52 一致 + 2 超多数 + 1 补票升级，0 拦截。verified 现 **215,122 义 / 213,900 面**。规则不变：v5/v6（2/3 非同族超多数；修复后重投；提出修正者不得自批；semanticApproval=false）。
 2. **修复队列**：✅ 清零（round221 mimo 复审收尾 + round261 共识重算 repairedWaiting=0）。
 3. **剔除台账**：`data/zh-sense-candidates-rejected.json` 214 义（生造词/污染词），保留可回滚。
-4. **概念合并候选**：✅ 清单已出 **`docs/SENSE-MERGE-CANDIDATES.md`**（机械预筛 3 对定义全等 + mimo-v2.6-flash 单族语义筛查近重复义项对；仅候选清单，按 docs/CONCEPT-MERGE-DECISION.md 默认不合并、不执行任何合并）。
+4. **概念合并候选**：✅ 清单已出 **`docs/SENSE-MERGE-CANDIDATES.md`**（A 全等 + B 单族筛查 + C 级 gemma3 双族复筛 223 确认/115 否决）。**round263 执行**：10 对**同概念**重复义项无损去重（keep/drop 台账 `data/zh-sense-merged.json`，可回滚）；213 对**跨概念**近重复按 CONCEPT-MERGE-DECISION 仍不合并（概念级归 M1-M4 政策另行裁定）。
 
 ## P1.2 gold 重建（✅ ±3pp 已达成，round181 权威复算）
 
@@ -52,7 +52,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - **25 语言独立映射**：主人令暂停（用户本轮再次确认排除）
 - **概念链接 overlay（T2 链接）**：政策已定，但「不立即执行任何跨语言合并——当前仅中文活跃，公理⑤前置未满足」；被 25 语言排除锁死，前提不成立
 - **S1–S6 优美渲染**：**2026-11-21 主人令存档备用**，「暂不进行句级优美渲染改造；不作为当前路线图承诺」
-- **噪声 NL 的 P1/P2/P4/P5**：~~暂缓~~ → **round262 立项落地**（评审者授权本地模型后五项条件具备）：P1 CSC 集成层 / P2 误用 NLI 层 / P4 篇章矛盾层 / P5 自进化账本已实现为可插拔层（`src/mapping/noise-layers.js`，默认全关 opt-in，模型权重不进包）；校准实测见 NOISY-INPUT-HANDLING.md §9.5（P1 召回 3/8 零错纠、P2 召回 3/6 误报 1/6、P4 检出 8/8 零误报）。P3 GEC 调序仍未立项
+- **噪声 NL 的 P1/P2/P4/P5**：~~暂缓~~ → **round262 立项落地**（评审者授权本地模型后五项条件具备）：P1 CSC 集成层 / P2 误用 NLI 层 / P4 篇章矛盾层 / P5 自进化账本已实现为可插拔层（`src/mapping/noise-layers.js`，默认全关 opt-in，模型权重不进包）；校准实测见 NOISY-INPUT-HANDLING.md §9.5（P1 召回 3/8 零错纠、P2 召回 3/6 误报 1/6、P4 检出 8/8 零误报）；**round263 三族 A/B：+mimo 第三族（2/3 门）P1 召回 3/8→8/8 零错纠**——召回提升路线确认有效。P3 GEC 调序仍未立项
 - 分发渠道：Gitee ✅ / npmmirror 镜像 ✅ / 插件市场 = `diwen-dsh` 经 npm（**真机验证 ✅ round262**：F:\DeepSeek Harness 的 dsh CLI 实建 profile 装 8.25.0，selftest 15 项 ALL PASS）
 
 ## P3 工程（round259 更新）
@@ -91,6 +91,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ P1 语义审定尾批 55 义三族盲审清零 + 概念合并候选清单 docs/SENSE-MERGE-CANDIDATES.md（round261，数据侧）
 - ✅ 噪声 NL P1/P2/P4/P5 可插拔层（noise-layers.js，默认关）+ 校准实测 + P5 离线聚合器（round262）
 - ✅ 合并候选 C 级第二族复筛（gemma3:12b：双族确认 223 对 / 否决 115 对）+ dsh 真机验证 ALL PASS（round262）
+- ✅ 同概念重复义项去重 10 对（可逆台账）+ verifiedBy 形态统一（193,135 条字符串→对象）+ P1 三族 A/B（召回 8/8）（round263）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 **工程侧可执行计划已收口**（round261 数据侧也收口：P1 队列清零、P1.2 ±3pp 早已达成、合并候选清单已出）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND261.md 第五节。

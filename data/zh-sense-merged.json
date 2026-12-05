@@ -1,0 +1,100 @@
+{
+ "merged": [
+  {
+   "tier": "A",
+   "surface": "借助",
+   "concept": 6112,
+   "keep": "jie_zhu",
+   "drop": "rely_on_help",
+   "dropRef": false,
+   "def": "靠别的人或事物的帮助。"
+  },
+  {
+   "tier": "A",
+   "surface": "伸缩",
+   "concept": 9957,
+   "keep": "extend_contract_or_adapt",
+   "drop": "extend_and_contract",
+   "dropRef": false,
+   "def": "伸长缩短；也指灵活变通。"
+  },
+  {
+   "tier": "A",
+   "surface": "串门",
+   "concept": 32686,
+   "keep": "visit_neighbors_casually",
+   "drop": "visit_neighbors",
+   "dropRef": false,
+   "def": "到亲友邻居家中拜访闲谈"
+  },
+  {
+   "tier": "B",
+   "surface": "就业",
+   "concept": 4394,
+   "keep": "employment",
+   "drop": "gain_employment",
+   "dropRef": false,
+   "def": "得到工作机会；从事职业。"
+  },
+  {
+   "tier": "B",
+   "surface": "电话",
+   "concept": 3560,
+   "keep": "telephone",
+   "drop": "telephone_device",
+   "dropRef": false,
+   "def": "利用电信号传输声音的通信装置。"
+  },
+  {
+   "tier": "B",
+   "surface": "西部",
+   "concept": 4422,
+   "keep": "western",
+   "drop": "west_side",
+   "dropRef": false,
+   "def": "某一地区靠西边的部分，如“我国西部”“城市西部”。"
+  },
+  {
+   "tier": "B",
+   "surface": "避免",
+   "concept": 4649,
+   "keep": "avoid",
+   "drop": "prevent",
+   "dropRef": false,
+   "def": "设法不使某种情形发生。"
+  },
+  {
+   "tier": "B",
+   "surface": "璀璨夺目",
+   "concept": 26223,
+   "keep": "brilliant",
+   "drop": "brilliant_and_dazzling",
+   "dropRef": false,
+   "def": "形容光彩鲜明耀眼，令人无法直视。"
+  },
+  {
+   "tier": "B",
+   "surface": "丧斧",
+   "concept": 32177,
+   "keep": "lose_mentor_or_friend",
+   "drop": "loss_of_teacher_or_friend",
+   "dropRef": false,
+   "def": "比喻失去老师或知己；多用于悼念、感旧语境，含痛失指引或知音之"
+  },
+  {
+   "tier": "B",
+   "surface": "高考",
+   "concept": 4698,
+   "keep": "college_entrance_examination",
+   "drop": "gaokao",
+   "dropRef": false,
+   "def": "高等学校招生全国统一考试。"
+  }
+ ],
+ "ts": "2026-12-05T00:43:20.871Z",
+ "backup": "tmp/mimo-p1-work/backup/merge-dedup-2026-12-05T00-43-19-642Z",
+ "policy": "仅同 surface+concept 去重；跨概念近重复按 CONCEPT-MERGE-DECISION 不合并；被 gold 引用者不删",
+ "semanticApproval": false,
+ "format": "diwen-sense-merge/1",
+ "role": "同概念重复义项去重台账（无损可逆：keep 保留在原载体，drop 记录在此）"
+}

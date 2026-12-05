@@ -1,6 +1,6 @@
 # 迪文中文义项合并候选清单（P1-4）
 
-> 生成于 2026-12-04｜**semanticApproval=false；本清单是筛查产物，不是合并裁定。**
+> 生成于 2026-12-05｜**semanticApproval=false；本清单是筛查产物，不是合并裁定。**
 > 按 [docs/CONCEPT-MERGE-DECISION.md](CONCEPT-MERGE-DECISION.md)「默认不合并」原则，**本文档不执行、也不授权任何合并**；候选需另行双族裁定 + 主人批准才会动手。
 
 ## 一、口径与方法
@@ -357,7 +357,26 @@
 | 337 | A/B+双族确认 | 正中 | `正中#center` / `正中#exact_middle` | 指位置的正当中、中心之处；也可表示恰好说中、正好击中。 / 正中间；与两端或两侧距离相等的位置。 |
 | 338 | B 语义近重复（第二族否决） | 正中 | `正中#center` / `正中#exactly_hit` | 指位置的正当中、中心之处；也可表示恰好说中、正好击中。 / 恰好击中要害，或恰好符合下怀、某种情形。 |
 
-## 三、再生成方式
+## 三、执行记录
+
+round263 已对 **10** 对**同概念重复义项**执行无损去重（keep 保留、drop 入台账可回滚；备份 tmp/mimo-p1-work/backup/merge-dedup-2026-12-05T00-43-19-642Z）：
+
+| # | 词 | 操作 | 概念 |
+|---|---|---|---|
+| 1 | 借助 | 保留 `jie_zhu` ｜去重 `rely_on_help` | 概念 6112 |
+| 2 | 伸缩 | 保留 `extend_contract_or_adapt` ｜去重 `extend_and_contract` | 概念 9957 |
+| 3 | 串门 | 保留 `visit_neighbors_casually` ｜去重 `visit_neighbors` | 概念 32686 |
+| 4 | 就业 | 保留 `employment` ｜去重 `gain_employment` | 概念 4394 |
+| 5 | 电话 | 保留 `telephone` ｜去重 `telephone_device` | 概念 3560 |
+| 6 | 西部 | 保留 `western` ｜去重 `west_side` | 概念 4422 |
+| 7 | 避免 | 保留 `avoid` ｜去重 `prevent` | 概念 4649 |
+| 8 | 璀璨夺目 | 保留 `brilliant` ｜去重 `brilliant_and_dazzling` | 概念 26223 |
+| 9 | 丧斧 | 保留 `lose_mentor_or_friend` ｜去重 `loss_of_teacher_or_friend` | 概念 32177 |
+| 10 | 高考 | 保留 `college_entrance_examination` ｜去重 `gaokao` | 概念 4698 |
+
+跨概念近重复按 CONCEPT-MERGE-DECISION 仍未合并（见候选表，其中同概念的已按上表去重）。
+
+## 四、再生成方式
 
 ```
 node scripts/qa/sense-merge-candidates.mjs prefilter   # A 级机械预筛

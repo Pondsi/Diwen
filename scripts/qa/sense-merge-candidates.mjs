@@ -177,7 +177,17 @@ function doc() {
 |---|---|---|---|---|
 ${rowsMd}
 
-## 三、再生成方式
+## 三、执行记录
+
+${(() => {
+    const ledgerPath = path.join(ROOT, 'data', 'zh-sense-merged.json');
+    if (!fs.existsSync(ledgerPath)) return '_（尚无合并/去重执行记录）_';
+    const L = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+    const rows = (L.merged || []).map((m, i) => `| ${i + 1} | ${m.surface} | 保留 \`${m.keep}\` ｜去重 \`${m.drop}\` | 概念 ${m.concept} |`).join('\n');
+    return `round263 已对 **${(L.merged || []).length}** 对**同概念重复义项**执行无损去重（keep 保留、drop 入台账可回滚；备份 ${L.backup}）：\n\n| # | 词 | 操作 | 概念 |\n|---|---|---|---|\n${rows}\n\n跨概念近重复按 CONCEPT-MERGE-DECISION 仍未合并（见候选表，其中同概念的已按上表去重）。`;
+  })()}
+
+## 四、再生成方式
 
 \`\`\`
 node scripts/qa/sense-merge-candidates.mjs prefilter   # A 级机械预筛

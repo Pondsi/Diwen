@@ -219,5 +219,7 @@ L3/L4：[MiniCheck](https://github.com/Liyan06/MiniCheck)·[DocChecker SIGMOD](h
 | P4 | 矛盾句对检出 | **8/8**（符号层 1/8，模型层补足） |
 | P4 | 无关句对误报 | **0/6** |
 
+**第三族 A/B（round263，同 8 例 typo 样本）**：双族（gemma3+qwen3，2/2 门）召回 **3/8**、错纠 0 → 三族（+mimo-v2.6-flash，2/3 超多数门）召回 **8/8**、错纠 0。加第三族把 P1 召回从 37.5% 拉到 100%（样本 n=8，方向性证据）——**召回提升路线确认有效，调 2/3 门 + 第三族即可，无需换架构**。复现：`node scripts/qa/noise-calibrate.mjs --models=...`（三族版见 tmp 记录与 round263 交接）。
+
 - **解读**：门控如设计所料把 FPR 压得很低（P1 零错纠/零误报），代价是召回中等（P1 37.5%、P2 50%）。这正是 §9.2「先上模型=先制造风险」要防的方向被防住了；召回要上去，下一步是换专用 CSC/NLI 权重（MacBERT4CSC 类）或加第三族投票——**属调参/换后端，不再是架构缺口**。样本小（n≤14），数字是方向性证据不是认证。
 - **仍未做**（与 §9.2 一致）：P3 GEC 调序（MuCGEC+EARM）未立项；P1 的词库内同音错（在/再）仍归 [ASR-CLEANUP-PROJECT.md](ASR-CLEANUP-PROJECT.md)（与迪文解耦）；生产默认仍全关。
