@@ -96,6 +96,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ 合并独立复核（mimo+lfm3 双族，未参与原判定）：43/47 通过、4 对有损即回滚 → 终态 **43 对合并**；resolveConcept 桩解引用 API + 台账 CSV（round265）
 - ✅ 4 对分歧五裁判终裁（3 重合并 / 1 维持回滚 → 终态 **46 对**）+ resolveConcept 暴露 MCP/CLI（describeConcept 解引用）+ P5 影子闭环演练（round266）
 - ✅ 扩展区释义「缺证据」复核（round267）：Unihan kDefinition 只覆盖义阙字 72/11,300（0.6%），英文注不能当辞书释义——阻塞成立并留档；P5 账本来源标签（test/shadow/prod 分组，阈值判定只认 shadow/prod）
+- ✅ /stats dataQuality 披露（kDefinition 覆盖对外可查，SCHEMA_VERSION 1.4.0→1.5.0 加法字段）+ 167 对未合并概念的 typed link 表（data/zh-concept-links.json，双族同判定型 35 / 分歧保留双票 132）（round268）
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 **工程侧可执行计划已收口**（round261 数据侧也收口：P1 队列清零、P1.2 ±3pp 早已达成、合并候选清单已出）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND261.md 第五节。

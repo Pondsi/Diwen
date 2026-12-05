@@ -30,7 +30,7 @@ export const SERVICE = {
 // 1.3.0 → 1.4.0：nextCursor 的字形段从原字改为 U+XXXX 码位（纯 ASCII）——游标要塞进
 //                x-next-cursor 响应头，而响应头含中文会直接抛 ERR_INVALID_CHAR。
 //                解析端同时接受旧的原字形形式，8.18.0 发出的游标仍可继续用。
-export const SCHEMA_VERSION = '1.4.0';
+export const SCHEMA_VERSION = '1.5.0';
 
 export const SCHEMA_POLICY =
   '响应体恒带 schemaVersion（含错误响应）。新增字段递增次版本，删字段或改类型递增主版本；' +
@@ -97,6 +97,12 @@ export const RESPONSE_FIELDS = {
   'extension.total': { type: 'number', desc: '该范围内的字数' },
   'main.coverageByMeaning': { type: 'number', desc: '该范围内有释义的比例（0–1）' },
   'extension.coverageByMeaning': { type: 'number', desc: '该范围内有释义的比例（0–1）' },
+  // round268：数据质量披露（since 1.5.0）——「缺证据」状态对外可查
+  dataQuality: { type: 'object', since: '1.5.0', desc: '数据质量披露（诚实口径的对外可查面，恒随数据实测计算）' },
+  'dataQuality.unihanKdefOnGaps': { type: 'object', since: '1.5.0', desc: 'Unihan kDefinition 英文注对义阙字的覆盖披露' },
+  'dataQuality.unihanKdefOnGaps.covered': { type: 'number', since: '1.5.0', desc: '义阙字中带 kDefinition 英文注的字数' },
+  'dataQuality.unihanKdefOnGaps.total': { type: 'number', since: '1.5.0', desc: '义阙字总数（义阙判据 = isGapSource，全仓库单源）' },
+  'dataQuality.unihanKdefOnGaps.note': { type: 'string', since: '1.5.0', desc: '口径说明：英文注不是中文辞书释义，不计入释义覆盖率（缺证据状态披露）' },
   'semanticAnchor.anchorRate': { type: 'number', desc: '语义锚点覆盖率（释义 ∪ 部首义类）' },
   'semanticAnchor.anchored': { type: 'number', desc: '有锚点的字数' },
   'semanticAnchor.withClass': { type: 'number', desc: '有义类的字数' },
@@ -329,7 +335,8 @@ export const ENDPOINTS = [
     summary: '覆盖率与统计口径',
     description:
       '主表与扩展档分开报。主表收现代汉语实际用字（基本区+扩展A，26,720 字，释义覆盖 99.57%）；' +
-      '扩展档收扩B及以后的生僻字（28,280 字，释义覆盖 60.45%）。合成一个总覆盖率会被生僻字稀释，误导性。',
+      '扩展档收扩B及以后的生僻字（28,280 字，释义覆盖 60.45%）。合成一个总覆盖率会被生僻字稀释，误导性。' +
+      'dataQuality 是数据质量披露（如义阙字的 Unihan 英文注覆盖）——「缺证据」状态对外可查。',
     params: [],
     responseType: 'application/json',
     response: {
@@ -337,6 +344,7 @@ export const ENDPOINTS = [
       semanticApproval: false,
       main: { scope: 'main', total: 26720, coverageByMeaning: 0.9957, semanticAnchor: { anchorRate: 1 }, compositions: {}, liushu: {} },
       extension: { scope: 'extension', total: 28280, coverageByMeaning: 0.6045, semanticAnchor: { anchorRate: 1 }, compositions: {}, liushu: {} },
+      dataQuality: { unihanKdefOnGaps: { covered: 72, total: 11300, note: '（口径说明）' } },
       note: '释义覆盖率是古籍事实；语义锚点=释义∪部首义类，不等于释义。',
     },
     example: '/stats',

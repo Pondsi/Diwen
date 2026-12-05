@@ -861,6 +861,51 @@ export const RESPONSE_SCHEMA = {
       "description": "码位，形如 U+6C34"
     },
     {
+      "path": "dataQuality",
+      "type": "object",
+      "since": "1.5.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "数据质量披露（诚实口径的对外可查面，恒随数据实测计算）"
+    },
+    {
+      "path": "dataQuality.unihanKdefOnGaps",
+      "type": "object",
+      "since": "1.5.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "Unihan kDefinition 英文注对义阙字的覆盖披露"
+    },
+    {
+      "path": "dataQuality.unihanKdefOnGaps.covered",
+      "type": "number",
+      "since": "1.5.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "义阙字中带 kDefinition 英文注的字数"
+    },
+    {
+      "path": "dataQuality.unihanKdefOnGaps.note",
+      "type": "string",
+      "since": "1.5.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "口径说明：英文注不是中文辞书释义，不计入释义覆盖率（缺证据状态披露）"
+    },
+    {
+      "path": "dataQuality.unihanKdefOnGaps.total",
+      "type": "number",
+      "since": "1.5.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "义阙字总数（义阙判据 = isGapSource，全仓库单源）"
+    },
+    {
       "path": "endpoints",
       "type": "array",
       "since": "1.0.0",

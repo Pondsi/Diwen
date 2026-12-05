@@ -245,6 +245,18 @@ try {
     ok();
   }
 
+  // 12) dataQuality 披露自洽（round268）：kDefinition 覆盖 ≤ 总数，数值为非负整数
+  {
+    const st = await (await fetch(base + '/stats')).json();
+    const k = st.dataQuality && st.dataQuality.unihanKdefOnGaps;
+    assert.ok(k, '/stats 须带 dataQuality.unihanKdefOnGaps 披露');
+    assert.ok(Number.isInteger(k.covered) && k.covered >= 0, 'covered 须为非负整数');
+    assert.ok(Number.isInteger(k.total) && k.total > 0, 'total 须为正整数');
+    assert.ok(k.covered <= k.total, 'covered 不得超过 total');
+    assert.ok(typeof k.note === 'string' && k.note.length >= 2, '披露须带口径说明');
+    ok();
+  }
+
   console.log(`/schema 自述通过 ${passed} 项（${body.endpoints.length} 端点，${body.fields.length} 字段，` +
     `${enumCount} 个枚举，${body.fields.filter(f => f.nullable).length} 个可空，` +
     `${body.exportColumns.columns.length} 个导出列，schemaVersion=${body.schemaVersion}）`);
@@ -252,4 +264,4 @@ try {
   await new Promise(res => server.close(res));
 }
 
-if (passed !== 11) { console.error(`期望 11 项，实为 ${passed} 项`); process.exit(1); }
+if (passed !== 12) { console.error(`期望 12 项，实为 ${passed} 项`); process.exit(1); }

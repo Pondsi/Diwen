@@ -338,6 +338,30 @@ export function groupChars(filters = {}, axis, lang = 'zh') {
 export { GROUP_AXES, SAMPLE_MAX, SORT_KEYS };
 
 // ── 语言基信息 ────────────────────────────────────────────────
+// round268：数据质量披露（/stats dataQuality）。义阙判据复用 isGapSource（单源）；
+// kDefinition 覆盖是「缺证据」状态的对外披露——英文注不是中文辞书释义，不计入 meaningZh。
+const dqCache = new Map();
+export function dataQualityInfo(lang = 'zh') {
+  if (dqCache.has(lang)) return dqCache.get(lang);
+  const base = loadLangBase(lang);
+  let total = 0, covered = 0;
+  for (const [ch, m] of base.meaningMap) {
+    if (!isGapSource(m.source)) continue;
+    total += 1;
+    const c = base.charMap.get(ch);
+    if (c && c.definitionEn && String(c.definitionEn).trim()) covered += 1;
+  }
+  const out = {
+    unihanKdefOnGaps: {
+      covered,
+      total,
+      note: 'Unihan kDefinition 英文注对义阙字的覆盖披露（义阙判据=isGapSource）；英文注不是中文辞书释义，不计入释义覆盖率',
+    },
+  };
+  dqCache.set(lang, out);
+  return out;
+}
+
 export function langInfo(lang = 'zh') {
   const base = loadLangBase(lang);
   return {

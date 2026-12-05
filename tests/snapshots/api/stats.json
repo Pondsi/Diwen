@@ -3,10 +3,21 @@
  "path": "/stats",
  "status": 200,
  "contentType": "application/json",
- "headerSchemaVersion": "1.4.0",
- "bodySchemaVersion": "1.4.0",
+ "headerSchemaVersion": "1.5.0",
+ "bodySchemaVersion": "1.5.0",
  "shape": {
   "object": {
+   "dataQuality": {
+    "object": {
+     "unihanKdefOnGaps": {
+      "object": {
+       "covered": "number",
+       "note": "string",
+       "total": "number"
+      }
+     }
+    }
+   },
    "extension": {
     "object": {
      "compositions": {

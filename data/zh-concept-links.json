@@ -1,0 +1,1847 @@
+{
+ "format": "diwen-concept-links/1",
+ "semanticApproval": false,
+ "role": "未合并跨概念对的类型化链接（CONCEPT-MERGE-DECISION §3：部分重叠类型化链接、不共享 ID；非合并裁定）",
+ "policy": "双族（mimo-v2.6-flash + qwen3:8b）同判才定型，否则 uncertain；链接只标注关系，不改任何 ID/词形/义项",
+ "ts": "2026-12-05T08:52:05.293Z",
+ "counts": {
+  "uncertain": 132,
+  "overlap": 18,
+  "narrower-a": 14,
+  "narrower-b": 1,
+  "distinct": 2
+ },
+ "links": [
+  {
+   "surface": "下界",
+   "a": 19210,
+   "b": 19211,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "丫头",
+   "a": 3769,
+   "b": 1403,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "假定",
+   "a": 4094,
+   "b": 2290,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "光明",
+   "a": 5493,
+   "b": 14145,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "全力",
+   "a": 5635,
+   "b": 3587,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "共同",
+   "a": 3510,
+   "b": 3445,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-b"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "公平",
+   "a": 3776,
+   "b": 3377,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "出任",
+   "a": 5442,
+   "b": 4353,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "基本",
+   "a": 3346,
+   "b": 3345,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "养成",
+   "a": 6654,
+   "b": 742,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "大胆",
+   "a": 3890,
+   "b": 406,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "对话",
+   "a": 4018,
+   "b": 1559,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "distinct",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "大片",
+   "a": 4270,
+   "b": 38494,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "distinct",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "小心",
+   "a": 5047,
+   "b": 7586,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "大会",
+   "a": 3519,
+   "b": 311,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "市场经济",
+   "a": 3601,
+   "b": 31789,
+   "relation": "narrower-b",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-b"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "工夫",
+   "a": 6156,
+   "b": 3319,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "大名",
+   "a": 6544,
+   "b": 11392,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "尖利",
+   "a": 14223,
+   "b": 78841,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "round265 独立复核否决（mimo-v2.6-flash 显式判 keep 未覆盖 drop 义涵；有损即回滚）"
+  },
+  {
+   "surface": "失足",
+   "a": 18726,
+   "b": 9812,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "带领",
+   "a": 5359,
+   "b": 5172,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "寿命",
+   "a": 5651,
+   "b": 50466,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "尺步绳趋",
+   "a": 24106,
+   "b": 79250,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "形式",
+   "a": 3422,
+   "b": 3492,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "心思",
+   "a": 3807,
+   "b": 11765,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "略微",
+   "a": 23360,
+   "b": 2387,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "开支",
+   "a": 5984,
+   "b": 2426,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M2/M4 未过"
+  },
+  {
+   "surface": "开设",
+   "a": 6217,
+   "b": 7283,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "弥补",
+   "a": 6524,
+   "b": 24677,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "心窝",
+   "a": 19823,
+   "b": 88898,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "收取",
+   "a": 6210,
+   "b": 86828,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "攻克",
+   "a": 6357,
+   "b": 83490,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "早熟",
+   "a": 18430,
+   "b": 18431,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "支柱",
+   "a": 3712,
+   "b": 5767,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "日常",
+   "a": 4511,
+   "b": 4160,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "机关",
+   "a": 3475,
+   "b": 2407,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "权益",
+   "a": 3688,
+   "b": 215,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "流传",
+   "a": 4637,
+   "b": 27397,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "特别",
+   "a": 3348,
+   "b": 3350,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "状元",
+   "a": 5907,
+   "b": 1662,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "王牌",
+   "a": 21395,
+   "b": 21396,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "私信",
+   "a": 5868,
+   "b": 69292,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "立体",
+   "a": 6542,
+   "b": 49609,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "立定",
+   "a": 18347,
+   "b": 5042,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "精炼",
+   "a": 19578,
+   "b": 19579,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "负责",
+   "a": 3497,
+   "b": 3374,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "采购",
+   "a": 3604,
+   "b": 27300,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "论证",
+   "a": 4028,
+   "b": 1992,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "释放",
+   "a": 5189,
+   "b": 6664,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "范围",
+   "a": 3386,
+   "b": 3387,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "著作",
+   "a": 4733,
+   "b": 3528,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "事务",
+   "a": 4438,
+   "b": 3588,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "亲人",
+   "a": 5982,
+   "b": 68184,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "交往",
+   "a": 3795,
+   "b": 17784,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "人心",
+   "a": 4006,
+   "b": 9892,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "主张",
+   "a": 4359,
+   "b": 4449,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "主板",
+   "a": 19457,
+   "b": 19458,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "劳动力",
+   "a": 4717,
+   "b": 23712,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "升高",
+   "a": 5674,
+   "b": 766,
+   "relation": "distinct",
+   "votes": {
+    "mimo-v2.6-flash": "distinct",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "功力",
+   "a": 6350,
+   "b": 4098,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "女孩子",
+   "a": 6105,
+   "b": 1403,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "呼声",
+   "a": 6123,
+   "b": 3614,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "实际",
+   "a": 3427,
+   "b": 3428,
+   "relation": "distinct",
+   "votes": {
+    "mimo-v2.6-flash": "distinct",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "定义",
+   "a": 3622,
+   "b": 11910,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "懂得",
+   "a": 5159,
+   "b": 25,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "手脚",
+   "a": 6537,
+   "b": 4758,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "房地产",
+   "a": 3819,
+   "b": 16892,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "根本",
+   "a": 3346,
+   "b": 3130,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "招呼",
+   "a": 5177,
+   "b": 8167,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "概览",
+   "a": 3846,
+   "b": 809,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "欢喜",
+   "a": 2320,
+   "b": 2328,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M4 未过"
+  },
+  {
+   "surface": "健全",
+   "a": 3576,
+   "b": 1086,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "侵犯",
+   "a": 4258,
+   "b": 4019,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "体制",
+   "a": 4363,
+   "b": 11591,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "创作",
+   "a": 4356,
+   "b": 3528,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-b"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "分明",
+   "a": 5410,
+   "b": 3080,
+   "relation": "uncertain",
+   "votes": {
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "专利",
+   "a": 5615,
+   "b": 20140,
+   "relation": "uncertain",
+   "votes": {
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M2 未过"
+  },
+  {
+   "surface": "上马",
+   "a": 5731,
+   "b": 3635,
+   "relation": "uncertain",
+   "votes": {
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "古怪",
+   "a": 4192,
+   "b": 2024,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "山河",
+   "a": 5818,
+   "b": 9701,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M2/M4 未过"
+  },
+  {
+   "surface": "天文",
+   "a": 6073,
+   "b": 9104,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "心想",
+   "a": 4314,
+   "b": 7893,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "构成",
+   "a": 3411,
+   "b": 3478,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "清洁",
+   "a": 5780,
+   "b": 9859,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "温柔",
+   "a": 5943,
+   "b": 2004,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "波动",
+   "a": 6029,
+   "b": 11425,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "理智",
+   "a": 5768,
+   "b": 5316,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "界限",
+   "a": 6342,
+   "b": 5464,
+   "relation": "uncertain",
+   "votes": {
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "流入",
+   "a": 5402,
+   "b": 1540,
+   "relation": "uncertain",
+   "votes": {
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "代表",
+   "a": 3468,
+   "b": 13083,
+   "relation": "uncertain",
+   "votes": {
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "否定",
+   "a": 82,
+   "b": 33243,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "势力",
+   "a": 4505,
+   "b": 2939,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "呈现",
+   "a": 3663,
+   "b": 5148,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "因素",
+   "a": 4306,
+   "b": 764,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "完全",
+   "a": 3330,
+   "b": 2032,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "阴云",
+   "a": 20209,
+   "b": 6548,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "姿态",
+   "a": 6040,
+   "b": 7186,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "指令",
+   "a": 34,
+   "b": 4975,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M4 未过"
+  },
+  {
+   "surface": "水火",
+   "a": 18661,
+   "b": 18662,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M2/M4 未过"
+  },
+  {
+   "surface": "真正",
+   "a": 3521,
+   "b": 2031,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "破坏",
+   "a": 4482,
+   "b": 96,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M4 未过"
+  },
+  {
+   "surface": "盈盈",
+   "a": 5553,
+   "b": 41485,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "焦点",
+   "a": 6129,
+   "b": 77150,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "照会",
+   "a": 20861,
+   "b": 20862,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "达成",
+   "a": 3597,
+   "b": 11166,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "言语",
+   "a": 5085,
+   "b": 9663,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "视察",
+   "a": 7240,
+   "b": 3997,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "规划",
+   "a": 4432,
+   "b": 315,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "降压",
+   "a": 20210,
+   "b": 16683,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "鱼肚",
+   "a": 5229,
+   "b": 27360,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "输出",
+   "a": 5086,
+   "b": 4406,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "举动",
+   "a": 5572,
+   "b": 3538,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "行为",
+   "a": 3538,
+   "b": 5877,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "点滴",
+   "a": 5617,
+   "b": 3254,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "体会",
+   "a": 5936,
+   "b": 2584,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "臃肿",
+   "a": 20906,
+   "b": 20907,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M2 未过"
+  },
+  {
+   "surface": "豁达大度",
+   "a": 16030,
+   "b": 178193,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "驻地",
+   "a": 4015,
+   "b": 17168,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "武功",
+   "a": 3583,
+   "b": 7165,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "火辣辣",
+   "a": 16503,
+   "b": 130051,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "灵台",
+   "a": 4047,
+   "b": 130267,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "拘泥",
+   "a": 15657,
+   "b": 2017,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "不能自拔",
+   "a": 23562,
+   "b": 30511,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "人力",
+   "a": 27355,
+   "b": 5192,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "当中",
+   "a": 2369,
+   "b": 34801,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "半晌",
+   "a": 33290,
+   "b": 33291,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "不顾",
+   "a": 14624,
+   "b": 30729,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "疯狂",
+   "a": 33326,
+   "b": 4061,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "待遇",
+   "a": 3812,
+   "b": 7684,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "不堪",
+   "a": 30052,
+   "b": 69941,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "赶快",
+   "a": 26251,
+   "b": 181682,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "买卖",
+   "a": 2232,
+   "b": 33292,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "汇集",
+   "a": 6312,
+   "b": 13100,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M2 未过"
+  },
+  {
+   "surface": "拉开",
+   "a": 20295,
+   "b": 4255,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "大体",
+   "a": 68805,
+   "b": 27396,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "好象",
+   "a": 12319,
+   "b": 69297,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "悄悄",
+   "a": 27261,
+   "b": 27260,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "操揉磨治",
+   "a": 23764,
+   "b": 102477,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "一二",
+   "a": 26363,
+   "b": 77157,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "击败",
+   "a": 3929,
+   "b": 3968,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "仿佛",
+   "a": 27331,
+   "b": 4416,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "明日",
+   "a": 548,
+   "b": 146,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M2/M4 未过"
+  },
+  {
+   "surface": "出气",
+   "a": 18392,
+   "b": 18393,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "判断",
+   "a": 4558,
+   "b": 7923,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "判断",
+   "a": 7923,
+   "b": 9900,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "掌握",
+   "a": 4444,
+   "b": 11926,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "指数",
+   "a": 5096,
+   "b": 27346,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "理想",
+   "a": 4622,
+   "b": 2235,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+  },
+  {
+   "surface": "陷入",
+   "a": 5351,
+   "b": 27218,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "青春",
+   "a": 5803,
+   "b": 66099,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "青春",
+   "a": 66099,
+   "b": 64163,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "开展",
+   "a": 4329,
+   "b": 4997,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "英雄",
+   "a": 8598,
+   "b": 4442,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "纷纷",
+   "a": 17517,
+   "b": 155848,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "深入",
+   "a": 4486,
+   "b": 14179,
+   "relation": "narrower-a",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "补充",
+   "a": 4742,
+   "b": 24677,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "改装",
+   "a": 13056,
+   "b": 5879,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1(模型判定) 未过"
+  },
+  {
+   "surface": "形象",
+   "a": 4494,
+   "b": 5011,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "平常",
+   "a": 4160,
+   "b": 2346,
+   "relation": "overlap",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "翻身",
+   "a": 6025,
+   "b": 2198,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "翻身",
+   "a": 11620,
+   "b": 4499,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "肝胆",
+   "a": 18455,
+   "b": 18456,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "结集",
+   "a": 11681,
+   "b": 156497,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "大败",
+   "a": 6443,
+   "b": 10698,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M3 未过"
+  },
+  {
+   "surface": "大败",
+   "a": 6443,
+   "b": 11096,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2 未过"
+  },
+  {
+   "surface": "规定",
+   "a": 3341,
+   "b": 296,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  },
+  {
+   "surface": "正中",
+   "a": 3690,
+   "b": 33287,
+   "relation": "uncertain",
+   "votes": {
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a"
+   },
+   "notMerged": "M1/M2/M4 未过"
+  }
+ ]
+}

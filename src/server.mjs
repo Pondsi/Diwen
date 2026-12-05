@@ -10,7 +10,7 @@
 
 import http from 'node:http';
 import { createHash } from 'node:crypto';
-import { describeChar, findChars, langInfo, findIndexInfo, groupChars, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './grounding.mjs';
+import { describeChar, findChars, langInfo, findIndexInfo, groupChars, dataQualityInfo, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './grounding.mjs';
 import { slimFindChar, serializeRows, FORMAT_MIME, EXPORT_FORMATS, FIND_ROW_KEYS, FIND_COLUMNS, projectRows } from './find-view.mjs';
 import { parseCursor } from './find-index.mjs';
 import { SERVICE, SCHEMA_VERSION, helpText } from './api-spec.mjs';
@@ -205,6 +205,7 @@ export function createServer() {
         semanticApproval: false,
         main: m && { scope: m.scope, total: m.total, coverageByMeaning: m.coverageByMeaning, semanticAnchor: m.semanticClass, compositions: m.compositions, liushu: m.liushuResolution },
         extension: e && { scope: e.scope, total: e.total, coverageByMeaning: e.coverageByMeaning, semanticAnchor: e.semanticClass, compositions: e.compositions, liushu: e.liushuResolution },
+        dataQuality: dataQualityInfo('zh'),
         note: '释义覆盖率是古籍事实；语义锚点=释义∪部首义类，不等于释义。',
       }, pretty);
     }

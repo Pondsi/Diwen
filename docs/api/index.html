@@ -108,7 +108,7 @@
   默认 <code>http://127.0.0.1:7788</code>，只绑回环地址，不对外网暴露</p>
   <div class="badges">
     <span class="badge warn">semanticApproval = false</span>
-    <span class="badge">schemaVersion 1.4.0</span>
+    <span class="badge">schemaVersion 1.5.0</span>
     <span class="badge">26,720 字主表 + 28,280 字扩展档</span>
     <span class="badge">17 个义类 / 214 部首</span>
     <span class="badge">进程内 LRU + ETag</span>
@@ -168,7 +168,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/health"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.4.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.5.0&quot;,
   &quot;ok&quot;: true,
   &quot;service&quot;: &quot;diwen-char-service&quot;,
   &quot;l0Chars&quot;: 55000,
@@ -199,7 +199,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/schema"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.4.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.5.0&quot;,
   &quot;service&quot;: &quot;diwen-char-service&quot;,
   &quot;note&quot;: &quot;字段类型是手写声明，由 tests/api-snapshot.mjs 的形状快照反向核对；缺说明或类型不符会让生成脚本直接失败。&quot;,
   &quot;endpoints&quot;: [
@@ -250,7 +250,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       ],
       &quot;description&quot;: &quot;当前缓存占用字节&quot;
     },
-    &quot;…（共 215 条，完整内容见响应本身）&quot;
+    &quot;…（共 220 条，完整内容见响应本身）&quot;
   ],
   &quot;exportColumns&quot;: {
     &quot;note&quot;: &quot;fields= 参数用 JSON 行键，columns= 参数用导出列名；导出列可能取嵌套值（如 class ← semanticClass.class）。按 columns 与 rowToColumns 两张表换算。&quot;,
@@ -426,13 +426,13 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 <section class="ep" id="ep-4">
     <h3><span class="method">GET</span><code class="path">/stats</code></h3>
     <p class="ep-summary">覆盖率与统计口径</p>
-    <p>主表与扩展档分开报。主表收现代汉语实际用字（基本区+扩展A，26,720 字，释义覆盖 99.57%）；扩展档收扩B及以后的生僻字（28,280 字，释义覆盖 60.45%）。合成一个总覆盖率会被生僻字稀释，误导性。</p>
+    <p>主表与扩展档分开报。主表收现代汉语实际用字（基本区+扩展A，26,720 字，释义覆盖 99.57%）；扩展档收扩B及以后的生僻字（28,280 字，释义覆盖 60.45%）。合成一个总覆盖率会被生僻字稀释，误导性。dataQuality 是数据质量披露（如义阙字的 Unihan 英文注覆盖）——「缺证据」状态对外可查。</p>
     <h4>参数</h4>
     <p class="muted">无参数。</p>
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/stats"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.4.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.5.0&quot;,
   &quot;semanticApproval&quot;: false,
   &quot;main&quot;: {
     &quot;total&quot;: 26720,
@@ -490,6 +490,13 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       &quot;agreed&quot;: 11704
     }
   },
+  &quot;dataQuality&quot;: {
+    &quot;unihanKdefOnGaps&quot;: {
+      &quot;covered&quot;: 72,
+      &quot;total&quot;: 11300,
+      &quot;note&quot;: &quot;Unihan kDefinition 英文注对义阙字的覆盖披露（义阙判据=isGapSource）；英文注不是中文辞书释义，不计入释义覆盖率&quot;
+    }
+  },
   &quot;note&quot;: &quot;释义覆盖率是古籍事实；语义锚点=释义∪部首义类，不等于释义。&quot;
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
     
@@ -511,7 +518,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/char/%E6%B0%B4"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.4.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.5.0&quot;,
   &quot;char&quot;: &quot;水&quot;,
   &quot;cp&quot;: &quot;U+6C34&quot;,
   &quot;scope&quot;: &quot;main&quot;,
@@ -698,7 +705,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%E7%81%AB&amp;gap=1&amp;scope=ext&amp;limit=5"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.4.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.5.0&quot;,
   &quot;total&quot;: 210,
   &quot;offset&quot;: 0,
   &quot;limit&quot;: 5,
@@ -1045,7 +1052,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 <code>FIND_COLUMNS[].from</code> 生成，单一事实来源）。</p>
 
 <h2>响应契约版本</h2>
-<p>当前 <code>schemaVersion = 1.4.0</code>。每个 JSON 响应体的第一个字段就是它，
+<p>当前 <code>schemaVersion = 1.5.0</code>。每个 JSON 响应体的第一个字段就是它，
 所有响应（含 400/404）的响应头也带 <code>x-schema-version</code>——CSV/TSV 这类非 JSON 体里没地方写版本号，
 只能靠响应头。</p>
 <p>响应体恒带 schemaVersion（含错误响应）。新增字段递增次版本，删字段或改类型递增主版本；客户端应忽略未知字段，并在主版本不匹配时显式报错而不是猜。</p>
@@ -1053,7 +1060,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 改了字段名、嵌套结构或叶子类型却不更新快照，回归就会失败。快照只记形状不记取值——释义原文和覆盖率每天都在动，
 把它们写进快照只会得到一堆无意义的 diff。</p>
 <p>要机器可读的版本就请求 <code>/schema</code>：它返回全部端点、每个参数，以及响应里每个字段的<strong>类型与含义</strong>
-（当前 215 个字段）。这份自述不是手写的第二份文档——它由
+（当前 220 个字段）。这份自述不是手写的第二份文档——它由
 <code>scripts/gen-response-schema.mjs</code> 从「契约 + 26 份实测快照」生成，
 <strong>缺说明或类型与实际响应不符都会让生成失败</strong>。字段类型必须手写（<code>composition</code> 在「水」上是 null、
 在「江」上是对象，从单次响应推断只会得到假类型），再由快照反向核对。</p>

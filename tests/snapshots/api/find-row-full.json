@@ -3,8 +3,8 @@
  "path": "/find?radical=%E4%B8%A8&limit=6",
  "status": 200,
  "contentType": "application/json",
- "headerSchemaVersion": "1.4.0",
- "bodySchemaVersion": "1.4.0",
+ "headerSchemaVersion": "1.5.0",
+ "bodySchemaVersion": "1.5.0",
  "shape": {
   "object": {
    "chars": {
