@@ -1,17 +1,18 @@
-// judge-wmv.mjs —— 裁判校准加权多数（round269 方案 S1）。
+// judge-wmv.mjs —— 裁判校准加权多数（round269 方案 S1；round270 固化权重语义并扩到多类票面）。
 //
 //   node scripts/qa/judge-wmv.mjs
 //
-// 从已存档票面（合并审计 / 五裁判终裁）无标注估计各裁判可靠度，回放对比
+// 从已存档票面（合并审计 / 五裁判终裁 / 链接表）无标注估计各裁判可靠度，回放对比
 // 「无权多数 vs 加权多数」。数学依据 docs/QUALITY-AUDIT-ROUND269.md 三节 S1：
 //   二元判据下 P(agree_ij) = p_i p_j + (1-p_i)(1-p_j)
 //   => B_ij := 2*A_ij - 1 = q_i q_j（q_i = 2p_i-1），B 为秩 1 矩阵
-//   幂迭代取主特征向量得 q̂_i，p̂_i = (1+q̂_i)/2，权重 w_i = ln(p̂_i/(1-p̂_i))
-//   （Neyman-Pearson 对数几率，条件独立下最优加权）。
+// 权重语义见 scripts/qa/wmv-vote.mjs（校准裁判用 NP 对数几率；未校准用经验贝叶斯收缩，
+// 不再给 w=0——未知可靠度≠零影响，round269 的 w=0 会把 5 人面板缩成 2 人）。
 // semanticApproval=false；只读票面，不改任何判定。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { leaveOneOutEstimate, resolveWeights, binaryMajority, classMajority, MIN_N } from './wmv-vote.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -33,7 +34,19 @@ for (const [file, prefix] of [['tmp/concept-merge-audit.json', 'audit'], ['tmp/c
 }
 console.log('二元票面项:', items.length);
 
-// 2) 一致矩阵 -> 秩 1 分解（幂迭代，零依赖）
+// 1b) 多类票面（链接关系类型；≥2 票才入池）——只回放，不参与二元可靠度估计
+const LINK_CLASSES = ['narrower-a', 'narrower-b', 'overlap', 'distinct'];
+const multiItems = [];
+if (fs.existsSync(path.join(ROOT, 'data/zh-concept-links.json'))) {
+  for (const l of read('data/zh-concept-links.json').links || []) {
+    const votes = {};
+    for (const [j, v] of Object.entries(l.votes || {})) if (LINK_CLASSES.includes(v)) votes[j] = v;
+    if (Object.keys(votes).length >= 2) multiItems.push({ id: 'link:' + l.surface + '@' + l.a + '@' + l.b, votes, recorded: l.relation });
+  }
+}
+console.log('多类票面项:', multiItems.length);
+
+// 2) 一致矩阵 -> 秩 1 分解（幂迭代，零依赖）——交叉参照，主估计在留一法
 const judges = [...new Set(items.flatMap((it) => Object.keys(it.votes)))];
 if (judges.length < 3) { console.error('裁判数 <3，无法辨识可靠度'); process.exit(1); }
 const SEP = '|';
@@ -55,7 +68,7 @@ for (let a = 0; a < n; a += 1) {
   B[a][a] = 1;
   for (let b = 0; b < n; b += 1) {
     if (a === b) continue;
-    // 键序对称查找（a<b 时存过 k=a|b；b>a 的反向也认）——曾因只查单序把矩阵填成上三角
+    // 键序对称查找（曾因只查单序把矩阵填成上三角）
     const k = judges[a] + SEP + judges[b], kr = judges[b] + SEP + judges[a];
     const cnt = (pairN.get(k) || 0) + (pairN.get(kr) || 0);
     const agree = (pairA.get(k) || 0) + (pairA.get(kr) || 0);
@@ -70,69 +83,61 @@ for (let it = 0; it < 300; it += 1) {
 }
 if (v.reduce((s, x) => s + x, 0) < 0) v = v.map((x) => -x);
 const rank1 = judges.map((j, i) => ({ judge: j, q: Math.round(Math.max(-0.999, Math.min(0.999, v[i])) * 1000) / 1000 }));
-// 主估计（稳健）：留一多数一致率——裁判 i 与「其余裁判严格多数」的逐项一致率。
-// 修正两处统计缺陷（round269 复核）：
-//   ① 平局不计入：其余裁判 2:2 平局时「多数」无定义，旧 tie-break 会系统性惩罚与平局侧
-//     相反的裁判（gemma3 p̂ 曾被压到 0.25 的伪信号）；
-//   ② 小样本不估权：共票 n<10 的裁判给 w=0（无权），可靠度只报点估计与样本量。
-const pEst = new Map(), nEst = new Map();
-for (const j of judges) {
-  let hit = 0, tot = 0;
-  for (const it of items) {
-    if (!(j in it.votes)) continue;
-    const others = Object.entries(it.votes).filter(([k]) => k !== j);
-    if (others.length < 1) continue; // 至少一个他票（单他票时其票即参照，无平局问题）
-    const sum = others.reduce((s, [, x]) => s + x, 0);
-    if (others.length >= 2 && sum * 2 === others.length) continue; // 多他票平局弃权
-    const maj = sum * 2 > others.length ? 1 : 0;
-    hit += it.votes[j] === maj ? 1 : 0;
-    tot += 1;
-  }
-  pEst.set(j, tot ? hit / tot : 0.5);
-  nEst.set(j, tot);
-}
-const MIN_N = 10;
+
+// 主估计：留一严格多数一致率（平局弃权）；权重经经验贝叶斯收缩（见 wmv-vote.mjs）
+const estimates = leaveOneOutEstimate(items);
+const weights = resolveWeights(estimates);
 const calib = judges.map((j) => {
-  const p = pEst.get(j) ?? 0.5;
-  const n = nEst.get(j) || 0;
+  const e = estimates.get(j) || { p: 0.5, n: 0 };
   return {
     judge: j,
-    n,
-    p: Math.round(p * 1000) / 1000,
-    weight: n >= MIN_N ? Math.round(Math.log(Math.max(1e-6, p) / Math.max(1e-6, 1 - p)) * 1000) / 1000 : 0,
+    n: e.n,
+    p: Math.round(e.p * 1000) / 1000,
+    calibrated: e.n >= MIN_N,
+    weight: Math.round((weights.get(j) ?? 1) * 1000) / 1000,
     rank1Q: (rank1.find((r) => r.judge === j) || {}).q,
   };
 });
 
-// 3) 回放：无权多数 vs 加权多数
+// 3) 二元回放：无权多数 vs 加权多数
 let flips = 0, same = 0;
 const details = [];
 for (const it of items) {
-  let ws = 0, un = 0, wabs = 0;
-  for (const [j, x] of Object.entries(it.votes)) {
-    const c = calib.find((cc) => cc.judge === j);
-    const w = c ? c.weight : 0;
-    ws += w * (x ? 1 : -1);
-    wabs += Math.abs(w);
-    un += x ? 1 : -1;
-  }
-  const wv = wabs === 0 ? (un > 0 ? 1 : 0) : (ws > 0 ? 1 : 0); // 全零权重（校准未就绪）回退无权
-  const uv = un > 0 ? 1 : 0;
+  const wv = binaryMajority(it.votes, weights);
+  const uv = binaryMajority(it.votes, new Map(judges.map((j) => [j, 1])));
   if (wv !== uv) { flips += 1; if (details.length < 8) details.push({ id: it.id, unweighted: uv, weighted: wv }); }
   else same += 1;
 }
+// 3b) 多类回放：记录的双族定型 vs 五类加权计票（链接定型脚本的预演）
+let multiFlips = 0, multiSame = 0, multiTie = 0;
+const multiDetails = [];
+for (const it of multiItems) {
+  const wv = classMajority(it.votes, weights, LINK_CLASSES);
+  const uv = classMajority(it.votes, new Map(judges.map((j) => [j, 1])), LINK_CLASSES);
+  if (wv === 'tie') multiTie += 1;
+  if (wv !== uv) {
+    multiFlips += 1;
+    if (multiDetails.length < 8) multiDetails.push({ id: it.id, recorded: it.recorded, unweighted: uv, weighted: wv });
+  } else multiSame += 1;
+}
+
 const out = {
   semanticApproval: false,
-  role: '裁判校准加权多数（秩1分解无标注估计；数学见 docs/QUALITY-AUDIT-ROUND269.md 三节 S1）',
-  method: 'B_ij=2A_ij-1=q_i q_j 幂迭代 -> p̂_i=(1+q̂_i)/2 -> w_i=ln(p̂_i/(1-p̂_i))',
+  role: '裁判校准加权多数（留一严格多数主估计 + 秩1分解交叉参照；round270 权重改为经验贝叶斯收缩，见 scripts/qa/wmv-vote.mjs）',
+  method: 'p̂_i 留一严格多数一致率（平局弃权）→ w_i=ln(p̂/(1-p̂))；n<10 用 p̃=(n·p̂+10·0.8)/(n+10) 收缩；全未校准 w=1',
   items: items.length,
+  multiItems: multiItems.length,
   judges: calib,
-  replay: { items: items.length, flips, same, sampleFlips: details },
+  replay: {
+    items: items.length, flips, same, sampleFlips: details,
+    multi: { items: multiItems.length, flips: multiFlips, same: multiSame, weightedTies: multiTie, sampleFlips: multiDetails },
+  },
 };
 fs.writeFileSync(path.join(ROOT, 'tmp/judge-wmv.json'), JSON.stringify(out, null, 1) + '\n');
-console.log('可靠度估计（留一严格多数一致率，n<10 不估权）:');
-for (const c of [...calib].sort((a, b) => b.p - a.p)) console.log('  ', c.judge.padEnd(20), 'p̂=' + c.p, 'n=' + String(c.n).padStart(3), 'w=' + c.weight, 'rank1q=' + c.rank1Q);
-console.log('回放:', items.length, '项｜加权翻转无权多数', flips, '项｜一致', same);
-if (details.length) console.log('翻转样例:', JSON.stringify(details));
+console.log('可靠度估计（留一严格多数一致率；n<' + MIN_N + ' 收缩权重）:');
+for (const c of [...calib].sort((a, b) => b.p - a.p)) console.log('  ', c.judge.padEnd(20), 'p̂=' + c.p, 'n=' + String(c.n).padStart(3), 'w=' + c.weight, c.calibrated ? 'calibrated' : 'shrunk', 'rank1q=' + c.rank1Q);
+console.log('二元回放:', items.length, '项｜加权翻转无权多数', flips, '项｜一致', same);
+console.log('多类回放:', multiItems.length, '项｜加权翻转', multiFlips, '｜一致', multiSame, '｜加权平局', multiTie);
+if (details.length) console.log('二元翻转样例:', JSON.stringify(details));
+if (multiDetails.length) console.log('多类翻转样例:', JSON.stringify(multiDetails));
 console.log('已写 tmp/judge-wmv.json');
-

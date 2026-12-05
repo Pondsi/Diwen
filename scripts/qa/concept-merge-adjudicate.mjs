@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { leaveOneOutEstimate, resolveWeights, binaryMajority } from './wmv-vote.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -86,23 +87,58 @@ const parse = (t) => {
   return null;
 };
 
+const REAGG = process.argv.includes('--reaggregate'); // 不打模型，只用已有票面重算（round270 WMV 固化）
 const verdicts = [];
-for (const d of disputed) {
-  const keepDefs = defsOf(d.keepId), dropDefs = defsOf(d.dropId);
-  const votes = {};
-  for (const j of JUDGES) {
-    let p = null;
-    for (let a = 0; a < 2 && !p; a++) { try { p = parse(await j.call(buildPrompt(keepDefs, dropDefs, d.surface))); } catch { await new Promise((r) => setTimeout(r, 1200)); } }
-    votes[j.label] = p && typeof p.covered === 'boolean' ? { covered: p.covered, lost: String(p.lost || '').slice(0, 60) } : { covered: null };
+if (REAGG) {
+  const prev = read('tmp/concept-merge-adjudicate.json');
+  for (const r of prev.verdicts || []) {
+    verdicts.push({ surface: r.surface, keepId: r.keepId, dropId: r.dropId, votes: r.votes, valid: r.valid, yes: r.yes, decision: null });
   }
-  const valid = Object.values(votes).filter((v) => v.covered !== null);
-  const yes = valid.filter((v) => v.covered).length;
-  const majority = yes >= 3;
-  verdicts.push({ surface: d.surface, keepId: d.keepId, dropId: d.dropId, votes, valid: valid.length, yes, decision: majority ? 're-merge' : 'stay-rolled-back' });
-  console.log(majority ? '[re-merge]' : '[stay   ]', d.surface, yes + '/' + valid.length, JSON.stringify(Object.fromEntries(Object.entries(votes).map(([k, v]) => [k, v.covered]))));
+  console.log('--reaggregate：重算已有', verdicts.length, '条票面');
+} else {
+  for (const d of disputed) {
+    const keepDefs = defsOf(d.keepId), dropDefs = defsOf(d.dropId);
+    const votes = {};
+    for (const j of JUDGES) {
+      let p = null;
+      for (let a = 0; a < 2 && !p; a++) { try { p = parse(await j.call(buildPrompt(keepDefs, dropDefs, d.surface))); } catch { await new Promise((r) => setTimeout(r, 1200)); } }
+      votes[j.label] = p && typeof p.covered === 'boolean' ? { covered: p.covered, lost: String(p.lost || '').slice(0, 60) } : { covered: null };
+    }
+    const valid = Object.values(votes).filter((v) => v.covered !== null);
+    const yes = valid.filter((v) => v.covered).length;
+    verdicts.push({ surface: d.surface, keepId: d.keepId, dropId: d.dropId, votes, valid: valid.length, yes, decision: null });
+  }
 }
 
-const out = { semanticApproval: false, role: '4 对审计分歧五裁判终裁（多数≥3）', judges: JUDGES.map((j) => j.label), generatedAt: new Date().toISOString(), verdicts };
+// WMV 加权多数（round270 固化，替换无权多数 yes>=3）：校准权重从全部二元票面估计，
+// 未校准裁判用经验贝叶斯收缩（见 scripts/qa/wmv-vote.mjs）。无权结果一并披露。
+const binItems = [];
+function pushBin(id, votesRaw) {
+  const votes = {};
+  for (const [j, v] of Object.entries(votesRaw || {})) {
+    const val = v && typeof v === 'object' ? v.covered : v;
+    if (typeof val === 'boolean') votes[j] = val ? 1 : 0;
+  }
+  if (Object.keys(votes).length >= 2) binItems.push({ id, votes });
+}
+if (fs.existsSync(path.join(ROOT, 'tmp/concept-merge-audit.json'))) {
+  for (const r of read('tmp/concept-merge-audit.json').results || []) pushBin('audit:' + (r.surface || ''), r.votes);
+}
+for (const v of verdicts) pushBin('adj:' + v.surface, v.votes);
+const calibW = resolveWeights(leaveOneOutEstimate(binItems));
+for (const v of verdicts) {
+  const wv = binaryMajority(v.votes, calibW);
+  const uv = binaryMajority(v.votes, new Map([...calibW.keys()].map((j) => [j, 1])));
+  v.unweighted = uv ? 're-merge' : 'stay-rolled-back';
+  v.decision = wv ? 're-merge' : 'stay-rolled-back';
+  const valid = Object.values(v.votes).filter((x) => x && x.covered !== null && x.covered !== undefined);
+  v.valid = valid.length;
+  v.yes = valid.filter((x) => x.covered).length;
+  console.log((wv ? '[re-merge]' : '[stay   ]'), v.surface, 'w=' + v.decision, 'u=' + v.unweighted, v.yes + '/' + v.valid,
+    JSON.stringify(Object.fromEntries(Object.entries(v.votes).map(([k, x]) => [k, x && x.covered]))));
+}
+
+const out = { semanticApproval: false, role: '4 对审计分歧五裁判终裁（WMV 加权多数；round270 固化，无权结果并列披露）', judges: JUDGES.map((j) => j.label), weights: Object.fromEntries(calibW), generatedAt: new Date().toISOString(), verdicts };
 fs.writeFileSync(path.join(ROOT, 'tmp/concept-merge-adjudicate.json'), JSON.stringify(out, null, 1) + '\n');
 const remerge = verdicts.filter((v) => v.decision === 're-merge');
 console.log('终裁：重合并', remerge.length, '｜维持回滚', verdicts.length - remerge.length);

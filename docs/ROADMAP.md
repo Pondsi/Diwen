@@ -1,15 +1,15 @@
 # 迪文路线图（2026-12-04 更新）
 
 ## 当前状态
-| npm | diwen@8.23.0 / diwen-mcp@8.23.0 / diwen-dsh@8.23.0（下游依赖核心 ^8.23.0；契约 schemaVersion 1.4.0） | 维度 | 数值 |
+
+| 维度 | 数值 |
 |---|---|
-| 概念数 | 218,529（194 语义场） |
-| 语义审定覆盖 | verified **149,596** / 待定 67,353 ≈ **69.0%** |
-| abstract1 场占比 | 37.5%（两族一致写场 6,642 后） |
-| npm | `diwen@8.22.0` / `diwen-mcp@8.22.0` / `diwen-dsh@8.22.0`（下游依赖核心 `^8.22.0`；契约 schemaVersion 1.4.0） |
+| 概念数 | 218,365（193 语义场；含 46 个 mergedInto 桩，词形不动） |
+| 语义审定 | verified 义项 **215,054**（P1 队列已清；62 条标志边缘项另册） |
+| npm | `diwen@8.34.0` / `diwen-mcp@8.34.0` / `diwen-dsh@8.34.0`（下游依赖核心 `^8.34.0`；契约 schemaVersion 1.5.0） |
 | 许可 | 署名即用：任何使用/修改/再分发/引用片段都须保留作者 **Pondsi** |
 | API 文档站 | <https://pondsi.github.io/Diwen/>（GitHub Pages，由 `.github/workflows/pages.yml` 发布 `docs/api`） |
-| 回归 | run-all 720/0 + SELFTEST OK、standalone 72/72、typecheck 0（本机未装 tsc 时跳过） |
+| 回归 | run-all 720/0 + SELFTEST OK、standalone 74/74、typecheck 0（本机未装 tsc 时跳过） |
 
 ## 仓库拓扑（2026-12-04 真分仓）
 
@@ -98,6 +98,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ 扩展区释义「缺证据」复核（round267）：Unihan kDefinition 只覆盖义阙字 72/11,300（0.6%），英文注不能当辞书释义——阻塞成立并留档；P5 账本来源标签（test/shadow/prod 分组，阈值判定只认 shadow/prod）
 - ✅ /stats dataQuality 披露（kDefinition 覆盖对外可查，SCHEMA_VERSION 1.4.0→1.5.0 加法字段）+ 167 对未合并概念的 typed link 表（data/zh-concept-links.json，双族同判定型 35 / 分歧保留双票 132）（round268）
 - ✅ 全面体检 + 联网调研 5 方案数学论证择优（round269）：S1 WMV 裁判校准加权（lfm3 p̂=0.898 / mimo p̂=0.880，零权回退）+ S2 Fellegi-Sunter 合并证据分（defMid −2.92 反证，uncertain 132 按 W 排序）+ S3 CSC 混淆集门 strictConfusion（41 对孪生，改写空间坍缩到 ≤4）+ S4 HTTP 加固（414/nosniff/三超时）；S5 启动懒加载不做留档（摊销 327/N ms 风险>收益）
+- ✅ WMV 固化进终裁（收缩权重 wmv-vote.mjs，二元票面 0 翻转、4 条终裁不变）+ 链接 uncertain 132 对五裁判定型（round270）：跨任务权重不破平，补票终裁；仍不过半诚实悬置
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 **工程侧可执行计划已收口**（round261 数据侧也收口：P1 队列清零、P1.2 ±3pp 早已达成、合并候选清单已出）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND261.md 第五节。
@@ -106,6 +107,6 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 
 - `semanticApproval=false`；机械共识 ≠ 语义批准，分歧诚实悬置
 - 改数据必先备份 + SHA256；共享 data/src/tests 仅主线串行写
-- 回归必须全绿：run-all 720/0 + standalone 72/72 + typecheck 0
+- 回归必须全绿：run-all 720/0 + standalone 74/74 + typecheck 0
 - holdout 116 条冻结
 - 凭据只入内存/临时文件，不落仓库，用毕即删

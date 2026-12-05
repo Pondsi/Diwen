@@ -2,26 +2,38 @@
  "format": "diwen-concept-links/1",
  "semanticApproval": false,
  "role": "未合并跨概念对的类型化链接（CONCEPT-MERGE-DECISION §3：部分重叠类型化链接、不共享 ID；非合并裁定）",
- "policy": "双族（mimo-v2.6-flash + qwen3:8b）同判才定型，否则 uncertain；链接只标注关系，不改任何 ID/词形/义项",
- "ts": "2026-12-05T08:52:05.293Z",
+ "policy": "双族（mimo-v2.6-flash + qwen3:8b）同判才定型；分歧对经五裁判终裁：tier1 同类 ≥3 票定型，tier2 唯一众数+F-S 符号同轴定型；其余 uncertain（二元校准权重只作敏感度披露，不破关系类平局）。链接只标注关系，不改任何 ID/词形/义项",
+ "ts": "2026-12-05T12:25:29.546Z",
  "counts": {
-  "uncertain": 132,
+  "distinct": 53,
   "overlap": 18,
-  "narrower-a": 14,
-  "narrower-b": 1,
-  "distinct": 2
+  "narrower-a": 26,
+  "uncertain": 69,
+  "narrower-b": 1
  },
  "links": [
   {
    "surface": "下界",
    "a": 19210,
    "b": 19211,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -1.782,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "丫头",
@@ -38,23 +50,47 @@
    "surface": "假定",
    "a": 4094,
    "b": 2290,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "distinct",
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -6.308,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "光明",
    "a": 5493,
    "b": 14145,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": 3.478,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "全力",
@@ -63,9 +99,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "共同",
@@ -74,20 +122,43 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-b"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": 1.471,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "公平",
    "a": 3776,
    "b": 3377,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": -1.909,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "出任",
@@ -115,12 +186,24 @@
    "surface": "养成",
    "a": 6654,
    "b": 742,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "大胆",
@@ -128,21 +211,45 @@
    "b": 406,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "对话",
    "a": 4018,
    "b": 1559,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "distinct",
-    "qwen3:8b": "overlap"
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "大片",
@@ -151,20 +258,43 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "distinct",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -6.308,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "小心",
    "a": 5047,
    "b": 7586,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -6.308,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "大会",
@@ -173,9 +303,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.308,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "市场经济",
@@ -195,20 +337,43 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -1.782,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "大名",
    "a": 6544,
    "b": 11392,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 4,
+    "W": -6.435,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "尖利",
@@ -217,9 +382,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "round265 独立复核否决（mimo-v2.6-flash 显式判 keep 未覆盖 drop 义涵；有损即回滚）"
+   "notMerged": "round265 独立复核否决（mimo-v2.6-flash 显式判 keep 未覆盖 drop 义涵；有损即回滚）",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": 1.471,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "失足",
@@ -228,9 +405,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "overlap",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "带领",
@@ -250,20 +438,43 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -1.782,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "尺步绳趋",
    "a": 24106,
    "b": 79250,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "形式",
@@ -280,34 +491,68 @@
    "surface": "心思",
    "a": 3807,
    "b": 11765,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": -9.688,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "略微",
    "a": 23360,
    "b": 2387,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": -6.435,
+    "unweighted": "distinct",
+    "weightedSensitivity": "overlap"
+   }
   },
   {
    "surface": "开支",
    "a": 5984,
    "b": 2426,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M2/M4 未过"
+   "notMerged": "M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -4.301,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "开设",
@@ -316,9 +561,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -6.435,
+    "unweighted": "narrower-b",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "弥补",
@@ -327,9 +583,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "心窝",
@@ -337,21 +605,44 @@
    "b": 88898,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "overlap"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -5.162,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "收取",
    "a": 6210,
    "b": 86828,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "攻克",
@@ -360,9 +651,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -1.909,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "早熟",
@@ -371,9 +674,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -1.782,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "支柱",
@@ -381,54 +696,112 @@
    "b": 5767,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -9.688,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "日常",
    "a": 4511,
    "b": 4160,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "机关",
    "a": 3475,
    "b": 2407,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "overlap"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "权益",
    "a": 3688,
    "b": 215,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "流传",
    "a": 4637,
    "b": 27397,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "特别",
@@ -445,12 +818,24 @@
    "surface": "状元",
    "a": 5907,
    "b": 1662,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -9.688,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "王牌",
@@ -459,9 +844,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -5.162,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "私信",
@@ -470,9 +867,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.308,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "立体",
@@ -481,20 +890,43 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -1.782,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "立定",
    "a": 18347,
    "b": 5042,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "精炼",
@@ -514,9 +946,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "overlap",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": 1.471,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "采购",
@@ -525,9 +969,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": 1.471,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "论证",
@@ -547,20 +1002,44 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "overlap"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "范围",
    "a": 3386,
    "b": 3387,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -1.782,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "著作",
@@ -580,9 +1059,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "overlap",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "narrower-b",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "亲人",
@@ -591,9 +1081,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "overlap"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -5.162,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "交往",
@@ -601,21 +1103,45 @@
    "b": 17784,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "人心",
    "a": 4006,
    "b": 9892,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "主张",
@@ -624,9 +1150,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "overlap"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "主板",
@@ -643,12 +1180,24 @@
    "surface": "劳动力",
    "a": 4717,
    "b": 23712,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -6.308,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "升高",
@@ -665,23 +1214,47 @@
    "surface": "功力",
    "a": 6350,
    "b": 4098,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": 1.471,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "女孩子",
    "a": 6105,
    "b": 1403,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -9.688,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "呼声",
@@ -712,9 +1285,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "overlap",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -1.782,
+    "unweighted": "tie",
+    "weightedSensitivity": "overlap"
+   }
   },
   {
    "surface": "懂得",
@@ -731,34 +1315,68 @@
    "surface": "手脚",
    "a": 6537,
    "b": 4758,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": -9.688,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "房地产",
    "a": 3819,
    "b": 16892,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 4,
+    "W": -1.782,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "根本",
    "a": 3346,
    "b": 3130,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "招呼",
@@ -775,12 +1393,24 @@
    "surface": "概览",
    "a": 3846,
    "b": 809,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "欢喜",
@@ -788,10 +1418,21 @@
    "b": 2328,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "overlap"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M4 未过"
+   "notMerged": "M1/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": 1.471,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "健全",
@@ -799,21 +1440,45 @@
    "b": 1086,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "侵犯",
    "a": 4258,
    "b": 4019,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": 1.471,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "体制",
@@ -832,20 +1497,44 @@
    "b": 3528,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-b"
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": 0.225,
+    "unweighted": "narrower-b",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "分明",
    "a": 5410,
    "b": 3080,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "mimo-v2.6-flash": "overlap",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "专利",
@@ -853,19 +1542,45 @@
    "b": 20140,
    "relation": "uncertain",
    "votes": {
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "mimo-v2.6-flash": "narrower-b",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M2 未过"
+   "notMerged": "M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -1.048,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "上马",
    "a": 5731,
    "b": 3635,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
-    "qwen3:8b": "overlap"
+    "qwen3:8b": "narrower-a",
+    "mimo-v2.6-flash": "overlap",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "古怪",
@@ -874,9 +1589,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "overlap",
+    "weightedSensitivity": "overlap"
+   }
   },
   {
    "surface": "山河",
@@ -895,21 +1621,45 @@
    "b": 9104,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "心想",
    "a": 4314,
    "b": 7893,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "构成",
@@ -918,9 +1668,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "清洁",
@@ -929,9 +1691,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -6.308,
+    "unweighted": "narrower-b",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "温柔",
@@ -940,9 +1713,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "波动",
@@ -961,20 +1746,44 @@
    "b": 5316,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "界限",
    "a": 6342,
    "b": 5464,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "mimo-v2.6-flash": "narrower-b",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "流入",
@@ -982,9 +1791,21 @@
    "b": 1540,
    "relation": "uncertain",
    "votes": {
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "mimo-v2.6-flash": "overlap",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -6.435,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "代表",
@@ -992,20 +1813,45 @@
    "b": 13083,
    "relation": "uncertain",
    "votes": {
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "mimo-v2.6-flash": "overlap",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -1.909,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "否定",
    "a": 82,
    "b": 33243,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -1.782,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "势力",
@@ -1025,31 +1871,66 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -1.909,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "因素",
    "a": 4306,
    "b": 764,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 4,
+    "W": -9.688,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "完全",
    "a": 3330,
    "b": 2032,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "overlap",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "阴云",
@@ -1069,9 +1950,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "指令",
@@ -1091,9 +1984,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M2/M4 未过"
+   "notMerged": "M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": 0.225,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "真正",
@@ -1102,42 +2006,89 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "破坏",
    "a": 4482,
    "b": 96,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M4 未过"
+   "notMerged": "M1/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -1.909,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "盈盈",
    "a": 5553,
    "b": 41485,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "overlap"
+    "qwen3:8b": "overlap",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": -1.048,
+    "unweighted": "distinct",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "焦点",
    "a": 6129,
    "b": 77150,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -6.308,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "照会",
@@ -1157,20 +2108,44 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-b",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "言语",
    "a": 5085,
    "b": 9663,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": 1.471,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "视察",
@@ -1179,9 +2154,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "规划",
@@ -1198,34 +2184,68 @@
    "surface": "降压",
    "a": 20210,
    "b": 16683,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "鱼肚",
    "a": 5229,
    "b": 27360,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "distinct",
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "输出",
    "a": 5086,
    "b": 4406,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "overlap"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 4,
+    "W": -6.435,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "举动",
@@ -1245,9 +2265,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.308,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "点滴",
@@ -1264,12 +2296,24 @@
    "surface": "体会",
    "a": 5936,
    "b": 2584,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "臃肿",
@@ -1278,9 +2322,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M2 未过"
+   "notMerged": "M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -1.048,
+    "unweighted": "narrower-b",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "豁达大度",
@@ -1288,10 +2343,21 @@
    "b": 178193,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": 0.225,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "驻地",
@@ -1300,31 +2366,65 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "武功",
    "a": 3583,
    "b": 7165,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -9.688,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "火辣辣",
    "a": 16503,
    "b": 130051,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "overlap"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": 1.471,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "灵台",
@@ -1333,31 +2433,66 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -6.435,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "overlap"
+   }
   },
   {
    "surface": "拘泥",
    "a": 15657,
    "b": 2017,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "不能自拔",
    "a": 23562,
    "b": 30511,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -9.688,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "人力",
@@ -1377,9 +2512,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "半晌",
@@ -1387,10 +2533,22 @@
    "b": 33291,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "overlap"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "overlap",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": 3.478,
+    "unweighted": "tie",
+    "weightedSensitivity": "overlap"
+   }
   },
   {
    "surface": "不顾",
@@ -1398,10 +2556,21 @@
    "b": 30729,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "overlap",
+    "weightedSensitivity": "overlap"
+   }
   },
   {
    "surface": "疯狂",
@@ -1420,10 +2589,22 @@
    "b": 7684,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -9.688,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "不堪",
@@ -1432,20 +2613,43 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "赶快",
    "a": 26251,
    "b": 181682,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -1.782,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "买卖",
@@ -1454,20 +2658,44 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "汇集",
    "a": 6312,
    "b": 13100,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M2 未过"
+   "notMerged": "M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -1.048,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "拉开",
@@ -1495,23 +2723,45 @@
    "surface": "好象",
    "a": 12319,
    "b": 69297,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": -6.435,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "悄悄",
    "a": 27261,
    "b": 27260,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "操揉磨治",
@@ -1519,21 +2769,44 @@
    "b": 102477,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "overlap"
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "一二",
    "a": 26363,
    "b": 77157,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -1.782,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "击败",
@@ -1541,43 +2814,90 @@
    "b": 3968,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -1.909,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "仿佛",
    "a": 27331,
    "b": 4416,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": 1.471,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "明日",
    "a": 548,
    "b": 146,
-   "relation": "uncertain",
+   "relation": "narrower-a",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "narrower-a"
    },
-   "notMerged": "M2/M4 未过"
+   "notMerged": "M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 4,
+    "W": -1.048,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "出气",
    "a": 18392,
    "b": 18393,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "overlap"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": 1.471,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "判断",
@@ -1596,21 +2916,45 @@
    "b": 9900,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "overlap"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "tie",
+    "weightedSensitivity": "overlap"
+   }
   },
   {
    "surface": "掌握",
    "a": 4444,
    "b": 11926,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "narrower-b",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -9.688,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "指数",
@@ -1630,9 +2974,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "narrower-a",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）"
+   "notMerged": "双侧均被 gold/holdout 引用（冻结不动）",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -6.308,
+    "unweighted": "narrower-a",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "陷入",
@@ -1640,10 +2995,22 @@
    "b": 27218,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "narrower-a",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "青春",
@@ -1652,9 +3019,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "overlap"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": 1.471,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "青春",
@@ -1663,20 +3042,43 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "overlap"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": 1.471,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-a"
+   }
   },
   {
    "surface": "开展",
    "a": 4329,
    "b": 4997,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": -1.048,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "英雄",
@@ -1696,9 +3098,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -9.688,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "深入",
@@ -1715,34 +3129,69 @@
    "surface": "补充",
    "a": 4742,
    "b": 24677,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "改装",
    "a": 13056,
    "b": 5879,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1(模型判定) 未过"
+   "notMerged": "M1(模型判定) 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "majority3",
+    "method": "≥3 票同向",
+    "valid": 5,
+    "W": 1.471,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "形象",
    "a": 4494,
    "b": 5011,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-a",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "overlap",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-b",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 5,
+    "W": -6.435,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "平常",
@@ -1762,9 +3211,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "narrower-b"
+   }
   },
   {
    "surface": "翻身",
@@ -1773,9 +3234,20 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "overlap",
+    "weightedSensitivity": "overlap"
+   }
   },
   {
    "surface": "肝胆",
@@ -1784,9 +3256,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -5.162,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "结集",
@@ -1795,9 +3279,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "overlap",
-    "qwen3:8b": "distinct"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "overlap"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -3.055,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "大败",
@@ -1805,32 +3301,67 @@
    "b": 10698,
    "relation": "uncertain",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M3 未过"
+   "notMerged": "M1/M3 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -1.909,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "大败",
    "a": 6443,
    "b": 11096,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "distinct"
    },
-   "notMerged": "M1/M2 未过"
+   "notMerged": "M1/M2 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 4,
+    "W": -3.055,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "规定",
    "a": 3341,
    "b": 296,
-   "relation": "uncertain",
+   "relation": "distinct",
    "votes": {
-    "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "distinct"
+    "mimo-v2.6-flash": "overlap",
+    "qwen3:8b": "distinct",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "narrower-a",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "plurality+FS",
+    "method": "唯一众数+F-S 符号同轴",
+    "valid": 5,
+    "W": -6.308,
+    "unweighted": "distinct",
+    "weightedSensitivity": "distinct"
+   }
   },
   {
    "surface": "正中",
@@ -1839,9 +3370,21 @@
    "relation": "uncertain",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
-    "qwen3:8b": "narrower-a"
+    "qwen3:8b": "narrower-a",
+    "lfm3-omni:2b": "distinct",
+    "gemma3:12b": "distinct",
+    "qwen3.8-27b": "narrower-b"
    },
-   "notMerged": "M1/M2/M4 未过"
+   "notMerged": "M1/M2/M4 未过",
+   "adjudicated": {
+    "panel": "5-judge",
+    "tier": "none",
+    "method": "still-uncertain",
+    "valid": 5,
+    "W": -1.782,
+    "unweighted": "tie",
+    "weightedSensitivity": "distinct"
+   }
   }
  ]
 }
