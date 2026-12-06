@@ -55,6 +55,15 @@ const result = {
   caveat: 'synthesis 本身是模型判断；真金标需人工标注后可直接替换重算',
   refs: refs.length,
   judges: out,
+  // round272 可选项处置：画像→面板使用指引（下次关系类面板直接消费；真金标到位后升级参照系重算）
+  guidance: {
+    gemma3: 'narrower-a 先验显著（agree≈0.20，误投集中在 narrower-a）——其 narrower-a 票不得单独定型，必须有第二裁判同向；方向类（narrower-a/b）票尤其要交叉核。',
+    'qwen3:8b': 'narrower-b→narrower-a 方向混淆高频——方向票需做「定义含关系」抽查（谁是谁的子类）再计数。',
+    lfm3: '偏 distinct（overlap/narrower 常判 distinct）——其 distinct 票与他票分歧时降权参考。',
+    'mimo-v2.6-flash': '与 synthesis 同向率最高（0.58+）且混淆谱最均衡——关系类首选首裁。',
+    'qwen3.8-27b': '总体可用（0.58），overlap→distinct 略多——分歧时可作第三参考。',
+    usage: '面板计票仍用无权多数为主（关系类权重需真金标）；本画像只作「异常票识别 + 方向抽查」的校验层，不进计票权重。',
+  },
 };
 fs.writeFileSync(path.join(ROOT, 'tmp', 'relation-calibration.json'), JSON.stringify(result, null, 1) + '\n');
 console.log('已写 tmp/relation-calibration.json');

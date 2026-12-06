@@ -1,0 +1,116 @@
+{
+ "format": "diwen-definition-fixes/1",
+ "semanticApproval": false,
+ "role": "释义缺陷修复台账（只记录文字更正，不构成语义批准；verifiedBy 均未改动）",
+ "ts": "2026-12-05T16:03:49.561Z",
+ "fixes": [
+  {
+   "where": "roots#1662(冠军).grounding.chainExcerpt",
+   "old": "科举制度中殿试一甲第一名。",
+   "new": "竞赛或比赛中取得第一名的人；也指某一领域中最优秀者。",
+   "reason": "定义失真：释义描述的是状元（殿试一甲第一名），冠军 通常指竞赛第一名（ROUND271-STATUS §三.1）"
+  },
+  {
+   "where": "sense#zhuangyuan_guanjun(concept=1662).definitionZh",
+   "old": "科举制度中殿试一甲第一名。",
+   "new": "竞赛或比赛中取得第一名的人；也指某一领域中最优秀者。",
+   "reason": "同上，sense 层同一失真释义"
+  },
+  {
+   "where": "sense#resemble(surface=仿佛,concept=4416).definitionZh",
+   "old": "好像；两者相似；多用于书面语，表示事物大致相像或情形类似。",
+   "new": "两者相似；多用于书面语，表示事物大致相像或情形类似。",
+   "reason": "释义用语「好像」被写进义项正文，误导 F-S 相似度与裁判投票（ROUND271-STATUS §三.2）"
+  },
+  {
+   "where": "sense#dating(surface=交往,concept=17784).definitionZh",
+   "old": "指人与人之间相互往来、接触或建立关系",
+   "new": "指男女之间以恋爱为目的的交往；谈恋爱。",
+   "reason": "上位释语混入义项：正文描述的是交往 泛义（上位语），该 sense 是恋爱特指义"
+  },
+  {
+   "where": "sense#remuneration(surface=待遇,concept=7684).definitionZh",
+   "old": "对待人的态度或给予的报酬、福利等条件",
+   "new": "指给予的报酬、福利等条件。",
+   "reason": "混入待遇 另一义（对待人的态度）；该 sense 是报酬义"
+  },
+  {
+   "where": "sense#household_head(surface=家主,concept=17676).definitionZh",
+   "old": "一家之主",
+   "new": "家庭中的当家人；一家之主。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#continuous(surface=连绵,concept=17725).definitionZh",
+   "old": "连续不断",
+   "new": "接连不断；一个接着一个，不间断。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#tie(surface=平手,concept=17862).definitionZh",
+   "old": "不分胜负",
+   "new": "不分胜负；比赛、较量中双方打成平局。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#unobstructed(surface=通畅,concept=17984).definitionZh",
+   "old": "畅通无阻",
+   "new": "畅通无阻；毫无阻碍，顺利通过。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#bus(surface=公交车,concept=18008).definitionZh",
+   "old": "公共汽车",
+   "new": "公共汽车；按规定线路行驶、供乘客乘坐的机动车辆。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#bus(surface=巴士,concept=18091).definitionZh",
+   "old": "公共汽车",
+   "new": "公共汽车；英语 bus 的音译，城市中的客运汽车。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#dizzy(surface=晕眩,concept=18575).definitionZh",
+   "old": "头晕目眩",
+   "new": "头晕目眩；感到眩晕，头脑昏沉。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#helpless(surface=没奈何,concept=18980).definitionZh",
+   "old": "无可奈何",
+   "new": "无可奈何；没有办法，无计可施。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#online_game(surface=网游,concept=19008).definitionZh",
+   "old": "网络游戏",
+   "new": "网络游戏；互联网上运行的游戏。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#central_plain(surface=中州,concept=20944).definitionZh",
+   "old": "中原地区",
+   "new": "中原地区；古称中州。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#insignificant(surface=无足轻重,concept=21267).definitionZh",
+   "old": "无关紧要",
+   "new": "无关紧要；不值得重视。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#public_trial(surface=公审,concept=20802).definitionZh",
+   "old": "公开审判",
+   "new": "公开审判；当众进行的审判。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  },
+  {
+   "where": "sense#omnipotent(surface=万能,concept=21500).definitionZh",
+   "old": "无所不能",
+   "new": "无所不能；什么都能做、什么都能应付，也指用途极广。",
+   "reason": "B 类纯同义词释义桩（definitionZh 恰为另一概念 lemma，无内容）→ 扩充为自足释义（def-gloss-scan 判据 B）"
+  }
+ ]
+}

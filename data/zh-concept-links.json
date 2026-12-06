@@ -3,11 +3,11 @@
  "semanticApproval": false,
  "role": "未合并跨概念对的类型化链接（CONCEPT-MERGE-DECISION §3：部分重叠类型化链接、不共享 ID；非合并裁定）",
  "policy": "双族同判定型；分歧对五裁判终裁（majority3 / plurality+FS）；余对 mimo-synthesis 精读裁定（定义为准、票面为证、F-S 为参）。链接只标注关系，不改任何 ID/词形/义项",
- "ts": "2026-12-05T14:26:41.307Z",
+ "ts": "2026-12-05T15:51:17.532Z",
  "counts": {
   "distinct": 50,
-  "overlap": 55,
-  "narrower-b": 34,
+  "overlap": 56,
+  "narrower-b": 33,
   "narrower-a": 28
  },
  "links": [
@@ -763,7 +763,7 @@
    "surface": "状元",
    "a": 5907,
    "b": 1662,
-   "relation": "narrower-b",
+   "relation": "overlap",
    "votes": {
     "mimo-v2.6-flash": "narrower-b",
     "qwen3:8b": "narrower-a",
@@ -775,9 +775,9 @@
    "adjudicated": {
     "panel": "mimo-synthesis",
     "tier": "mimo-synthesis",
-    "method": "精读合成（定义为准+票面为证+F-S 为参）",
-    "rationale": "按字面定义 B（冠军）释义「科举殿试一甲第一名」= A 的第一义 → B⊂A，方向纠正。⚠ 数据缺陷：冠军 释义疑似失真（描述的是状元，冠军 通常指竞赛第一名），建议修 B 定义后复核。",
-    "defFlag": "B 侧定义疑似失真"
+    "method": "定义修复后复核（fix-defs-272）",
+    "rationale": "冠军 定义修正为「竞赛或比赛中取得第一名的人；也指某一领域中最优秀者」后：状元（科举殿试第一名；喻成绩最优者）与 冠军 在「某领域最优者」比喻扩展交叉，核心域不同（科举 vs 竞赛）→ overlap。原 narrower-b 是按失真定义（冠军 释义误写状元内容）判定的。",
+    "reReviewed": true
    }
   },
   {

@@ -15,7 +15,7 @@ const files = fs.readdirSync(dir)
 
 const results = [];
 for (const f of files) {
-  const r = spawnSync(process.execPath, [path.join(dir, f)], { encoding: 'utf8', timeout: 600000 }); // 规模感知：词库 21.8 万概念/79MB 后，KPI 类测试合法耗时 2–4 分钟（原 120s 会 SIGTERM 误判）
+  const r = spawnSync(process.execPath, [path.join(dir, f)], { encoding: 'utf8', timeout: 900000 }); // 规模感知：词库 21.8 万概念/79MB 后，KPI 类测试合法耗时 2–10 分钟（120s/600s 均出现过 SIGTERM 误判；并发负载下 zh-coverage-kpi 实测可超 600s）
   results.push({ file: f, exit: r.status, signal: r.signal });
   const mark = r.status === 0 ? 'PASS' : `FAIL(exit=${r.status},signal=${r.signal})`;
   console.log(`${mark}  ${f}`);

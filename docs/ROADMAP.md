@@ -100,6 +100,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ 全面体检 + 联网调研 5 方案数学论证择优（round269）：S1 WMV 裁判校准加权（lfm3 p̂=0.898 / mimo p̂=0.880，零权回退）+ S2 Fellegi-Sunter 合并证据分（defMid −2.92 反证，uncertain 132 按 W 排序）+ S3 CSC 混淆集门 strictConfusion（41 对孪生，改写空间坍缩到 ≤4）+ S4 HTTP 加固（414/nosniff/三超时）；S5 启动懒加载不做留档（摊销 327/N ms 风险>收益）
 - ✅ WMV 固化进终裁（收缩权重 wmv-vote.mjs，二元票面 0 翻转、4 条终裁不变）+ 链接 uncertain 132 对五裁判定型（round270）：跨任务权重不破平，补票终裁；仍不过半诚实悬置
 - ✅ 人工队列收口（round271）：87 对（69 悬置 + 18 反向）mimo-synthesis 精读裁定（定义为准/票面为证/F-S 为参）全量定型，uncertain 132→0、可用率 21%→100%（167/167）+ 关系类代理校准（gemma3 narrower-a 先验等画像留档）+ 数据缺陷移交（冠军定义失真/上位释语混入）
+- ✅ 数据缺陷线收口（round272）：18 条释义修复（冠军定义失真 roots+sense 双层 / 释词头·上位语·混义 3 案 / B 类纯释词桩 13 条）台账 zh-definition-fixes.json + 全库三类扫描定性（A 重复释义 1822=合并管线材料、B 释词桩=已修、C 字典体 2538=非缺陷）+ 状元/冠军复核改判 overlap + 校准画像使用指引
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 **工程侧可执行计划已收口**（round261 数据侧也收口：P1 队列清零、P1.2 ±3pp 早已达成、合并候选清单已出）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND261.md 第五节。
