@@ -1,6 +1,6 @@
 // response-schema.mjs —— 由 scripts/gen-response-schema.mjs 生成，请勿手改。
 // 重新生成：node scripts/gen-response-schema.mjs
-// 字段说明的唯一来源是 src/api-spec.mjs 的 RESPONSE_FIELDS；类型由 26 份形状快照反向核对。
+// 字段说明的唯一来源是 src/api-spec.mjs 的 RESPONSE_FIELDS；类型由 28 份形状快照反向核对。
 export const RESPONSE_SCHEMA = {
   "service": "diwen-char-service",
   "note": "字段类型是手写声明，由 tests/api-snapshot.mjs 的形状快照反向核对；缺说明或类型不符会让生成脚本直接失败。",
@@ -29,6 +29,32 @@ export const RESPONSE_SCHEMA = {
       "params": [],
       "snapshots": [
         "schema"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/merkle",
+      "summary": "Merkle 根与工件可用性",
+      "params": [],
+      "snapshots": [
+        "merkle"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/receipt/{概念ID}",
+      "summary": "单概念包含证明（哈希链收据）",
+      "params": [
+        {
+          "name": "概念ID",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "十进制概念 ID；非数字返回 400，越界返回 404。"
+        }
+      ],
+      "snapshots": [
+        "receipt"
       ]
     },
     {
@@ -850,6 +876,125 @@ export const RESPONSE_SCHEMA = {
         "/char/{汉字}"
       ],
       "description": "构形描述正文，如「从丨，人声」"
+    },
+    {
+      "path": "conceptId",
+      "type": "number",
+      "since": "1.6.0",
+      "usedIn": [
+        "/receipt/{概念ID}"
+      ],
+      "description": "概念 ID（/receipt/{id}）"
+    },
+    {
+      "path": "conformance",
+      "type": "object",
+      "since": "1.6.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "一致性向量（带硬失败；不是分数）"
+    },
+    {
+      "path": "conformance.allHardPass",
+      "type": "boolean",
+      "since": "1.6.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "全部硬检查通过（任一 false 即 false）"
+    },
+    {
+      "path": "conformance.checks",
+      "type": "array",
+      "since": "1.6.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "硬检查列表"
+    },
+    {
+      "path": "conformance.checks[].detail",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "判据说明"
+    },
+    {
+      "path": "conformance.checks[].id",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "硬检查标识"
+    },
+    {
+      "path": "conformance.checks[].ok",
+      "type": "boolean",
+      "since": "1.6.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "该项是否通过"
+    },
+    {
+      "path": "conformance.informational",
+      "type": "array",
+      "since": "1.6.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "参考量（不参与硬判定，禁止用于补偿）"
+    },
+    {
+      "path": "conformance.informational[].detail",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "参考量说明"
+    },
+    {
+      "path": "conformance.informational[].id",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "参考量标识"
+    },
+    {
+      "path": "conformance.informational[].ok",
+      "type": "boolean",
+      "since": "1.6.0",
+      "mayBeAbsent": true,
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "参考量状态（部分条目无此键）"
+    },
+    {
+      "path": "conformance.informational[].value",
+      "type": "number",
+      "since": "1.6.0",
+      "mayBeAbsent": true,
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "参考量取值（部分条目无此键）"
+    },
+    {
+      "path": "conformance.note",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/stats"
+      ],
+      "description": "口径说明：硬失败不可被软指标补偿"
     },
     {
       "path": "cp",
@@ -1696,6 +1841,15 @@ export const RESPONSE_SCHEMA = {
       "description": "是否还有下一页"
     },
     {
+      "path": "height",
+      "type": "number",
+      "since": "1.6.0",
+      "usedIn": [
+        "/receipt/{概念ID}"
+      ],
+      "description": "树高（= 路径长度）"
+    },
+    {
       "path": "ids",
       "type": "object",
       "since": "1.0.0",
@@ -1743,6 +1897,15 @@ export const RESPONSE_SCHEMA = {
       "description": "结构描述（IDS 主分解式已含结构时可能为 null）"
     },
     {
+      "path": "index",
+      "type": "number",
+      "since": "1.6.0",
+      "usedIn": [
+        "/receipt/{概念ID}"
+      ],
+      "description": "该概念在 Merkle 叶序中的下标（= conceptId − 1）"
+    },
+    {
       "path": "l0Chars",
       "type": "number",
       "since": "1.0.0",
@@ -1750,6 +1913,15 @@ export const RESPONSE_SCHEMA = {
         "/health"
       ],
       "description": "字级基规模（Unihan 收字）"
+    },
+    {
+      "path": "leafCount",
+      "type": "number",
+      "since": "1.6.0",
+      "usedIn": [
+        "/receipt/{概念ID}"
+      ],
+      "description": "叶子总数"
     },
     {
       "path": "limit",
@@ -2060,6 +2232,96 @@ export const RESPONSE_SCHEMA = {
       "description": "释义来源层（shuowen / kangxi / 集韻 …）"
     },
     {
+      "path": "merkle",
+      "type": "object",
+      "since": "1.6.0",
+      "usedIn": [
+        "/merkle"
+      ],
+      "description": "Merkle 根与工件可用性（/merkle）"
+    },
+    {
+      "path": "merkle.algo",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/merkle"
+      ],
+      "description": "哈希算法（sha256）"
+    },
+    {
+      "path": "merkle.available",
+      "type": "boolean",
+      "since": "1.6.0",
+      "usedIn": [
+        "/merkle"
+      ],
+      "description": "工件是否可用（npm 包内 data.enc 只装 .json，故为 false）"
+    },
+    {
+      "path": "merkle.builtAt",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/merkle"
+      ],
+      "description": "构建时间（ISO8601）"
+    },
+    {
+      "path": "merkle.capacity",
+      "type": "number",
+      "since": "1.6.0",
+      "usedIn": [
+        "/merkle"
+      ],
+      "description": "补齐后的容量（2 的幂）"
+    },
+    {
+      "path": "merkle.construction",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/merkle"
+      ],
+      "description": "树构造（RFC6962 式域分隔）"
+    },
+    {
+      "path": "merkle.height",
+      "type": "number",
+      "since": "1.6.0",
+      "usedIn": [
+        "/merkle"
+      ],
+      "description": "树高（收据路径长度）"
+    },
+    {
+      "path": "merkle.leafCount",
+      "type": "number",
+      "since": "1.6.0",
+      "usedIn": [
+        "/merkle"
+      ],
+      "description": "叶子数（= 概念数）"
+    },
+    {
+      "path": "merkle.rootHash",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/merkle"
+      ],
+      "description": "根哈希（hex）"
+    },
+    {
+      "path": "merkle.source",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/merkle"
+      ],
+      "description": "叶序来源文件"
+    },
+    {
       "path": "nextCursor",
       "type": "string",
       "since": "1.3.0",
@@ -2084,6 +2346,7 @@ export const RESPONSE_SCHEMA = {
       "type": "string",
       "since": "1.0.0",
       "usedIn": [
+        "/merkle",
         "/schema",
         "/stats"
       ],
@@ -2106,6 +2369,15 @@ export const RESPONSE_SCHEMA = {
         "/health"
       ],
       "description": "探活结果，恒为 true"
+    },
+    {
+      "path": "path",
+      "type": "array",
+      "since": "1.6.0",
+      "usedIn": [
+        "/receipt/{概念ID}"
+      ],
+      "description": "兄弟哈希链（hex，自底向上），长度 = height"
     },
     {
       "path": "phoneticCandidate",
@@ -2266,6 +2538,15 @@ export const RESPONSE_SCHEMA = {
       "description": "本页实际返回条数"
     },
     {
+      "path": "rootHash",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/receipt/{概念ID}"
+      ],
+      "description": "根哈希（hex）"
+    },
+    {
       "path": "sample",
       "type": "number",
       "since": "1.1.0",
@@ -2282,6 +2563,8 @@ export const RESPONSE_SCHEMA = {
         "/char/{汉字}",
         "/find",
         "/health",
+        "/merkle",
+        "/receipt/{概念ID}",
         "/schema",
         "/stats"
       ],
@@ -2399,6 +2682,15 @@ export const RESPONSE_SCHEMA = {
         "/find"
       ],
       "description": "命中总数（不随 limit 变化）"
+    },
+    {
+      "path": "verify",
+      "type": "string",
+      "since": "1.6.0",
+      "usedIn": [
+        "/receipt/{概念ID}"
+      ],
+      "description": "验证调用说明（verifyProof 用法）"
     }
   ],
   "exportColumns": {

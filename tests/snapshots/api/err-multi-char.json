@@ -3,8 +3,8 @@
  "path": "/char/%E4%B8%A4%E4%B8%AA",
  "status": 400,
  "contentType": "application/json",
- "headerSchemaVersion": "1.5.0",
- "bodySchemaVersion": "1.5.0",
+ "headerSchemaVersion": "1.6.0",
+ "bodySchemaVersion": "1.6.0",
  "shape": {
   "object": {
    "error": "string",

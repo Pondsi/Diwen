@@ -3,8 +3,8 @@
  "path": "/find?radical=%E6%B0%B4&fields=nope",
  "status": 400,
  "contentType": "application/json",
- "headerSchemaVersion": "1.5.0",
- "bodySchemaVersion": "1.5.0",
+ "headerSchemaVersion": "1.6.0",
+ "bodySchemaVersion": "1.6.0",
  "shape": {
   "object": {
    "available": {

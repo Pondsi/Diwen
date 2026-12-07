@@ -1,0 +1,22 @@
+{
+ "id": "receipt",
+ "path": "/receipt/1662",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.6.0",
+ "bodySchemaVersion": "1.6.0",
+ "shape": {
+  "object": {
+   "conceptId": "number",
+   "height": "number",
+   "index": "number",
+   "leafCount": "number",
+   "path": {
+    "array": "string"
+   },
+   "rootHash": "string",
+   "schemaVersion": "string",
+   "verify": "string"
+  }
+ }
+}

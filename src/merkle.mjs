@@ -246,3 +246,27 @@ export function verifyProof(index, entry, proof, rootHash) {
 export function verifyEntry(index, entry, dir = merkleDir()) {
   return verifyProof(index, entry, getProof(index, dir));
 }
+
+/**
+ * Merkle 工件可用性 + 根信息（round273 P2：收据端点的探测面）。
+ * 只读 manifest（1KB 级），不触碰 7–125MB 的二进制路径文件。
+ * npm 包内没有 merkle 工件（data.enc 只装 .json），故必须能优雅降级。
+ */
+export function merkleInfo(dir = merkleDir()) {
+  try {
+    const m = loadManifest(dir);
+    return {
+      available: true,
+      algo: m.algo,
+      construction: m.construction,
+      leafCount: m.leafCount,
+      capacity: m.capacity,
+      height: m.height,
+      rootHash: m.rootHash,
+      source: m.source,
+      builtAt: m.builtAt,
+    };
+  } catch (e) {
+    return { available: false, reason: String((e && e.message) || e) };
+  }
+}

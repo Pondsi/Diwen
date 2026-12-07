@@ -108,7 +108,7 @@
   默认 <code>http://127.0.0.1:7788</code>，只绑回环地址，不对外网暴露</p>
   <div class="badges">
     <span class="badge warn">semanticApproval = false</span>
-    <span class="badge">schemaVersion 1.5.0</span>
+    <span class="badge">schemaVersion 1.6.0</span>
     <span class="badge">26,720 字主表 + 28,280 字扩展档</span>
     <span class="badge">17 个义类 / 214 部首</span>
     <span class="badge">进程内 LRU + ETag</span>
@@ -142,9 +142,11 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 <li><a href="#ep-1"><code>GET /</code></a> — 接口说明（纯文本）</li>
 <li><a href="#ep-2"><code>GET /health</code></a> — 健康检查 + 数据版本</li>
 <li><a href="#ep-3"><code>GET /schema</code></a> — 机器可读的契约自述</li>
-<li><a href="#ep-4"><code>GET /stats</code></a> — 覆盖率与统计口径</li>
-<li><a href="#ep-5"><code>GET /char/{汉字}</code></a> — 单字档案</li>
-<li><a href="#ep-6"><code>GET /find</code></a> — 按轴检索（含按轴聚合）</li>
+<li><a href="#ep-4"><code>GET /merkle</code></a> — Merkle 根与工件可用性</li>
+<li><a href="#ep-5"><code>GET /receipt/{概念ID}</code></a> — 单概念包含证明（哈希链收据）</li>
+<li><a href="#ep-6"><code>GET /stats</code></a> — 覆盖率与统计口径</li>
+<li><a href="#ep-7"><code>GET /char/{汉字}</code></a> — 单字档案</li>
+<li><a href="#ep-8"><code>GET /find</code></a> — 按轴检索（含按轴聚合）</li>
 </ol>
 
 <h2>端点详情</h2>
@@ -168,7 +170,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/health"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.5.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.6.0&quot;,
   &quot;ok&quot;: true,
   &quot;service&quot;: &quot;diwen-char-service&quot;,
   &quot;l0Chars&quot;: 55000,
@@ -199,7 +201,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/schema"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.5.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.6.0&quot;,
   &quot;service&quot;: &quot;diwen-char-service&quot;,
   &quot;note&quot;: &quot;字段类型是手写声明，由 tests/api-snapshot.mjs 的形状快照反向核对；缺说明或类型不符会让生成脚本直接失败。&quot;,
   &quot;endpoints&quot;: [
@@ -220,7 +222,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
         &quot;health&quot;
       ]
     },
-    &quot;…（共 6 条，完整内容见响应本身）&quot;
+    &quot;…（共 8 条，完整内容见响应本身）&quot;
   ],
   &quot;fields&quot;: [
     {
@@ -250,7 +252,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       ],
       &quot;description&quot;: &quot;当前缓存占用字节&quot;
     },
-    &quot;…（共 220 条，完整内容见响应本身）&quot;
+    &quot;…（共 249 条，完整内容见响应本身）&quot;
   ],
   &quot;exportColumns&quot;: {
     &quot;note&quot;: &quot;fields= 参数用 JSON 行键，columns= 参数用导出列名；导出列可能取嵌套值（如 class ← semanticClass.class）。按 columns 与 rowToColumns 两张表换算。&quot;,
@@ -424,6 +426,78 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <ul class="notes"><li>字段表由 scripts/gen-response-schema.mjs 生成到 src/response-schema.mjs，不要手改生成物。</li><li>exportColumns 由 src/find-view.mjs 的 FIND_COLUMNS 生成——导出列的取值路径只在那里定义一次。</li></ul>
   </section>
 <section class="ep" id="ep-4">
+    <h3><span class="method">GET</span><code class="path">/merkle</code></h3>
+    <p class="ep-summary">Merkle 根与工件可用性</p>
+    <p>返回概念数据的 Merkle 根、规模与树高，供客户端自证数据完整性。npm 包内不含 merkle 工件（data.enc 只装 .json），此时 available=false 并给出 reason；自托管/仓库内可用。</p>
+    <h4>参数</h4>
+    <p class="muted">无参数。</p>
+    <h4>调用示例</h4>
+    <pre class="code">curl -s "http://127.0.0.1:7788/merkle"</pre>
+    <h4>响应示例</h4><pre class="code">{
+  &quot;schemaVersion&quot;: &quot;1.6.0&quot;,
+  &quot;merkle&quot;: {
+    &quot;available&quot;: true,
+    &quot;algo&quot;: &quot;sha256&quot;,
+    &quot;construction&quot;: &quot;RFC6962-style with domain separation&quot;,
+    &quot;leafCount&quot;: 218365,
+    &quot;capacity&quot;: 262144,
+    &quot;height&quot;: 18,
+    &quot;rootHash&quot;: &quot;d612c134833704dfc22e7c0b6f99f7510866ca6981579a8eeefb3903d11bb75f&quot;,
+    &quot;source&quot;: &quot;data/roots.json&quot;,
+    &quot;builtAt&quot;: &quot;2026-12-05T16:04:18.371Z&quot;
+  },
+  &quot;note&quot;: &quot;Merkle 根与规模。收据见 /receipt/{概念ID}。npm 包内不含 merkle 工件（data.enc 只装 .json），自托管/仓库内可用。&quot;
+}</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
+    
+  </section>
+<section class="ep" id="ep-5">
+    <h3><span class="method">GET</span><code class="path">/receipt/{概念ID}</code></h3>
+    <p class="ep-summary">单概念包含证明（哈希链收据）</p>
+    <p>返回该概念在 Merkle 树中的包含证明：index + 18 个兄弟哈希 + 根哈希。客户端拿到概念记录与 path 后，用 verifyProof(index, entry, proof, rootHash) 即可离线自证，无需信任服务端。叶序 = roots 数组序 = id 升序连续 1..N，故 index = id − 1；Id 越界返回 404，工件缺失返回 503。</p>
+    <h4>参数</h4>
+    <div class="tw"><table class="params">
+    <thead><tr><th>参数</th><th>位置</th><th>类型</th><th>说明</th></tr></thead>
+    <tbody><tr>
+      <td><code>概念ID</code></td>
+      <td class="muted">path</td>
+      <td class="muted">string</td>
+      <td>十进制概念 ID；非数字返回 400，越界返回 404。</td>
+    </tr></tbody>
+  </table></div>
+    <h4>调用示例</h4>
+    <pre class="code">curl -s "http://127.0.0.1:7788/receipt/1662"</pre>
+    <h4>响应示例</h4><pre class="code">{
+  &quot;schemaVersion&quot;: &quot;1.6.0&quot;,
+  &quot;conceptId&quot;: 1662,
+  &quot;index&quot;: 1661,
+  &quot;leafCount&quot;: 218365,
+  &quot;height&quot;: 18,
+  &quot;rootHash&quot;: &quot;d612c134833704dfc22e7c0b6f99f7510866ca6981579a8eeefb3903d11bb75f&quot;,
+  &quot;path&quot;: [
+    &quot;b97bc16c3547476e928e90fd1a0d51b65cdf92cad50da0e83c8235c9f5a44074&quot;,
+    &quot;5e6b2c398cfd98bcfed40dadb8cdb672f9d494c7cde89a7d0a45b9a01b91d5c9&quot;,
+    &quot;cee663b6faf1fe26ca6c7a4e81b2aabb59edcd71c7dbe9b98dda2ab5a7ecebbf&quot;,
+    &quot;e183c561f5c0419145b0d57880bb8116c3536965d5360d69601314b2ecebea6a&quot;,
+    &quot;cb587243d243d5c234e854622caa3d171cce98bf0d22028fa28d3f3a10ece102&quot;,
+    &quot;9e0b1cc844f4793f1795e112af02a458aa6ad3a046219ae0cfa1ef4ca547eca7&quot;,
+    &quot;3bc2fdca76ee4b584ff7b3854b90a8364820fb36a6ae40da5ebd7cd1ff26d50e&quot;,
+    &quot;9aab62f7ce272e5a820dd50724718bf86f425aa06c693180c57a3b4fcd076961&quot;,
+    &quot;57e494bc72cbbeda4808b018a6c1385e87ba3cdbe7c6f2f23d50bc5dfed9bcf5&quot;,
+    &quot;8af7ba1b20ab0bde306851d6139e4412f5161ca69aa5c49b162977332fe1321c&quot;,
+    &quot;05e16acb3066f2d5fcc5b83df6ced07a50fbfff3ac26a880e80defe214c51969&quot;,
+    &quot;9e5085303387a59b4cd446c63eab4d5ef73e8bb236aabf2da811aeb61008c741&quot;,
+    &quot;6dba2b66427c45925fd3a3e3689bfaca1ca70c6bbfa46e016be1e8365047fd8b&quot;,
+    &quot;d4504d716ba2070faa3bf67a9da598a0539634359fc2dd3b40ce704c6d7ef840&quot;,
+    &quot;7faecc890b1974ac3454e454b88c86a0684e1ae2ad199af3c0c80c1673f95518&quot;,
+    &quot;1169a8d0d1c708aabbe10e8c0a683241d3d6cf25e1e37de51368240a5f2f7665&quot;,
+    &quot;052d614db400f4e3804333fe1d4c943ac94ebe910755caefb7a9548d3aca441f&quot;,
+    &quot;a1e24473232415f9b35b6fbc4ae2ec143e98661463191fdfd8df781e5c34343f&quot;
+  ],
+  &quot;verify&quot;: &quot;verifyProof(index, entry, proof, rootHash)：entry 为该概念的 roots 记录，path 的 18 个兄弟哈希自底向上重算即得根&quot;
+}</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
+    
+  </section>
+<section class="ep" id="ep-6">
     <h3><span class="method">GET</span><code class="path">/stats</code></h3>
     <p class="ep-summary">覆盖率与统计口径</p>
     <p>主表与扩展档分开报。主表收现代汉语实际用字（基本区+扩展A，26,720 字，释义覆盖 99.57%）；扩展档收扩B及以后的生僻字（28,280 字，释义覆盖 60.45%）。合成一个总覆盖率会被生僻字稀释，误导性。dataQuality 是数据质量披露（如义阙字的 Unihan 英文注覆盖）——「缺证据」状态对外可查。</p>
@@ -432,7 +506,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/stats"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.5.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.6.0&quot;,
   &quot;semanticApproval&quot;: false,
   &quot;main&quot;: {
     &quot;total&quot;: 26720,
@@ -497,11 +571,39 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
       &quot;note&quot;: &quot;Unihan kDefinition 英文注对义阙字的覆盖披露（义阙判据=isGapSource）；英文注不是中文辞书释义，不计入释义覆盖率&quot;
     }
   },
+  &quot;conformance&quot;: {
+    &quot;allHardPass&quot;: true,
+    &quot;checks&quot;: [
+      {
+        &quot;id&quot;: &quot;gapCoverageConsistency&quot;,
+        &quot;ok&quot;: true,
+        &quot;detail&quot;: &quot;covered ≤ total（披露自洽）&quot;
+      },
+      {
+        &quot;id&quot;: &quot;semanticApprovalOff&quot;,
+        &quot;ok&quot;: true,
+        &quot;detail&quot;: &quot;semanticApproval=false 恒成立（机械共识≠语义批准）&quot;
+      }
+    ],
+    &quot;informational&quot;: [
+      {
+        &quot;id&quot;: &quot;merkleAvailable&quot;,
+        &quot;ok&quot;: true,
+        &quot;detail&quot;: &quot;自托管/仓库内 true；npm 包内 false（data.enc 只装 .json）&quot;
+      },
+      {
+        &quot;id&quot;: &quot;unihanKdefCoverageRate&quot;,
+        &quot;value&quot;: 0.006371681415929204,
+        &quot;detail&quot;: &quot;义阙字上英文注覆盖率（参考量，不参与硬判定）&quot;
+      }
+    ],
+    &quot;note&quot;: &quot;一致性是带硬失败的向量，不是分数：任一 hard 项 false 即 allHardPass=false，不允许软指标补偿。&quot;
+  },
   &quot;note&quot;: &quot;释义覆盖率是古籍事实；语义锚点=释义∪部首义类，不等于释义。&quot;
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
     
   </section>
-<section class="ep" id="ep-5">
+<section class="ep" id="ep-7">
     <h3><span class="method">GET</span><code class="path">/char/{汉字}</code></h3>
     <p class="ep-summary">单字档案</p>
     <p>一个字一条档案：字形档、释义、字义接地、语义锚点、IDS 构形、构形描述、六书、声旁候选、古籍页码。义阙字（gap=true）的 meaning 恒为 null，同时给出 gapNote 与康熙/汉语大字典页码，供自己去查原书。</p>
@@ -518,7 +620,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/char/%E6%B0%B4"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.5.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.6.0&quot;,
   &quot;char&quot;: &quot;水&quot;,
   &quot;cp&quot;: &quot;U+6C34&quot;,
   &quot;scope&quot;: &quot;main&quot;,
@@ -580,7 +682,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 }</pre><p class="muted">以下是本机实跑抓回的响应（长数组截到 2 条），不是手写样例。</p>
     <ul class="notes"><li>义阙样例：/char/𠀓 → gap=true、meaning=null、refs.kangxi 非空。</li><li>不在 L0 字级基内的字符返回 404。</li></ul>
   </section>
-<section class="ep" id="ep-6">
+<section class="ep" id="ep-8">
     <h3><span class="method">GET</span><code class="path">/find</code></h3>
     <p class="ep-summary">按轴检索（含按轴聚合）</p>
     <p>六轴筛选（义类 / 部首 / 声旁 / 构形形旁 / 六书类型 / 六书来源），另加义阙与有释义两个开关。结果按笔画升序稳定排序，offset 是稳定排序后的游标位置，total 不随 limit 变化而改变。传 groupBy 则改为返回该轴的分组计数，不返回行——省掉「拉 500 条自己数」这一步。</p>
@@ -705,7 +807,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
     <h4>调用示例</h4>
     <pre class="code">curl -s "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%E7%81%AB&amp;gap=1&amp;scope=ext&amp;limit=5"</pre>
     <h4>响应示例</h4><pre class="code">{
-  &quot;schemaVersion&quot;: &quot;1.5.0&quot;,
+  &quot;schemaVersion&quot;: &quot;1.6.0&quot;,
   &quot;total&quot;: 210,
   &quot;offset&quot;: 0,
   &quot;limit&quot;: 5,
@@ -1052,7 +1154,7 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 <code>FIND_COLUMNS[].from</code> 生成，单一事实来源）。</p>
 
 <h2>响应契约版本</h2>
-<p>当前 <code>schemaVersion = 1.5.0</code>。每个 JSON 响应体的第一个字段就是它，
+<p>当前 <code>schemaVersion = 1.6.0</code>。每个 JSON 响应体的第一个字段就是它，
 所有响应（含 400/404）的响应头也带 <code>x-schema-version</code>——CSV/TSV 这类非 JSON 体里没地方写版本号，
 只能靠响应头。</p>
 <p>响应体恒带 schemaVersion（含错误响应）。新增字段递增次版本，删字段或改类型递增主版本；客户端应忽略未知字段，并在主版本不匹配时显式报错而不是猜。</p>
@@ -1060,8 +1162,8 @@ curl -s -OJ "http://127.0.0.1:7788/find?class=%E8%87%AA%E7%84%B6%C2%B7%E6%B0%B4%
 改了字段名、嵌套结构或叶子类型却不更新快照，回归就会失败。快照只记形状不记取值——释义原文和覆盖率每天都在动，
 把它们写进快照只会得到一堆无意义的 diff。</p>
 <p>要机器可读的版本就请求 <code>/schema</code>：它返回全部端点、每个参数，以及响应里每个字段的<strong>类型与含义</strong>
-（当前 220 个字段）。这份自述不是手写的第二份文档——它由
-<code>scripts/gen-response-schema.mjs</code> 从「契约 + 26 份实测快照」生成，
+（当前 249 个字段）。这份自述不是手写的第二份文档——它由
+<code>scripts/gen-response-schema.mjs</code> 从「契约 + 28 份实测快照」生成，
 <strong>缺说明或类型与实际响应不符都会让生成失败</strong>。字段类型必须手写（<code>composition</code> 在「水」上是 null、
 在「江」上是对象，从单次响应推断只会得到假类型），再由快照反向核对。</p>
 

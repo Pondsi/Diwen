@@ -3,10 +3,35 @@
  "path": "/stats",
  "status": 200,
  "contentType": "application/json",
- "headerSchemaVersion": "1.5.0",
- "bodySchemaVersion": "1.5.0",
+ "headerSchemaVersion": "1.6.0",
+ "bodySchemaVersion": "1.6.0",
  "shape": {
   "object": {
+   "conformance": {
+    "object": {
+     "allHardPass": "boolean",
+     "checks": {
+      "array": {
+       "object": {
+        "detail": "string",
+        "id": "string",
+        "ok": "boolean"
+       }
+      }
+     },
+     "informational": {
+      "array": {
+       "object": {
+        "detail": "string",
+        "id": "string",
+        "ok": "absent|boolean",
+        "value": "absent|number"
+       }
+      }
+     },
+     "note": "string"
+    }
+   },
    "dataQuality": {
     "object": {
      "unihanKdefOnGaps": {

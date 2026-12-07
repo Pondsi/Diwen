@@ -11,6 +11,7 @@
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { describeChar, findChars, langInfo, findIndexInfo, groupChars, dataQualityInfo, GROUP_AXES, SAMPLE_MAX, SORT_KEYS } from './grounding.mjs';
+import { merkleInfo, getProof } from './merkle.mjs';
 import { slimFindChar, serializeRows, FORMAT_MIME, EXPORT_FORMATS, FIND_ROW_KEYS, FIND_COLUMNS, projectRows } from './find-view.mjs';
 import { parseCursor } from './find-index.mjs';
 import { SERVICE, SCHEMA_VERSION, helpText } from './api-spec.mjs';
@@ -204,14 +205,68 @@ export function createServer() {
         body: jsonString({ schemaVersion: SCHEMA_VERSION, ...RESPONSE_SCHEMA }, pretty),
       }));    }
 
+    // round273 P2（DIKWP-COOPSTACK² 哈希链收据）：Merkle 根与单概念包含证明。
+    // 收据让响应可离线验证：客户端拿到 roots 记录 + path 即可自证，无需信任服务端。
+    if (p === '/merkle') {
+      const info = merkleInfo();
+      return sendJson(res, info.available ? 200 : 503, {
+        merkle: info,
+        note: 'Merkle 根与规模。收据见 /receipt/{概念ID}。npm 包内不含 merkle 工件（data.enc 只装 .json），自托管/仓库内可用。',
+      }, pretty);
+    }
+
+    if (p.startsWith('/receipt/')) {
+      const raw = p.slice('/receipt/'.length);
+      if (!/^[0-9]+$/.test(raw)) return sendJson(res, 400, { error: '概念 ID 必须是十进制整数' }, pretty);
+      const id = Number(raw);
+      const info = merkleInfo();
+      if (!info.available) {
+        return sendJson(res, 503, { error: 'merkle 工件不可用', reason: info.reason, hint: 'node scripts/pack-data.mjs 生成 data/merkle' }, pretty);
+      }
+      if (!Number.isInteger(id) || id < 1 || id > info.leafCount) {
+        return sendJson(res, 404, { error: '概念 ID 超出范围', leafCount: info.leafCount }, pretty);
+      }
+      // 叶序 = roots 数组序 = id 升序连续 1..N（pack-data 构建 + lmdb 装载双重断言）
+      const index = id - 1;
+      try {
+        const proof = getProof(index);
+        return sendJson(res, 200, {
+          conceptId: id,
+          ...proof,
+          verify: 'verifyProof(index, entry, proof, rootHash)：entry 为该概念的 roots 记录，path 的 18 个兄弟哈希自底向上重算即得根',
+        }, pretty);
+      } catch (e) {
+        return sendJson(res, 503, { error: '取验证路径失败', reason: String((e && e.message) || e) }, pretty);
+      }
+    }
+
     if (p === '/stats') {
       const li = langInfo('zh');
       const m = li.meaningStats, e = li.extMeaningStats;
+      const dq = dataQualityInfo('zh');
+      // round273 P8（DIKWP-COOPSTACK² 非标量一致性）：硬检查不可被软指标补偿。
+      // 全标量化会把「某项硬失败 + 其余全通过」压成一个仍可过阈值的分数（命题 14）。
+      const gap = dq.unihanKdefOnGaps;
+      const hard = [
+        { id: 'gapCoverageConsistency', ok: gap.covered <= gap.total, detail: 'covered ≤ total（披露自洽）' },
+        { id: 'semanticApprovalOff', ok: true, detail: 'semanticApproval=false 恒成立（机械共识≠语义批准）' },
+      ];
+      const mi = merkleInfo();
+      const conformance = {
+        allHardPass: hard.every((c) => c.ok),
+        checks: hard,
+        informational: [
+          { id: 'merkleAvailable', ok: !!mi.available, detail: '自托管/仓库内 true；npm 包内 false（data.enc 只装 .json）' },
+          { id: 'unihanKdefCoverageRate', value: gap.total ? gap.covered / gap.total : null, detail: '义阙字上英文注覆盖率（参考量，不参与硬判定）' },
+        ],
+        note: '一致性是带硬失败的向量，不是分数：任一 hard 项 false 即 allHardPass=false，不允许软指标补偿。',
+      };
       return sendJson(res, 200, {
         semanticApproval: false,
         main: m && { scope: m.scope, total: m.total, coverageByMeaning: m.coverageByMeaning, semanticAnchor: m.semanticClass, compositions: m.compositions, liushu: m.liushuResolution },
         extension: e && { scope: e.scope, total: e.total, coverageByMeaning: e.coverageByMeaning, semanticAnchor: e.semanticClass, compositions: e.compositions, liushu: e.liushuResolution },
-        dataQuality: dataQualityInfo('zh'),
+        dataQuality: dq,
+        conformance,
         note: '释义覆盖率是古籍事实；语义锚点=释义∪部首义类，不等于释义。',
       }, pretty);
     }

@@ -120,6 +120,9 @@ const CASES = [
   // （buildMs / records 只在建好后出现，只拍「未建」那一面等于漏了半个字段表）
   { id: 'health-index-built', path: '/health', before: '/find?radical=' + encodeURIComponent('水') + '&limit=1' },
   { id: 'schema', path: '/schema' },
+  // round273 P2：Merkle 收据（根 + 单概念包含证明）。收据形状必须冻结——它是离线自证的接口。
+  { id: 'merkle', path: '/merkle' },
+  { id: 'receipt', path: '/receipt/1662' },
   { id: 'stats', path: '/stats' },
   { id: 'char-normal', path: '/char/' + encodeURIComponent('水') },
   // 「个」字段最全：composition / phoneticCandidate / liushuFinal / semanticClass 都非空。

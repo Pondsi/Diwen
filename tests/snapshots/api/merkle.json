@@ -1,0 +1,27 @@
+{
+ "id": "merkle",
+ "path": "/merkle",
+ "status": 200,
+ "contentType": "application/json",
+ "headerSchemaVersion": "1.6.0",
+ "bodySchemaVersion": "1.6.0",
+ "shape": {
+  "object": {
+   "merkle": {
+    "object": {
+     "algo": "string",
+     "available": "boolean",
+     "builtAt": "string",
+     "capacity": "number",
+     "construction": "string",
+     "height": "number",
+     "leafCount": "number",
+     "rootHash": "string",
+     "source": "string"
+    }
+   },
+   "note": "string",
+   "schemaVersion": "string"
+  }
+ }
+}

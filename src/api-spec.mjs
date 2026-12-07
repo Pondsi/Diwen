@@ -30,7 +30,7 @@ export const SERVICE = {
 // 1.3.0 → 1.4.0：nextCursor 的字形段从原字改为 U+XXXX 码位（纯 ASCII）——游标要塞进
 //                x-next-cursor 响应头，而响应头含中文会直接抛 ERR_INVALID_CHAR。
 //                解析端同时接受旧的原字形形式，8.18.0 发出的游标仍可继续用。
-export const SCHEMA_VERSION = '1.5.0';
+export const SCHEMA_VERSION = '1.6.0';
 
 export const SCHEMA_POLICY =
   '响应体恒带 schemaVersion（含错误响应）。新增字段递增次版本，删字段或改类型递增主版本；' +
@@ -103,6 +103,38 @@ export const RESPONSE_FIELDS = {
   'dataQuality.unihanKdefOnGaps.covered': { type: 'number', since: '1.5.0', desc: '义阙字中带 kDefinition 英文注的字数' },
   'dataQuality.unihanKdefOnGaps.total': { type: 'number', since: '1.5.0', desc: '义阙字总数（义阙判据 = isGapSource，全仓库单源）' },
   'dataQuality.unihanKdefOnGaps.note': { type: 'string', since: '1.5.0', desc: '口径说明：英文注不是中文辞书释义，不计入释义覆盖率（缺证据状态披露）' },
+  // round273 P2：Merkle 收据（哈希链包含证明）
+  merkle: { type: 'object', since: '1.6.0', desc: 'Merkle 根与工件可用性（/merkle）' },
+  'merkle.available': { type: 'boolean', since: '1.6.0', desc: '工件是否可用（npm 包内 data.enc 只装 .json，故为 false）' },
+  'merkle.algo': { type: 'string', since: '1.6.0', desc: '哈希算法（sha256）' },
+  'merkle.construction': { type: 'string', since: '1.6.0', desc: '树构造（RFC6962 式域分隔）' },
+  'merkle.leafCount': { type: 'number', since: '1.6.0', desc: '叶子数（= 概念数）' },
+  'merkle.capacity': { type: 'number', since: '1.6.0', desc: '补齐后的容量（2 的幂）' },
+  'merkle.height': { type: 'number', since: '1.6.0', desc: '树高（收据路径长度）' },
+  'merkle.rootHash': { type: 'string', since: '1.6.0', desc: '根哈希（hex）' },
+  'merkle.source': { type: 'string', since: '1.6.0', desc: '叶序来源文件' },
+  'merkle.builtAt': { type: 'string', since: '1.6.0', desc: '构建时间（ISO8601）' },
+  'merkle.reason': { type: 'string', since: '1.6.0', desc: '不可用原因（available=false 时）' },
+  conceptId: { type: 'number', since: '1.6.0', desc: '概念 ID（/receipt/{id}）' },
+  index: { type: 'number', since: '1.6.0', desc: '该概念在 Merkle 叶序中的下标（= conceptId − 1）' },
+  leafCount: { type: 'number', since: '1.6.0', desc: '叶子总数' },
+  height: { type: 'number', since: '1.6.0', desc: '树高（= 路径长度）' },
+  rootHash: { type: 'string', since: '1.6.0', desc: '根哈希（hex）' },
+  path: { type: 'array', since: '1.6.0', desc: '兄弟哈希链（hex，自底向上），长度 = height' },
+  verify: { type: 'string', since: '1.6.0', desc: '验证调用说明（verifyProof 用法）' },
+  // round273 P8：非标量一致性向量（硬失败不可补偿）
+  conformance: { type: 'object', since: '1.6.0', desc: '一致性向量（带硬失败；不是分数）' },
+  'conformance.allHardPass': { type: 'boolean', since: '1.6.0', desc: '全部硬检查通过（任一 false 即 false）' },
+  'conformance.checks': { type: 'array', since: '1.6.0', desc: '硬检查列表' },
+  'conformance.checks[].id': { type: 'string', since: '1.6.0', desc: '硬检查标识' },
+  'conformance.checks[].ok': { type: 'boolean', since: '1.6.0', desc: '该项是否通过' },
+  'conformance.checks[].detail': { type: 'string', since: '1.6.0', desc: '判据说明' },
+  'conformance.informational': { type: 'array', since: '1.6.0', desc: '参考量（不参与硬判定，禁止用于补偿）' },
+  'conformance.informational[].id': { type: 'string', since: '1.6.0', desc: '参考量标识' },
+  'conformance.informational[].ok': { type: 'boolean', mayBeAbsent: true, since: '1.6.0', desc: '参考量状态（部分条目无此键）' },
+  'conformance.informational[].value': { type: 'number', mayBeAbsent: true, since: '1.6.0', desc: '参考量取值（部分条目无此键）' },
+  'conformance.informational[].detail': { type: 'string', since: '1.6.0', desc: '参考量说明' },
+  'conformance.note': { type: 'string', since: '1.6.0', desc: '口径说明：硬失败不可被软指标补偿' },
   'semanticAnchor.anchorRate': { type: 'number', desc: '语义锚点覆盖率（释义 ∪ 部首义类）' },
   'semanticAnchor.anchored': { type: 'number', desc: '有锚点的字数' },
   'semanticAnchor.withClass': { type: 'number', desc: '有义类的字数' },
@@ -331,6 +363,44 @@ export const ENDPOINTS = [
   },
   {
     method: 'GET',
+    path: '/merkle',
+    summary: 'Merkle 根与工件可用性',
+    description:
+      '返回概念数据的 Merkle 根、规模与树高，供客户端自证数据完整性。' +
+      'npm 包内不含 merkle 工件（data.enc 只装 .json），此时 available=false 并给出 reason；自托管/仓库内可用。',
+    params: [],
+    responseType: 'application/json',
+    response: {
+      schemaVersion: SCHEMA_VERSION,
+      merkle: { available: true, algo: 'sha256', construction: 'RFC6962-style with domain separation', leafCount: 218365, capacity: 262144, height: 18, rootHash: '（hex）', source: 'data/roots.json', builtAt: '（ISO8601）' },
+      note: 'Merkle 根与规模。收据见 /receipt/{概念ID}。npm 包内不含 merkle 工件（data.enc 只装 .json），自托管/仓库内可用。',
+    },
+    example: '/merkle',
+  },
+  {
+    method: 'GET',
+    path: '/receipt/{概念ID}',
+    summary: '单概念包含证明（哈希链收据）',
+    description:
+      '返回该概念在 Merkle 树中的包含证明：index + 18 个兄弟哈希 + 根哈希。' +
+      '客户端拿到概念记录与 path 后，用 verifyProof(index, entry, proof, rootHash) 即可离线自证，无需信任服务端。' +
+      '叶序 = roots 数组序 = id 升序连续 1..N，故 index = id − 1；Id 越界返回 404，工件缺失返回 503。',
+    params: [{ name: '概念ID', in: 'path', type: 'string', required: true, description: '十进制概念 ID；非数字返回 400，越界返回 404。' }],
+    responseType: 'application/json',
+    response: {
+      schemaVersion: SCHEMA_VERSION,
+      conceptId: 1662,
+      index: 1661,
+      leafCount: 218365,
+      height: 18,
+      rootHash: '（hex）',
+      path: ['（32 字节 hex）× 18'],
+      verify: 'verifyProof(index, entry, proof, rootHash)',
+    },
+    example: '/receipt/1662',
+  },
+  {
+    method: 'GET',
     path: '/stats',
     summary: '覆盖率与统计口径',
     description:
@@ -345,6 +415,7 @@ export const ENDPOINTS = [
       main: { scope: 'main', total: 26720, coverageByMeaning: 0.9957, semanticAnchor: { anchorRate: 1 }, compositions: {}, liushu: {} },
       extension: { scope: 'extension', total: 28280, coverageByMeaning: 0.6045, semanticAnchor: { anchorRate: 1 }, compositions: {}, liushu: {} },
       dataQuality: { unihanKdefOnGaps: { covered: 72, total: 11300, note: '（口径说明）' } },
+      conformance: { allHardPass: true, checks: [{ id: 'gapCoverageConsistency', ok: true, detail: '（判据）' }], informational: [{ id: 'merkleAvailable', ok: true, detail: '（说明）' }], note: '（口径）' },
       note: '释义覆盖率是古籍事实；语义锚点=释义∪部首义类，不等于释义。',
     },
     example: '/stats',

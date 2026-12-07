@@ -3,7 +3,7 @@
  "semanticApproval": false,
  "role": "未合并跨概念对的类型化链接（CONCEPT-MERGE-DECISION §3：部分重叠类型化链接、不共享 ID；非合并裁定）",
  "policy": "双族同判定型；分歧对五裁判终裁（majority3 / plurality+FS）；余对 mimo-synthesis 精读裁定（定义为准、票面为证、F-S 为参）。链接只标注关系，不改任何 ID/词形/义项",
- "ts": "2026-12-05T15:51:17.532Z",
+ "ts": "2026-12-07T23:31:22.471Z",
  "counts": {
   "distinct": 50,
   "overlap": 56,
@@ -3125,5 +3125,47 @@
     "rationale": "正中 = {正当中, 恰好击中}；正中间 = 正当中（正中 第一义）→ B⊂A。"
    }
   }
- ]
+ ],
+ "relationTaxonomy": {
+  "active": [
+   "distinct",
+   "overlap",
+   "narrower-b",
+   "narrower-a"
+  ],
+  "reserved": [
+   {
+    "id": "influences",
+    "status": "reserved",
+    "note": "A 影响 B（功能/因果边）；无证据不产出"
+   },
+   {
+    "id": "generates",
+    "status": "reserved",
+    "note": "A 生成/导致 B"
+   },
+   {
+    "id": "stabilizes",
+    "status": "reserved",
+    "note": "A 稳定/支撑 B"
+   },
+   {
+    "id": "contradicts",
+    "status": "reserved",
+    "note": "A 与 B 语义相斥"
+   },
+   {
+    "id": "extends",
+    "status": "reserved",
+    "note": "A 是 B 的扩展（功能扩展，非包含）"
+   },
+   {
+    "id": "abstracts",
+    "status": "reserved",
+    "note": "A 是 B 的抽象"
+   }
+  ],
+  "policy": "active = 有证据的关系类型；reserved = genesis-scope 语义地图提示的功能/因果类型——仅占位，任何 reserved 边不得写入 links（semanticApproval=false：无证据即伪造）。",
+  "note": "覆盖率定义：|有证据的边| / |候选对|；reserved 六类当前覆盖率 0，诚实不产出。"
+ }
 }
