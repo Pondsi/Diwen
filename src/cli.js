@@ -7,6 +7,7 @@ import { validateDocument } from './schema/index.js';
 import { loadLexicon } from './lexicon/index.js';
 import { PRIVATE_ID_MIN, privateLexiconPath, loadPrivateRoots, freeCoordinates, privateTemplate } from './lexicon/private.js';
 import { exportPrivatePackage, writePrivatePackage, readPrivatePackage, validatePrivatePackage, importPrivatePackage, uninstallPrivatePackage, listPrivatePackages, resolvePrivateDir } from './lexicon/private-package.js';
+import { nextPrivateVersion } from './lexicon/private-package.js';
 import { checkTypes, resolveFrame } from './validate/l2.js';
 import { S3A_GLYPHS, S3B_MARKERS, glyphToAscii, verifyConstraints } from './glyph/primitives.js';
 import { renderCells, renderDocument, decodeCells, decodeDocument, flattenDocument, toSVG, toAscii } from './render/index.js';
@@ -67,6 +68,10 @@ function usage() {
   node src/cli.js private free-coords [N]      列出空闲字形坐标（供私有概念挑选 s3a,s3b）
   node src/cli.js private validate [path]      校验私有迪文文件（id 分区/坐标碰撞/ schema）
   node src/cli.js private list                 列出已加载私有概念（需设 DIWEN_PRIVATE_LEXICON）
+  node src/cli.js private export [-o f] [--zip]   导出私有包（概念 id≥699051；作者缺省 Pondsi，名字≤64，版本≤99.99.99）
+  node src/cli.js private import <pkg> [--dry]    导入私有包（整包拒非法、幂等、完美卸载）
+  node src/cli.js private uninstall <ns> [--dry]  卸载私有包（基础零丢失）
+  node src/cli.js private version-next <x.y.z>   下一版本（99.99.99 → 00.00.01 循环）
   node src/cli.js selftest                     运行核心自检
 `;
 }
@@ -541,6 +546,13 @@ export async function run(argv = process.argv.slice(2)) {
         if (!pkgs.length && !p) console.log('无私有包（设 DIWEN_PRIVATE_DIR 或用 diwen private import 导入）');
         return 0;
       }
+      if (sub === 'version-next') {
+        // round274：版本循环规则（99.99.99 → 00.00.01）的 CLI 入口
+        const v = rest[1];
+        if (!v) throw new Error('用法: diwen private version-next <x.y.z>');
+        console.log(nextPrivateVersion(v));
+        return 0;
+      }
       if (sub === 'export') {
         const out = argOf(rest, '-o') || 'private.diwenpkg';
         const llex = loadLexicon(undefined, { noCache: true });
@@ -563,7 +575,7 @@ export async function run(argv = process.argv.slice(2)) {
         console.log(JSON.stringify({ removedConcepts: res.removedConcepts, removedSenses: res.removedSenses, baseIntact: res.baseIntact, noop: res.noop ?? false, notFound: res.notFound ?? false }, null, 1));
         return 0;
       }
-      throw new Error('用法: diwen private <template|free-coords|validate|list|export|import|uninstall>');
+      throw new Error('用法: diwen private <template|free-coords|validate|list|export|import|uninstall|version-next>');
     }
 
     case '--help':

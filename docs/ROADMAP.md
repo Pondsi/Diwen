@@ -6,7 +6,7 @@
 |---|---|
 | 概念数 | 218,365（193 语义场；含 46 个 mergedInto 桩，词形不动） |
 | 语义审定 | verified 义项 **215,054**（P1 队列已清；62 条标志边缘项另册） |
-| npm | `diwen@8.34.0` / `diwen-mcp@8.34.0` / `diwen-dsh@8.34.0`（下游依赖核心 `^8.34.0`；契约 schemaVersion 1.5.0） |
+| npm | `diwen@8.38.0` / `diwen-mcp@8.38.0` / `diwen-dsh@8.38.0`（下游依赖核心 `^8.38.0`；契约 schemaVersion 1.6.0） |
 | 许可 | 署名即用：任何使用/修改/再分发/引用片段都须保留作者 **Pondsi** |
 | API 文档站 | <https://pondsi.github.io/Diwen/>（GitHub Pages，由 `.github/workflows/pages.yml` 发布 `docs/api`） |
 | 回归 | run-all 720/0 + SELFTEST OK、standalone 74/74、typecheck 0（本机未装 tsc 时跳过） |
@@ -102,6 +102,7 @@ dsh-diwen 仓库根就是 npm 包 `diwen-dsh` 的内容，`dsh plugin add ./克�
 - ✅ 人工队列收口（round271）：87 对（69 悬置 + 18 反向）mimo-synthesis 精读裁定（定义为准/票面为证/F-S 为参）全量定型，uncertain 132→0、可用率 21%→100%（167/167）+ 关系类代理校准（gemma3 narrower-a 先验等画像留档）+ 数据缺陷移交（冠军定义失真/上位释语混入）
 - ✅ 数据缺陷线收口（round272）：18 条释义修复（冠军定义失真 roots+sense 双层 / 释词头·上位语·混义 3 案 / B 类纯释词桩 13 条）台账 zh-definition-fixes.json + 全库三类扫描定性（A 重复释义 1822=合并管线材料、B 释词桩=已修、C 字典体 2538=非缺陷）+ 状元/冠军复核改判 overlap + 校准画像使用指引
 - ✅ 外部语义协议调研落地（round273，SCHEMA_VERSION 1.6.0）：Merkle 收据端点（/merkle + /receipt/{id}，响应可离线自证）+ 非标量一致性向量（/stats.conformance 硬失败不可补偿）+ 契约不变式与审计桥（CONTRACT-INVARIANTS.md + contract-audit 6 项）+ 语义漂移度量（semantic-drift.mjs，Jaccard+锚点+κ）+ 合并合流断言（merge-graph 4 项）+ 边类型预留（relationTaxonomy active 4/reserved 6）；四项暂缓（FeatureMask/角色词表/在线信任折扣/NSM 闭集）按用户指示留档不做
+- ✅ 私有包身份规范 + 全面体检（round274）：名字 ≤64 / 作者非空 ≤32（导出缺省 Pondsi）/ 版本每段 ≤2 位（上限 99.99.99）双期校验 + 版本循环 nextPrivateVersion（99.99.99 → 00.00.01）+ CLI version-next；体检 npm audit 0 漏洞 / 无 TODO / 性能健康 / CLI 帮助文本补齐 private 全子命令
 - ⬜ 缓存失效与索引失效一起设计（数据仍是静态的，暂无需求）
 
 **工程侧可执行计划已收口**（round261 数据侧也收口：P1 队列清零、P1.2 ±3pp 早已达成、合并候选清单已出）。剩余项均有「明确不做」或「缺前提」依据，见 docs/HANDOVER-ROUND261.md 第五节。

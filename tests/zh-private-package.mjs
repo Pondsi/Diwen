@@ -12,6 +12,7 @@ import {
   listPrivatePackages, readInstalledPrivate, exportPrivatePackage, writePrivatePackage, readPrivatePackage,
   baseRootsHash, canonicalJson, semanticKeyOf, resolvePrivateDir, buildIndexPrivateSafe,
   mergeCandidates, mergeEnhance, PRIVATE_ID_MIN,
+  nextPrivateVersion, PKG_VERSION_RE,
 } from '../src/lexicon/private-package.js';
 
 let passed = 0; const failures = [];
@@ -478,6 +479,49 @@ ok('真实基础：validate/import/uninstall 全程 baseRootsHash 不变 + 零�
   assert.equal(fs.existsSync(path.join(dir, 'smoke.collide')), false);
   assert.equal(baseRootsHash(realBase), realHash);
 });
+
+// ── [8] round274 身份规范：名字/作者长度、版本循环（99.99.99 → 00.00.01）──
+{
+  // 8.1 版本循环规则
+  assert.equal(nextPrivateVersion('1.0.0'), '01.00.01');
+  assert.equal(nextPrivateVersion('1.0.99'), '01.01.00');
+  assert.equal(nextPrivateVersion('99.99.99'), '00.00.01'); // 顶格回绕（用户规范）
+  assert.equal(nextPrivateVersion('00.00.01'), '00.00.02');
+  assert.throws(() => nextPrivateVersion('100.0.0'), /每段 1–2 位数字/);
+  assert.throws(() => nextPrivateVersion('1.0'), /每段 1–2 位数字/);
+  passed += 1; console.log('  ok  nextPrivateVersion 循环规则');
+}
+{
+  // 8.2 validate 拒：名字超长 / 作者缺失 / 作者超长 / 版本段超 2 位
+  const mk = (ns, version, concepts, author) => ({
+    manifest: {
+      format: 'diwen-private-package/1', name: ns, namespace: ns, version, author,
+      baseCompatibility: { diwenVersion: '>=6.0.0', baseRootsHash: BASE_HASH, customStart: PRIVATE_ID_MIN },
+      counts: { concepts: concepts.length, senses: 0, enhance: 0 },
+      dependencies: [], signature: null, semanticApproval: false,
+    },
+    concepts, candidates: { entries: [] }, enhance: {},
+  });
+  const badName = mk('smoke.x' + 'y'.repeat(70), '1.0.0', [concept(699051, '私有甲', ['sī'])], 'smoke');
+  assert.equal(validatePrivatePackage(badName, baseRoots, [], { baseCtx }).valid, false, '名字 >64 应拒');
+  const noAuthor = mk('smoke.noauthor', '1.0.0', [concept(699051, '私有甲', ['sī'])], '');
+  assert.equal(validatePrivatePackage(noAuthor, baseRoots, [], { baseCtx }).valid, false, '作者缺失应拒');
+  const longAuthor = mk('smoke.la', '1.0.0', [concept(699051, '私有甲', ['sī'])], 'x'.repeat(40));
+  assert.equal(validatePrivatePackage(longAuthor, baseRoots, [], { baseCtx }).valid, false, '作者 >32 应拒');
+  const badVer = mk('smoke.badver', '100.0.0', [concept(699051, '私有甲', ['sī'])], 'smoke');
+  assert.equal(validatePrivatePackage(badVer, baseRoots, [], { baseCtx }).valid, false, '版本段 >2 位应拒');
+  passed += 1; console.log('  ok  validate 身份约束');
+}
+{
+  // 8.3 exportPrivatePackage：作者缺省 Pondsi；名字/版本非法在导出期拒
+  const llex = { roots: [concept(699051, '私有导出', ['sī', 'yǒu', 'dǎo'], { private: true })], };
+  const exported = exportPrivatePackage(llex, { namespace: 'smoke.exported2' });
+  assert.equal(exported.manifest.author, 'Pondsi', '导出作者应缺省为项目署名');
+  assert.ok(PKG_VERSION_RE.test(exported.manifest.version), '导出默认版本合法');
+  assert.throws(() => exportPrivatePackage(llex, { namespace: 'smoke.longname', name: 'n'.repeat(70) }), /name 须非空/, '导出名字超长应拒');
+  assert.throws(() => exportPrivatePackage(llex, { namespace: 'smoke.badver2', version: '100.0.0' }), /version 须为/, '导出版本非法应拒');
+  passed += 1; console.log('  ok  exportPrivatePackage 身份规范');
+}
 
 // 清理
 try { fs.rmSync(tmpRoot, { recursive: true, force: true }); } catch { /* 忽略清理失败 */ }

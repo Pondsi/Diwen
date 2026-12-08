@@ -40,6 +40,27 @@ export const PRIVATE_ID_MIN = CUSTOM_START;          // 699051
 export const PRIVATE_ID_MAX = ROOT_SPACE - 1;        // 1048575
 export const PRIVATE_CAPACITY = ROOT_SPACE - CUSTOM_START; // 349525
 export const NAMESPACE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+// round274 身份规范：私有包必须带作者名与版本号；名字/作者有长度上限；
+// 版本每段 ≤2 位数字（上限 99.99.99），到顶循环回 00.00.01。
+export const PKG_NAME_MAX = 64;        // 包名（manifest.name）最长 64 字符
+export const PKG_AUTHOR_MAX = 32;       // 作者名最长 32 字符
+export const PKG_AUTHOR_DEFAULT = 'Pondsi'; // 导出缺省作者（项目署名）
+export const PKG_VERSION_RE = /^\d{1,2}\.\d{1,2}\.\d{1,2}$/; // 每段 1–2 位数字（≤99）
+
+/** 版本循环：next('1.0.0')='01.00.01'；next('99.99.99')='00.00.01'（顶格回绕）。
+ *  生成的新版本一律零填充两位——「00.00.01」即规范形；解析接受 1–2 位混合写法。
+ */
+export function nextPrivateVersion(v) {
+  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{1,2})$/.exec(String(v ?? ''));
+  if (!m) throw new Error('版本须为 x.y.z（每段 1–2 位数字）: ' + JSON.stringify(v));
+  let ma = +m[1], mi = +m[2], pa = +m[3];
+  pa += 1;
+  if (pa > 99) { pa = 0; mi += 1; }
+  if (mi > 99) { mi = 0; ma += 1; }
+  if (ma > 99) { ma = 0; mi = 0; pa = 1; } // 99.99.99 → 00.00.01
+  const pad = (n) => String(n).padStart(2, '0');
+  return pad(ma) + '.' + pad(mi) + '.' + pad(pa);
+}
 const SEP = '\u0000';
 const SEM_SEP = '\u0001';
 
@@ -458,6 +479,11 @@ export function validatePrivatePackage(pkg, baseRoots, installedPrivate = null, 
   if (typeof ns !== 'string' || !NAMESPACE_RE.test(ns) || ns.includes('..')) errors.push(`manifest.namespace 非法: ${JSON.stringify(ns)}`);
   else conflicts.namespace = ns;
   if (typeof m.version !== 'string' || !parseVer(m.version)) errors.push(`manifest.version 须为 semver（当前 ${JSON.stringify(m.version)}）`);
+  // round274 身份规范：名字 ≤64、作者非空且 ≤32、版本每段 ≤2 位（上限 99.99.99）
+  if (typeof m.name !== 'string' || !m.name.trim() || m.name.length > PKG_NAME_MAX) errors.push(`manifest.name 须非空且 ≤${PKG_NAME_MAX} 字符（当前 ${JSON.stringify(m.name)}）`);
+  if (typeof m.author !== 'string' || !m.author.trim()) errors.push('manifest.author 缺失（私有包必须带作者名）');
+  else if (m.author.length > PKG_AUTHOR_MAX) errors.push(`manifest.author 超长（${m.author.length} > ${PKG_AUTHOR_MAX}）`);
+  if (typeof m.version === 'string' && !PKG_VERSION_RE.test(m.version)) errors.push(`manifest.version 每段须 ≤2 位数字（上限 99.99.99，当前 ${JSON.stringify(m.version)}）`);
   if (!Array.isArray(pkg?.concepts)) errors.push('concepts 必须是数组');
   if (norm.concepts.length === 0) warnings.push('concepts 为空包（导入 no-op）');
   if (norm.concepts.length > PRIVATE_CAPACITY) errors.push(`concepts 数 ${norm.concepts.length} 超私有分区容量 ${PRIVATE_CAPACITY}`);
@@ -714,13 +740,20 @@ export function exportPrivatePackage(lex, opts = {}) {
     enhance[sf] = { contrastive, fewshot, notes: src.notes || '' };
   }
 
+  // round274 身份规范：作者缺省为项目署名；名字超长/版本非法在导出期即拒（不写盘）
+  const author = (opts.author && String(opts.author).trim()) || PKG_AUTHOR_DEFAULT;
+  if (String(author).length > PKG_AUTHOR_MAX) throw new Error('author 超长（' + author.length + ' > ' + PKG_AUTHOR_MAX + '）');
+  const name = opts.name || ns;
+  if (typeof name !== 'string' || !name.trim() || name.length > PKG_NAME_MAX) throw new Error('name 须非空且 ≤' + PKG_NAME_MAX + ' 字符（当前 ' + JSON.stringify(name) + '）');
+  const version = opts.version || '1.0.0';
+  if (!PKG_VERSION_RE.test(version)) throw new Error('version 须为 x.y.z（每段 ≤2 位数字，上限 99.99.99）: ' + JSON.stringify(version));
   const ver = opts.diwenVersion || currentDiwenVersion() || '0.0.0';
   const manifest = {
     format: PACKAGE_FORMAT,
     name: opts.name || ns,
     namespace: ns,
     version: opts.version || '1.0.0',
-    author: opts.author || '',
+    author,
     license: opts.license || '',
     description: opts.description || '',
     createdAt: opts.createdAt || new Date().toISOString(),
