@@ -1,0 +1,17 @@
+{
+  "name": "diwen",
+  "version": "8.45.3",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Pondsi",
+  "description": "迪文（Diwen）概念坐标系统展示仓：开源加载壳 + 闭源核心源码视图。加密数据 dist/data.enc 不随本仓发布（安装请用 npm 包 diwen，或见 Gitee 交付树）。",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pondsi/Diwen.git"
+  },
+  "homepage": "https://github.com/Pondsi/Diwen#readme",
+  "bugs": {
+    "url": "https://github.com/Pondsi/Diwen/issues"
+  }
+}
