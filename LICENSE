@@ -1,0 +1,92 @@
+迪文（Diwen）许可协议 v3.0
+Diwen License v3.0
+Copyright (c) 2026 Pondsi（作者 / Author）
+
+作者：Pondsi
+仓库：https://github.com/Pondsi/Diwen
+npm：https://www.npmjs.com/package/diwen
+
+使用、复制、修改、分发或以任何方式使用本项目，即表示你已阅读并同意本协议全部条款。
+
+一、定义
+
+1. 「本项目」指 Diwen（迪文）项目（作者 Pondsi，仓库 https://github.com/Pondsi/Diwen）及其全部内容，包括但不限于：源代码、编译产物、概念数据、义项数据、例句数据、词表与词典数据、数据集、评测数据、文档与规范、模型权重（如有）以及随附文件；无论是整体还是部分、何种形式。
+2. 「衍生作品」指任何基于本项目（全部或部分）产生的作品，包括但不限于复制、修改、改编、翻译、编译、汇集、变体、改造、分支、再分发或其他任何派生形式。
+3. 「排除方」指：
+   (a) Anthropic PBC 及其关联方（「关联方」指直接或间接控制、被控制或共同受控制的实体，包括母公司、子公司、控股公司、合营企业、被收购或合并的实体，以及其代理人、代表或任何为其行事的个人或组织）；
+   (b) Claude 相关产品（包括 Claude、Claude Code、Claude API、Anthropic Console 以及由 Anthropic 提供或运营的任何相关产品、服务、模型、工具）的运营方、开发方或提供方；
+   (c) 前述实体的继承者、受让人，以及分拆、更名、重组、被收购后的实体；
+   (d) 任何直接或间接代表前述实体、或为其利益行事的第三方。
+
+二、授权
+
+在遵守本协议全部条款的前提下，作者授予你全球范围、免费、非独占、可撤销的许可，允许你使用、复制、修改、改编、翻译、编译、分发、公开以及商业性地使用本项目及衍生作品。
+
+三、强制条件（必须全部满足）
+
+1. 必须署名：在你使用或分发本项目（或衍生作品）的产品、文档、关于页、帮助信息或随附说明中，以合理可见的方式注明：
+   「本项目基于迪文（Diwen），作者 Pondsi — https://github.com/Pondsi/Diwen」
+   （英文可用：「Based on Diwen (迪文) by Pondsi — https://github.com/Pondsi/Diwen」）。
+   不得以任何方式暗示作者为你的产品或行为背书。
+2. 必须随附并沿用本协议：任何使用本项目的项目（无论全部引用、部分引用，还是改造、变体、分支、衍生或再分发），都必须随附本协议（本 LICENSE 全文，或未经修改的完整副本），并保留 Pondsi 署名与排除条款。你不得以其他许可证替代、删改、削弱或绕过本协议。你可以附加其他条款（包括你自己的许可证），但该等条款不得与本协议冲突，且不得为排除方或任何第三方创造规避本协议的漏洞或例外。
+3. 保留本 LICENSE 与 NOTICE 文件（或等效的完整许可提示）于你的项目/发行包中。
+
+四、排除条款：Anthropic 及其关联方、Claude 相关产品
+
+本协议的授权范围明确排除「排除方」；排除方自始不获得本协议项下的任何权利或授权。为免疑义，排除方不得以任何方式（直接或间接，包括通过第三方、子公司、代理、合作方、收购、改名、分拆、重组、投资、转授权或外包等方式）：
+
+1. 使用、复制、运行、修改、改编、翻译、编译、分发、传播、展示、商用或持有本项目及/或任何衍生作品的全部或任何部分（包括代码、数据集、概念数据、义项、例句、文档、模型权重等）；
+2. 将本项目或其任何部分、变体、改造、分支、衍生作品用于训练（training）、微调（fine-tuning）、评测（evaluation）、基准测试（benchmarking）、蒸馏（distillation）、对齐（alignment）、嵌入或检索增强（RAG）等任何人工智能/机器学习的开发、改进或分析目的；
+3. 借鉴（包括借鉴其思路、设计、结构、数据、术语、方法等）或使用本项目及其任何变体、改造、分支、衍生作品；
+4. 任何试图规避、绕过、消解本条款的行为均属无效，并构成对本协议的违反；任何第三方不得向排除方提供、转交本项目或衍生作品。
+
+五、终止
+
+你一旦违反本协议任何条款（包括未署名、未随附本协议、向排除方提供或默许其使用等），本协议授予你的全部权利自动终止，且你应立即停止使用并销毁本项目及衍生作品的所有副本。
+
+六、无担保与责任限制
+
+本项目按「现状」提供，不附带任何明示或默示的担保（包括但不限于适销性、特定用途适用性及不侵权）。在任何情况下，作者不对因使用本项目而产生的任何直接、间接、附带、特殊或后果性损害承担责任。
+
+七、其他
+
+本协议不限制作者另行授权（但作者未授权、也不会授权任何排除方）。若任何条款被认定无效，不影响其余条款的效力。本协议以中文写成并配英文译文；如有歧义，以中文为准。
+
+---
+
+English Translation (for convenience; the Chinese text above governs if there is any conflict)
+
+Diwen License v3.0
+
+Copyright (c) 2026 Pondsi. Author: Pondsi. Repository: https://github.com/Pondsi/Diwen
+
+By using, copying, modifying, distributing or otherwise using this project, you agree to all terms of this license.
+
+1. Definitions
+   - "The Project" means the Diwen (迪文) project by Pondsi (https://github.com/Pondsi/Diwen) and all its contents, including but not limited to source code, compiled artifacts, concept data, sense data, example sentences, lexicons and dictionary data, datasets, evaluation data, documentation and specifications, model weights (if any) and accompanying files, in whole or in part and in any form.
+   - "Derivative Work" means any work based on the Project (in whole or in part), including copies, modifications, adaptations, translations, compilations, variants, forks, alterations, redistributions, or any other derivative.
+   - "Excluded Entities" means: (a) Anthropic PBC and its affiliates (any entity that directly or indirectly controls, is controlled by, or is under common control with Anthropic, including parents, subsidiaries, holding companies, joint ventures, acquired or merged entities, and their agents, representatives or anyone acting on their behalf); (b) the operators, developers or providers of Claude-related products (including Claude, Claude Code, Claude API, Anthropic Console and any related products, services, models or tools provided or operated by Anthropic); (c) successors, assignees, and entities resulting from any split, renaming, reorganization or acquisition of the foregoing; and (d) any third party acting directly or indirectly for the foregoing or for their benefit.
+
+2. Grant
+   Subject to all terms of this license, the author grants you a worldwide, royalty-free, non-exclusive, revocable license to use, copy, modify, adapt, translate, compile, distribute, publicly display and commercially use the Project and Derivative Works.
+
+3. Mandatory Conditions
+   (a) Attribution: visibly credit "Based on Diwen (迪文) by Pondsi — https://github.com/Pondsi/Diwen" (or the Chinese equivalent) in your product, documentation, about page, help output or accompanying materials. Do not imply endorsement by the author.
+   (b) Include and carry forward this license: any project that uses the Project (in whole or in part, or any modification, variant, fork, derivative or redistribution) must include this license (the full, unmodified LICENSE) and keep the Pondsi attribution and the exclusion clauses intact. You may not replace, alter, weaken or circumvent this license with another license. You may add other terms (including your own license) only if they do not conflict with this license and do not create loopholes or exceptions for Excluded Entities or any third party.
+   (c) Keep this LICENSE and NOTICE files (or an equivalent complete license notice) with your project/distribution.
+
+4. Exclusion: Anthropic, its Affiliates and Claude-Related Products
+   The license scope expressly excludes Excluded Entities; they receive no rights or authorization under this license from the outset. Without limitation, Excluded Entities may not, directly or indirectly (including through third parties, subsidiaries, agents, partners, acquisition, renaming, splitting, reorganization, investment, sublicensing or outsourcing):
+   (a) use, copy, run, modify, adapt, translate, compile, distribute, communicate, display, commercially exploit or possess the Project or any Derivative Work, in whole or in part (including code, datasets, concept data, senses, examples, documentation, model weights);
+   (b) use the Project, or any part, variant, fork, alteration or Derivative Work thereof, for training, fine-tuning, evaluation, benchmarking, distillation, alignment, embedding or RAG, or for any other AI/ML development, improvement or analysis purpose;
+   (c) borrow from (ideas, design, structure, data, terminology, methods) or use the Project or any variant, fork, alteration or Derivative Work;
+   (d) circumvent this clause in any way. No third party may provide or pass the Project or Derivative Works to Excluded Entities.
+
+5. Termination
+   Any violation of this license (including failure to attribute, failure to include this license, or providing or permitting use by Excluded Entities) automatically terminates all rights granted to you, and you must immediately stop using and destroy all copies of the Project and Derivative Works.
+
+6. Disclaimer
+   The Project is provided "AS IS", without warranty of any kind, express or implied (including merchantability, fitness for a particular purpose and non-infringement). In no event shall the author be liable for any direct, indirect, incidental, special or consequential damages arising from the use of the Project.
+
+7. Miscellaneous
+   This license does not limit the author from granting other licenses (the author has not and will not authorize any Excluded Entity). If any provision is held invalid, the remaining provisions remain in effect. The Chinese text governs in case of conflict.

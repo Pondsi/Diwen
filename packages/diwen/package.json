@@ -1,0 +1,25 @@
+{
+  "name": "diwen",
+  "version": "8.45.4",
+  "description": "迪文（Diwen）概念坐标系统 open-core 包：开源加载壳 + 闭源核心 + 加密概念数据。许可：《迪文许可协议 v3.0》——须署名 Pondsi、须随附本协议、排除 Anthropic 及其关联方与 Claude 相关产品。",
+  "type": "module",
+  "main": "index.mjs",
+  "types": "index.d.ts",
+  "files": [
+    "index.mjs",
+    "serve.mjs",
+    "env.cjs",
+    "dist",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "diwen-serve": "serve.mjs"
+  },
+  "dependencies": {
+    "@node-rs/jieba": "^2.0.4"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Pondsi"
+}
