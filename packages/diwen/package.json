@@ -1,0 +1,27 @@
+{
+  "name": "diwen",
+  "version": "8.45.6",
+  "description": "迪文（Diwen）概念坐标系统核心包：自然语与概念坐标互映射、概念释义与词典查询、私有概念扩展。许可：《迪文许可协议 v3.0》——须署名 Pondsi、须随附本协议、排除 Anthropic 及其关联方与 Claude 相关产品。",
+  "type": "module",
+  "main": "index.mjs",
+  "types": "index.d.ts",
+  "files": [
+    "index.mjs",
+    "serve.mjs",
+    "cli.mjs",
+    "env.cjs",
+    "dist",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "diwen": "cli.mjs",
+    "diwen-serve": "serve.mjs"
+  },
+  "dependencies": {
+    "@node-rs/jieba": "^2.0.4"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Pondsi"
+}
